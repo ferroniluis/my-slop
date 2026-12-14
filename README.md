@@ -2,6 +2,14 @@
 
 This repository contains AI-generated papers that address problems arising in my own research. I make no claim that the results or proofs in these papers are fully correct.
 
+### About these drafts
+
+I asked several models (including Fable 5.2, Opus 5.5 and ChatGPT Astra 6, 6.2 and 6.3) to make detailed audits of the complete $cd$-index and 0/1-polytope manuscripts. No error was detected in those audits. This assessment applies only to those two manuscripts.
+
+If you post any of these manuscripts (or a modified version of them) to the arXiv without acknowledging very heavy AI-use, be ready to receive an email from me kindly requesting for you to do so. If you claim that you carried out human work on one of these problems, feel free to contact me and I'll update (or even remove) the slop below and put a link to your work whenever it appears.
+
+Please, do not slopify the arXiv nor the mathematical journals, thank you.
+
 **[Papers](#papers)** · **[Preprints](#preprints)** · [Reading the results](#reading-the-results) · [Research page](https://sites.google.com/view/ferroniluis/home/research)
 
 ## Featured manuscripts
@@ -26,26 +34,9 @@ The draft proposes a proof for every matroid. For connected matroids on at least
 
 **[Audit of this manuscript](nonnegativity-speyer-g-polynomial/cochain-audit/)** · 14 December 2026
 
-This AI-generated review of [the exact draft](https://github.com/ferroniluis/my-slop/blob/499fa7e4d2cbacc8fd4d6680d715138cb15602c5/nonnegativity-speyer-g-polynomial/Speyer_cochains.tex#L64-L138) found **no counterexample or fatal gap in Theorems 1.1–1.3**. The highest priority for independent review is the proof of Proposition 3.1, especially the $a_I=0$ case of Lemma 3.3 and the transport of a cycle across changing flags. The proof of Theorem 1.3 uses the index inequality proved in §4. It does not require the tropical vanishing or comparison theorems of Adiprasito–Björner or Amini–Piquerez.
 
-- **Citation warning.** The path description used in §7.1 is correct. Two purportedly equivalent set formulas in [Ferroni, Proposition 2.2](https://arxiv.org/pdf/2311.01397#page=6) fail for $U_{2,4}$. The audit gives the counterexample and a direct exchange proof of the required identities.
-- **[Reproducible checks](nonnegativity-speyer-g-polynomial/cochain-audit/#reproduce-the-checks).** Direct calculations of absolute and relative homology passed at 3,705 filtration levels. The tests include all 1,231 connected labelled matroids on two through six elements. For Vámos, two different constructions give the reduced Betti numbers $14,11,1$ for $D_1,D_2,D_3$ in the predicted degrees. These computations give finite evidence. The general proof remains subject to independent review.
 
-**Audit of Anish Gupta’s [*Pointed chambers, Speyer’s polynomial and the tropical $f$-vector conjecture*](https://aixiv.online/abs/2612.04143)** · [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25133033) · 14 December 2026
 
-[Read the proof audit and reproduce the checks](nonnegativity-speyer-g-polynomial/gupta-audit/). This AI-generated review found **no counterexample or fatal gap in Theorems A–C**. It leaves the external foundations and the general tropical homology comparison uncertified. The [local positivity proof](https://github.com/agupta/speyer-g-positivity/blob/ff86d9d143c4331cc13af0acbfe1a3448f15efbf/paper/main.tex#L2080-L2320) gives the numerical multiplicities in Chow rings. [Remark 2.4](https://github.com/agupta/speyer-g-positivity/blob/ff86d9d143c4331cc13af0acbfe1a3448f15efbf/paper/main.tex#L505-L514) uses Adiprasito–Björner for their tropical interpretation. The comparison with tropical homology uses Amini–Piquerez through Adiprasito–Björner. Removing the remark leaves the deductions of A–C in place.
-
-- **Error in Gupta’s test description.** The upstream [README](https://github.com/agupta/speyer-g-positivity/blob/ff86d9d143c4331cc13af0acbfe1a3448f15efbf/README.md#L39-L47) lists non-Fano among non-realizable examples. The [test loop](https://github.com/agupta/speyer-g-positivity/blob/ff86d9d143c4331cc13af0acbfe1a3448f15efbf/checks/chambers.py#L363-L376) uses dual Fano. Non-Fano has rank three and a rational realization. Dual Fano has rank four. The new checks here include both.
-- **Limit of the formal verification.** The [Lean statements](https://github.com/agupta/speyer-g-positivity/blob/ff86d9d143c4331cc13af0acbfe1a3448f15efbf/lean/Speyer/Statement.lean#L11-L34) take the Chow models, chamber and graph identities, and subdivision laws as hypotheses. The chamber calculation used there covers the vertex cones needed for A–C. The arbitrary transverse slices of Theorem 2.1 still require a geometric argument.
-- **Independent checks.** Exact calculations found agreement on 405 local sign patterns, two sets of translations for the displacement formula, and 5,037 connected deletion steps. For all 1,231 connected labelled matroids on two through six elements, the Chow evaluation agreed with a separate calculation using [Ferroni–Schröter, Propositions 9.16–9.17 and Theorem 9.18](https://arxiv.org/pdf/2208.04893#page=54).
-
-### About these drafts
-
-I asked several models (including Fable 5.2, Opus 5.5 and ChatGPT Astra 6, 6.2 and 6.3) to make detailed audits of the complete $cd$-index and 0/1-polytope manuscripts. No error was detected in those audits. This assessment applies only to those two manuscripts.
-
-If you post any of these manuscripts (or a modified version of them) to the arXiv without acknowledging very heavy AI-use, be ready to receive an email from me kindly requesting for you to do so. If you claim that you carried out human work on one of these problems, feel free to contact me and I'll update (or even remove) the slop below and put a link to your work whenever it appears.
-
-Please, do not slopify the arXiv nor the mathematical journals, thank you.
 
 ## Reading the results
 
