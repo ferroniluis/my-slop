@@ -10,7 +10,7 @@ Please, do not slopify the arXiv nor the mathematical journals, thank you.
 
 **[Papers](#papers)** · **[Preprints](#preprints)** · [Reading the results](#reading-the-results) · [Research page](https://sites.google.com/view/ferroniluis/home/research)
 
-## Featured manuscripts
+## Featured manuscripts (some important results)
 
 ### Nonnegativity of the complete $cd$-index
 
