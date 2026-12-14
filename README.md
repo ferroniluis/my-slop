@@ -4,8 +4,6 @@ This repository contains AI-generated papers that address problems arising in my
 
 ### About these drafts
 
-I asked several models (including Fable 5.2, Opus 5.5 and ChatGPT Astra 6, 6.2 and 6.3) to make detailed audits of the complete $cd$-index and 0/1-polytope manuscripts. No error was detected in those audits. This assessment applies only to those two manuscripts.
-
 If you post any of these manuscripts (or a modified version of them) to the arXiv without acknowledging very heavy AI-use, be ready to receive an email from me kindly requesting for you to do so. If you claim that you carried out human work on one of these problems, feel free to contact me and I'll update (or even remove) the slop below and put a link to your work whenever it appears.
 
 Please, do not slopify the arXiv nor the mathematical journals, thank you.
