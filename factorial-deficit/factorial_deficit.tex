@@ -1,0 +1,1783 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\cQ}{\mathcal{Q}}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\dist}{\operatorname{dist}}
+
+\hypersetup{pdftitle={How many facets can a 0/1-polytope have?},
+            pdfsubject={Bounds for the logarithmic deficit of the maximum facet count}}
+\title[Facets of $0/1$-polytopes]{How many facets can a $0/1$-polytope have?}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $g(n)$ be the maximum number of facets of a $0/1$-polytope
+of dimension $n$. We show that
+\[
+                \frac{n!}{n^{7/2+o(1)}}\leq g(n)
+                          \leq C\,\frac{n!}{n^{5/2}} .
+\]
+In particular, $\log(n!)-\log g(n)$ has order $\log n$, disproving
+a conjecture of Castillo and Ferroni. The upper bound follows from
+a local count of the integral facet normals. For the lower bound,
+we construct a binary lift of part of the cube in which a single
+permutation can give rise to many facets. In counting them we are
+led to compute mixed volumes of hypersimplices.
+\end{abstract}
+
+\maketitle
+\enlargethispage{-\baselineskip}
+
+\section{Introduction}
+
+Denote by $g(n)$ the maximum number of facets that an
+$n$-dimensional $0/1$-polytope can have. Fleiner, Kaibel, and
+Rote \cite[Corollary~8]{FKR} proved that $g(n)\leq 30(n-2)!$
+for all sufficiently large $n$. More recently, Castillo and
+Ferroni \cite[Theorem~1.1]{CF} showed that
+\[
+              g(n)\geq(n-\lceil 2\log_2 n\rceil-1)!
+                        \qquad\text{for all }n\geq10 .
+\]
+What is the order of magnitude of the difference
+\[
+                 D(n)\coloneqq\log\left(\frac{n!}{g(n)}\right)?
+\]
+The above bounds leave a gap between $\log n$ and $(\log n)^2$.
+In the last section of \cite{CF} the authors conjecture that
+$D(n)/(\log n)^2$ has a positive limit. Our main result settles
+this question.
+
+\begin{theorem}\label{thm:main}
+There exists an absolute constant $C>0$ such that for every
+$\varepsilon>0$ and all sufficiently large $n$ we have
+\[
+                \frac{n!}{n^{7/2+\varepsilon}}\leq g(n)
+                         \leq C\,\frac{n!}{n^{5/2}}.
+\]
+In particular,
+\[
+ \frac52\leq \liminf_{n\to\infty}\frac{D(n)}{\log n}
+ \leq \limsup_{n\to\infty}\frac{D(n)}{\log n}\leq\frac72.
+\]
+\end{theorem}
+
+A rather curious consequence is that, for all sufficiently large $n$,
+\[
+                    (n-4)!<g(n)<(n-2)!.
+\]
+There is only one factorial left between these two bounds.
+We do not know on which side of $(n-3)!$ the number $g(n)$ lies.
+
+Let us explain the main difficulty in proving the lower bound.
+In the construction of \cite{CF} one starts with the $m!$ maximal
+chains of the Boolean lattice on $[m]$. One then uses $p$ additional
+coordinates to make each chain give rise to a facet of a
+$0/1$-polytope in dimension $n=m+p$. The heights assigned to
+the elements of the Boolean lattice are written as subset sums
+of a fixed set of $p$ numbers. These numbers are the last $p$
+entries of a normal vector, and are the same for all the facets
+being counted.
+
+What happens if we allow these $p$ numbers to vary? Up to scaling,
+we have $p-1$ degrees of freedom. If we could make each of them
+contribute a factor of $n$ to our count, then for $p=O(\log n)$
+we would obtain about $m!\,n^{p-1}\sim(n-1)!$ facets. Of course,
+the upper bound tells us that this is too optimistic. It turns out
+that one can recover all but a polynomial factor in this calculation.
+
+The reader may find it useful to keep in mind where the exponent
+$7/2$ comes from. We lose a factor of $n$ because of scaling.
+A second factor, arbitrarily close to $n$ on the logarithmic
+scale, will allow us to prescribe some equalities without
+inadvertently imposing others. Finally, the
+heights we use have range $n^{3/2+o(1)}$. We will lose a factor
+arbitrarily close to two for each binary digit of this range.
+Somewhat surprisingly, it is in counting the different ways of
+writing a height in binary that hypersimplices enter the picture.
+
+We begin with the upper bound, which is independent of the
+construction. In Section~\ref{sec:paths} we explain how to
+obtain equations for a facet normal from a permutation.
+Sections~\ref{sec:setup}--\ref{sec:high} are devoted to the
+construction, and in Section~\ref{sec:count} we count the facets.
+
+Throughout the paper $[n]=\{1,\ldots,n\}$, $\log$
+denotes the natural logarithm, and $\log_2$ denotes the logarithm
+to base two.
+
+\section{The upper bound}\label{sec:upper}
+
+Let $\cP\subseteq[0,1]^n$ be a full-dimensional $0/1$-polytope.
+This entails no loss of generality, as adjoining a cube vertex
+outside the affine span of a polytope gives a pyramid over it.
+For a facet $F$ of $\cP$ denote by $u_F$ its primitive outer
+normal, and put $\nu_F=u_F/\|u_F\|_2$. We use $|\cdot|$ for
+volume in the appropriate dimension, $dS$ for surface area,
+and $\pi_i$ for the projection that forgets the $i$th coordinate.
+Write $d=n-1$ and put $d\mu=dS/\|u_F\|_2$ on each facet.
+Observe that
+\begin{equation}\label{eq:area}
+ \mu(F)\geq\frac1{d!},\qquad
+ \int_{\partial\cP}|\nu_i|\,dS=2|\pi_i\cP|\leq 2,\qquad
+ \sum_F\|u_F\|_1\leq 2n!.
+\end{equation}
+Indeed, take a simplex of dimension $d$ spanned by vertices
+of $F$. The vector of signed maximal minors of its edge matrix
+is an integer multiple of $u_F$ and its length is $d!$ times
+the volume of the simplex. The second assertion follows by
+projecting the upper and lower boundaries of $\cP$. Summing
+over $i$ gives the last inequality.
+
+The number of integer vectors of $\ell_1$ norm at most $cn^2$ is
+bounded by $2^n\binom{\lfloor cn^2\rfloor+n}{n}$. For $c$ small
+enough this is exponentially smaller than $n!$. Together with \eqref{eq:area}, this is
+essentially the argument of \cite{FKR}. To gain a factor of
+$\sqrt n$, we will replace the $\ell_1$ norm by a quantity that
+depends on where we are on the boundary of $\cP$. More precisely,
+we will cut the cube into boxes. In each box we will still be
+able to charge at least $cn^2$ for almost every normal, whereas
+the total charge, in the units of \eqref{eq:area}, will drop
+from $O(n!)$ to $O(n!/\sqrt n)$.
+
+\subsection{Looking at a small box}
+
+Let $Q$ be a box with sides parallel to the coordinate axes,
+center $c_Q$ and side lengths $\ell_1,\ldots,\ell_n$. Assume
+its interior meets the interior of $\cP$. Choose $j$ maximizing
+\[
+             \rho\coloneqq\frac{|\pi_j(\cP\cap Q)|}{|\pi_j Q|},
+\]
+and let $K=\pi_j(\cP\cap Q)$ and $b$ be its centroid. Define
+\[
+             H_Q(u)=\max_{y\in K}\ip{\pi_j u}{y-b}.
+\]
+It is important that $H_Q$ is nonnegative. We first show that we
+can afford to measure distances from $b$ even though we shall
+average distances from the centers of the boxes.
+
+\begin{lemma}\label{lem:local}
+For an absolute constant $C$ we have
+\[
+ \int_{\partial\cP\cap Q^\circ} H_Q(\nu)\,dS
+ \leq \int_{\partial\cP\cap Q^\circ}\ip{\nu}{x-c_Q}\,dS
+                      + C\sqrt n\,|Q|,
+\]
+where $Q^\circ$ denotes the interior of $Q$.
+\end{lemma}
+\begin{proof}
+Complete $b$ to a point $\widetilde b$ of $Q$ by inserting the
+lower endpoint of the $j$th interval if $\nu_j\geq0$, and the
+upper endpoint otherwise. Since $x$ maximizes $\ip{\nu}{\cdot}$
+on $\cP$, we have $H_Q(\nu)\leq\ip{\nu}{x-\widetilde b}$.
+Put $z_i=|\widetilde b_i-(c_Q)_i|/\ell_i$. In particular $z_j=1/2$.
+
+After rescaling $\pi_j Q$ to the centered unit cube, the image of
+$K$ has volume $\rho$ and its centroid has length $\|\pi_j z\|_2$.
+The mean square of any unit linear functional on this cube is
+$1/12$. Applying this to the direction of the centroid gives
+$\rho\|\pi_j z\|_2^2\leq1/12$. On the other hand, by the choice
+of $j$, the integral of $|\nu_i|$ over the surface in question
+is at most $2\rho |Q|/\ell_i$. Hence replacing $\widetilde b$
+by $c_Q$ costs at most $2\rho|Q|\sum_i z_i=O(\sqrt n\,|Q|)$.
+\end{proof}
+
+\subsection{Choosing the boxes}
+
+Choose $s$ uniformly in $[1/4,3/8]$. Cut the unit interval at
+\[
+             s2^{-i}\quad\text{and}\quad 1-s2^{-i},
+                    \qquad i=0,1,\ldots,
+\]
+and use this same dissection on each axis. Denote the resulting
+collection of boxes by $\cQ_s$. If $m_s(t)$ is the midpoint
+of the interval containing $t$, put $\phi(t)=\E(t-m_s(t))$.
+
+The reason for randomizing the dissection is quite simple.
+The function $\phi$ vanishes at both endpoints and is Lipschitz
+with an absolute constant. Indeed, on the left half, the jump of
+$m_s$ at $s2^{-i}$ is at most $2^{-i}$. Its location is uniform
+on an interval of length $2^{-i}/8$, and these intervals are
+disjoint. Thus the expected increase of $m_s$ on any interval
+is at most eight times its length. The endpoint limits follow
+from the definition.
+
+Apply the divergence theorem to the vector field with entries
+$\phi(x_i)$. A facet contained in the boundary of the cube
+contributes zero, and all other facets meet the cuts in sets of
+surface area zero. We obtain
+\begin{align*}
+ \E\sum_{Q\in\cQ_s}\int_{\partial\cP\cap Q^\circ}
+                         \ip{\nu}{x-c_Q}\,dS
+ &=\int_{\cP}\sum_{i=1}^n\phi'(x_i)\,dx\\
+ &\leq\left(\int_{[0,1]^n}\Big(\sum_i\phi'(x_i)\Big)^2
+                  dx\right)^{1/2}=O(\sqrt n).
+\end{align*}
+The last equality follows from $\int_0^1\phi'=0$, so that all
+cross terms disappear. By Lemma~\ref{lem:local} we may fix a
+dissection $\cQ$ for which
+\begin{equation}\label{eq:budget}
+ \sum_{Q\in\cQ}\int_{\partial\cP\cap Q^\circ}
+                         H_Q(u_F)\,d\mu=O(\sqrt n).
+\end{equation}
+Here and below we omit the boxes with empty interior intersection.
+
+\subsection{Counting the normals}
+
+Our aim is to show that $H_Q(u_F)\geq cn^2$
+with very few exceptions. The geometric fact that we use is the following consequence
+of the Blaschke--Santal\'o inequality. If $L\subseteq\R^d$ is
+a convex body with centroid the origin, then
+\begin{equation}\label{eq:polar}
+      |L|\,|L^*|\leq(C/d)^d,\qquad
+      L^*=\{y:\ip{x}{y}\leq1\text{ for all }x\in L\}.
+\end{equation}
+We recall a short proof at the end of this section.
+
+First discard the boxes of volume less than $e^{-An}$, where $A$
+is a sufficiently large absolute constant. To see how little is
+lost, note that the sum of the square roots of the lengths of
+the intervals in our dissection is bounded by an absolute
+constant $B$. In any coordinate projection, the distinct boxes
+$R$ of volume below $e^{-An/2}$ thus have total volume at most
+\[
+                   e^{-An/4}\sum_R\sqrt{|R|}
+                      \leq e^{-An/4}B^d\leq e^{-2n}.
+\]
+A noncoordinate facet has at least two nonzero normal entries,
+say $i$ and $j$. Since $|\pi_iQ|\,|\pi_j Q|\leq |Q|$,
+one of the two projections of a discarded box is small enough.
+On the facet $d\mu\leq|\nu_i|\,dS$ and likewise for $j$.
+Projecting and summing over all possible coordinates gives a
+total discarded measure of at most $2ne^{-2n}$.
+
+There are at most $e^{An}$ remaining boxes. We may also discard
+those with $\rho<e^{-3An}$, losing at most another $2ne^{-2n}$
+by the same projection argument. In every remaining box we have
+$|K|\geq e^{-4An}$. Put $L=K-b$. If $w\in\Z^d$ satisfies
+$\max_{y\in L}\ip{w}{y}\leq cn^2$, then
+\[
+           w+[-1/2,1/2]^d\subseteq(cn^2+d/2)L^*
+\]
+since $L\subseteq[-1,1]^d$. These unit cubes have disjoint
+interiors. We can assume $\|u_F\|_1\leq n^3$ at the expense
+of at most $2n!/n^3$ facets by \eqref{eq:area}. Allowing for
+the forgotten entry of $u_F$ and all the boxes, \eqref{eq:polar}
+bounds the number of possible normals with $H_Q(u_F)\leq cn^2$ by
+\[
+       (2n^3+1)e^{5An}\left(\frac{C(cn^2+d/2)}d\right)^d.
+\]
+Choosing $c>0$ small enough makes this less than $e^{-n}n!$.
+Each outer normal accounts for at most one facet.
+
+Remove these facets and the at most $2n$ coordinate facets. If
+$N$ facets remain, \eqref{eq:area} and \eqref{eq:budget} give
+\[
+              \frac N{(n-1)!}\leq 4ne^{-2n}
+                             +\frac{O(\sqrt n)}{cn^2}.
+\]
+Adding back the discarded facets proves the upper bound in
+Theorem~\ref{thm:main}.
+
+\begin{remark}
+For completeness, here is Lehec's argument \cite{Lehec} for
+\eqref{eq:polar}. We show that $f(x)g(y)\leq e^{-\ip{x}{y}}$
+implies $\int f\int g\leq(2\pi)^d$ if one of the two functions
+has centroid zero. It suffices to work with bounded functions
+positive and continuous inside bounded open convex supports and
+zero elsewhere. Indeed we will take $f=\one_{dL^*}$ and
+$g=e^{-d}\one_L$, ignoring boundaries.
+
+On the positive half-line, $a(s)b(t)\leq e^{-st}$ gives
+$\int a\int b\leq\pi/2$. To see this, let $s(u),t(u)$ be the
+quantiles of the two normalized densities for $0<u<1$. Then
+\[
+ \sqrt{\textstyle\int a\int b}
+   =\sqrt{a(s)b(t)s't'}\leq e^{-st/2}(\sqrt{st})'.
+\]
+Integrate in $u$ and use the Gaussian integral.
+
+Now suppose $g$ has centroid zero. Bisect the mass of $f$ by
+a hyperplane and let $z$ be its intersection with the line
+through the centroids of the two halves. Replace $f(x)$ by
+$f(z+x)$ and $g(y)$ by $g(y)e^{\ip{z}{y}}$. The hypothesis
+is preserved and $\int g$ can only increase by Jensen's
+inequality. By a linear change of coordinates and its inverse
+transpose we may take the bisecting plane to be $x_d=0$ and
+the line to be the last axis. Integrate both functions in their
+last variable over the positive half-line. The resulting two
+functions satisfy the same inequality in dimension $d-1$ with
+an extra factor $\pi/2$ by the preceding calculation, and the
+first has centroid zero. The same holds on the negative half-line.
+By induction, starting in dimension zero, each product of
+half-integrals is at most $(\pi/2)(2\pi)^{d-1}$. Since the two
+halves of $f$ have equal mass, this proves the assertion.
+\end{remark}
+
+\section{How to obtain several facets from a permutation}\label{sec:paths}
+
+We turn to the lower bound. Let $n=m+p$. For some of the vertices
+$v$ of the $m$-dimensional cube we choose a nonempty set
+$Y(v)\subseteq\{0,1\}^p$, and we consider
+\[
+          \cP=\conv\{(v,y):v\text{ chosen},\ y\in Y(v)\}.
+\]
+We call the elements of $Y(v)$ the \emph{labels} of $v$. Given
+$w\in\R^p\setminus\{0\}$, put $H(v)=\max_{y\in Y(v)}\ip{w}{y}$.
+An affine function $A$ majorizing $H$ gives a valid inequality
+\[
+                        \ip{w}{y}\leq A(x).
+\]
+Call a labelled vertex tight if equality holds. Suppose that the
+tight vertices project onto a set affinely spanning $\R^m$.
+An affine dependence among their projections gives an equation
+on $w$. Indeed,
+\begin{equation}\label{eq:dependence}
+ \sum_i c_i v_i=0,\quad\sum_i c_i=0
+           \qquad\Longrightarrow\qquad
+                   \left\langle w,\sum_i c_i y_i\right\rangle=0 .
+\end{equation}
+If we get $p-1$ independent equations and there is a strict
+inequality at some vertex, then $\cP$ is full dimensional and
+we have a facet. This follows by considering the kernel of the
+projection on the direction space of the equality face.
+
+A chain in the Boolean lattice gives a simplex and hence no
+equations at all. Here is a simple way around this difficulty.
+Color the steps of the chain red and blue. In a block of $a+b$
+consecutive steps remember the order within each color, but
+forget how the $a$ red and $b$ blue steps interleave. The
+possible prefixes now give the vertices of a product of two
+simplices, of dimensions $a$ and $b$. We will refer to this
+product as a \emph{grid}. The number of orders we have forgotten
+equals the normalized volume of the grid, namely
+\[
+                           V=\binom{a+b}{a}.
+\]
+
+\subsection{Grids and cycles}\label{sec:cycles}
+Index the vertices of a grid by pairs $(i,j)$, viewed as edges
+of a complete bipartite graph. An affine function on the grid
+has the form $p_i+q_j$. By a \emph{cell} we will always mean
+a full-dimensional cell of the upper subdivision induced by
+the heights. In other words, the tight pairs of a majorant
+$p_i+q_j$ must form a connected spanning graph. To see this,
+use barycentric coordinates on each factor. The vertices are
+the columns of a bipartite incidence matrix. Deleting one row,
+the maximal minors are $0$ on edge sets containing a cycle,
+and $\pm1$ on spanning trees by successive removal of leaves.
+These determinants also give the normalized simplex volumes,
+as the coordinates on the undeleted side sum to one.
+
+Thus a tree gives a unimodular simplex, and a cycle gives
+precisely the kind of equation we seek, by taking alternating
+sums in \eqref{eq:dependence}. We also allow parallel edges
+when two labels of a vertex are tight. A connected spanning
+graph with just one cycle of length $2l$ gives a cell of
+normalized volume $l$. Indeed, deleting one edge of a fixed
+alternating class in all $l$ ways triangulates the cell. One
+can adjust the coefficients of any convex combination along
+the dependence until the smallest coefficient in that class
+becomes zero. Generically this minimum is unique.
+
+We record one useful example. If the rows and columns are
+ordered and the heights satisfy
+\begin{equation}\label{eq:rectangle}
+       H_{ij}+H_{i'j'}>H_{ij'}+H_{i'j}
+                         \qquad(i<i',\ j<j'),
+\end{equation}
+then the cells are precisely the staircase paths. Indeed, two
+incomparable entries cannot both be tight. Thus each cell is a
+maximal chain, and all $\binom{a+b}{a}$ chains occur by volume.
+
+\subsection{Why we use pairs of coordinates}
+
+There is a second difficulty with the usual maximal chains.
+The triangular numbers used as heights in \cite{CF} have range
+of order $m^2$. We would like to save a factor of $\sqrt m$.
+The following modification of the paths will do this.
+
+Partition the $m$ coordinates into ordered pairs and possibly
+a singleton. On a pair $(x,y)$ define the rank $T$ and the
+quantity $P$ by
+\[
+\begin{array}{c|rrrr}
+ (x,y)&00&10&01&11\\ \hline
+ T=x+2y&0&1&2&3\\
+ P=2y(1+x)&0&0&2&4 .
+\end{array}
+\]
+On a singleton put $T=x$ and $P=0$, and extend by addition.
+Consider the two paths
+\[
+  00\longrightarrow10\longrightarrow01,\qquad
+  10\longrightarrow01\longrightarrow11 .
+\]
+They use the same two steps $(1,0)$ and $(-1,1)$, in opposite
+orders. Consequently every permutation of the $m$ named steps
+gives a path $v_0,\ldots,v_m$, including the step $0\to1$ on
+a singleton if present. The starting vertex is determined by
+the permutation. The steps form a lattice basis and each raises
+$T$ by one.
+
+Give the steps independent uniform times in $[0,1]$. At time
+$t$, the expected rank of one pair is $1/2+2t$. If exactly one
+step has been taken, the expected value of $P$ is one, and if
+both have been taken, it is three. Hence
+\[
+  \E T=m(1/4+t)+O(1),\qquad \E P=m(t+t^2/2)+O(1).
+\]
+The point of this choice is the identity
+\begin{equation}\label{eq:cancellation}
+             2(1/4+t)^2+3(1/4+t)-4(t+t^2/2)=7/8.
+\end{equation}
+It suggests using $2T^2+3mT-4mP-7m^2/8$ as our height.
+Along a typical path the two terms of order $m^2$ cancel to
+within $m^{3/2+o(1)}$.
+
+\subsection{Putting the grids together}
+
+Write $L=\log n$. In what follows $m=n-O(L)$, $h=n^{o(1)}$
+is an integer with $h/L\to\infty$, and $U$ is a multiple of
+$16$ with $U=n^{o(1)}$ and $h=o(\sqrt U)$. Color whole pairs
+and the possible singleton red or blue, as evenly as possible.
+Write $T=R+B$ and $P=P_R+P_B$ for the two contributions.
+
+In the interval
+\[
+             [m/4+10\sqrt m\,L,\ 5m/4-10\sqrt m\,L]
+\]
+place as many disjoint closed intervals of $d=2h-2$ steps
+with integer endpoints as possible, leaving one step between
+consecutive intervals. We call them blocks. In the function
+\[
+            f_0(T)=U\left(\tfrac32T^2+3mT-\tfrac78m^2\right)
+\]
+replace the graph over each block by its chord, obtaining $f$.
+We use the height
+\begin{equation}\label{eq:height}
+          F=f(T)+U(R^2+B^2)-4UmP .
+\end{equation}
+Before taking chords this is the height suggested by
+\eqref{eq:cancellation} multiplied by $U$, plus $U(R-B)^2/2$.
+The reason for taking chords is that on each grid $F$ becomes
+a sum of a row function and a column function. Explicitly, on
+a block with $f(T)=a+bT$ put
+\[
+           F_R=a/2+bR+UR^2-4UmP_R
+\]
+and define $F_B$ analogously. Off the blocks use the line of
+either incident step, chosen once and for all at each rank.
+Thus $F_R+F_B=F$. Retain precisely the cube vertices for which
+\[
+       |F_R|,|F_B|\leq W,\qquad W=U\lceil n^{3/2}L^2\rceil .
+\]
+
+On a path traversing all the blocks, forget the interleavings
+in each block, as above. Call the resulting data an \emph{order}.
+The grids consist of the two independent prefixes within a block
+after all earlier steps have been taken. A pair is monochromatic,
+so its initial state is unaffected by forgetting the interleavings.
+
+\begin{lemma}\label{lem:orders}
+For all sufficiently large $n$ there is a collection of orders
+with the following properties.
+\begin{enumerate}[(i)]
+\item The blocks are strictly between the endpoints of the path,
+each grid has both dimensions in $[h/2,3h/2]$, and all the grid
+vertices and intervening path vertices are retained.
+\item The sum over these orders of $\prod V$, with one factor
+per grid, is at least $m!/2$.
+\end{enumerate}
+Moreover, there are more than $n^3$ retained vertices.
+\end{lemma}
+\begin{proof}
+We will use the following elementary estimate. Suppose that $X$
+is a function of $N$ independent choices and that replacing one
+choice changes $X$ by at most $c$. Then
+\[
+              \Prob(|X-\E X|\geq t)\leq 2\exp(-t^2/(2Nc^2)).
+\] Indeed, the successive changes of its conditional mean are
+centered and bounded by $c$, so their conditional exponential
+moments at $s$ are at most $\cosh(sc)\leq e^{s^2c^2/2}$.
+Multiply these estimates and optimize Markov's inequality.
+The same proof works when exposing $N$ positions of a uniform
+permutation if a transposition changes the function by at most
+$c$, by coupling completions by a transposition.
+
+For each color the rank and $P$ are sums of independent
+bounded contributions from the pairs. At all times $j/m$,
+$0\leq j\leq m$, they are within $\sqrt m\,L$ of their means
+with probability $1-o(1)$. By monotonicity this holds with
+an additional $O(1)$ error at all times. In particular all
+blocks are traversed. By \eqref{eq:cancellation} we have
+$F=O(Un^{3/2}L)$ along the path, since the chord error is
+$O(Uh^2)$. The same bound holds for $F_R-F_B$ since
+$b=O(Um)$ and $R-B,P_R-P_B=O(\sqrt m\,L)$. Moving to any
+vertex of a grid from its first corner changes the ranks and
+penalties by $O(h)$, so both heights are still within the cutoff.
+
+The number of red steps in any window of $d$ positions has
+mean $d/2+O(1)$. The same tail estimate, applied to all windows,
+gives the dimension bounds except with probability $O(me^{-ch})$.
+Each order accounts for exactly $\prod V$ permutations.
+Finally, the initial vertex is uniform on $2^{\lfloor m/2\rfloor}$
+possibilities, of which a fraction $1-o(1)$ are retained.
+\end{proof}
+
+\begin{lemma}\label{lem:glue}
+Suppose that, up to an additive constant, the actual heights
+on the retained set satisfy
+\[
+                H(v)=\gamma F(v)+O(\sqrt U),
+                           \qquad 1/2\leq\gamma\leq2 .
+\]
+For an order of Lemma~\ref{lem:orders} choose a cell in each
+grid. There is a common affine majorant whose tight vertices
+are precisely those of the chosen cells and the path vertices
+outside the closed blocks. They affinely span $\R^m$ and there
+is a strict inequality at some retained vertex. For fixed
+heights the majorant determines the order and the cells.
+\end{lemma}
+
+\begin{proof}
+Subtract the additive constant. On each grid use the majorant
+of the chosen cell. After subtracting $\gamma F$, its values
+are $O(h\sqrt U)=o(U)$ everywhere on the grid. Indeed, the
+potentials can be computed along a tight spanning tree by
+alternating sums of at most $d+1$ errors.
+
+Use the values of these majorants at the extreme corners of each
+grid and the actual heights at the remaining path vertices.
+Prescribe the corresponding increments on the single steps
+between grids, and within each grid use the successive differences
+of the row and column potentials. Since the steps are a basis,
+this and the initial value determine an affine function $A$.
+The increments telescope, so $A$ agrees with all the grid
+majorants. Notice why we left a step between consecutive grids.
+An extreme corner need not be tight.
+
+To check the inequality elsewhere, minimize the slack
+$A-\gamma F$ on the whole cube, allowing intermediate vertices
+that were discarded. Call the increment of $A+4\gamma UmP$
+the cost of a transition. A used step reaching absolute rank
+$T$ and rank $t$ in its color has cost
+\[
+       \gamma\big(f(T)-f(T-1)+U(2t-1)\big)+o(U).
+\]
+These costs are strictly increasing within each color, with
+gaps of order at least $U$. On the whole cube the expression
+in parentheses lies between $3Um$ and $9Um+O(U)$, since the
+maximum ranks are $3m/2+O(1)$ and $3m/4+O(1)$ respectively.
+Along $00,10,01,11$ the first and last transitions have the
+same increment of $A$, but the latter costs $8\gamma Um$ more.
+Thus unused first transitions are cheaper than every marginal
+in the displayed range, and unused last transitions are dearer.
+
+If a color rank is below its initial value, add a missing unused
+first transition. If above its final value, delete an extra unused
+last transition. Each change decreases the slack by at least $cU$.
+Once both ranks are in range, the cheapest way to attain them
+is to take the two color prefixes. Indeed, the cheapest transitions
+in each color include all unused first transitions, followed by
+the used steps in their order, and respect the order within each
+pair. Any other choice costs at least $cU$ more.
+
+If the prefixes violate the block order, replace a last chosen
+step in a later block by a first missing step in an earlier one,
+regarding single steps as blocks of length one. The colors differ.
+The total rank is unchanged and the two color marginals cancel
+against the change of $U\gamma(R^2+B^2)$. The slopes of $f$
+on different blocks differ by at least $3U$. Thus the slack
+again decreases by at least $cU$. We end at a grid vertex or a
+path vertex, where the slack is at least $-O(\sqrt U)$. This
+proves strictness elsewhere by the hypothesis. There are only
+$O(nh)$ vertices on the grids and the path, so strictness does
+occur.
+
+The tight vertices span each grid and hence span a whole path.
+To recover the order, start at the tight vertex of least rank
+and express all differences from it in the step basis. This
+recovers the sets of steps taken. Within a block, their intersection
+and union give the two extreme corners, and restriction to either
+color gives every prefix, since a spanning tree meets every row
+and column. Successive set differences recover the remaining steps.
+\end{proof}
+
+\section{Writing the heights in binary}\label{sec:setup}
+
+The objective of the next three sections is to choose $p=O(\log n)$
+and the labels so that, for each order of Lemma~\ref{lem:orders},
+we obtain in expectation at least
+\begin{equation}\label{eq:objective}
+                  n^{p-7/2-\varepsilon}\prod_{\text{grids}}V
+\end{equation}
+different facets. Recall that $m=n-p$, so that summing over the
+orders will give the desired bound up to a constant factor.
+
+We stress that the labels are chosen at random once and for
+all, before we consider any order. In particular,
+if a vertex belongs to the grids of two different orders, its
+labels are the same in both. This is possible because its rank
+identifies the block and its red and blue ranks identify the row
+and the column. We use the latter ranks modulo $M=4h$, as there
+are fewer than $M$ consecutive ranks on either side of a grid.
+
+We will make two choices, a small positive number $\eta<1/10$
+and a large multiple $k$ of four. They will remain fixed as $n$
+tends to infinity. The first determines how unlikely we require
+an extra equality to be. The second is the number of copies we
+will have of each large power of two. Put
+\[
+ q=\left\lceil e^{L^{1/3}}\right\rceil,\quad h=q^3,\quad
+ r=\left\lceil\frac{(1+\eta)L}{\log q}\right\rceil,\quad
+ s=\left\lfloor\frac{q^2}{L^2}\right\rfloor .
+\]
+In particular $q^r=n^{1+\eta+o(1)}$. We will use the large
+integer $\Lambda=h^{10k}$ to separate the contributions to a
+height. Any fixed power of $\Lambda$ is $n^{o(1)}$. Set
+\[
+ I=\lceil 12\log_2\Lambda\rceil,\qquad
+ U=2^{4I},\qquad Q=\lceil\log_2(4W)\rceil,\qquad N=Q-I+1,
+\]
+where $W=U\lceil n^{3/2}L^2\rceil$ as before.
+Thus $N=(3/2+o(1))\log_2 n$.
+
+The entries of $w$ will be called \emph{weights}. Selecting a
+subset of them means taking the binary label supported on that
+subset. We refer to the sum of the selected weights as its score.
+We start with the following tentative values.
+\[
+\begin{array}{lcc}
+\toprule
+ \text{weights}&\text{number}&\text{tentative value}\\ \midrule
+ u_1,\ldots,u_r &r&0\\
+ w_{j,a},\quad 0\leq j<I,\ a\in[3]&3I&2^j\\
+ w_{j,a},\quad I\leq j\leq Q,\ a\in[k]&kN&2^j\\
+\bottomrule
+\end{array}
+\]
+We call the last two groups the low and high levels, respectively.
+Write $x_j=w_{j,1}$ and normalize by setting $x_I=2^I$.
+We have $p=r+3I+kN=O(L)$, which determines $m=n-p$.
+
+By the choice of chords in \eqref{eq:height} and the divisibility
+of $U$ by $16\cdot 2^I$, the two integers $F_R+W$ and $F_B+W$
+are multiples of $2^I$. Denote their
+binary digits by $a_j$ and $b_j$ for $I\leq j\leq Q$.
+On a grid the former depend only on the row, the latter only
+on the column. In every label we will select a set of high weights
+of total tentative value
+\begin{equation}\label{eq:binary}
+       \sum_{j=I}^Q 2^j(k/2+a_j+b_j)
+                = F+2W+\frac k2\sum_{j=I}^Q 2^j .
+\end{equation}
+The constant on the right will give us room to choose different
+copies of the same power of two.
+
+There are $(1+o(1))n/(d+1)$ blocks. Use a fraction $1/L$ of them,
+rounding down, for the first $r+3I$ equations. Use the others
+for the remaining $kN-1$ equations. On blocks of the first kind
+and outside the blocks simply use $k/2$ fixed copies and two
+further fixed copies for the two digits at each high level,
+avoiding $x_I$. This leaves $x_I$ available for one additional
+use with the low levels. Off the blocks the high weights in
+\eqref{eq:binary} give the entire label.
+
+It will be convenient to count choices on a grid in units of
+its normalized volume $V$. A grid in which we use only trees
+should contribute one unit, whereas a grid in which we impose
+an equation should contribute about $d+1$ units. The latter
+factor cancels the denominator in the number of blocks. There
+will be one exception to this rule. For each of the first $r+3I$
+equations we will get about $(d+1)/q$ units instead. The cost
+is $q^{r+3I}=n^{1+\eta+o(1)}$.
+
+\section{The first equations}\label{sec:first}
+
+We need $p-1$ independent equations for a facet normal.
+The presence of an additional equation in a grid can be costly.
+Indeed, a cell with a cycle of length $2l$ occupies the volume
+of $l$ trees but contributes only one choice. To retain almost
+all the volume in the other grids, we shall use the first
+equations to make coincidences of subset sums very unlikely.
+
+For a positive integer $s$ let
+$\xi_s$ have the distribution of the difference of two independent
+$\operatorname{Bin}(s,1/2)$ random variables. Put
+\[
+        p_s(u)=\max_t\Prob\left(\sum_{i=1}^r X_i u_i=t\right),
+\]
+where the $X_i$ are independent copies of $\xi_s$. The maximum
+is attained at zero, by Cauchy--Schwarz applied to the difference
+of two identically distributed independent sums. Also $p_s(u)$
+is nonincreasing in $s$, by convolution.
+
+\subsection{Arranging the rows and columns on a circle}
+
+Divide the rows and columns of a grid into $q$ groups according
+to their residues modulo $q$. We allow a row in group $g$ to
+meet columns in groups $g$ and $g+1$, with the indices taken
+modulo $q$. Thus, at the level of groups, the allowed edges
+form a single cycle. This will give us control of the alternating
+sum of the labels even though we cannot predict which individual
+edges occur in the cycle of a cell.
+
+More precisely, give a residue $i\in\{0,\ldots,M-1\}$ position
+\[
+             \frac Mq(i\bmod q)+\lfloor i/q\rfloor .
+\]
+Repeat both lists with period $M$. For an allowed edge $e$ use
+positions $i_e,j_e$ in the two lists such that the group numbers
+are $g,g+\delta$, with $\delta=0,1$, before reduction modulo $q$.
+This specifies the positions up to a common period. Put $\chi_e=1$
+when the edge goes from group $q-1$ to group zero and put
+$\chi_e=0$ otherwise. Denote the grid vertex by $v_e$ and set
+\[
+       X=\conv\{v_e:e\text{ allowed}\},\qquad
+       Z=\conv\{(v_e,\chi_e):e\text{ allowed}\}.
+\]
+The following lemma is the reason for using a circle. Volumes
+in its statement are normalized, i.e., multiplied by the
+factorial of the dimension in lattice coordinates.
+
+\begin{lemma}\label{lem:circle}
+Suppose both dimensions of the grid belong to $[h/2,3h/2]$.
+Then $X$ has volume at least $(1-e^{-cq})V$ and $Z$ has
+volume between $(d+1)V/(5q)$ and $(d+1)V/q$.
+Give the allowed edges heights
+\[
+             -(i_e-j_e)^2+\omega_{g,\delta}+e'_e,
+                         \qquad |e'_e|\leq1/10.
+\]
+The upper subdivision of $Z$ is a unimodular triangulation
+independent of the errors and the real numbers $\omega_{g,\delta}$.
+Each maximal simplex projects to a connected spanning graph with
+one cycle. Its alternating sum, with suitable sign, acts on any
+array constant on group pairs by
+\begin{equation}\label{eq:circle}
+             \omega\longmapsto
+                       \sum_{g=0}^{q-1}(\omega_{g,1}-\omega_{g,0}).
+\end{equation}
+On $X$ the cells which are not trees are precisely the projections
+of those maximal simplices for which the alternating sum of the
+heights is zero.
+\end{lemma}
+
+\begin{proof}
+A point of the product prescribes row and column masses.
+Write $R_g,C_g$ for their sums in group $g$ and $f_g$ for
+the mass sent from group $g$ to group $g+1$. The conditions are
+\[
+             0\leq f_g\leq R_g,\qquad
+             f_g-f_{g-1}=R_g-C_g .
+\]
+They suffice, since each group-pair mass can be distributed
+proportionally to the two marginals inside the groups. The
+last coordinate of $Z$ is $f_{q-1}$. Its range has length at
+most $\min R_g\leq1/q$.
+
+For a uniform point of the product, except with probability
+$e^{-cq}$, the mass of the first $j$ groups on either side is
+within $1/(100q)$ of $j/q$ for every $j$. Indeed group sizes
+differ by at most one, so the means have error $O(q/h)$.
+The sum of $i$ out of $a+1$ uniform simplex coordinates has
+the distribution of the $i$th order statistic of $a$ independent
+uniform points of $[0,1]$, by taking spacings. The assertion
+follows by applying the binomial tail bound at the two endpoints
+of each test interval, since $h/q^2=q$. On this event every
+$f_{q-1}\in[1/(4q),1/(2q)]$ works. Integration gives the volume
+bounds, including the factor $d+1$ for the extra dimension.
+
+For a supporting function on $Z$ the tight entries satisfy
+$p_i+q_j=H_e+\lambda\chi_e$, with $\geq$ elsewhere, where
+$H_e$ denotes the given height. The periodic list of tight
+pairs is a chain in the two positions. Indeed, if $i<i'$ but
+$j>j'$, uncrossing is allowed, and either the rows belong to
+the same group or the columns do. All group terms cancel and
+the gain $2(i'-i)(j-j')$ exceeds the possible error.
+
+In one period of a chain we have $a+1$ row advances and $b+1$
+column advances, counting only available positions. There are
+at most $d+2$ entries, and full dimension on $Z$ forces equality.
+Thus we advance one position on one side at a time. The projected
+graph is connected and spanning, with one cycle.
+
+Sum the differences of successive vertices over the column
+advances. On the grid this gives zero, as the row stays fixed
+and the column differences telescope. On group terms it gives
+\eqref{eq:circle}, since at the advance from group $g$ to $g+1$
+the row belongs to group $g$. In particular the sum on $\chi$
+is one. The coefficients are $0,\pm1$, so this is the primitive
+cycle relation. Deleting a cycle edge gives a tree, and expanding
+in the last coordinate now gives determinant $\pm1$. This proves
+unimodularity. The triangulation stays the same since it is
+simplicial throughout a connected parameter space and all
+inequalities off each simplex are strict.
+
+Finally a nontree cell on $X$ also has $d+2$ entries by the
+same chain argument, with $\lambda=0$. Conversely a maximal
+simplex of $Z$ has a unique $\lambda$, which is zero exactly
+when the alternating sum of the heights vanishes.
+\end{proof}
+
+\subsection{The labels on the first blocks}
+
+Put $\ell=3I$. Instead of the low weights use the $\ell$
+differences
+\begin{equation}\label{eq:low}
+       w_{j,2}-x_j,\quad w_{j,3}-x_j,\quad
+       x_{j+1}-x_j-w_{j,2}\qquad(0\leq j<I),
+\end{equation}
+and denote their vector by $z$. With $\alpha=x_I/2^I$ we have
+\begin{equation}\label{eq:back}
+            w_{j,a}=2^j\alpha+d_{j,a}\cdot z,\qquad
+                         \|d_{j,a}\|_1\leq3 .
+\end{equation}
+Indeed $x_{j+1}-2x_j$ is a sum of two differences, so one
+can solve backwards by a geometric series. We shall also use
+the fact that solving forwards from $x_0$ gives integer
+coefficients.
+
+Independently in each block choose an integer $T_0$ uniformly
+in $[-\Lambda^2,\Lambda^2]$. At every entry include in the
+label the binary expansion, using one low copy per digit, of
+\begin{equation}\label{eq:price}
+      \Lambda^4+
+        \begin{cases}
+           -\Lambda(i_e-j_e)^2+T_0\chi_e &\text{if allowed},\\
+           -\Lambda^4 &\text{otherwise}.
+        \end{cases}
+\end{equation}
+This is in $[0,2^I)$. We specify below which copies to use.
+
+Independently draw a vector $(A,B,b)$ of lengths $r,\ell,1$
+whose entries have law $\xi_s$ conditioned on absolute value
+at most $\lfloor q/(\ell+1)\rfloor$. This truncation has
+probability cost $o(1)$ even for all the blocks together, by
+the binomial tail bound and $\ell=O_k(L^{1/3})$. We want the
+additional contribution on \emph{every} cycle of
+Lemma~\ref{lem:circle} to be
+\begin{equation}\label{eq:offset}
+                      A u+B z+b x_0 .
+\end{equation}
+Here and below coefficient vectors such as $A$ are rows.
+
+Call the edges from group $g$ to $g+1$ forward and those from
+$g$ to $g$ diagonal. To obtain $A_i u_i$, use $|A_i|$ row
+groups and select $u_i$ on forward edges only for $A_i>0$,
+and on diagonal edges only for $A_i<0$. These groups may be
+reused for other entries of $A$.
+
+For each of the $\ell+1$ remaining coefficients reserve
+$\lfloor q/(\ell+1)\rfloor$ row groups, disjointly and
+\emph{before} drawing the coefficients. Each variable in
+\eqref{eq:low}, as well as $x_0$, is the difference of two
+subset sums, one of which may be empty. For a coefficient $c$
+use $|c|$ of its groups. Select the first subset on forward
+edges and the second on diagonal edges, interchanging them
+when $c<0$. For instance, for a positive occurrence of
+$x_{j+1}-x_j-w_{j,2}$ we select $x_{j+1}$ on forward edges
+and both $x_j$ and $w_{j,2}$ on diagonal edges. This gives
+\eqref{eq:offset} by \eqref{eq:circle}.
+
+In the unused groups make no selection for that coefficient.
+On forbidden edges always use the diagonal choice of the row
+group, also for the entries of $A$. In any one group the two
+subsets together use at most two copies per low level. Thus
+we can write \eqref{eq:price} on a third copy at each level,
+fixed independently of $(A,B,b)$. The position $x_I$ was left
+free for the last difference in \eqref{eq:low}.
+There is just one label per vertex in these blocks.
+
+\subsection{What the first blocks contribute}
+
+Write $t=r+\ell$. Fix one order from Lemma~\ref{lem:orders}.
+Choose $t$ distinct blocks of the first kind and in each one
+choose any maximal simplex of $Z$. In each selected block take
+the alternating sum of the price in \eqref{eq:price}, evaluated
+using \eqref{eq:back}. This gives $m_i\alpha+F_i z$ where
+\[
+       m_i=T_{0,i}+c_i,\qquad |c_i|\leq\Lambda h^4,
+                            \qquad \|F_i\|_1=O(hI).
+\]
+Indeed the cycle has at most $2h$ edges, and its sum on $\chi$
+is one. Both $c_i$ and the rule giving $F_i$ from $T_{0,i}$
+are independent of the random vectors in \eqref{eq:offset}.
+The actual high scores of \eqref{eq:binary} cancel since they
+are additive on the grid. Writing $F$ for the matrix of the
+rows $F_i$ in this calculation, we obtain
+\begin{equation}\label{eq:system}
+             A u+(F+B)z+m'\alpha+b x_0=0,
+                      \qquad m'=(m_i)_{i=1}^t .
+\end{equation}
+
+\begin{lemma}\label{lem:random}
+With probability at least $n^{-o(1)}$, the system
+\eqref{eq:system} with $\alpha=1$ has a unique solution, and
+\[
+             \|u\|_2\leq\Lambda^3,\qquad
+             \|z\|_2\leq h^3,\qquad
+             p_s(u)\leq n^{-1-\eta/2}.
+\]
+The estimate is uniform over the chosen simplices.
+\end{lemma}
+
+We defer the proof for a moment and finish the count for the
+first blocks. Subtract the additive high scores and the diagonal
+choice of each reserved row group. On the allowed entries we
+are in the situation of Lemma~\ref{lem:circle} after dividing by
+$\Lambda$. Indeed the error of the binary price is $O(Ih^3)$
+by \eqref{eq:back}, and all other changes are group terms.
+Before division the scores, after removing also the common
+$\Lambda^4$, are bounded by $O(r\Lambda^3)$ on allowed entries.
+Interpolation along a spanning tree bounds the majorant by
+$O(hr\Lambda^3)$ in absolute value everywhere. Thus the
+forbidden entries of score $-\Lambda^4$ are strictly below it.
+In particular, each selected cycle gives the required cell.
+
+In an unselected block of the first kind a specific simplex of $Z$ can give a
+cycle only if $Au$ takes one prescribed value, after fixing
+all other data in the block. The probability is at most
+$(1+o(1))p_s(u)$, allowing for truncation. Each such cell costs
+at most $h$ units of normalized volume. Thus the expected sum,
+over unselected blocks, of the fractions of volume lost to
+cycles or to the complement of $X$ is at most
+\[
+                 n\left(e^{-cq}+O(h^2 n^{-1-\eta/2})\right)=o(1).
+\]
+All remaining cells are trees. If the lost fractions are
+$\delta_i$, their product of retained fractions is at least
+$1-\sum_i\delta_i$.
+
+There are $\asymp n/((d+1)L)$ blocks of the first kind.
+After dividing by $\prod V$ over these blocks, the expected
+number of choices is consequently at least
+\begin{equation}\label{eq:firstcount}
+   n^{-o(1)}\binom{\lfloor cn/((d+1)L)\rfloor}{t}
+             \left(\frac{d+1}{5q}\right)^t
+                  \geq n^{t-1-\eta-o(1)}.
+\end{equation}
+Here $t\log L=o(L)$ and $t\log q=(1+\eta+o(1))L$.
+Each count refers to specified cells, so no independence
+between different selections is needed.
+
+\subsection{The probability of an extra equation}
+
+\begin{proof}[Proof of Lemma~\ref{lem:random}]
+Let us first take care of the size of the solution. We use
+the following observation. Project $j$ independent columns of
+length $t$ onto a fixed $j$-dimensional subspace. Suppose their
+entries are independent translates of our truncated variables.
+With probability $1-o(1)$ the resulting matrix has least
+singular value at least $1/(4t)$. Indeed, condition on all but
+one of the columns and take a unit vector in the subspace
+perpendicular to the others. Some coordinate has absolute value
+at least $1/\sqrt t$. Conditioning also on all other entries
+of the remaining column, the probability of a scalar product
+of absolute value less than $1/(4\sqrt t)$ is $O(1/\sqrt s)$,
+by the central binomial coefficient. Take a union bound and,
+in any unit linear combination, consider a coefficient of
+largest absolute value.
+
+Apply this observation to the first $r$ rows of $A$ and fix a
+successful $A$. Let $\pi$ denote orthogonal projection onto
+$\ker A^t$ of dimension $\ell$, where the superscript denotes
+transpose. We claim that
+\[
+           \Prob(\|\pi m'\|_2\leq\sqrt\ell)
+                        \geq e^{-O(t)}\Lambda^{-O(\ell)}
+                        =n^{-o(1)}.
+\]
+Indeed, project all integer points of $[0,\Lambda^2/4]^t$
+and cover their images by $\Lambda^{O(\ell)}$ unit cubes in
+orthonormal coordinates. In a most populated cube subtract
+one fixed preimage from all the others. The resulting distinct
+points belong to the support of $m'$ since $|c_i|=o(\Lambda^2)$.
+This proves the claim by uniformity.
+
+Fix such prices and expose $b$. Write $x_0=\alpha+D z$ as in
+\eqref{eq:back}. Apply the observation once more, this time
+to the projection of $F+B+bD$. Projecting \eqref{eq:system}
+first determines $z$, and then the original equations determine
+$u$. For $\alpha=1$ we get
+\[
+ \|z\|_2\leq 4t(\sqrt\ell+\|b\|_2)\leq h^3,\qquad
+ \|u\|_2\leq 4t\big(\|m'+b\|_2+\|F+B+bD\|\,h^3\big)\leq\Lambda^3 .
+\]
+Denote this success event by $\mathcal E$.
+
+Take an independent row $C$ of $r$ untruncated copies of
+$\xi_s$. It remains to show that
+\begin{equation}\label{eq:test}
+   \E[\one_{\mathcal E}p_s(u)]
+          =\Prob(\mathcal E,\ Cu=0)\leq n^{-1-\eta+o(1)} .
+\end{equation}
+Indeed, Markov's inequality will then finish the proof. The
+probability of $C=0$ is at most $(O(1)/\sqrt s)^r$, which
+already has the desired bound. Fix $C\ne0$ and fix the prices,
+leaving $A,B,b$ random. Use $x_0$ in place of $\alpha$. If
+$Cu=0$ on $\mathcal E$, the matrix
+\[
+            \begin{pmatrix}
+              A& F'+B &m'+b\\
+              C&0&0
+            \end{pmatrix},\qquad F'=F-m'D ,
+\]
+is singular. Its entries are integers, by the forward solution
+of \eqref{eq:low}. The advantage of this change is that the
+entries in the first $t$ rows are independent translates.
+
+By a left null vector there is a unit vector $v\in\R^t$ such that
+\begin{equation}\label{eq:null}
+       v^t A\in\R C,\qquad v^t(F'+B)=0,\qquad v^t(m'+b)=0 .
+\end{equation}
+Moreover we may take $v$ parallel to an integer vector of
+length at most $h^{O_k(t)}=n^{O_k(1)}$. Indeed, eliminate the
+proportionality factor using a nonzero entry of $C$ and take
+minors of a maximal independent set of equations, whose entries
+are bounded by $h^{O_k(1)}$. Here $|C_i|\leq s$.
+
+We include the short argument for estimating the probability
+of \eqref{eq:null}. It is a version of the least common
+denominator argument of Rudelson and Vershynin \cite{RV}.
+For a unit vector $v$ put
+\[
+   D_v=\min\{x\geq 1/2:\dist(xv,\Z^t)\leq L/\sqrt s\},
+\]
+with value infinity if the set is empty. If $D_v\geq R$,
+$1/2\leq R\leq n^{O_k(1)}$, and $Z$ is a column of independent
+translated copies of $\xi_s$, then for $\delta\geq 2/R$,
+\begin{equation}\label{eq:fourier}
+       \sup_y\Prob(|v^t Z-y|\leq\delta)=O(\delta/\sqrt s).
+\end{equation}
+To see this, integrate the characteristic function, in the
+convention $e^{2\pi i x}$, against the triangular function
+$(1-2\delta|x|)_+$. Its Fourier transform
+\[
+            \frac1{2\delta}
+             \left(\frac{\sin(\pi y/(2\delta))}{\pi y/(2\delta)}\right)^2
+\]
+is bounded below by $c/\delta$ on $[-\delta,\delta]$. The
+probability is thus bounded by a constant times
+\[
+  \delta\int_{|x|\leq 1/(2\delta)}
+       \prod_i|\cos(\pi xv_i)|^{2s}\,dx
+   \leq \delta\int_{|x|\leq 1/(2\delta)}
+             e^{-cs\,\dist(xv,\Z^t)^2}\,dx .
+\]
+The distance is $|x|$ up to $1/2$, and the remaining integrand
+is at most $e^{-cL^2}$. This proves \eqref{eq:fourier}, which
+also holds after truncation by conditioning.
+
+Group the possible $v$ according to $R\leq D_v<2R$ for dyadic
+$R$. There are $O_k(L)$ groups. In each group put
+$\rho=L/(R\sqrt s)$. Every $v$ is within $2\rho$ of the
+direction of a nonzero integer point of length at most $3R$.
+Keeping one representative \emph{in the group} for each such
+point gives at most $(O(R))^t$ representatives within distance
+$4\rho$ of all the vectors.
+
+Expose the column of $A$ corresponding to a largest entry of
+$C$ in absolute value. For a fixed representative, the scalar
+products with the other $r-1$ columns of $A$ are now prescribed
+to within $O(tq\rho)$, since the ratios of the entries of $C$
+to the chosen one have absolute value at most one. For the
+remaining $\ell+1$ columns the tolerance is $h^{O_k(1)}\rho$.
+Using \eqref{eq:fourier} independently, enlarging the tolerances
+to at least $2/R$ if needed, gives the bound
+\[
+        (O(R))^t\,\big(O(L^2\rho)\big)^{r-1}
+                           \big(h^{O_k(1)}\rho\big)^{\ell+1}
+                    \leq n^{-1-\eta+o(1)}
+\]
+for each group. Indeed $R\rho=L/\sqrt s$ and
+$t\log L+(\ell+1)\log h=o(L)$. Summing proves \eqref{eq:test}.
+\end{proof}
+
+\section{Different ways of writing the same integer}\label{sec:high}
+
+Fix a solution as in Lemma~\ref{lem:random}. We still have
+$kN-1$ degrees of freedom. There are two ways to vary a binary
+expansion without changing its value. We can exchange two copies
+of the same power of two, or we can replace one copy of $2^{j+1}$
+by two copies of $2^j$. Accordingly, we use the coordinates
+\[
+  y_{j,a}=w_{j,a}-x_j,\quad a\in[k],\qquad
+  \lambda_j=2x_j-x_{j+1},\quad j<Q.
+\]
+Here and throughout this section $I\leq j\leq Q$ and $y_{j,1}=0$.
+Since $x_I$ is fixed, the $(k-1)N$ differences and $N-1$
+carries determine the high weights.
+
+Let us first explain how one grid can give us a choice of about
+$(d+1)V$ equations. Suppose we have two choices on just one column.
+Separate the two copies of this column and triangulate the larger
+grid. Every maximal simplex gives a tree. Identifying the two
+columns produces a cycle and, therefore, an equation. The number
+of simplices is $\binom{d+1}{a}$ if there are $a+1$ rows. Summing
+over the $b+1$ possible columns gives exactly $(d+1)V$. Our task
+is to arrange that we can choose \emph{which} column to separate,
+and that the resulting equations on different grids can be solved
+simultaneously.
+
+Here is the smallest example in which we get a quadrilateral.
+The signs on the staircase on the left give the alternating
+sum on the cycle on the right, upon identifying $j^-$ and $j^+$.
+\[
+ \begin{array}{c|ccc}
+     & j^- & j' & j^+ \\ \hline
+   1 & + & - &   \\
+   2 &   & + & -
+ \end{array}
+ \qquad\longmapsto\qquad
+ \begin{array}{c|cc}
+     & j & j' \\ \hline
+   1 & + & - \\
+   2 & - & +
+ \end{array}
+\]
+
+\subsection{The labels on the remaining blocks}
+
+In each block of the second kind and at each level, partition the
+$k$ copies uniformly into a red and a blue set of size $k/2$ each,
+independently. Put $K=\lfloor k^{2/3}\rfloor$. At every retained
+vertex allow all choices of subsets $S_j^R,S_j^B$ on the respective
+sides of sizes
+\begin{equation}\label{eq:sizes}
+      |S_j^R|=k/4+a_j,\qquad
+      |S_j^B|=k/4+b_j+2s_j-s_{j-1},
+\end{equation}
+where the $s_j$ are integers of absolute value at most $K+1$
+and $s_{I-1}=s_Q=0$. These sizes lie strictly between zero and
+$k/2$ for large $k$. The selected copies determine the $s_j$,
+and \eqref{eq:binary} holds by telescoping. The copies alone
+contribute to the score, up to a row and a column function,
+\[
+               \sum_j\sum_{a\in S_j^R\cup S_j^B} y_{j,a}
+                               +\sum_{j<Q}s_j\lambda_j .
+\]
+We use the low levels to add three terms to this expression.
+
+Give each block an independent uniform index in $[h]$. The
+\emph{type} $\theta$ of a row or column consists of this index,
+its color and its color rank modulo $M$. Number the $2Mh$ types
+by $p_\theta\in[2Mh]$. At a vertex write $\theta_R,\theta_B$
+for its two types.
+
+\begin{enumerate}[(i)]
+\item To choose where to exchange copies, fix integers
+$c_{\theta,a}\in[0,\Lambda]$ such that
+\begin{equation}\label{eq:generic}
+        \sum_{(a,a')\text{ on the cycle}}
+                          (c_{\theta,a}-c_{\theta,a'})\ne0
+\end{equation}
+on every oriented simple cycle on $[k]$ whose edges are marked
+by at least two different types. We allow a cycle of two parallel
+edges. Such integers exist. Each condition excludes the zero
+set of a nonzero linear form, as is seen at a vertex where
+the type changes. There are at most $k(2Mhk)^k<\Lambda$ conditions,
+so uniform independent integers work with positive probability.
+
+\item To choose where to carry, put $D_0=2Mh+1$ and define
+integer functions by
+\[
+        R_\theta(0)=0,\qquad
+        R_\theta(s+1)-R_\theta(s)=D_0s+p_\theta.
+\]
+The consecutive differences are strictly increasing, and
+different types have disjoint sets of differences.
+
+\item To triangulate the larger grid we will use a product of
+two integers $i',j'$. Independently for each block, side, color
+rank and complete choice of subsets on that side, draw a uniform
+integer $\omega\in[h]$. Order the tuples
+\[
+      \left(\omega,\ \text{rank modulo }M,\
+             \sum_j |S_j^X|,\ \sum_j\sum_{a\in S_j^X}a\right),
+                  \qquad X=R,B,
+\]
+lexicographically, using the full ranges of the four entries.
+Let $i',j'$ be the indices of the red and blue tuples in this
+list. They are at most $O_k(h^2N^2)\leq h^3$. Different rows have
+different indices, as do different columns. On the same row or
+column the last two entries distinguish two choices differing
+by one exchange or one unit carry. Indeed the former changes
+the sum of indices and the latter changes the total size by one
+by \eqref{eq:sizes}.
+\end{enumerate}
+
+For each choice include in its label the low digits, using
+$x_0,\ldots,x_{I-1}$, of the integer
+\[
+  \Lambda^{10}
+     +\Lambda^6\sum_{X=R,B}\sum_j\sum_{a\in S_j^X}c_{\theta_X,a}
+     -\Lambda^8\sum_{j<Q} R_{\theta_B}(s_j)
+     +2\Lambda^4 i'j' .
+\]
+This lies in $[0,2^I)$ since $|R_\theta(s_j)|=O_k(h^2)$
+and $N=O(L)$. Finally, on the $r$ positions of $u$ include a
+uniform binary vector, independently for every vertex and choice.
+This completes the description of the polytope.
+
+By \eqref{eq:back}, up to additive row and column terms, the
+actual scores are
+\begin{equation}\label{eq:scores}
+ \underbrace{\sum_{X=R,B}\sum_j\sum_{a\in S_j^X}
+      (y_{j,a}+\Lambda^6 c_{\theta_X,a})
+    +\sum_{j<Q}\big(s_j\lambda_j-\Lambda^8 R_{\theta_B}(s_j)\big)}
+           _{\text{preliminary score}}
+    +2\Lambda^4 i'j'+e ,
+\end{equation}
+where $|e|=O(Ih^3+r\Lambda^3)=o(\Lambda^4)$. Here $e$ depends
+on the label and the fixed solution of the first equations
+only. In the preliminary score the red and blue choices can be
+maximized separately. We will do so first, since the last two
+terms together have absolute value $o(\Lambda^5/h)$.
+
+\subsection{Choosing the equations}
+
+Choose $kN-1$ distinct blocks of the second kind with distinct
+indices. For each $j<Q$ choose one of them for a carry, designate
+a column of type $\theta_j$ in it and choose an integer
+$e_j\in[-K,K]$. Put $e_{I-1}=e_Q=0$. For each level $j$ use
+a set of $k-1$ of the other chosen blocks for exchanges,
+designating a row or a column in each. We call either one a line.
+All the chosen blocks are used once.
+
+Start with $\lambda_j^0=\Lambda^8(D_0 e_j+p_{\theta_j})$.
+By the consecutive differences of $R_\theta$, the carry term
+at a blue type $\theta$ is maximized at
+\[
+       s_j=e_j+\one_{\{p_\theta<p_{\theta_j}\}},
+\]
+with both $e_j$ and $e_j+1$ possible at $\theta_j$. All
+discarded choices lose at least $\Lambda^8$. In particular
+on every designated exchange line the sizes are now fixed.
+At level $j$ they are $k/4+a_j$ on the red side and
+$k/4+2e_j-e_{j-1}+\xi$ on the blue side, with $|\xi|\leq3$.
+
+In each of the $k-1$ designated exchange lines of level $j$,
+we ask that two subsets maximize the sum of the adjusted values
+$y_{j,a}+\Lambda^6c_{\theta,a}$ at the required size. To do so
+two copies must be tied at the cutoff. Join them by an edge on
+$[k]$. One edge for each line gives a tree, since the types
+are distinct and \eqref{eq:generic} forbids a cycle. Thus
+$y_{j,1}=0$ determines all the $y_{j,a}$ by these ties. They
+are multiples of $\Lambda^6$ of absolute value at most
+$k\Lambda^7$. At this level there is no further equality of
+adjusted values at any type, except a repetition of the same
+edge at the same type. Indeed, an additional edge together
+with the tree path would contradict \eqref{eq:generic}.
+In particular each designated exchange has exactly two
+maximizers. We count all solutions of this problem in the next
+section.
+
+In a designated carry column the two allowed patterns of
+carries each have unique maximizing subsets, as its type is
+absent from all exchange trees. Adjust $\lambda_j^0$ to make
+their preliminary scores equal. The coefficient of $\lambda_j$
+in the difference is one and no other carry variable occurs.
+This adjustment is $O_k(\Lambda^7)$, since only sizes at $j$
+and $j+1$ change.
+
+Consequently, in each selected block just the designated line
+has two competing choices. In any unselected block \emph{at most}
+one line can have two competitors. Indeed its index can repeat
+only one selected index, and its type can then repeat only at
+one line in the grid. At such a repetition we keep both possible
+patterns for a carry, or both subsets for an exchange if the
+tied pair straddles the cutoff. These lists remain sufficient
+when all high differences and carries change by $O_k(\Lambda^5)$.
+The original carry gap $\Lambda^8$ dominates the combined
+$O_k(N\Lambda^7)$ changes, and the gap in any strict comparison
+of adjusted values is at least $\Lambda^6$, dominating the
+remaining $O_k(N\Lambda^5)$ changes and the last terms of
+\eqref{eq:scores}.
+
+\subsection{Separating a line into two copies}
+
+Suppose the line with two competitors is a column. The case
+of a row is identical. Subtract the preliminary row scores and
+the first preliminary score on each column. The heights left
+are $2\Lambda^4 i'j'+e$ plus the difference $\delta$ of the
+two preliminary scores on the second copy of the designated
+column only.
+
+Separate the copies and order the enlarged grid by $i',j'$.
+The rectangle inequality \eqref{eq:rectangle} is strict,
+since $2\Lambda^4$ exceeds four times the largest error.
+Thus we have all the staircase paths, independently of $\delta$
+and of the random binary vectors on $u$. Each path gives a
+unique value of $\delta$ for which its two column potentials
+agree. Indeed, varying $\delta$ simply translates the second
+potential. At zero their difference has size $O(\Lambda^5)$
+by interpolation along the tree. At equality the majorant
+descends to the original grid, where the path has one cycle.
+Conversely a cell with a cycle must come from such a path.
+Before identification its tight entries form a chain, and
+to contain a cycle after identification there must be at least
+$d+2$ entries. This is the size of a maximal chain.
+
+We keep paths for which the cycle has length at least $2s$.
+The expected proportion of these paths is $1-o(1)$, uniformly
+in the earlier choices. Indeed the two independent values of
+$\omega$ differ by at least $h^{3/4}$ with probability $1-o(1)$.
+Conditional on these values at least $c h^{3/4}$ other columns
+lie between the two copies with probability $1-o(1)$, by the
+binomial tail bound. In a uniform staircase the numbers of
+row steps in its columns form a uniform weak composition of
+$a$ into $b+2$ parts. Following the path in the tree between
+the two copies shows that half the cycle length is one plus
+the number of intervening columns with positive parts. Each
+part is positive with probability $a/(d+1)$, and two are
+positive with probability $a(a-1)/((d+1)d)$. Thus the variance
+of the count is at most its mean, and the assertion follows
+by Chebyshev's inequality since $s=o(h^{3/4})$.
+
+Choose one such path in each selected block. Solve for the
+required differences $\delta$, first along the exchange trees
+and then for the carries individually. The corrections are
+$O_k(\Lambda^5)$ since the trees have $k$ vertices and each
+carry changes only two sizes. In particular
+\begin{equation}\label{eq:bounds}
+                     |y_{j,a}|,\ |\lambda_j|\leq\Lambda^9.
+\end{equation}
+The equations just solved are precisely the alternating sums
+of labels around the selected cycles. Their coefficient matrix
+in the $kN-1$ free variables is invertible by the order in
+which we solved them.
+
+Why did we ask for long cycles? In an unselected block with
+a competing line fix a candidate path. Its equation prescribes
+the value of a nonzero linear form in the high variables, since
+its two choices differ by an exchange or a unit carry. Hence
+it has a nonzero coefficient on at least one of the selected
+right-hand sides. Condition on all other right-hand sides,
+the data determining the paths, and all random vectors in the
+unselected block. The random part of that one right-hand side
+is an alternating sum of $2l$ independent uniform binary vectors
+paired with $u$, where $l\geq s$. Its largest atom is therefore
+$p_l(u)\leq p_s(u)\leq n^{-1-\eta/2}$.
+
+There are at most $(d+1)V$ paths to test per unselected block,
+each costing at most $h$ in normalized volume. If there is no
+competing line, every cell is a tree by \eqref{eq:rectangle}.
+As in the proof of \eqref{eq:firstcount}, the expected total
+fraction lost is $O(nh^2 n^{-1-\eta/2})=o(1)$. Thus in expectation
+we can use at least $(1-o(1))\prod V$ choices of trees over all
+the unselected blocks of the second kind.
+
+\section{Counting the facets}\label{sec:count}
+
+We have postponed one question. At a given level, in how many
+ways can we simultaneously make the required exchanges? A priori
+there might be none. For instance, if all the designated lines
+are red and the red sets of copies happen to be the same, then
+the edges cannot form a spanning tree. The following interpretation
+will allow us to do the averaging before computing any volumes.
+
+\subsection{Mixed volumes of hypersimplices}
+
+For $A\subseteq[k]$ let $\Delta(A,l)$ denote the convex hull of
+the indicator vectors of the $l$-subsets of $A$. Put $v=k-1$.
+On a hyperplane of constant coordinate sum we measure volume
+by dropping the last coordinate. For polytopes in such hyperplanes
+put
+\[
+ [P_1,\ldots,P_v]=[t_1\cdots t_v]\,
+                    \vol_v(t_1P_1+\cdots+t_vP_v),
+\]
+where the sum on the right is a Minkowski sum.
+
+We recall why this volume is a homogeneous polynomial with
+nonnegative coefficients, for any number of summands. Lift
+the vertices of each summand to generic heights and add the
+scaled lifted polytopes. The upper faces project to a subdivision
+into sums of scaled faces, independent of the positive scales,
+since the same linear functional is maximized in each summand.
+Within each maximizing set take the differences from one of
+its vertices to the others. All these differences together
+are linearly independent after projection. Indeed, any prescribed
+dependence would impose a nontrivial equation on the heights,
+and there are only finitely many sets to consider. Each full
+cell is thus an affine image of a product of simplices and its
+volume is a monomial. Adding proves the assertion. It follows
+by substitution that the bracket is symmetric and multilinear
+for Minkowski addition, with
+\[
+                       [P,\ldots,P]=v!\vol_v(P).
+\]
+
+\begin{lemma}\label{lem:mixed}
+Fix the carry data and the $v$ designated exchange lines at
+one level. Let $P_i=\Delta(A_i,l_i)$, where $A_i$ is the set
+of copies available on line $i$ and $l_i$ is its prescribed
+size. The number of simultaneous solutions for the exchanges
+at this level is $[P_1,\ldots,P_v]$.
+\end{lemma}
+\begin{proof}
+Lift $P_i$ by the linear function with coefficients
+$\Lambda^6 c_{\theta_i,a}$. The cells of the sum are now
+$\sum_i t_i F_i$, where the $F_i$ maximize the adjusted values
+for a common vector $y$, normalized by $y_1=0$. A full cell
+having some $F_i$ a point contributes nothing to the coefficient,
+as its volume is independent of $t_i$. Otherwise there is a tie
+at each cutoff. By the tree argument in Section~\ref{sec:high}
+each $F_i$ is a segment and the directions of the segments
+are the edge vectors of a tree. Their determinant is $\pm1$
+by removing leaves, so the cell has volume $t_1\cdots t_v$.
+Conversely each solution gives such a cell and its $y$ is
+unique. This also covers a sum of dimension less than $v$,
+when both counts vanish.
+\end{proof}
+
+Recall that separating a column or a row gives, respectively,
+\[
+           \binom{d+1}{a}=\frac{(d+1)V}{b+1},\qquad
+           \binom{d+1}{b}=\frac{(d+1)V}{a+1}
+\]
+paths. Thus summing over the columns of a carry block gives
+$(d+1)V$, with a uniform average over the column in any
+subsequent count. In an exchange block we can use either side.
+By Lemma~\ref{lem:mixed} and multilinearity, summing over its
+lines and averaging over
+its random partition gives the same factor $(d+1)V$ and
+replaces its argument in the bracket by
+\begin{equation}\label{eq:average}
+    \overline P=\E\big(\Delta(A_R,l_R)+\Delta(A_B,l_B)\big).
+\end{equation}
+This is a Minkowski average. Here we choose a uniform row and
+a uniform column and use the complementary sets of copies in
+a uniform partition. The two averages are \emph{added}, since
+we sum over both kinds of lines. The sizes are independent of
+the partition, and distinct blocks use independent partitions.
+
+Put $T_*=kN-1$. To sum over assignments of blocks, sample an
+ordered list of $T_*$ different blocks of the second kind.
+The indices are distinct with probability $1-O(T_*^2/h)=1-o(1)$.
+Conditional on this event they form a uniform list without
+replacement from $[h]$, independently of the blocks. Fix the
+carry blocks, their indices and columns, and the integers $e_j$.
+For each level in turn draw $v$ blocks and indices from those
+remaining. Divide the corresponding bracket by $v!$ since
+the $v$ exchange blocks were unordered.
+
+Given any history, independent draws with replacement at that
+level would give expected normalized bracket $\vol_v(P)$,
+where $P$ is the average of \eqref{eq:average} over the
+remaining blocks and indices. The probability of a repetition
+is $o(1)$, uniformly in the history. The normalized bracket is
+bounded by a constant depending only on $k$, by evaluating the
+volume polynomial at all ones and using containment in $[0,v]^v$.
+Consequently the conditional expectation is $\vol_v(P)+o(1)$.
+It remains to estimate this one ordinary volume.
+
+\subsection{The cost of a binary digit}
+
+Let $f_k$ be the density of the sum of $k$ independent uniform
+random variables on $[-1/2,1/2]$. It is even and nonincreasing
+on the positive half-line, by induction using convolution.
+Put $t_j=2e_j-e_{j-1}$. In the preceding average the two sizes
+satisfy
+\[
+       |l_R-k/4|\leq1,\qquad |l_B-k/4-t_j|\leq3 .
+\]
+We claim that, uniformly over all such mixtures,
+\begin{equation}\label{eq:slice}
+             \vol_v(P)\geq f_k(|t_j|+4)-e^{-c k\log k}.
+\end{equation}
+
+Indeed $P$ is contained in the section of $[0,1]^k$ at coordinate
+sum $\beta=\E(l_R+l_B)$. By integrating out the last coordinate
+this section has volume $f_k(\beta-k/2)$. We show that very little
+of it is missing. For every $i$-subset $A$ of $[k]$ put
+$N_i=|A\cap A_R|$. Within the sum hyperplane, $P$ is given by
+\[
+     \sum_{a\in A} z_a\leq
+             b_i\coloneqq\E\big(\min(N_i,l_R)+\min(i-N_i,l_B)\big).
+\]
+To see this, order the coordinates by decreasing coefficients
+of a linear functional. In every summand take the first available
+positions in this order. The resulting vertex maximizes all
+prefix sums simultaneously, so its average does too. The
+functional is a nonnegative combination of these sums up to
+a multiple of the total sum.
+
+For $i\leq k/8$ or $i\geq7k/8$ we have $b_i=\min(i,\beta)$,
+since both sizes are in $[k/8,3k/8]$. For every $i$ we have
+$\min(i,\beta)-b_i=O(k^{2/3})$. Indeed $N_i$ has mean $i/2$
+and variance at most $k/4$ by negative correlation. Replacing
+it by its mean and the two sizes by $k/4$ costs $O(k^{2/3})$
+and gives $\min(i,k/2)$.
+
+A point in the section violating one of these inequalities
+must therefore satisfy either
+\[
+           \sum_{a\in A}(1-z_a)\leq Ck^{2/3}
+            \qquad\text{or}\qquad
+           \sum_{a\notin A}z_a\leq Ck^{2/3},
+\]
+according as $i\leq\beta$ or $i>\beta$. At least $k/8$
+coordinates are involved. If there are $m'$ of them, drop
+a coordinate outside this set. By the simplex volume formula
+the volume in question is at most $(Ck^{2/3})^{m'}/m'!$.
+Even after summing over all subsets this gives the error in
+\eqref{eq:slice}.
+
+We can now see why the cost per binary digit is close to two.
+Uniformly for integers $|x|\leq K$,
+\begin{equation}\label{eq:half}
+              \sum_{y=-K}^K f_k(|2y-x|+4)
+                         \geq \frac12-o_k(1),
+\end{equation}
+where $o_k(1)$ tends to zero as $k$ tends to infinity. In fact
+the sum of $f_k$ on a lattice of spacing two differs from
+half its integral by at most $2f_k(0)$ by monotonicity on
+the two half-lines. Shifting out by four omits at most four
+more terms. Also $f_k(0)=O(k^{-1/2})$. To see this, express
+each of the first $k-1$ uniforms as the sum of a uniform on
+$[-1/4,1/4]$ and an independent fair choice of $\pm1/4$.
+An interval of length one contains at most three points of the
+resulting binomial lattice. Finally the terms omitted by the
+cutoff $K$ are probabilities for the sum of the first $k-1$
+uniforms in disjoint intervals of length one outside
+$[-K+1,K-1]$, with multiplicity at most two. Their sum is
+$O(k/K^2)$ by Chebyshev's inequality.
+
+For the last level $e_Q=0$ is prescribed. Here the right side
+of \eqref{eq:slice} is bounded below by a positive constant
+depending only on $k$ for large $k$. Indeed the central section
+has volume at least $1/k$ by unimodality. Contracting it towards
+a vertex with all coordinates equal gives
+\[
+         f_k(w)\geq (1-2|w|/k)^{k-1}/k,\qquad |w|\leq K+4 .
+\]
+This dominates the error in \eqref{eq:slice}.
+
+\subsection{Putting everything together}
+
+For fixed carries we can multiply the uniform lower bounds
+\eqref{eq:slice}, with the $o(1)$ errors from sampling, by
+conditioning backwards over the levels. We may replace negative
+bounds by zero. Now sum over $e_{Q-1},\ldots,e_I$ in this order,
+using \eqref{eq:half} at every free step. For each sufficiently
+large fixed $k$ and then all sufficiently large $n$, the sum of
+the expected products of normalized brackets is at least
+\[
+                         c_k(1/2-\delta_k)^N,
+            \qquad c_k>0,\quad\lim_{k\to\infty}\delta_k=0 .
+\]
+Indeed the volume and sampling errors cost at most
+$(2K+1)(e^{-ck\log k}+o(1))$ at each free step.
+
+There are $B_*=(1+o(1))n/(d+1)$ blocks of the second kind.
+The fractions of long paths in the selected blocks are
+independent conditional on the preliminary choices. Our
+estimate for the unselected blocks applies to every such
+selection. Thus, dividing by the product of the $V$'s as
+in \eqref{eq:firstcount}, the expected contribution of the
+second kind of blocks is at least
+\begin{align*}
+ &B_*(B_*-1)\cdots(B_*-T_*+1)\,(d+1)^{T_*}
+                  (1-o(1))^{T_*} c_k(1/2-\delta_k)^N\\
+ &\hspace{35mm}\geq n^{T_*-3/2-\epsilon_k-o(1)},
+                      \qquad \lim_{k\to\infty}\epsilon_k=0.
+\end{align*}
+Here we used $T_*=O_k(\log n)$ and $N\sim(3/2)\log_2 n$.
+
+Let us verify that we have counted distinct facets. Put
+$\gamma=x_Q/2^Q$. Solving the carry recurrence backwards
+in \eqref{eq:bounds} gives $w_{j,a}=\gamma 2^j+O(\Lambda^9)$
+on the high levels, with $|\gamma-1|=O(\Lambda^9/2^I)$ since
+$x_I=2^I$. By \eqref{eq:binary} every label has score
+\[
+       \gamma\left(F+2W+\frac k2\sum_{j=I}^Q 2^j\right)
+                    +O\big(2^I+p\Lambda^9\big).
+\]
+This includes the possible extra use of $x_I$ in \eqref{eq:low}.
+The error is $o(\sqrt U)$, so Lemma~\ref{lem:glue} gives the
+desired majorant. The selected cycles give $p-1$ independent
+equations by \eqref{eq:system} and the successive solution of
+the exchange and carry equations after fixing $x_I$. Hence
+\eqref{eq:dependence} gives a facet.
+
+Conversely, normalize its outer normal by $x_I=2^I$. We recover
+the heights and the majorant, hence the order and all tight
+cells by Lemma~\ref{lem:glue}. The selected blocks are exactly
+those with a cycle. On blocks of the first kind the tight entries
+recover the simplex of $Z$. On a selected block of the second
+kind the label records the two subsets at every level, and
+thus all the carries. Only one line uses two different choices
+on its side. Comparing them recovers the exchanged pair and
+its level, or the carry and its level, with $e_j$ the smaller
+carry. This recovers the exchange trees, their solutions and
+the separated paths. Thus for a fixed realization of all the
+random choices no facet is counted twice.
+
+Finally, the count for the blocks of the second kind holds
+uniformly for every successful choice in the blocks of the first
+kind. We can therefore multiply it by \eqref{eq:firstcount}.
+Since $t+T_*=p-1$, this gives \eqref{eq:objective} as soon
+as $\eta+\epsilon_k<\varepsilon$ and $n$ is sufficiently large.
+Summing over the orders in Lemma~\ref{lem:orders} and using
+$m!\geq n!/n^p$, we obtain at least
+\[
+      \frac{m!}{2}\, n^{t-1-\eta-o(1)}
+                       n^{T_*-3/2-\epsilon_k-o(1)}
+          \geq \frac{n!}{2}\,n^{-7/2-\eta-\epsilon_k-o(1)}
+\]
+facets in expectation. Some realization has at least this many
+facets. This completes the proof of Theorem~\ref{thm:main}.
+
+\newpage
+\section{Final remarks}
+
+Theorem~\ref{thm:main} shows that the limit in
+\cite[Conjecture~5.1]{CF} exists and is zero. On the other hand,
+we do not know the answer to the following question.
+
+\begin{question}
+Does the limit
+\[
+             \lim_{n\to\infty}\frac{\log(n!)-\log g(n)}{\log n}
+\]
+exist? If so, is it equal to $3$?
+\end{question}
+
+The value $3$ would mean that $g(n)=(n-3)!\,n^{o(1)}$.
+Even deciding whether $g(n)>(n-3)!$ for all sufficiently large
+$n$ seems to be an interesting problem.
+
+\begin{thebibliography}{FKR00}
+
+\bibitem[CF26]{CF} F.~Castillo and L.~Ferroni,
+\emph{Almost factorial many facets for $0/1$-polytopes}, preprint,
+\href{https://arxiv.org/abs/2608.27247}{\mbox{arXiv:2608.27247}}, 2026.
+
+\bibitem[FKR00]{FKR} T.~Fleiner, V.~Kaibel, and G.~Rote,
+\emph{Upper bounds on the maximal number of facets of $0/1$-polytopes},
+\href{https://doi.org/10.1006/eujc.1999.0326}{European J. Combin.
+\textbf{21} (2000), 121--130}.
+
+\bibitem[Leh09]{Lehec} J.~Lehec,
+\emph{A direct proof of the functional Santal\'o inequality},
+\href{https://doi.org/10.1016/j.crma.2008.11.015}{C. R. Math. Acad.
+Sci. Paris \textbf{347} (2009), 55--58}.
+
+\bibitem[RV09]{RV} M.~Rudelson and R.~Vershynin,
+\emph{Smallest singular value of a random rectangular matrix},
+\href{https://doi.org/10.1002/cpa.20294}{Comm. Pure Appl. Math.
+\textbf{62} (2009), 1707--1739}.
+
+\end{thebibliography}
+
+\end{document}
