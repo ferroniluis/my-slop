@@ -4,7 +4,7 @@ This repository contains AI-generated papers that address problems arising in my
 
 ### About these drafts
 
-If you post any of these manuscripts (or a modified version of them) to the arXiv without acknowledging very heavy AI-use, be ready to receive an email from me kindly requesting for you to do so. If you claim that you carried out human work on one of these problems, feel free to contact me and I'll update (or even remove) the slop below and put a link to your work whenever it appears.
+If you post any of these manuscripts (or a modified version of them) to the arXiv without acknowledging very heavy AI-use, be ready to receive an email from me kindly requesting for you to do so. If you claim that you carried out human work on one of these problems, feel free to contact me and I'll be extremely happy to update (or even remove) the slop below and put a link to your work whenever it is released.
 
 Please, do not slopify the arXiv nor the mathematical journals, thank you.
 
