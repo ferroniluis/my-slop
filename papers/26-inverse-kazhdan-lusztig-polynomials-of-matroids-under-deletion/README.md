@@ -38,7 +38,7 @@ Earlier announcement. Ferroni reported Eberhardt’s counterexample on MathOverf
 
 #### Conjecture 1.2(c) — Log-concavity of the inverse Kazhdan–Lusztig polynomial Q
 
-**Disproved.** *First source found* · Elias Badalov, 2026-09-11, [arXiv:2609.13417v1](https://arxiv.org/abs/2609.13417v1), Proposition 3.3 and Theorem 7.1.
+**Disproved.** The same examples found by Cheng and Liu do the job here. There are cheap arXiv postings claiming this result, but they ought to be ignored.
 
 A rank-ten binary matroid on 952 elements violates the second log-concavity inequality for ordinary Q, as asked by Gao and Xie. The coefficients in this example are strictly positive.
 
