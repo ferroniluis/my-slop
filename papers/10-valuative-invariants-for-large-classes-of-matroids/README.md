@@ -4,7 +4,15 @@
 
 [arXiv:2208.04893](https://arxiv.org/abs/2208.04893) · [First version](https://arxiv.org/abs/2208.04893v1) · [Version reviewed (v4)](https://arxiv.org/abs/2208.04893v4)
 
-[New findings](#new-findings) · [Questions and progress](#questions-and-progress)
+[Featured manuscript](#featured-manuscript) · [New findings](#new-findings) · [Questions and progress](#questions-and-progress)
+
+## Featured manuscript
+
+**Nonnegativity of Speyer’s polynomial via weighted simplicial cochains**
+
+**Proof of Conjecture** · [PDF](../../nonnegativity-speyer-g-polynomial/Speyer_cochains.pdf) · [LaTeX](../../nonnegativity-speyer-g-polynomial/Speyer_cochains.tex)
+
+**Conjecture 9.20.** The draft uses weighted simplicial cochains to argue that every coefficient of Speyer’s polynomial is nonnegative. Section 7.1 applies the Ferroni–Schröter paving formula to show that, for a connected sparse paving matroid of rank at least two with $\lambda$ circuit-hyperplanes, the polynomial $Q_M(t)=(1+g_M(t))/(1+t)$ satisfies $Q_M(t)=Q_{U_{r,n}}(t)-\lambda t$. See also [Paper 15](../../papers/15-schubert-matroids-delannoy-paths-and-speyers-invariant/).
 
 ## New findings
 

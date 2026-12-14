@@ -4,6 +4,18 @@
 
 [arXiv:2311.01397](https://arxiv.org/abs/2311.01397) · [First version](https://arxiv.org/abs/2311.01397v1)
 
+[Featured manuscript](#featured-manuscript) · [Questions and progress](#questions-and-progress)
+
+## Featured manuscript
+
+**Nonnegativity of Speyer’s polynomial via weighted simplicial cochains**
+
+**Proof of Conjecture** · [PDF](../../nonnegativity-speyer-g-polynomial/Speyer_cochains.pdf) · [LaTeX](../../nonnegativity-speyer-g-polynomial/Speyer_cochains.tex)
+
+**Conjecture 1.3.** The draft proposes a proof of coefficientwise nonnegativity for all matroids. Section 7.1 uses Ferroni’s activity formula to count the coefficients of $(1+g_M(t))/(1+t)$ for Schubert matroids. The Fano example distinguishes this result from the shifted positivity asked for in Conjecture 4.6. See also [Paper 10](../../papers/10-valuative-invariants-for-large-classes-of-matroids/).
+
+*Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
+
 ## Questions and progress
 
 Public sources checked on 14 December 2026. [How to read the statuses](../../README.md#reading-the-results)
