@@ -1,7 +1,51 @@
-[All manuscripts](../../README.md) / Paper 5 · [Conjectures and first sources](conjectures.txt)
+[All manuscripts](../../README.md) / Paper 5
 
 # Matroids are not Ehrhart positive
 
 [arXiv:2105.04465](https://arxiv.org/abs/2105.04465) · [First version](https://arxiv.org/abs/2105.04465v1) · [Version reviewed (v3)](https://arxiv.org/abs/2105.04465v3)
 
-No manuscript is currently filed under this paper.
+## Questions and progress
+
+Public sources checked on 14 December 2026. [How to read the statuses](../../README.md#reading-the-results)
+
+[Open questions and partial results (3)](#open-questions-and-partial-results) · [Resolved questions (4)](#resolved-questions)
+
+### Open questions and partial results
+
+#### Remark 8.3 — Can the sparse paving construction work on 18 elements?
+
+**Open in the public record checked.** The text gives a sufficient condition involving 4,240 nine-subsets of an 18-element set at pairwise distance at least four. It does not assert such a code exists. The argument for smaller sizes applies to sparse paving matroids.
+
+#### Remark 8.5 — Unimodality of matroid h\*-vectors
+
+**Open in general.** Fu's Theorem 1.2 proves ultra log-concavity for rank two and corank two. [arXiv:2609.37439v1](https://arxiv.org/abs/2609.37439v1)
+
+#### Remark 2.9 — Do sparse paving matroids predominate?
+
+**Open.** The logarithmic asymptotic does not answer the question about the proportion of matroids that are sparse paving.
+
+### Resolved questions
+
+#### Conjectures 1.1 and 1.2 — Ehrhart positivity for matroid base polytopes and integral generalized permutohedra
+
+**Disproved.** [First source found](https://arxiv.org/abs/2105.04465v1) · Luis Ferroni, 2021-05-10, Matroids are not Ehrhart positive, Theorem 2.9 in v1 (Theorem 5.3 in v3).
+
+One sparse paving matroid of rank nine on 20 elements disproves both the De Loera–Haws–Köppe and Castillo–Liu conjectures. Its negative quadratic and cubic coefficients also refute the minimal-matroid lower bound.
+
+#### Section 7 — Does Ehrhart positivity hold for every rank-two matroid?
+
+**Proved.** [First source found](https://arxiv.org/abs/2106.08183v1) · Luis Ferroni, Katharina Jochemko and Benjamin Schröter, 2021-06-15, Ehrhart polynomials of rank two matroids, Theorem 1.2.
+
+The original paper's second version had already dealt with sparse paving matroids in rank two.
+
+#### Section 8 — Is there an example with fewer than 20 elements?
+
+**Answered affirmatively.** *First source found* · Luis Ferroni, 2021-05-17, [arXiv:2105.04465v2](https://arxiv.org/abs/2105.04465v2), Theorem 1.6 and the opening of Section 8.
+
+A constant-weight code gives a rank-nine example on 19 elements with 6,726 circuit-hyperplanes.
+
+#### Remark 8.5 — Real-rootedness of matroid h\*-polynomials
+
+**Disproved.** [First source found](https://arxiv.org/abs/2609.37439v1) · Houshan Fu, 2026-09-29, Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart h\*-polynomials, Theorem 1.1(2)–(3).
+
+The counterexamples do not disprove real-rootedness within the sparse paving class.

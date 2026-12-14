@@ -1,7 +1,63 @@
-[All manuscripts](../../README.md) / Paper 15 · [Conjectures and first sources](conjectures.txt)
+[All manuscripts](../../README.md) / Paper 15
 
 # Schubert matroids, Delannoy paths, and Speyer’s invariant
 
 [arXiv:2311.01397](https://arxiv.org/abs/2311.01397) · [First version](https://arxiv.org/abs/2311.01397v1)
 
-No manuscript is currently filed under this paper.
+## Questions and progress
+
+Public sources checked on 14 December 2026. [How to read the statuses](../../README.md#reading-the-results)
+
+[Open questions and partial results (3)](#open-questions-and-partial-results) · [Public claims (2)](#public-claims) · [Resolved questions (3)](#resolved-questions)
+
+### Open questions and partial results
+
+#### Remark 3.7 — What further information about g is encoded by the Tutte polynomial?
+
+**Open in general.** The source recovers the first nonzero degree and evaluation at −1 via factorization and connected components. Its question concerns additional recoverable data.
+
+#### Conjecture 4.6 — Shifted positivity under series-parallel subdivisions
+
+**Open.** For connected M with an admissible subdivision, the shift is applied to $g_M(t)/t$. The Schubert case is proved in this paper, Corollary 4.4. The Fano example after the corollary shows why one cannot simply drop the subdivision hypothesis. [arXiv:2311.01397v1](https://arxiv.org/abs/2311.01397v1)
+
+#### After Conjecture 4.6 — Characterization and a positroid analogue of admissible paths
+
+**Open in general.** The known classes do not give a characterization. The proposed combinatorial model for positroids and the shifted positivity question are stronger than the existence of a subdivision.
+
+### Public claims
+
+#### Conjecture 1.1 — Speyer’s tropical f-vector bounds and simultaneous equality
+
+**Public claim.** [First source found](https://arxiv.org/abs/2412.11759v1) · Andrew Berget and Alex Fink, 2024-12-16, The external activity complex of a pair of matroids, Theorem E. The original deduction of the full bounds has a gap.
+
+The deduction used Fink–Shaw–Speyer’s Theorem 1.5. Their revised version adds a hypothesis after a sign error. The earlier unconditional claim cannot serve as a proof on that basis. [arXiv:2411.19521v2](https://arxiv.org/abs/2411.19521v2)
+
+Later proposed solution: Anish Gupta, 2026-12-12, Pointed chambers, Speyer’s polynomial and the tropical f-vector conjecture, Theorem B. The statement includes the equality criterion. This new proof has not been independently checked here. [Zenodo record 25133033](https://doi.org/10.5281/zenodo.25133033)
+
+#### Conjecture 1.3 — Nonnegativity of every coefficient of Speyer’s g-polynomial
+
+**Public claim.** [First source found](https://arxiv.org/abs/2412.11759) · The same 2024 argument in Berget–Fink, §1.4, claimed this via the now restricted Fink–Shaw–Speyer reduction. The omega coefficient alone does not establish the assertion.
+
+A later proposed general proof is Gupta, 2026-12-12, Theorem A. This is separate from signed evaluations at shifted arguments. [Zenodo record 25133033](https://doi.org/10.5281/zenodo.25133033)
+
+### Resolved questions
+
+#### Definition 1.2 — Speyer’s uniqueness question for the g-polynomial
+
+**Proved.** *First source found stating uniqueness explicitly* · Ferroni and Schröter, 2022-09-08, [arXiv:2208.04893v2](https://arxiv.org/abs/2208.04893v2), Theorem 13.8.
+
+See also Theorem 9.15 and Appendix A of v4 for the conditions concerning loops and coloops and the spanning argument. [arXiv:2208.04893v4](https://arxiv.org/abs/2208.04893v4)
+
+#### After Definition 1.2 — López de Medrano–Rincón–Shaw, Conjecture 1 on a Chow formula for g
+
+**Proved with a sign correction.** [First source found](https://arxiv.org/abs/2103.08021v1) · Andrew Berget, Christopher Eur, Hunter Spink and Dennis Tseng, 2021-03-14, Tautological classes of matroids, v1 Theorem 10.11 (later Theorem 10.12).
+
+The formula for loopless, coloopless matroids includes a global sign determined by the number of connected components.
+
+#### After Conjecture 4.6 — Subdivisions for positroids, transversal matroids and their duals
+
+**Answered for these classes.** [First source found](https://arxiv.org/abs/1305.6329) · Alex Fink and Felipe Rincón, 2013, Stiefel tropical linear spaces, for the construction in the transversal case. Duality gives the cotransversal case.
+
+[First source found for positroids](https://arxiv.org/abs/2003.10231) · David Speyer and Lauren K. Williams, 2020-03-19, The positive Dressian equals the positive tropical Grassmannian, Theorem 6.6 on finest regular positroidal subdivisions.
+
+Ferroni, Morales and Panova explicitly record the consequences for these classes and for gammoids in §4.4. [arXiv:2605.22673](https://arxiv.org/abs/2605.22673)

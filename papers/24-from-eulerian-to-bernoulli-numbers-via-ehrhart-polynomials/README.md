@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 24 · [Conjectures and first sources](conjectures.txt)
+[All manuscripts](../../README.md) / Paper 24
 
 # From Eulerian to Bernoulli numbers via Ehrhart polynomials
 
