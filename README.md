@@ -10,43 +10,20 @@ Please, do not slopify the arXiv nor the mathematical journals, thank you.
 
 **[Papers](#papers)** · **[Preprints](#preprints)** · [Reading the results](#reading-the-results) · [Research page](https://sites.google.com/view/ferroniluis/home/research)
 
-## Featured manuscripts (some important results)
+## Featured manuscripts
 
-### Two inequalities on Kazhdan–Lusztig polynomials of matroids
-
-[PDF](two-inequalities-matroid-kazhdan-lusztig/kl_inequalities.pdf) · [LaTeX](two-inequalities-matroid-kazhdan-lusztig/kl_inequalities.tex) · [Elias–Proudfoot–Wakefield, §2](https://arxiv.org/abs/1412.7408)
-
-The draft proposes a proof that matroid Kazhdan–Lusztig polynomials have no internal zeros. It bounds $P_{M/F}(t)P_{M|F}(t)$ coefficientwise by $P_M(t)$ for every flat $F$ and gives an upper bound on $[t^{i+1}]P_M(t)$ using products of total degree $i$ from flats of odd corank.
-
-### A product inequality for the $p$-Kazhdan–Lusztig polynomials of matroids
-
-[PDF](product-inequality-matroid-p-kazhdan-lusztig/pkl_product.pdf) · [LaTeX](product-inequality-matroid-p-kazhdan-lusztig/pkl_product.tex) · [Braden–Huh–Matherne–Proudfoot–Wang, §1.2](https://arxiv.org/abs/2610.20234)
-
-The draft proposes a proof of the restriction–contraction product inequality for $p$-Kazhdan–Lusztig polynomials in every characteristic. It also gives a coefficientwise lower bound for projective geometries in their defining characteristic.
-
-### Nonnegativity of the complete $cd$-index
-
-[PDF](nonnegativity-complete-cd-index-bruhat-intervals/cd_index.pdf) · [LaTeX](nonnegativity-complete-cd-index-bruhat-intervals/cd_index.tex) · [Preprint 1, Conjecture 6.13](preprints/01-chow-functions-for-partially-ordered-sets/)
-
-The draft proposes a proof of Billera and Brenti’s conjecture and deduces γ-positivity for the $R$-Chow polynomials of Bruhat intervals.
-
-### How many facets can a 0/1-polytope have?
-
-[PDF](factorial-deficit/factorial_deficit.pdf) · [LaTeX](factorial-deficit/factorial_deficit.tex) · [Preprint 12, Conjecture 5.1](preprints/12-almost-factorial-many-facets-for-01-polytopes/)
-
-For the maximum number $g(n)$ of facets, the draft gives $\log(n!)-\log g(n)=\Theta(\log n)$. This would disprove the conjecture of Castillo and Ferroni.
-
-### Nonnegativity of Speyer’s $g$-polynomial
-
-[PDF](nonnegativity-speyer-g-polynomial/Speyer_cochains.pdf) · [LaTeX](nonnegativity-speyer-g-polynomial/Speyer_cochains.tex) · [Paper 10, Conjecture 9.20](papers/10-valuative-invariants-for-large-classes-of-matroids/) · [Paper 15, Conjecture 1.3](papers/15-schubert-matroids-delannoy-paths-and-speyers-invariant/)
-
-The draft proposes a proof for every matroid. For connected matroids on at least two elements, it interprets the positive-degree coefficients of $g_M(t)$ and $(1+g_M(t))/(1+t)$ as relative and reduced Betti numbers of a filtration defined by initial matroids.
-
-**[Audit of this manuscript](nonnegativity-speyer-g-polynomial/cochain-audit/)** · 14 December 2026
-
-
-
-
+- **[Ehrhart positivity for polypositroids](ehrhart-positivity-for-polypositroids/)** · Released **November 19, 2026** on [Hexagon](https://hexagonmath.org/2611.00653v1)  
+  [PDF](ehrhart-positivity-for-polypositroids/ehr_polypositroids.pdf) · [LaTeX](ehrhart-positivity-for-polypositroids/ehr_polypositroids.tex) · [Priority note](ehrhart-positivity-for-polypositroids/README.md#priority)
+- **Two inequalities on Kazhdan–Lusztig polynomials of matroids**  
+  [PDF](two-inequalities-matroid-kazhdan-lusztig/kl_inequalities.pdf) · [LaTeX](two-inequalities-matroid-kazhdan-lusztig/kl_inequalities.tex) · [Elias–Proudfoot–Wakefield, §2](https://arxiv.org/abs/1412.7408)
+- **A product inequality for the $p$-Kazhdan–Lusztig polynomials of matroids**  
+  [PDF](product-inequality-matroid-p-kazhdan-lusztig/pkl_product.pdf) · [LaTeX](product-inequality-matroid-p-kazhdan-lusztig/pkl_product.tex) · [Braden–Huh–Matherne–Proudfoot–Wang, §1.2](https://arxiv.org/abs/2610.20234)
+- **Nonnegativity of the complete $cd$-index**  
+  [PDF](nonnegativity-complete-cd-index-bruhat-intervals/cd_index.pdf) · [LaTeX](nonnegativity-complete-cd-index-bruhat-intervals/cd_index.tex) · [Preprint 1, Conjecture 6.13](preprints/01-chow-functions-for-partially-ordered-sets/)
+- **How many facets can a 0/1-polytope have?**  
+  [PDF](factorial-deficit/factorial_deficit.pdf) · [LaTeX](factorial-deficit/factorial_deficit.tex) · [Preprint 12, Conjecture 5.1](preprints/12-almost-factorial-many-facets-for-01-polytopes/)
+- **Nonnegativity of Speyer’s $g$-polynomial**  
+  [PDF](nonnegativity-speyer-g-polynomial/Speyer_cochains.pdf) · [LaTeX](nonnegativity-speyer-g-polynomial/Speyer_cochains.tex) · [Paper 10, Conjecture 9.20](papers/10-valuative-invariants-for-large-classes-of-matroids/) · [Paper 15, Conjecture 1.3](papers/15-schubert-matroids-delannoy-paths-and-speyers-invariant/) · [Audit, 14 December 2026](nonnegativity-speyer-g-polynomial/cochain-audit/)
 
 ## Reading the results
 
@@ -92,11 +69,11 @@ The correction flags describe the drafts here. They do not imply that a journal 
 | 9 | [The Merino–Welsh conjecture for split matroids](papers/09-the-merino-welsh-conjecture-for-split-matroids/) | [5 topics](papers/09-the-merino-welsh-conjecture-for-split-matroids/README.md#questions-and-progress) | [M21 · Tutte convexity](papers/09-the-merino-welsh-conjecture-for-split-matroids/split_convexity.pdf)<br>**Counterexample to conjecture** |
 | 8 | [Lattice points in slices of prisms](papers/08-lattice-points-in-slices-of-prisms/) | [4 topics](papers/08-lattice-points-in-slices-of-prisms/README.md#questions-and-progress) | [M20 · Flag descents](papers/08-lattice-points-in-slices-of-prisms/flag_descents.pdf)<br>**Corrigendum**<br><br>[M32 · Prism interlacing](papers/08-lattice-points-in-slices-of-prisms/second_slice.pdf)<br>**Partial result** |
 | 7 | [Stressed hyperplanes and Kazhdan–Lusztig gamma-positivity for matroids](papers/07-stressed-hyperplanes-and-kazhdan-lusztig-gamma-positivity-for-matroids/) | [13 topics](papers/07-stressed-hyperplanes-and-kazhdan-lusztig-gamma-positivity-for-matroids/README.md#questions-and-progress) | [M08 · Free bases](papers/07-stressed-hyperplanes-and-kazhdan-lusztig-gamma-positivity-for-matroids/free_basis.pdf)<br>**Proof of Conjecture**<br><br>[M17 · Increasing forests](papers/07-stressed-hyperplanes-and-kazhdan-lusztig-gamma-positivity-for-matroids/braid_forests.pdf)<br>**Proof of Conjecture**<br><br>[M18 · Decorated matchings](papers/07-stressed-hyperplanes-and-kazhdan-lusztig-gamma-positivity-for-matroids/projective_matchings.pdf)<br>**Proof of Conjecture**<br><br>[M37 · Skew tableaux](papers/07-stressed-hyperplanes-and-kazhdan-lusztig-gamma-positivity-for-matroids/uniform_tableaux.pdf)<br>**Counterexample to conjecture** |
-| 6 | [Ehrhart polynomials of rank two matroids](papers/06-ehrhart-polynomials-of-rank-two-matroids/) | [9 topics](papers/06-ehrhart-polynomials-of-rank-two-matroids/README.md#questions-and-progress) | [M31 · Real zeros](papers/06-ehrhart-polynomials-of-rank-two-matroids/rank_bound.pdf)<br>**Proof of Conjecture** |
+| 6 | [Ehrhart polynomials of rank two matroids](papers/06-ehrhart-polynomials-of-rank-two-matroids/) | [9 topics](papers/06-ehrhart-polynomials-of-rank-two-matroids/README.md#questions-and-progress) | **[Featured · Polypositroids](ehrhart-positivity-for-polypositroids/ehr_polypositroids.pdf)**<br><br>[M31 · Real zeros](papers/06-ehrhart-polynomials-of-rank-two-matroids/rank_bound.pdf)<br>**Proof of Conjecture** |
 | 5 | [Matroids are not Ehrhart positive](papers/05-matroids-are-not-ehrhart-positive/) | [7 topics](papers/05-matroids-are-not-ehrhart-positive/README.md#questions-and-progress) | — |
 | 4 | [Matroid relaxations and Kazhdan–Lusztig non-degeneracy](papers/04-matroid-relaxations-and-kazhdan-lusztig-non-degeneracy/) | [11 topics](papers/04-matroid-relaxations-and-kazhdan-lusztig-non-degeneracy/README.md#questions-and-progress) | [M08 · Free bases](papers/04-matroid-relaxations-and-kazhdan-lusztig-non-degeneracy/free_basis.pdf)<br>**Proof of Conjecture** |
 | 3 | [Integer point enumeration on independence polytopes and half-open hypersimplices](papers/03-integer-point-enumeration-on-independence-polytopes-and-half-open-hypersimplices/) | [4 topics](papers/03-integer-point-enumeration-on-independence-polytopes-and-half-open-hypersimplices/README.md#questions-and-progress) | [M30 · Hypersimplex tilings](papers/03-integer-point-enumeration-on-independence-polytopes-and-half-open-hypersimplices/hypersimplex_tilings.pdf)<br>**Proof of Conjecture** |
-| 2 | [On the Ehrhart polynomial of minimal matroids](papers/02-on-the-ehrhart-polynomial-of-minimal-matroids/) | [6 topics](papers/02-on-the-ehrhart-polynomial-of-minimal-matroids/README.md#questions-and-progress) | — |
+| 2 | [On the Ehrhart polynomial of minimal matroids](papers/02-on-the-ehrhart-polynomial-of-minimal-matroids/) | [6 topics](papers/02-on-the-ehrhart-polynomial-of-minimal-matroids/README.md#questions-and-progress) | **[Featured · Polypositroids, Appendix A](ehrhart-positivity-for-polypositroids/ehr_polypositroids.pdf)** |
 | 1 | [Hypersimplices are Ehrhart positive](papers/01-hypersimplices-are-ehrhart-positive/) | [5 topics](papers/01-hypersimplices-are-ehrhart-positive/README.md#questions-and-progress) | — |
 
 ## Preprints
