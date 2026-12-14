@@ -1,0 +1,340 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[A Lefschetz obstruction for dual Chow modules]{A degree-one obstruction to Lefschetz dual Chow modules}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}
+\begin{abstract}
+We answer Question~7.2 of Caiolo, Ferroni, and Hoster negatively.
+For every non-Boolean geometric lattice of rank at least three, a
+graded module over the ordinary Chow ring with the dual Chow
+Hilbert series cannot admit even an injective Lefschetz map from
+degree zero to top degree. The corresponding obstruction for the
+augmented Chow ring starts in rank two. We also exclude a literal subquotient of the projective Leray model
+in general. The proof compares the linear
+coefficient of each dual polynomial with the dimension forced by
+Poincar\'e duality in the acting ring.
+\end{abstract}
+\maketitle
+
+\section{The obstruction}
+
+Let $M$ be a loopless matroid with lattice of flats $L$ of rank $r\ge1$.
+Write $A$ for its ordinary Chow ring with maximal building set, and
+$\widetilde A$ for its augmented Chow ring. All vector spaces and
+algebras are over $\mathbb R$. Write $H^*_M(t)$ and $F^*_M(t)$ for the
+dual Chow and dual right augmented Chow polynomials of \cite{CFH}.
+
+\begin{theorem}\label{main}
+Suppose $L$ is non-Boolean.
+\begin{enumerate}[(i)]
+\item If $r\ge3$ and $V$ is a graded $A$-module with Hilbert series
+$H^*_M(t)$, then for every $\ell\in A^1$ the map
+$\ell^{r-1}:V^0\to V^{r-1}$ has a nonzero kernel.
+\item If $r\ge2$ and $V$ is a graded $\widetilde A$-module with Hilbert
+series $F^*_M(t)$, then for every $\ell\in\widetilde A^1$ the map
+$\ell^r:V^0\to V^r$ has a nonzero kernel.
+\end{enumerate}
+\end{theorem}
+
+Part (i) precludes the Lefschetz package requested in
+\cite[Question~7.2]{CFH}, independently of the choice of pairing or of
+how one constructs the module. Part (ii) treats the corresponding
+interpretation of the augmented question in the paragraph following it.
+The following proposition concerns the more specific construction suggested
+before \cite[Question~7.1]{CFH}.
+
+\subsection{The size of the projective Leray model}
+
+Let $B$ be the projective Leray algebra of Bibby, Denham, and Feichtner,
+with maximal building set, in the notation of \cite[Definition~5.1.1]{BDF}.
+We grade it by Chow degree, counting each polynomial variable $x_F$
+with degree one and each exterior variable $e_F$ with degree zero.
+
+\begin{proposition}\label{size}
+If $L$ is non-Boolean, no graded subquotient of $B$ or of its
+Chow-degree-preserving associated graded spaces has Hilbert series
+$H^*_M(t)$. For $U_{2,n}$ with $n\ge5$ this remains impossible even
+if the grading is changed arbitrarily.
+\end{proposition}
+\begin{proof}
+By \cite[Corollary~5.3.2]{BDF}, a basis element has the form
+$e_S\prod_{F\in T}x_F^{b_F}$, where $S\cup T$ is a chain of nonempty
+flats and $\widehat1\notin S$. At each $F\in T$, the positive exponent
+$b_F$ is strictly less than the rank jump at $F$ in this chain, with
+initial point $\widehat0$. At an exterior-only step the exponent zero
+is also at most the rank jump minus one. Thus a nonempty support of
+size $k$ has Chow degree at most $r-k$. In degree $r-1$ only
+$x_{\widehat1}^{r-1}$ occurs. Here $r\ge2$ since $L$ is non-Boolean.
+In contrast, \cite[Theorem~4.1]{CFH} gives
+$[t^{r-1}]H^*_M(t)=|\mu_L(\widehat0,\widehat1)|>1$.
+Indeed a circuit element in the simplification is a non-coloop, and
+deletion--contraction at it expresses this absolute value as the sum of
+two positive absolute M\"obius numbers.
+
+For $U_{2,n}$ the basis consists of $1$, $x_{\widehat1}$ and $e_a$ for
+each of the $n$ atoms $a$. Hence $\dim B=n+2$. But the chain formula
+gives $H^*_{U_{2,n}}(t)=(n-1)(1+t)$, of total dimension
+$2n-2>n+2$ when $n\ge5$. Taking an associated graded preserves total
+dimension, and passing to a subquotient cannot increase it.
+\end{proof}
+
+This rules out obtaining the proposed local-top space by retaining
+pieces of the ordinary projective model. An enlargement with additional
+coefficient spaces could have different dimensions. The proposition
+does not decide whether such an enlargement admits a natural action
+without Lefschetz.
+
+\subsection{A constraint from the acting algebra}
+
+\begin{lemma}\label{free}
+Let $R$ be a graded Poincar\'e duality algebra with top degree $d$ and
+$R^0=\mathbb R$. Let $V$ be a graded $R$-module. If some
+$\eta\in R^d$ acts injectively from $V^0$ to $V^d$ and $V^0\ne0$, then
+multiplication $R\otimes_{\mathbb R}V^0\to V$ is injective.
+In particular $\dim V^1\ge(\dim R^1)(\dim V^0)$.
+\end{lemma}
+\begin{proof}
+The element $\eta$ spans $R^d$. For a basis $a_j$ of $R^i$ choose the
+dual basis $b_j$ of $R^{d-i}$ with $b_ja_k=\delta_{jk}\eta$.
+If $\sum_j a_jv_j=0$ with $v_j\in V^0$, multiplication by $b_k$ gives
+$\eta v_k=0$. Hence every $v_k$ vanishes.
+\end{proof}
+
+\section{The first two coefficients}
+
+For $X\le Y$ in $L$, put $m(X,Y)=|\mu_L(X,Y)|$ and abbreviate
+\[
+ m=m(\widehat0,\widehat1),\qquad
+ p_X=m(\widehat0,X)m(X,\widehat1).
+\]
+Write $w_j$ for the number of rank-$j$ flats. In computing all these
+quantities and the two Chow rings we may pass to the simplification.
+The ordinary linear relations are indexed by differences of atom sums
+and the augmented relations eliminate the element variables. Repetitions
+from parallel elements do not change either presentation.
+
+\begin{lemma}\label{mob}
+We have $p_X\le m$ for every $X$. If $L$ is non-Boolean there is an
+atom $a$ with $p_a<m$.
+\end{lemma}
+\begin{proof}
+Order the atoms outside $X$ before the atoms below $X$. Label a cover
+$Y\lessdot Z$ by the least atom below $Z$ and not below $Y$. In each
+interval the number of maximal chains with strictly decreasing labels
+is its absolute M\"obius number, by the usual atom labeling of a geometric
+lattice \cite{Bj}. Every decreasing chain below $X$ can be concatenated
+with every decreasing chain above $X$. All labels in the first part are
+larger than those in the second. These $p_X$ distinct decreasing chains
+prove the bound.
+
+A simple matroid with a non-Boolean lattice contains a circuit. For an
+element $a$ of that circuit, deletion--contraction gives
+$m=|\mu(M\setminus a)|+|\mu(M/a)|$. The first summand is positive since
+the deletion is loopless, and the second is $p_a$.
+\end{proof}
+
+The chain formula \cite[Theorem~4.1]{CFH} gives
+\begin{equation}\label{ord}
+ [t^0]H^*_M=m,\qquad
+ [t]H^*_M=\sum_{\operatorname{rk}X\le r-2}p_X.
+\end{equation}
+Indeed, each step of rank difference $j$ contributes the factor
+$t+\cdots+t^{j-1}$, interpreted as zero for $j=1$. The linear term
+therefore comes from just one step $X<\widehat1$.
+By \cite[Proposition~4.7]{CFH}, the augmented polynomial is obtained by
+summing $H^*_{[\widehat0,X]}(t)t^{r-\operatorname{rk}X}m(X,\widehat1)$
+over all $X$. Consequently
+\begin{equation}\label{aug}
+ [t^0]F^*_M=m,\qquad [t]F^*_M=\sum_{X<\widehat1}p_X .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The ordinary ring has Poincar\'e duality in degree $r-1$ and the
+augmented ring in degree $r$ \cite{AHK,BHMPW}. Their presentations give
+\[
+ \dim A^1=\sum_{j=2}^r w_j,\qquad
+ \dim\widetilde A^1=\sum_{j=0}^{r-1}w_j.
+\]
+For the ordinary formula use one variable for each nonempty flat,
+including the top, then eliminate the atom variables. The augmented
+presentation retains a variable for each proper flat, including the
+bottom.
+
+When $r\ge3$, the sum in \eqref{ord} includes every atom. Thus
+Lemma~\ref{mob} and the point--hyperplane inequality $w_1\le w_{r-1}$
+for geometric lattices \cite{Top} give
+\[
+ [t]H^*_M < m\sum_{j=0}^{r-2}w_j
+ \le m\sum_{j=2}^{r}w_j=m\dim A^1 .
+\]
+Here $w_0=w_r=1$. The sum in \eqref{aug} includes every atom for
+$r\ge2$, so directly $[t]F^*_M<m\dim\widetilde A^1$.
+Both inequalities contradict Lemma~\ref{free} if the indicated power of
+$\ell$ acts injectively.
+\end{proof}
+
+\begin{example}
+For $U_{3,4}$ one has $m=3$ and each atom has $p_a=2$.
+Hence $H^*_M(t)=3+11t+3t^2$, whereas $\dim A^1=7$ would require
+at least $21$ middle dimensions. For $U_{2,3}$ the analogous augmented
+calculation gives $F^*_M(t)=2+5t+2t^2$, with $8$ middle dimensions
+required.
+\end{example}
+
+\begin{remark}
+The ordinary rank restriction is sharp. In rank two
+$H^*_M(t)=m(1+t)$, realized by $m$ copies of the ordinary Chow ring,
+each with its usual Lefschetz structure. For a Boolean lattice all
+intervals have absolute M\"obius number one. The chain sums then give
+the ordinary and augmented Chow polynomials themselves, so the two
+regular modules suffice.
+\end{remark}
+
+\enlargethispage{3.5\baselineskip}
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{BHMPW22}
+
+
+\bibitem[AHK18]{AHK} K. Adiprasito, J. Huh, and E. Katz,
+\emph{Hodge theory for combinatorial geometries}, Ann. of Math.
+\textbf{188} (2018), 381--452.
+
+
+
+
+\bibitem[BDF22]{BDF} C. Bibby, G. Denham, and E.~M. Feichtner,
+\emph{A Leray model for the Orlik--Solomon algebra},
+\href{https://arxiv.org/abs/1910.10001}{arXiv:1910.10001}.
+
+
+
+
+\bibitem[Bj80]{Bj} A. Bj\"orner, \emph{Shellable and Cohen--Macaulay
+partially ordered sets}, Trans. Amer. Math. Soc. \textbf{260} (1980), 159--183.
+
+
+
+
+\bibitem[BHMPW22]{BHMPW} T. Braden, J. Huh, J.~P. Matherne, N. Proudfoot,
+and B. Wang, \emph{A semi-small decomposition of the Chow ring of a matroid},
+Adv. Math. \textbf{409} (2022), 108646.
+
+
+
+
+\bibitem[BHMPW]{Top} T. Braden, J. Huh, J.~P. Matherne, N. Proudfoot,
+and B. Wang, \emph{Singular Hodge theory for combinatorial geometries},
+\href{https://arxiv.org/abs/2010.06088}{arXiv:2010.06088}.
+
+
+
+
+\bibitem[CFH26]{CFH} G. Caiolo, L. Ferroni, and E. Hoster, \emph{Dual
+Chow polynomials for matroids and posets},
+\href{https://arxiv.org/abs/2605.28474}{arXiv:2605.28474}, 2026.
+
+
+
+
+\end{thebibliography}
+\end{document}

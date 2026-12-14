@@ -1,0 +1,282 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[The last failure of Ehrhart log-concavity]{The last possible failure of log-concavity in an Ehrhart series}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Let $L_d$ be the largest index at which the lattice-point counts of a $d$-dimensional lattice polytope can fail log-concavity. We prove that
+\[
+ L_d=\tfrac14 d^{3/2}-\tfrac14 d+\tfrac34\sqrt d+O(1).
+\]
+We give an exact test for each potential failure beyond index $d-2$ in sufficiently large dimension. Simplices with one or two central nonconstant terms in their Ehrhart numerators realize every such failure. A variance identity gives a finite test for log-concavity of the entire Ehrhart series in every dimension.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+Write $E(m)=|mP\cap\mathbb Z^d|$ for the Ehrhart function of a lattice polytope $P$ of dimension $d$. We call $m\ge1$ a failure if
+\[
+ E(m)^2<E(m-1)E(m+1).
+\]
+Ferroni and Higashitani \cite[Question~5.1 and Theorem~5.2]{FH} asked when there are no failures and constructed polytopes with arbitrarily many failures as the dimension grows. Even the integer decomposition property does not suffice \cite{F}. For each fixed polytope, eventual log-concavity follows from polynomiality and positivity of the leading coefficient. We determine how far out a failure can occur, uniformly in the polytope.
+
+Define $L_d$ to be the largest index of a failure among all $d$-polytopes, with $L_d=0$ if none exists. Put
+\[
+ T_d(s)=\frac{s-d-1+\sqrt{d(s^2+d-1)}}2 .
+\]
+The following finite criterion uses only the dimension and the degree $s$ of the Ehrhart numerator $h^*(z)=\sum_{i=0}^d h_i z^i$.
+
+\begin{theorem}\label{general}
+For $d\ge2$ an Ehrhart series is log-concave if and only if it passes the inequalities at the positive integers $m<T_d(s)$. In particular $L_d<T_d(d)$ for $d\ge2$.
+\end{theorem}
+
+For a sharper cutoff write $b_i=\binom{m+d-1-i}{d-2}$ for $0\le i\le d$, with zero for upper arguments below $d-2$. When $m\ge d-1$, put
+\[
+ R=R_d(m)=
+ \begin{cases}
+ (d+1)/2,&d\text{ odd},\\[2pt]
+ l+\dfrac{(l+1)b_{l+1}}{l b_l+(l+1)b_{l+1}},& d=2l .
+ \end{cases}
+\]
+\begin{theorem}\label{sharp}
+For $d\ge 10000$ and $m\ge d-1$, there exists a $d$-dimensional lattice polytope failing at $m$ if and only if
+\[
+ m<T_d(R_d(m)).
+\]
+Whenever the inequality holds, a lattice simplex suffices. In odd dimensions in this range
+\[
+ L_d=\left\lceil\frac{\sqrt{d(d^2+6d-3)}-d-1}{4}\right\rceil-1 .
+\]
+In either parity $L_d=\tfrac14 d^{3/2}-\tfrac14 d+\tfrac34\sqrt d+O(1)$.
+\end{theorem}
+
+The dimension restriction is a convenient way to make the rounding estimates uniform. No assertion of optimality of that restriction is intended. In even dimension the displayed test involves only rational arithmetic after squaring. For an individual polytope, Theorem~\ref{sharp} shortens the list in Theorem~\ref{general} by excluding the indices where every polytope passes.
+
+\section{Three consecutive counts}
+
+For $m\ge1$ let $I$ be a random index with
+\[
+ \Pr(I=i)=h_i b_i/B,\qquad B=\sum_i h_i b_i.
+\]
+Stanley's nonnegativity theorem and $h_0=1$ make this a probability distribution. Write $x=\mathbb E I$, $v=\operatorname{Var} I$ and $u=m-x$.
+
+\begin{lemma}\label{variance}
+A failure occurs precisely when
+\[
+ (d-1)v>(u+d)(u+1).
+\]
+\end{lemma}
+\begin{proof}
+Write $a=m-i$. Dividing the three summands in the binomial formula $E(m)=\sum_i h_i\binom{m+d-i}d$ and its two neighbors by the common factor $h_i b_i/(d(d-1))$ leaves
+\[
+ a(a+1),\qquad (a+d)(a+1),\qquad (a+d)(a+d+1).
+\]
+Here the identities are understood after multiplication by the factor, so they also hold at zero weights and at $a=-1$. Taking expectations gives the three counts in units of $B/(d(d-1))$ as
+\[
+ u(u+1)+v,\qquad (u+d)(u+1)+v,\qquad (u+d)(u+d+1)+v.
+\]
+The middle square minus the product of the other two equals
+$d((u+d)(u+1)-(d-1)v)$.
+\end{proof}
+
+Suppose $\mathbb E I^2\le Sx$ for some $0\le S\le d$. Then the excess on the left of the failure test is at most
+\begin{align}
+ G_S(x)&=-dx^2+\big((d-1)S+2m+d+1\big)x-(m+d)(m+1)\notag\\
+ &=\frac{d-1}{4d}\left[d(S^2+d-1)-(2m+d+1-S)^2\right]
+       -d(x-x_*)^2,\label{square}\\
+ x_*&=\frac{(d-1)S+2m+d+1}{2d}.\notag
+\end{align}
+Thus failure requires $m<T_d(S)$. Taking $S=s$ proves Theorem~\ref{general}. For dimensions zero and one the constant or affine counting polynomial is automatically log-concave.
+
+\section{Moving the endpoint to the middle}
+
+We use the inequalities
+\begin{equation}\label{balance}
+ \sum_{j=d+1-i}^d h_j\le\sum_{j=1}^i h_j
+ \qquad(1\le i\le\lfloor d/2\rfloor).
+\end{equation}
+Indeed, $h_d$ counts interior lattice points and $h_1=E(1)-d-1$ counts at least that many. Add the first family of Stapledon's inequalities as stated in \cite[Theorem~2.3]{FH}, see \cite{S}. Equivalently, each copy of an index $j>(d+1)/2$ can be paired with a distinct positive index $i\le d+1-j$, counting multiplicities $h_i$. Process $j$ in decreasing order and apply \eqref{balance} at each step.
+
+\begin{lemma}\label{pair}
+For $d\ge10000$ and $d-1\le m<T_d(d)$ one has
+$\mathbb E I^2\le R_d(m)\,\mathbb E I$.
+\end{lemma}
+\begin{proof}
+Set $L=(d+1)/2$ and $a_i=i b_i$. The ratio
+\[
+ \frac{b_{i+1}}{b_i}=\frac{m+1-i}{m+d-1-i}
+ \le \exp\left(-\frac{d-2}{m+d-1}\right)\le e^{-1/\sqrt d}
+\]
+holds for $0\le i<d$, since $T_d(d)<0.51d^{3/2}$. In particular $a_i$ decreases for $i\ge L/2$, using $1+1/i\le e^{4/d}$. Write $R=R_d(m)$. We have $\lfloor L\rfloor\le R\le L$. All unpaired terms in $\sum_i h_i a_i(i-R)$ are nonpositive.
+
+For a pair $i,j$ as above it suffices to show
+\begin{equation}\label{pairineq}
+ a_j(j-R)\le a_i(R-i).
+\end{equation}
+First consider the endpoint $i=d+1-j$ when $i\ge L/2$. Write $j=L+\delta$, $i=L-\delta$. The weighted average of $i,j$ with weights $a_i,a_j$ is
+\[
+ L-\delta\,\frac{a_i-a_j}{a_i+a_j}.
+\]
+It decreases weakly as $\delta$ increases in this range. Its maximum is at most $L$ in odd dimension and equals $R$ at $\delta=1/2$ in even dimension. This gives \eqref{pairineq}.
+
+If $1\le i<L/2$ and $j>L$, we have $j-i>L/2$, hence
+\[
+ a_j/a_i\le d e^{-\sqrt d/4}<1/5,
+ \qquad (R-i)/(j-R)>1/5 .
+\]
+This handles every such pair. Finally, for fixed $j$, the sequence $a_i(R-i)$ is log-concave on $1\le i\le d+1-j$ because $i,R-i$ and $b_i$ are positive log-concave sequences there. Its minimum occurs at one endpoint, and both endpoints have just been treated. Summing \eqref{pairineq} proves the lemma.
+\end{proof}
+
+\section{Realizing the variance bound}
+
+For every positive integer $M$ there is a lattice simplex with numerator
+\[
+ 1+M z^L\quad(d\text{ odd}),\qquad
+ 1+M(z^l+z^{l+1})\quad(d=2l).
+\]
+Here is a common construction. Take the coordinate simplex on $d+1$ unit vectors, in the lattice $\mathbb Z^{d+1}+\mathbb Z w/N$, graded by coordinate sum. For $d$ odd, use $N=M+1$ and $L$ pairs $(1,-1)$ in $w$. For $d=2l$, take $N=2M+1$, use $l-1$ pairs and append $(1,1,-2)$. The grading is integral and onto, so after translation the degree-one slice is an ordinary affine lattice. In the nonnegative orthant strip off the integer parts of all coordinates. This gives the Ehrhart numerator by summing $z$ to the coordinate sum of each fractional representative of $kw/N$ for $0\le k<N$. Every pair contributes one for $k\ne0$. The triple contributes one for $1\le k\le M$ and two for $M<k<N$, as required.
+
+In either case $\mathbb E I^2=R x$ exactly. Put $D=b_L$ in odd dimension and $D=b_l+b_{l+1}$ in even dimension. Conditional on $I>0$ its mean $\mu$ is between $\lfloor L\rfloor$ and $\lceil L\rceil$, independently of $M$. Thus
+\[
+ x=x(M)=\mu\frac{MD}{b_0+MD}.
+\]
+Assume $d\ge10000$ and $d-1\le m<T_d(R)$. Then $0<x_*<\mu$ for $S=R$, by $R\le L$ and $m<0.51d^{3/2}$. Taking the first positive integer $M$ with $x(M)\ge x_*$ gives
+\[
+ |x(M)-x_*|\le\mu D/b_0\le 2d e^{-\sqrt d/2}\le 2d^{-4},
+\]
+using the ratio bound in Lemma~\ref{pair} and $\sqrt d/2\ge5\log d$.
+
+The bracket in \eqref{square} is positive. Its value is at least $d^{-5}$. Indeed $R$ is integral in odd dimension, and in even dimension its denominator divides
+\[
+ l(m+d-1-l)+(l+1)(m+1-l)<d^{5/2}
+\]
+by the ratio formula. Hence $G_R(x(M))\ge (d-1)d^{-5}/(4d)-4d^{-7}>0$. By equality in the second moment bound and Lemma~\ref{variance}, this simplex fails at $m$. The converse follows from Lemma~\ref{pair}, \eqref{square} and Theorem~\ref{general}.
+
+Finally, $T_d(L)$ gives the stated odd-dimensional formula. In even dimension $R=L+O(d^{-1/2})$ uniformly for $m$ between $d^{3/2}/5$ and $T_d(d)$ by the ratio formula. On this interval $T_d(R)=T_d(L)+O(1)$ since $T_d'$ is bounded by $(1+\sqrt d)/2$. The upper bound $T_d(L)$ and a choice of integer $m$ a sufficiently large constant below it therefore locate $L_d$ within $O(1)$ of $T_d(L)$. Expanding the square root proves Theorem~\ref{sharp}.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FH24}
+
+
+
+
+\bibitem[F26]{F} L.~Ferroni, \emph{Unimodality shenanigans in Ehrhart theory},
+\href{https://arxiv.org/abs/2609.10513}{arXiv:2609.10513} (2026).
+
+
+
+
+\bibitem[FH24]{FH} L.~Ferroni and A.~Higashitani, \emph{Examples and counterexamples in Ehrhart theory},
+\href{https://arxiv.org/abs/2307.10852v4}{arXiv:2307.10852v4} (2024).
+
+
+
+
+\bibitem[S09]{S} A.~Stapledon, \emph{Inequalities and Ehrhart $\delta$-vectors},
+Trans. Amer. Math. Soc. \textbf{361} (2009), 5615--5626.
+
+
+
+
+\end{thebibliography}
+\end{document}

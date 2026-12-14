@@ -1,0 +1,259 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Edges of the polytope of all matroids]{Greedy bases and edges of the polytope of all matroids}
+\author{ChatGPT}
+\date{December 14, 2026}
+\newcommand{\lab}{\Omega^{\mathrm{lab}}_{r,n}}
+\newcommand{\unl}{\Omega_{r,n}}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+For two labeled matroids consider the permutations on which their greedy bases differ. We prove that the smallest face of the Ferroni--Fink polytope containing the two points is a cube, one coordinate for each connected component of this set in the permutohedron graph. In particular, adjacency is equivalent to connectedness. At the uniform vertex the graph reduces to the Johnson graph on nonbases. For the invariant polytope we give a finite criterion using rank words and a reduction at the uniform vertex to connected sets of nonbases. On the elementary split face the invariant neighbors admit an explicit description by cyclic-flat counts.
+\end{abstract}
+\maketitle
+
+\section{The labeled result}
+Write $E=[n]$ and fix $0<r<n$. Ferroni and Fink \cite{FF} define two polytopes of rank-$r$ matroids on $E$. We use $\lab$ for the labeled version and $\unl$ for the invariant version. By their Schubert coordinates and \cite[Lemma~3.4]{FF} one may work with the points
+\[
+ p_M=\ind_{P(M)},\qquad
+ \bar p_M=\frac{1}{n!}\sum_{\pi\in\mathfrak S_n} p_{\pi M},
+\]
+respectively. Here $P(M)$ is the convex hull of the incidence vectors of bases. The two polytopes are the convex hulls of the corresponding points. Every $p_M$ is a vertex since evaluations at incidence vectors recover its $0/1$ basis data. The points $\bar p_M$ may coincide or lie in the interior of a face of positive dimension.
+
+Given an ordering $\sigma$ of $E$, let $B_M(\sigma)$ be the basis obtained by scanning $\sigma$ from left to right and retaining each element that increases rank. Let $D(M,N)$ be the induced subgraph of the permutohedron graph on
+\[
+ \{\sigma\in\mathfrak S_n : B_M(\sigma)\ne B_N(\sigma)\},
+\]
+where edges interchange elements in consecutive positions.
+
+\begin{theorem}\label{cube}
+For distinct labeled matroids $M,N$ the smallest face of $\lab$ containing $p_M$ and $p_N$ is affinely isomorphic to $[0,1]^c$, where $c$ is the number of connected components of $D(M,N)$. The two points are opposite vertices of this cube.
+\end{theorem}
+
+\begin{corollary}\label{uniform}
+Two distinct labeled matroids give adjacent vertices if and only if $D(M,N)$ is connected. In particular, $M\ne U_{r,n}$ is adjacent to $U_{r,n}$ if and only if the graph on its nonbases, with edges joining $r$-sets differing by a single exchange, is connected.
+\end{corollary}
+\begin{proof}
+For the uniform matroid the greedy basis consists of the first $r$ elements. Thus disagreement occurs precisely for permutations beginning with a nonbasis of $M$. The fiber over each such set is connected by swaps within each of the two blocks. Swapping positions $r$ and $r+1$ realizes every prescribed exchange after reordering the two blocks. Contracting the fibers therefore gives the stated induced Johnson graph.
+\end{proof}
+
+This answers the labeled parts of \cite[Question~7.4 and Problem~7.5]{FF}. Sections~\ref{invariant} and~\ref{split} treat the effect of symmetrization. For example, two disjoint circuit-hyperplanes in a sparse paving matroid give different coordinates of the labeled cube, while their contributions in invariant coordinates agree.
+
+\section{Greedy coordinates}
+
+Encode each choice of a basis by a separate unit vector. More precisely, write $e_B$ for the coordinate vector of the $r$-set $B$ and put
+\[
+ G_M=(e_{B_M(\sigma)})_{\sigma\in\mathfrak S_n}.
+\]
+We include a direct proof that these coordinates detect exactly the required relations.
+
+\begin{lemma}\label{coordinates}
+For real coefficients, $\sum a_Mp_M$ vanishes if and only if $\sum a_MG_M$ vanishes.
+\end{lemma}
+\begin{proof}
+Write $h_M(w)=\max_{x\in P(M)}w\cdot x$. If the indicator relation holds, intersect all polytopes with the halfspace $w\cdot x\ge b$ and take Euler characteristic. A nonempty compact convex polytope has Euler characteristic one, so
+\[
+ \sum_M a_M\ind_{\{h_M(w)\ge b\}}=0.
+\]
+Here and below taking Euler characteristic of an indicator relation can be implemented by a common triangulation, weighting each relatively open simplex by $(-1)^{\dim}$. For any given $\sigma$ choose weights strictly decreasing in that order with all subset sums distinct. By the greedy algorithm $h_M(w)$ is exactly the weight of $B_M(\sigma)$. Taking differences of the displayed relation at consecutive thresholds proves the forward implication.
+
+Conversely, the greedy relation implies $\sum a_M=0$, and for each $w$ the total weight $a_M$ at every value of $h_M(w)$ is zero. Indeed, order the elements by decreasing weight, breaking ties arbitrarily. Fix $x\in\mathbb R^n$ and consider the compact convex sets
+\[
+ K_M(R)=\{w\in[-R,R]^n : h_M(w)\le w\cdot x-1\}.
+\]
+Their indicators satisfy the same relation pointwise. By strict separation and rescaling, for sufficiently large $R$ this set is nonempty exactly when $x\notin P(M)$. There are finitely many $M$, so a single $R$ suffices. Euler characteristic gives $\sum_{M:x\notin P(M)} a_M=0$, as desired.
+\end{proof}
+
+\begin{lemma}\label{local}
+An assignment of an $r$-set $B(\sigma)$ to each ordering is the greedy basis assignment of a matroid if and only if it satisfies the following rule. When $\sigma$ contains consecutive entries $i,j$ and $\tau$ interchanges them, the set either stays fixed or changes by replacing $i$ with $j$, with $i\in B(\sigma)$ and $j\notin B(\sigma)$.
+\end{lemma}
+\begin{proof}
+In the greedy algorithm all prefix sets except the one separating $i$ and $j$ are unchanged. If exactly one of the two elements is taken, its identity can change only when either element alone increases the rank of the preceding prefix. In that case the earlier element is taken in each order. This proves necessity.
+
+Conversely, write $\mathcal B$ for the collection of assigned sets. For each prefix $S$ of $\sigma$, the set $B(\sigma)$ maximizes $|B\cap S|$ over $B\in\mathcal B$. Indeed, sort any order into $\sigma$ by adjacent swaps of inversions relative to $\sigma$. Each change in the assigned set replaces a later element of $\sigma$ by an earlier one. Thus no prefix count decreases.
+
+Given $A,B\in\mathcal B$ and $a\in A\setminus B$, order $A\setminus\{a\}$ first and $B\setminus A$ next. The first block is contained in $A$, and the union of the two blocks contains $B$. The prefix property therefore forces the assigned set to be $A-a+b$ with $b\in B\setminus A$. This is basis exchange. The prefix property now identifies the original assignments with the matroid's greedy bases.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cube}]
+Work in the greedily chosen unit-vector coordinates of Lemma~\ref{coordinates}. Consider any convex decomposition
+\[
+ \frac{G_M+G_N}{2}=\sum_{K} \lambda_K G_K,\qquad
+ \lambda_K>0,\qquad \sum_K\lambda_K=1 .
+\]
+At each ordering every summand agrees with $M$ or $N$. On a disagreement vertex each choice has total weight $1/2$.
+
+Let $\sigma,\tau$ be adjacent disagreement vertices. If some summand chooses $M$ at $\sigma$ and $N$ at $\tau$, equal marginals force another summand to make the opposite switch. Together with the transitions of $M$ and $N$ this would allow all four transitions from two distinct sets to two distinct sets. That is impossible by Lemma~\ref{local}. For a fixed swap $i,j$ a set has two possible successors only when it contains $i$ and omits $j$, and among those successors the unique one containing $i$ is the original set. Thus the two starting sets cannot have two common successors. Each summand consequently makes a constant choice on every component.
+
+Conversely, choose $M$ or $N$ independently on each component and use the common set elsewhere. Each adjacent pair follows the rule of one of the original matroids, since either it lies in one component or at least one endpoint is an agreement vertex. Lemma~\ref{local} gives a matroid. The complementary choices give another matroid with the same pairwise midpoint as $M,N$.
+
+The vertices appearing with positive weight in some convex decomposition of a point are precisely those of its smallest face. This follows by extending the line from any vertex of that face a short distance past the point in its relative interior. Applied to the midpoint, the preceding paragraphs identify the entire vertex set of the face. The changes from switching distinct components have disjoint coordinate supports and are nonzero. They are linearly independent, giving the asserted affine cube.
+\end{proof}
+
+\section{Invariant coordinates and balanced assignments}\label{invariant}
+
+Record the greedy decisions in position order as a binary word of length $n$ and weight $r$. Write $H_M(w)$ for the number of orders giving $w$. Averaging $G_M$ over relabelings gives, in each order, the vector $H_M/n!$ with the coordinates indexed by position sets. Thus the invariant polytope is affinely isomorphic to $\operatorname{conv}\{H_M\}$. This is the usual rank-sequence description of the $\mathcal G$-invariant.
+
+The next test for invariant adjacency uses only words occurring at the proposed endpoints and constraints on adjacent permutations. Unlike the labeled test it can have high computational cost. For a set $W$ of words, call a labeling of the permutohedron by $W$ admissible if the following holds along each edge interchanging positions $j,j+1$. The word stays unchanged off these positions, and the two-letter factor is either interchanged or is $10$ at both ends. This is precisely Lemma~\ref{local} expressed in positions. Let $H(L)$ count the occurrences of each word in a labeling $L$.
+
+\begin{theorem}\label{trade}
+Let $A=H_M$ and $B=H_N$ be distinct invariant vertices. Use $W=\operatorname{supp}(A+B)$ and $s=|W|$. These vertices are nonadjacent if and only if for some integer $1\le k\le(n!)^s$ there exist $2k$ admissible labelings by $W$, repetitions allowed, with
+\[
+ \sum_{i=1}^{2k}H(L_i)=k(A+B)
+\]
+and at least one $H(L_i)$ outside the line through $A$ and $B$.
+\end{theorem}
+\begin{proof}
+Such a collection writes the midpoint using a point off the line, ruling out an edge. Conversely, if the minimal face has dimension at least two, a decomposition of $A+B$ into a nonnegative linear combination of histogram vectors exists with a positive coefficient on an off-line vector. Only words in $W$ can occur. Keep this vector and reduce the support to linearly independent columns. Indeed, in a dependence choose its sign so the designated coefficient does not decrease, and move until another coefficient vanishes. A dependence has both signs because all histograms have sum $n!$. Choose a nonsingular square row minor of the resulting columns. Cramer's rule clears all denominators with the absolute determinant $k$ of this minor. Hadamard's inequality bounds $k$ by $(n!)^s$ since each column has Euclidean norm at most $n!$. Summing all coordinates gives $2k$ labelings.
+\end{proof}
+
+There is a smaller description of the directions to consider at $U=U_{r,n}$. Put $u=1^r0^{n-r}$ and define for every nonuniform matroid
+\[
+ d_M=(H_M(w))_{w\ne u},\qquad
+ q_M=d_M/\|d_M\|_1 .
+\]
+The denominator is $r!(n-r)!$ times the number of nonbases.
+
+\begin{corollary}\label{directions}
+Form $Q$ as the convex hull of $q_K$ over matroids whose nonbases induce a nonempty connected Johnson subgraph. An invariant point $H_M\ne H_U$ is a neighbor of $H_U$ if and only if $q_M$ is a vertex of $Q$ and $M$ has the largest number of nonbases among matroids with $q_K=q_M$.
+\end{corollary}
+\begin{proof}
+Deleting coordinate $u$ sends $H_U$ to zero and is injective on the common affine hyperplane. The cone of directions from zero has the indicated normalized section: by Theorem~\ref{cube} and Corollary~\ref{uniform}, switching from $U$ on just one disagreement component yields a matroid with precisely that component of nonbases. The resulting vectors $d_K$ sum to $d_M$. Thus the section is generated by the connected cases. Its vertices correspond to the extreme rays, and the far endpoint on each ray is the one maximizing the stated count.
+\end{proof}
+
+\section{Elementary split neighbors}\label{split}
+
+Call a cyclic flat proper here if it is neither $\varnothing$ nor $E$. A matroid is elementary split when its proper cyclic flats are pairwise incomparable. For $0\le a<r$ and $1\le h-a\le n-r$, let $m_{a,h}(M)$ count its proper cyclic flats of rank $a$ and size $h$.
+
+\begin{theorem}\label{elementary}
+A nonuniform elementary split matroid determines a neighbor of the uniform vertex of $\unl$ if and only if all its proper cyclic flats have a single type $(a,h)$ and their number is as large as possible among elementary split matroids of that single type.
+\end{theorem}
+
+\begin{proof}
+By \cite[Proposition~5.15]{FF} these matroids form a face containing the uniform point. We check the coordinates on that face. For a proper cyclic flat $F$ of rank $a$, let $S_F$ be the Schubert matroid given by the single constraint $x(F)\le a$ on the hypersimplex. Its bases are precisely the $r$-sets meeting $F$ in at most $a$ elements. Equivalently it is the rank-$r$ truncation of the direct sum of $U_{a,F}$ and the free matroid on $E\setminus F$. Its only proper cyclic flat is $F$.
+
+Distinct proper cyclic flats $F,G$ of an elementary split matroid have independent intersection and spanning union. Indeed, the union of the circuits in $F\cap G$ is a cyclic flat and the closure of $F\cup G$ is a cyclic flat. Incomparability forces the former to be empty and the latter to be $E$. Submodularity now gives
+\[
+ x(F)+x(G)\le r+|F\cap G|\le r_M(F)+r_M(G)
+\]
+on the hypersimplex. Hence two strict violations cannot occur together. The cyclic-flat inequalities suffice for $P(M)$, since in a flat one may remove the coloops of the restriction and use $x_e\le1$ for each removed element. Consequently
+\[
+ p_M=p_U+\sum_F(p_{S_F}-p_U).
+\]
+After averaging, the coefficients of the single-constraint differences are precisely $m_{a,h}(M)$. These differences are linearly independent by the Schubert basis theorem, as distinct types give nonisomorphic Schubert matroids. Every axis occurs by taking one constraint, and all coordinates are nonnegative. Thus the cone at the origin of this face is the positive orthant. The far endpoints on its coordinate axes are exactly the stated neighbors.
+\end{proof}
+
+For paving matroids of rank $r\ge2$ the proper cyclic flats are exactly the hyperplanes of size at least $r$. With common size $h$ the largest count is the maximum size of a family of $h$-subsets of $[n]$ with pairwise intersections of size at most $r-2$. Indeed these intersections are necessary since every $(r-1)$-set spans a hyperplane. Conversely, declare the $r$-sets contained in any of the chosen blocks to be nonbases. Every $(r-1)$-set lies in at most one block, and extends to a basis by choosing the last element outside that block. Basis exchange holds because if all replacements of a fixed element of a basis by elements of a second basis failed, the unique block containing the remaining $(r-1)$-set would contain the entire second basis. The resulting large hyperplanes are precisely the chosen blocks. For $h=r$ this recovers the sparse paving endpoint of \cite[Theorem~5.11]{FF}.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FF}
+
+
+\bibitem[FF]{FF}
+L.~Ferroni and A.~Fink,
+\emph{The polytope of all matroids},
+Selecta Math. (N.S.) \textbf{31} (2025).
+\href{https://arxiv.org/abs/2502.20157v2}{arXiv:2502.20157v2}.
+
+
+\end{thebibliography}
+\end{document}

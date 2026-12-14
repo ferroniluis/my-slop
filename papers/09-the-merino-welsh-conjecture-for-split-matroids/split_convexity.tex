@@ -1,0 +1,304 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Tutte convexity and split matroids]{Tutte convexity for elementary split matroids and its failure for split matroids}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Ferroni and Schr\"oter ask whether the Tutte polynomial of a split matroid is convex along the segment from $(2,0)$ to $(0,2)$. We give a negative answer using direct sums of uniform matroids without loops or coloops. In contrast, the restriction is convex for every elementary split matroid without loops or coloops, including every connected split matroid on at least two elements. The positive result reduces to a curvature bound for products of two uniform factors.
+\end{abstract}
+\maketitle
+
+\section{The distinction between two split classes}
+Write $p_M(x)=T_M(x,2-x)$ on $[0,2]$. Interchanging the two arguments amounts to reflecting the interval. Convexity of $p_M$ implies the additive Merino--Welsh inequality by evaluation at the midpoint. The converse need not hold.
+
+A cyclic flat is a flat that is a union of circuits. A matroid is \emph{elementary split} if its nonempty proper cyclic flats are pairwise incomparable. This class is minor closed, as is also seen from its excluded minor $U_{0,1}\oplus U_{1,2}\oplus U_{1,1}$ \cite{BKS,FS2}. A connected matroid is split exactly when it is elementary split. The general split class allows a connected split component together with any number of uniform components \cite[Definition~2.1]{FS}.
+
+\begin{theorem}\label{main}
+Assume that $M$ has neither loops nor coloops.
+\begin{enumerate}[(i)]
+\item If $M$ is elementary split, then $p_M$ is convex.
+\item For every integer $d\ge17$, set $s=6+8d$ and
+\[
+ M_d=U_{s-1,s}\oplus U_{1,3}^{\oplus 11d}.
+\]
+Then $M_d$ is split and $p_{M_d}''(6/5)<0$.
+\end{enumerate}
+\end{theorem}
+Part (ii) answers \cite[Remark~3.4]{FS} with the split convention in that paper. The examples are graphic and disconnected as matroids. Their failure of convexity is compatible with the multiplicative inequality proved in \cite{FS}. A separate preprint \cite{G} reports counterexamples for simple $2$-connected graphs, a different restriction on the class of examples.
+
+\section{A family of counterexamples}
+For integers $s\ge2$ write
+\[
+ F_s(x)=2+\sum_{j=2}^{s-1}x^j.
+\]
+The usual cycle formula gives $p_{U_{s-1,s}}(x)=F_s(x)$, and duality gives $p_{U_{1,s}}(x)=F_s(2-x)$.
+
+\begin{proof}[Proof of Theorem~\ref{main}(ii)]
+Put $B(x)=2+(2-x)^2$ and $m=11d$. By multiplicativity,
+\[
+ p_{M_d}(x)=\frac{x^s}{x-1}B(x)^m-
+       \left(x-1+\frac1{x-1}\right)B(x)^m
+       \qquad (1<x<2).
+\]
+At $x_0=6/5$ the factors in the second product are positive, decreasing, and strictly convex. The second derivative of that product is therefore positive.
+
+For the first term $A(x)=x^s B(x)^m/(x-1)$ we have
+\begin{align*}
+ (\log A)'(x_0)&=\tfrac56 s-5-\tfrac{20}{33}m=0,\\
+ (\log A)''(x_0)&=-\tfrac{25}{36}s+25+\tfrac{425}{1089}m
+                    =\tfrac{125}{6}-\tfrac{125}{99}d<0.
+\end{align*}
+Thus $A''(x_0)<0$. All summands of $M_d$ are uniform of positive rank and corank, as required.
+\end{proof}
+
+\section{Two uniform factors}
+The following estimates are deliberately chosen with some slack. We include the small finite arithmetic verification in the proof.
+
+\begin{lemma}\label{der}
+For $F=F_s$ and $s\ge2$, the inequality $FF''\ge c(F')^2$ holds on each interval with its indicated constant:
+\[
+ \begin{array}{c|cccc}
+ \text{interval}&[0,9/10]&[0,1]&[1,2]&[1,11/10]\\ \hline
+ c&4/3&6/5&3/4&5/6 .
+ \end{array}
+\]
+\end{lemma}
+\begin{proof}
+The constant case $s=2$ is immediate. Write $m=s-1\ge2$ and $Q_c=FF''-c(F')^2$.
+
+For $x\ge1$ put probability proportional to the terms of $F(x)$ on the exponents $0,2,\dots,m$, and write $\mu$ for their mean. Then
+\[
+ \frac{FF''}{(F')^2}=
+  1-\frac1\mu+\frac{\operatorname{Var}}{\mu^2},
+ \qquad
+ \mu\ge\mu(1)=\frac m2-\frac1{m+1}.
+\]
+Indeed differentiation of $\mu$ with respect to $\log x$ gives the variance. The last two columns follow for $m\ge9$ and $m\ge13$, respectively.
+
+For the first two columns suppose $m\ge14$. We first show that the coefficients of $Q_c$ in increasing order are nonnegative followed by nonpositive, allowing zeros. Write $q_k=[x^{k-2}]Q_c$. For $2\le k\le m$,
+\[
+ q_k\ge 2k(k-1)+\sum_{i=2}^{k-2}
+ \left(i(i-1)-\tfrac43i(k-i)\right)
+ =\frac{(k-1)(k^2+k+42)}9
+\]
+for $k\ge3$, while $q_2=4$. For $k>m$ the allowed indices $i$ and $k-i$ both belong to $[2,m]$. The mean of the allowed $i$ is $k/2$. If their number is $L$, averaging gives
+\[
+ \frac{q_k}{L}=(1+c)\frac{L^2-1}{12}
+                  -(c-1)\frac{k^2}4-\frac k2.
+\]
+For $k=m+1$ and $m+2$ the values at $c=4/3$ are $m(m-13)/9$ and $(m-12)(m+1)/9$, respectively. Both are nonnegative and decreasing $c$ only increases $q_k$. For $k\ge m+2$ we have $L=2m-k+1$, so the average decreases with $k$. This proves the sign assertion. Consequently $Q_c(b)\ge0$ implies $Q_c(x)\ge0$ for $0\le x\le b$, since scaling $b$ down reduces every negative term by at least the factor applied to every positive term.
+
+For $c=6/5$,
+\[
+ 30Q_c(1)=m^4-8m^3+17m^2+26m-36>0
+\]
+in this range. For $c=4/3$ and $m\ge35$, direct summation up to $35$ gives $F(9/10)>9.8$ and $F''(9/10)>1400$. Also $F'(9/10)\le99$ by the infinite geometric series. Hence $Q_c(9/10)>0$.
+
+For completeness the remaining checks are given below in executable Python with rational arithmetic. For $D=2m-2$ the test verifies that every coefficient of
+\[
+ (1+z)^D Q_c\big((a+bz)/(1+z)\big)
+\]
+is nonnegative. This proves the assertion on $[a,b]$ by continuity. The four loops cover exactly the degrees omitted above.
+\begin{small}
+\begin{verbatim}
+from fractions import Fraction as R
+from math import comb
+def check(m,c,a,b):
+    D = 2*m-2
+    p = [0]*(D+1)
+    for i in range(2,m+1):
+        for j in [0,*range(2,m+1)]:
+            p[i+j-2] += (2 if j==0 else 1)*(i*(i-1)-c*i*j)
+    for l in range(D+1):
+        v = sum(w*comb(k,r)*a**(k-r)*b**r*comb(D-k,l-r)
+                for k,w in enumerate(p)
+                for r in range(max(0,l+k-D),min(k,l)+1))
+        assert v >= 0
+for c,a,b,M in [(R(4,3),0,R(9,10),34),(R(6,5),0,1,13),
+                (R(3,4),1,2,8),(R(5,6),1,R(11,10),12)]:
+    for m in range(2,M+1):
+        check(m,c,a,b)
+\end{verbatim}
+\end{small}
+\end{proof}
+
+\begin{proposition}\label{two}
+The product $p_U p_V$ is convex whenever $U,V$ are uniform of positive rank and corank.
+\end{proposition}
+\begin{proof}
+Deletion--contraction reduces a uniform factor of rank and corank at least two to the sum of two uniform factors of smaller size and positive rank and corank. It suffices to treat products of $F_s(x)$ and $F_t(x)$, with either argument possibly reflected. With identical orientations all derivatives of the same order have matching signs up to order two. In the remaining case use reflection to take $0\le x\le1$ and set $y=2-x$. The constants of Lemma~\ref{der} at $x,y$ can be chosen with product one, pairing the first and third columns for $x\le9/10$ and the second and fourth otherwise. Hence
+\[
+ F_s''(x)F_t(y)+F_s(x)F_t''(y)
+ \ge2\sqrt{F_s''(x)F_s(x)F_t(y)F_t''(y)}
+ \ge 2F_s'(x)F_t'(y).
+\]
+This is the desired second derivative inequality.
+\end{proof}
+
+\section{Reduction to connected matroids}
+\begin{proof}[Proof of Theorem~\ref{main}(i)]
+Induct on size. The empty matroid has constant polynomial. If a loopless coloopless elementary split matroid is disconnected and nonempty, its components are cyclic flats. There can be only two, since otherwise the union of two would be a proper cyclic flat strictly containing either one. Each component is uniform. Indeed a nonuniform connected component has a circuit of size at most its rank, whose closure gives a nonempty proper cyclic flat inside the component. Proposition~\ref{two} applies.
+
+Now suppose $M$ connected. If some element can be both deleted and contracted without introducing loops or coloops, the two minors are elementary split and induction applies by addition. Otherwise \cite[Proposition~3.1]{FS} shows that the rank or corank is at most two, or that $M$ is a minimal matroid. The first case follows from convexity for coloopless paving matroids \cite{CMNR} and duality, since every loopless matroid of rank at most two is paving.
+
+For a minimal matroid of rank $r$ and corank $q$, we may assume $r,q\ge3$. It is obtained from $U_{r-1,r}\oplus U_{1,q}$ by relaxing the circuit-hyperplane given by the first summand. In the rank expansion of the Tutte polynomial only the corresponding set changes, contributing the difference $1-(x-1)(y-1)$. Thus
+\[
+ p_M(x)=F_r(x)F_q(2-x)+1+(x-1)^2 .
+\]
+This is convex by Proposition~\ref{two}, completing the induction.
+\end{proof}
+
+\section{The lattice path intersection}
+We record a characterization addressing \cite[Remark~3.5]{FS}. It is also an immediate geometric consequence of the interval presentation of lattice path matroids.
+
+\begin{proposition}
+A connected split matroid is a lattice path matroid if and only if it has at most two nonempty proper cyclic flats, and when there are two, they are disjoint or their union is the entire ground set. For an arbitrary split matroid apply this test to each connected component.
+\end{proposition}
+\begin{proof}
+Assume the ground set has at least two elements, as a singleton is immediate. Write $k$ for the rank. Every nonempty proper cyclic flat $F$ of a connected split matroid has uniform restriction and contraction \cite[Definition~4.5 and Theorem~4.8]{FS3}. Both are connected, since $0<\operatorname{rk} F<|F|$ and $0<k-\operatorname{rk}F<|E\setminus F|$. The last strict inequality follows from absence of coloops. Consequently $x(F)\le\operatorname{rk}F$ defines a facet of the base polytope. Indeed, the equality face is the product of the two uniform base polytopes, of total dimension $|E|-2$.
+
+In a lattice path presentation the only inequalities besides coordinate bounds and $x(E)=k$ are upper and lower bounds on prefix sums. This description is integral, since in prefix-sum coordinates all constraints are differences with integral bounds. For example, at a vertex the tight differences must connect every variable to a fixed endpoint, or a component could be perturbed in both directions. Each of the above facets must therefore use a prefix or a suffix, since oriented indicator normals agree modulo the all-ones vector only for identical nontrivial supports, up to positive scaling. Neither side of this partition is a singleton. The cyclic flats are incomparable, so there is at most one prefix and one suffix. Those sets are disjoint or cover $E$.
+
+Conversely, order $E$ to make the distinguished sets a prefix and a suffix, which is possible under the stated condition. The corresponding bounds suffice to test a $k$-set for being a basis, since any circuit inside a $k$-set has a nonempty proper cyclic closure. One obtains bounding lattice paths by taking the pointwise minimum and maximum of the prefix sums of admissible bases. Each of these sequences has increments zero or one, and any path between them obeys the required inequalities. Finally lattice path matroids are minor closed and closed under direct sums \cite{BM}, giving the componentwise test.
+\end{proof}
+
+\subsection*{Declaration of AI usage}
+This research draft was generated by ChatGPT for Luis Ferroni. It has not been independently refereed.
+\begin{thebibliography}{CMNR}
+
+
+\bibitem{BM} J. E. Bonin and A. de Mier, \emph{Lattice path matroids: structural properties}, European J. Combin. \textbf{27} (2006), 701--738.
+
+
+
+
+\bibitem{BKS} K. B\'erczi, T. Kir\'aly, T. Schwarcz, Y. Yamaguchi and Y. Yokoi, \emph{Hypergraph characterization of split matroids}, J. Combin. Theory Ser. A \textbf{194} (2023), 105697.
+
+
+
+
+\bibitem{CMNR} L. E. Ch\'avez-Lomel\'i, C. Merino, S. D. Noble and M. Ram\'irez-Ib\'a\~nez, \emph{Some inequalities for the Tutte polynomial}, European J. Combin. \textbf{32} (2011), 422--433.
+
+
+
+
+\bibitem{FS} L. Ferroni and B. Schr\"oter, \emph{The Merino--Welsh conjecture for split matroids}, Ann. Comb. \textbf{27} (2023). \href{https://arxiv.org/abs/2204.07132}{arXiv:2204.07132}.
+
+
+
+
+\bibitem{FS2} L. Ferroni and B. Schr\"oter, \emph{Tutte polynomials of matroids as universal valuative invariants}, Combinatorial Theory \textbf{5} (2025), no.~2, Paper~3. \href{https://arxiv.org/abs/2403.17696}{arXiv:2403.17696}.
+
+
+
+
+\bibitem{FS3} L. Ferroni and B. Schr\"oter, \emph{Valuative invariants for large classes of matroids}, J. London Math. Soc. \textbf{110} (2024), e12984. \href{https://arxiv.org/abs/2208.04893}{arXiv:2208.04893}.
+
+
+
+
+\bibitem{G} L. Gonzalez, \emph{Counterexamples to the convexity strengthening of the Merino--Welsh conjecture}, preprint (2026), \href{https://doi.org/10.5281/zenodo.24562484}{doi:10.5281/zenodo.24562484}.
+
+
+
+
+\end{thebibliography}
+\end{document}

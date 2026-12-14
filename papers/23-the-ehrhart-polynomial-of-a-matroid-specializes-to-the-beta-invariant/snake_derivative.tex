@@ -1,0 +1,177 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[A cut argument for snake matroids]{A cut argument for the Ehrhart derivative of a snake matroid}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We give a determinant-free explanation of a formula of Ferroni, Morales and Panova for the linear term of a fence order polynomial. Replacing weak descents by complements of strict ascents turns every term with a cut into a multiple of $t^2$. The remaining term explains why the Ehrhart derivative at $-1$ of a snake matroid depends only on size and rank. A cyclic version follows by retaining one cut.
+\end{abstract}
+\maketitle
+
+\section{A path of inequalities}
+Chavez and coauthors \cite[Remark~2.3]{C} ask for a conceptual explanation of the independence of the derivative in their Proposition~2.2 from the particular snake of given size and rank. The known proof there invokes the skew-shape determinant of \cite[Proposition~4.1]{FMP}. Kahane's recent interpretation of the coefficients for fences also uses the known linear term \cite[Lemma~2.6]{K}. We give a direct argument by counting words.
+
+For a path on $m\ge1$ vertices with arbitrarily oriented edges, let $a$ and $b$ count its forward and backward edges in a fixed traversal, so $a+b=m-1$. Write $\Omega(t)$ for the order polynomial counting assignments of letters in $[t]$ weakly increasing along every oriented edge.
+\begin{proposition}\label{path}
+In $\mathbb Q[t]$ one has
+\[
+ \Omega(t)\equiv(-1)^b\binom{t+a}{m}\pmod{t^2},
+ \qquad [t]\Omega(t)=\frac{a!\,b!}{m!}.
+\]
+\end{proposition}
+\begin{proof}
+For each backward edge use
+\[
+ \mathbf1_{x_i\ge x_{i+1}}=1-\mathbf1_{x_i<x_{i+1}} .
+\]
+Expand the product of these identities, keeping the weak ascents at all forward edges. Choosing $1$ cuts the path at the corresponding edge. The resulting components can be filled independently. A component with $q$ vertices and $s$ strict ascents contributes
+\[
+ \binom{t+q-1-s}{q},
+\]
+since subtracting the number of preceding strict steps from each entry gives a weakly increasing word on $[t-s]$ when $t>s$. We may take $t$ arbitrarily large, so the resulting identities hold as polynomial identities. Each component contributes a factor divisible by $t$, because $0\le s\le q-1$. Every term with a cut therefore vanishes modulo $t^2$. The uncut word has $b$ strict ascents and sign $(-1)^b$, proving the congruence. Its numerator is the product of the linear factors from $t-b$ through $t+a$. Extracting the coefficient of $t$ cancels the sign.
+\end{proof}
+
+\begin{corollary}
+For a snake matroid $S$ of rank $k$ on $n\ge2$ elements, with $1\le k<n$, the Ehrhart polynomial $E_S$ of its base polytope satisfies
+\[
+ E'_S(-1)=\frac{(k-1)!\,(n-k-1)!}{(n-1)!}.
+\]
+\end{corollary}
+\begin{proof}
+By the order-polytope description recalled in \cite[Section~2]{C}, $E_S(t-1)=\Omega(t)$ for the fence obtained by tracing the cells of the border strip. The strip spans $k$ rows and $n-k$ columns. It has $n-1$ cells, and its horizontal and vertical steps, read from southwest to northeast, give opposite orientations, with counts $n-k-1$ and $k-1$. Apply Proposition~\ref{path}.
+\end{proof}
+
+\newpage
+\section{A cyclic version}
+For an acyclic orientation of a cycle of length $m\ge3$, let $a,b>0$ count edges agreeing with and opposing a traversal. The analogous count obeys
+\[
+ \Omega(t)\equiv b(-1)^{b-1}\binom{t+a}{m}\pmod{t^2},
+ \qquad [t]\Omega(t)=\frac{a!\,b!}{m!}.
+\]
+Indeed the uncut term is zero, since strict increases cannot occur in a weakly increasing cyclic word. Two or more cuts give at least two components. A single cut can occur at any of $b$ edges and leaves $b-1$ strict ascents, giving the formula. Thus for both paths and cycles the position of the changes of direction disappears at the level of the linear coefficient.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FMP}
+
+
+\bibitem[C]{C}
+A.~Chavez, G.~Dorpalen-Barry, L.~Ferroni, F.~Liu, F.~Rinc\'on and A.~R.~Vindas-Mel\'endez,
+\emph{The Ehrhart polynomial of a matroid specializes to the $\beta$-invariant},
+Adv. Geom. \textbf{26} (2026), 127--133.
+\href{https://arxiv.org/abs/2504.15518v2}{arXiv:2504.15518v2}.
+
+
+\bibitem[FMP]{FMP}
+L.~Ferroni, A.~H.~Morales and G.~Panova,
+\emph{Skew shapes, Ehrhart positivity, and beyond},
+Proc. London Math. Soc. \textbf{133} (2026), e70204.
+\href{https://arxiv.org/abs/2503.16403v3}{arXiv:2503.16403v3}.
+
+
+\bibitem[K]{K}
+Y.~Kahane, \emph{Combinatorial interpretation of the coefficients of the order polynomial of fence posets},
+\href{https://arxiv.org/abs/2607.11225}{arXiv:2607.11225}.
+
+
+\end{thebibliography}
+\end{document}

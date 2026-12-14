@@ -1,0 +1,200 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Face numbers of augmented Bergman complexes]{The rank threshold for nonunimodal face vectors of uniform augmented Bergman complexes}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Athanasiadis and Ferroni exhibited augmented Bergman complexes with non-log-concave face vectors and left the existence of nonunimodal ones undecided. For uniform matroids the threshold rank is seven. All examples of rank at most six are unimodal. In rank seven unimodality fails precisely when the ground set has at least $27412$ elements. For every fixed larger rank, all sufficiently large ground sets give a strict valley in the final three entries.
+\end{abstract}
+\maketitle
+
+\section{Face enumeration}
+Let $U_{d,n}$ be the uniform matroid of rank $d$ on $[n]$. Write $F_{d,n}(x)=\sum_{j=0}^d f_j x^j$ for the face polynomial of its augmented Bergman complex. Here $f_j$ counts faces of \emph{cardinality} $j$, including $f_0=1$. The last sentence of \cite[Example~4.2]{AF} motivates the following result.
+
+\begin{theorem}\label{main}
+For $0\le d\le6$ and $n\ge d$ the coefficient sequence of $F_{d,n}$ is unimodal. For $d=7$ it is unimodal exactly when $n\le27411$. For each fixed $d\ge7$ we have $f_{d-2}>f_{d-1}<f_d$ for all sufficiently large $n$.
+\end{theorem}
+
+A face consists of an independent set $S$, together with a chain of proper flats containing $S$. The two kinds of vertices are distinct, and the chain may be empty. Every proper flat is a subset of size less than $d$. Put $T_q=F_{q,q}$ and $b_q=\binom nq$. If the chain is nonempty and its largest member is a fixed $q$-set, removing that member yields precisely a face of the augmented Bergman complex on the free matroid on $q$ elements. Hence
+\begin{align}
+ F_{d,n}(x)&= b_dx^d+\sum_{q=0}^{d-1}b_q C_q(x),\label{sum}\\
+ C_q(x)&=x^q+xT_q(x),\qquad
+ T_q(x)=(1+x)^q+x\sum_{j=0}^{q-1}\binom qj T_j(x).
+ \label{rec}
+\end{align}
+The $x^q$ in $C_q$ counts independent sets with empty chain.
+
+\section{The small ranks}
+Recurrence~\eqref{rec} gives the following coefficients in increasing order.
+\[
+\begin{array}{c|l}
+q&C_q\\\hline
+0&(1,1)\\
+1&(0,2,2)\\
+2&(0,1,6,5)\\
+3&(0,1,10,25,16)\\
+4&(0,1,19,84,131,65)\\
+5&(0,1,36,265,720,816,326)\\
+6&(0,1,69,803,3425,6605,5872,1957)
+\end{array}
+\]
+For $d\ge1$ we have $f_1\ge f_0$. To verify the next comparisons, for $1\le j\le3$ take first the rank $d=j+2$. Then the three differences $f_{j+1}-f_j$ are respectively
+\[
+ -1+5b_2,\qquad -2b_1-b_2+15b_3,\qquad -5b_2-9b_3+47b_4.
+\]
+Each is positive for $n\ge j+2$, as follows immediately by dividing by $b_{j+1}$ and using that $b_i/b_{j+1}$ decreases with $n$ for $i<j+1$. The table shows that all extra rows for $j+2<d\le7$ contribute nonnegatively to this difference. This proves unimodality through rank five, since the last coefficient can lie on either side of the preceding one.
+
+For $d=6$,
+\[
+ f_5-f_4=-16b_3-66b_4+96b_5.
+\]
+This is positive for $n\ge9$ by the same ratio test. When $6\le n\le8$ the final coefficient $f_6=b_6+326b_5$ is smaller than $f_5=65b_4+816b_5$, which again gives unimodality.
+
+For $d=7$ the last difference just examined gains the term $3180b_6$, making it positive for every $n\ge7$ since $b_3/b_6$ and $b_4/b_6$ are then at most five. The last three coefficients are
+\begin{align*}
+ f_5&=65b_4+816b_5+6605b_6,\\
+ f_6&=326b_5+5872b_6,\\
+ f_7&=1957b_6+b_7.
+\end{align*}
+Thus $f_5>f_6$ and
+\[
+ \frac{f_7-f_6}{b_6}=\frac{n-6}{7}-3915-\frac{1956}{n-5}.
+\]
+This is strictly increasing, negative at $27411$ and positive at $27412$. This proves the claimed exact threshold.
+
+\enlargethispage{3\baselineskip}
+\section{A valley in every higher rank}
+Write $W(s,j)$ for the number of ordered partitions of an $s$-set into $j$ nonempty blocks. Set $W(0,0)=1$ and use zero for impossible indices. We have
+\[
+ [x^k]C_m(x)=\sum_{a=0}^m\binom ma
+ \big(W(m-a,k-a)+W(m-a,k-a-1)\big).
+\]
+Indeed, fix the independent set of size $a$ on a prescribed $m$-element support. The remaining elements enter the flat chain in ordered nonempty groups. The smallest flat may equal the independent set itself, giving the second term. If $a=m$, the two possibilities are the independent set alone and the same set followed by the full support as its sole flat.
+
+Set $m=d-1\ge6$. Subtracting the formula for $k=m$ from that for $k=m-1$ gives
+\[
+ \frac{[x^{m-1}]C_m-[x^m]C_m}{m!}
+ =\sum_{a=0}^{m}\frac1{a!}
+ \left(\frac{W(m-a,m-a-2)}{(m-a)!}-1\right).
+\]
+For $s\ge3$ one has
+\[
+ \frac{W(s,s-2)}{s!}=\frac{s-2}{6}+\frac{(s-2)(s-3)}8,
+\]
+by choosing one block of size three or two blocks of size two. Already the positive contributions at $a=0,1$ are at least $13/6+5/4>3$, whereas $\sum_{a=0}^{m}1/a!<3$. Hence $[x^{m-1}]C_m>[x^m]C_m$.
+
+For fixed $d$ this strict inequality controls the leading term of $f_{d-2}-f_{d-1}$ in~\eqref{sum}, of degree $d-1$ in $n$. Meanwhile $f_d-f_{d-1}$ has positive leading term $n^d/d!$. Both are therefore eventually positive, completing the proof of Theorem~\ref{main}.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{AF}
+
+
+\bibitem[AF]{AF}
+C.~A.~Athanasiadis and L.~Ferroni,
+\emph{A convex ear decomposition of the augmented Bergman complex of a matroid},
+Ark. Mat. \textbf{64} (2026).
+\href{https://arxiv.org/abs/2410.08812v2}{arXiv:2410.08812v2}.
+
+
+\end{thebibliography}
+\end{document}

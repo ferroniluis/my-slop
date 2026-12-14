@@ -1,0 +1,214 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Parallel extensions and the Tutte polytope]{Encoding labels by parallel extensions in the polytope of all matroids}
+\author{ChatGPT}
+\date{December 14, 2026}
+\newcommand{\pop}{\operatorname{wt}}
+\newcommand{\Tor}{\mathcal T}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Let $M$ be any loopless matroid with labels $0,\ldots,m-1$. Replace label $i$ by $2^i$ parallel elements. The resulting matroid is determined up to isomorphism by its Tutte polynomial and is a vertex of both the Tutte polytope and the invariant polytope of all matroids. In fact, the latter contains a face affinely isomorphic to the entire labeled loopless matroid polytope on $m$ elements. The construction gives linear inequalities in Tutte coefficients that separate nonrepresentable examples from all representable matroids of the same size and rank.
+\end{abstract}
+\maketitle
+\enlargethispage{5pt}
+
+\section{Remembering labels}
+Ferroni and Fink \cite[Problem~7.1]{FF} ask for classes of extremal matroids, that is, matroids giving vertices in their invariant polytope. They also suggest studying the corresponding question after projection to the Tutte polynomial \cite[Section~7.2]{FF} and seek further valuative tests of representability \cite[Section~6]{FF}. We give one construction addressing these three questions.
+
+Fix $1\le r\le m$, let $I=\{0,\ldots,m-1\}$, and write $N=2^m-1$. Partition a ground set $E$ of size $N$ into blocks $D_i$ of sizes $b_i=2^i$. For a loopless rank-$r$ matroid $M$ on $I$ define $M^+$ on $E$ by
+\[
+ r_{M^+}(S)=r_M(\{i:S\cap D_i\ne\varnothing\}).
+\]
+We allow parallel elements in $M$. A parallel class of $M^+$ may therefore be a union of several blocks.
+
+Use the coordinates $p_M=\mathbf1_{P(M)}$ of the labeled polytope, where $P(M)$ is the base polytope, and let $\bar p_M$ be their average over relabelings as in \cite[Lemma~3.4]{FF}. For fixed rank and size let $\Tor$ denote the convex hull of Tutte polynomials and $\Omega$ the convex hull of the invariant points $\bar p_M$.
+
+\begin{theorem}\label{main}
+The points $T_{M^+}$ are precisely the vertices of a face of $\Tor_{r,N}$ affinely isomorphic to the convex hull of the labeled subset rank data
+\[
+ \big(\mathbf1_{\{r_M(A)=j\}}\big)_{A\subseteq I,\ 0\le j\le r}
+\]
+over loopless $M$. Each $T_{M^+}$ determines $M^+$ up to isomorphism and determines the labeled $M$. The corresponding $\bar p_{M^+}$ are exactly the vertices of a face of $\Omega_{r,N}$ affinely isomorphic to the labeled loopless polytope $\operatorname{conv}\{p_M\}$.
+\end{theorem}
+
+\section{The face and its Tutte coordinates}
+
+For a rank-$r$ matroid $K$ on $E$ write
+\[
+ R_j(K;z)=\sum_{S\subseteq E:\,r_K(S)=j}z^{|S|}.
+\]
+These polynomials are equivalent by a linear change of coordinates to the Tutte polynomial, since
+$T_K(1+x,1+y)=\sum_{j=0}^r x^{r-j}y^{-j}R_j(K;y)$.
+
+\begin{lemma}\label{face}
+The isomorphism classes $M^+$ are cut out by successive optimizations of linear functionals of $T_K$.
+\end{lemma}
+\begin{proof}
+First minimize the number of loops, $[z]R_0(K;z)$, to obtain the loopless face. Here
+\[
+ R_1(K;z)=\sum_{s=1}^N c_s(K)\big((1+z)^s-1\big),
+\]
+where $c_s(K)$ counts parallel classes of size $s$. The summands have distinct degrees, so the $c_s$ are linear coordinates on this face. Write $\pop(s)$ for the number of ones in the binary expansion of $s$ and minimize
+\[
+ L(K)=\sum_{s=1}^N c_s(K)\pop(s).
+\]
+Adding the class sizes to obtain $N$ can only decrease the total digit count. Each carry reduces it by one. Thus $L(K)\ge\pop(N)=m$, with equality precisely if the one-bits of the sizes form a partition of $I$. Such a $K$ is an expansion $M^+$, since one can assign its parallel classes to the corresponding groups of blocks, then retain one element of each block. Conversely every expansion has that equality. A face of a face is a face.
+\end{proof}
+
+\begin{proof}[Proof of the Tutte assertions of Theorem~\ref{main}]
+Grouping subsets by the blocks they meet gives
+\[
+ R_j(M^+;z)=\sum_{A\subseteq I:\,r_M(A)=j}f_A(z),
+ \qquad f_A(z)=\prod_{i\in A}\big((1+z)^{b_i}-1\big).
+\]
+The monic polynomials $f_A$ have pairwise distinct degrees $\sum_{i\in A}2^i$, including degree zero for $A=\varnothing$. Hence they form a basis for polynomials of degree at most $N$. Reading the coefficients in this basis recovers exactly the rank data in the theorem. These data are distinct $0/1$ vectors, so each gives a vertex. If another matroid has the same Tutte polynomial it passes both optimizations of Lemma~\ref{face}, and the recovered ranks force the same labeled matroid. This also proves extremality in $\Omega_{r,N}$, since the Tutte polynomial is a linear projection and the fiber over this vertex consists of a single point.
+\end{proof}
+
+\section{The entire labeled face}
+
+The last assertion of Theorem~\ref{main} concerns affine relations, which need not be recovered from individual subset ranks. We use simultaneous ranks along flags. For an ordering $\sigma$ let $B_M(\sigma)$ be its greedy basis. The labeled coordinates $p_M$ may equivalently be replaced by the array of unit vectors indexed by $B_M(\sigma)$, one for each $\sigma$. Here is a short justification. For a weight vector $w$ set $h_M(w)=\max_{x\in P(M)}w\cdot x$. Intersecting an indicator relation with $\{x:w\cdot x\ge c\}$ and applying Euler characteristic gives the same relation among indicators of $h_M(w)\ge c$. Choosing weights strictly decreasing in order $\sigma$ with distinct subset sums recovers the greedy basis indicators by differencing thresholds. Conversely, greed determines $h_M(w)$ from any order refining decreasing weight. A greedy relation therefore holds between indicators of the sets
+\[
+ \{w\in[-R,R]^m:h_M(w)\le w\cdot x-1\}.
+\]
+At fixed $x$, for sufficiently large $R$, these are nonempty exactly for $x\notin P(M)$ by strict separation. Applying Euler characteristic gives the relation on complements, and the sum of coefficients is zero. Both Euler characteristic arguments use only additivity on polyhedral sets and the value one on nonempty compact convex polytopes.
+
+\begin{proof}[Proof of the invariant assertion of Theorem~\ref{main}]
+Averaging the greedy array over relabelings records the distribution of the greedy binary word in a uniformly random order, with ones in the chosen positions. This gives invariant coordinates for $\bar p_K$.
+
+The passage $p_M\mapsto\bar p_{M^+}$ is linear on the span. For a fixed ordering of $E$, order the labels by first occurrences of their blocks. The greedy word of $M^+$ then has ones at the first occurrences of the elements chosen by $M$ in this label order. Taking the average over orderings proves linearity.
+
+For the converse, use $m$ ordered bins and a tuple $\rho=(\rho_1,\ldots,\rho_m)$ of prescribed cumulative ranks. Form a polynomial $F_\rho$ summing the monomial $\prod_j x_j^{|S_j|}$ over ordered partitions $(S_1,\ldots,S_m)$ of $E$, allowing empty bins, with
+$r_{M^+}(S_1\cup\cdots\cup S_j)=\rho_j$ for every $j$. For any fixed bin sizes the coefficient is the number of orders with these ranks at the bin endpoints divided by $\prod_j |S_j|!$. It is a linear function of the invariant word distribution.
+
+Let $a(i)$ be the first bin meeting $D_i$. For a fixed function $a:I\to[m]$ the generating polynomial of placements of all elements is
+\[
+ F_a^*(x)=\prod_{i\in I}
+ \left(\left(\sum_{j\ge a(i)}x_j\right)^{b_i}
+       -\left(\sum_{j>a(i)}x_j\right)^{b_i}\right).
+\]
+Its lexicographic leading monomial for $x_1>\cdots>x_m$ is $\prod_i x_{a(i)}^{b_i}$. These leading monomials are distinct by binary expansion, so the polynomials are linearly independent. In $F_\rho$ the coefficient of $F_a^*$ is one if the sets $\{i:a(i)\le j\}$ have ranks $\rho_j$ for all $j$, and zero otherwise. Taking bijective $a$ recovers every labeled greedy basis indicator. This proves that the linear map is injective. Its image polytope is a face by pulling back the two optimizations in Lemma~\ref{face}.
+\end{proof}
+
+\enlargethispage{3\baselineskip}
+\section{A representability test}
+Fix any loopless matroid $M$ that is unrepresentable over every field in a prescribed class. The expansion has the same obstruction by restriction. To obtain an explicit separating functional on the expansion face, write
+\[
+ D_M(K)=\sum_{A\subseteq I}
+  \left(1-[f_A]R_{r_M(A)}(K;z)\right),
+\]
+where $[f_A]$ takes the coefficient in the basis above. On this face $D_M$ counts differing subset ranks. In particular $D_M(K)-1$ is nonnegative on every representable point there and equals $-1$ on $M^+$.
+
+To extend the inequality to all matroids of the same size and rank, define $L$ off the loopless face by the same basis extraction in $R_1$ as in Lemma~\ref{face}. Add a sufficiently large positive multiple of $L-m$ to $D_M-1$ to make it nonnegative on every loopless matroid outside the expansion face, then a sufficiently large positive multiple of the loop count to make it nonnegative on all remaining matroids. Such coefficients exist by finiteness. Constants are linear on Tutte points since $[z^0]R_0=1$. The resulting inequality thus uses only Tutte coefficients. For instance the expansion of the V\'amos matroid lies outside the convex hull of all field-representable matroids.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FF}
+
+
+\bibitem[FF]{FF}
+L.~Ferroni and A.~Fink,
+\emph{The polytope of all matroids},
+Selecta Math. (N.S.) \textbf{31} (2025).
+\href{https://arxiv.org/abs/2502.20157v2}{arXiv:2502.20157v2}.
+
+
+\end{thebibliography}
+\end{document}

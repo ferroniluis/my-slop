@@ -1,0 +1,236 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Total nonnegativity for UMEL-shellable posets]{A totally nonnegative factorization of the Whitney matrix of a UMEL-shellable poset}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+
+\begin{abstract}
+We prove that the dual of every UMEL-shellable poset is a TN-poset. A simultaneous count of increasing chains with arbitrary starting and ending ranks factors the Whitney matrix into rectangular totally nonnegative matrices. The factorization also works with indeterminate weights on the local label indices. The converse fails for an EL-shellable TN-poset of rank three, obtained by dualizing an example of Al Aithan. This answers Questions 8.8 and 8.9 of Coron, Ferroni and Li.
+\end{abstract}
+\maketitle
+
+\section{Upper intervals and Whitney matrices}
+
+Let $P$ be a finite graded bounded poset of rank $n$. Suppose that for $i\le j$ the number
+\[
+ U_{ij}=\#\{y\ge s:\operatorname{rk} y=j\},\qquad \operatorname{rk}s=i,
+\]
+is independent of the choice of $s$. This is the rank-uniformity convention of Coron, Ferroni and Li \cite{CFL}. Set $U_{ij}=0$ for $i>j$. Reversing both rows and columns gives the lower triangular matrix
+\[
+ R(P^*)_{ij}=U_{n-i,n-j}\qquad(0\le i,j\le n)
+\]
+of Br\"and\'en and Saud Maia Leite \cite[Section~2.2]{BL} for the dual poset. Its entry counts the rank-$j$ elements below any one element of rank $i$ in $P^*$. A poset with a well-defined matrix $R$ is a \emph{TN-poset} if all minors of $R$ are nonnegative. Reversing both index orders preserves the signs of the minors.
+
+We recall the labeling conventions of \cite{CFL}. Each interval in an EL-labeled poset has a unique weakly increasing maximal chain, which is lexicographically first. At any element $s$, order the distinct labels of outgoing edges increasingly. Index each edge $s\lessdot t$ by the position of its label in that list. A monotonic rank-uniform EL-labeling satisfies the following requirements.
+\begin{enumerate}[(i)]
+\item The number $\ell_i$ of distinct labels and the number $\omega_i(b)$ of edges of each index $b$ depend only on $i=\operatorname{rk}s$.
+\item For $s\lessdot t$ of index $b$, the number $d_i(b)$ of distinct labels above $t$ strictly smaller than the label of $s\lessdot t$ depends only on $i,b$.
+\item The function $d_i$ is weakly increasing.
+\end{enumerate}
+A poset admitting such a labeling is called UMEL-shellable.
+
+\begin{theorem}\label{thm:tn}
+If $P$ is UMEL-shellable, then $P^*$ is a TN-poset.
+\end{theorem}
+
+This answers Question~8.8 and the forward direction of Question~8.9 of \cite{CFL}. In particular, it proves \cite[Conjecture~4.3]{BL} for UMEL-shellable geometric lattices. The question for arbitrary upper rank-uniform geometric lattices is stronger.
+
+\section{A simultaneous chain count}
+
+For every $i$ and $1\le b\le\ell_i$, introduce an indeterminate $z_{i,b}$. Give each edge of index $b$ starting at rank $i$ weight $z_{i,b}$. Let $U_{ij}(\mathbf z)$ count weakly increasing saturated chains from a fixed element of rank $i$ to rank $j$, with the weight of a chain equal to the product of its edge weights. Include the empty chain at $i=j$. At $\mathbf z=\mathbf 1$ the EL property identifies this count with $U_{ij}$.
+
+\begin{proposition}\label{prop:factor}
+These polynomials are independent of the choice of starting element. Every minor of $U(\mathbf z)$ has nonnegative coefficients.
+\end{proposition}
+\begin{proof}
+Put $\ell_{-1}=\ell_n=0$. At stage $i$, for $0\le i\le n$, form a matrix $M_i$ with rows $0,1,\ldots,\ell_{i-1}$ and columns $1,\ldots,\ell_i,*$ in the indicated order. Define $e_i(0)=0$ and $e_i(a)=d_{i-1}(a)$ for $a>0$. Put
+\[
+ (M_i)_{a,b}=
+ \begin{cases}
+ \omega_i(b)z_{i,b}& b\ne *,\ b>e_i(a),\\
+ 0& b\ne *,\ b\le e_i(a),\\
+ 1& b=*.
+ \end{cases}
+\]
+Row zero starts a chain at rank $i$. The other rows record the index on the edge just traversed. Column $*$ ends a chain, and the other columns continue it. Indeed exactly the indices strictly greater than $e_i(a)$ give weakly increasing continuations. For any partial chain with the recorded index, the total weight of the edges available at index $b$ is $\omega_i(b)z_{i,b}$ whenever that index is allowed. The endpoint of the partial chain requires no additional information.
+
+Each minor of $M_i$ has nonnegative coefficients. After removing the indicated column factors, each row consists of zeros followed by ones. The lengths of the initial zero segments are nondecreasing. This property persists in every square submatrix. A nonzero determinant requires distinct rows and no zero row, which forces the submatrix to be upper unitriangular.
+
+We now incorporate all starting and ending ranks in the same product. Write $I_q$ for an identity matrix of size $q$, omitting blocks of size zero. We claim that
+\begin{equation}\label{eq:product}
+ \bigl(U_{n-i,n-j}(\mathbf z)\bigr)_{0\le i,j\le n}
+ =\prod_{i=0}^n\left(I_{n-i}\oplus M_i\oplus I_i\right),
+\end{equation}
+where the factors are written in increasing order of $i$ from left to right. To verify the claim, just before stage $i$ order the states as follows:
+\begin{enumerate}[(a)]
+\item the pending starts at ranks $n,n-1,\ldots,i$,
+\item the incoming indices $1,\ldots,\ell_{i-1}$,
+\item the completed ends at ranks $i-1,\ldots,0$.
+\end{enumerate}
+The middle block acts on the last pending start and all incoming indices. Its outputs are the next incoming indices followed by a new completed end of rank $i$. Both identity blocks keep all other states unchanged. Thus the product begins with just the pending starts and finishes with just the completed ends. Each entry counts precisely the chains asserted in \eqref{eq:product}, independently of their starting element.
+
+Direct sums preserve coefficientwise nonnegativity of all minors, since the nonzero minors split into products without a sign change. The Cauchy--Binet formula does the same for rectangular matrix products. This proves the proposition.
+\end{proof}
+
+Theorem~\ref{thm:tn} follows by setting all variables to one. The argument uses only uniqueness of the weakly increasing maximal chain in each interval and the three conditions on local indices. Lexicographic minimality is unnecessary for this implication.
+
+\section{The converse}
+
+\begin{proposition}
+There exists an EL-shellable TN-poset whose dual is not UMEL-shellable.
+\end{proposition}
+\begin{proof}
+Use Al Aithan's rank-three poset $S$ from \cite[Section~5]{AA}. Its four atoms have the following sets of coatoms, with indices denoting coatoms:
+\[
+ \{1,2,3\},\quad\{3,4,5\},\quad\{4,5,6\},\quad\{6,7,8\}.
+\]
+We recall why $S$ is not UMEL-shellable. Order the atoms by bottom-edge label, breaking ties arbitrarily. In each rank-two interval the rising chain starts with a strictly smaller label than every other chain, since a tie would make a descending chain lexicographically earlier. Consequently the number of coatoms of an atom already encountered is exactly the sum of its first $d_0(b)$ outgoing widths, where $b$ is its bottom-edge index. Under a monotonic rank-uniform labeling these numbers must be nondecreasing. Only the first atom can give zero, since otherwise two rising chains reach the top. The atoms must therefore be added along connected subpaths of the four-vertex path of overlaps. Whichever end of the central edge lies on the side of the starting atom, crossing that edge contributes two, and adding the far endpoint later contributes one. This is impossible.
+
+Take $Q=S^*$. Its Whitney matrix is
+\[
+ R(Q)=
+ \begin{pmatrix}
+ 1&0&0&0\\
+ 1&1&0&0\\
+ 1&3&1&0\\
+ 1&8&4&1
+ \end{pmatrix}.
+\]
+All entries are nonnegative. Minors using the first row or the last column either vanish or reduce by expansion to smaller minors. Among the remaining minors it suffices to check those of the southwest $3\times3$ block. Its two-row minors, listed in lexicographic row and column order, are
+\[
+ \begin{pmatrix}2&1&1\\7&4&4\\5&3&4\end{pmatrix},
+\]
+and its determinant is $1$. Thus $Q$ is a TN-poset.
+
+\enlargethispage{3\baselineskip}
+For clarity we give an EL-labeling of $Q$. Its atoms are $1,\ldots,8$, and its four coatoms correspond to the displayed triples in their listed order. Give the bottom edge to atom $j$ label $j$. For an edge from $j$ to a triple $T$, use label $j$ if $j=\min T$ and label $0$ otherwise. When $j$ is a nonminimum member of two triples, replace the label on the edge to the later triple by $1/2$. Label the first triple's edge to the top by $1$ and the remaining top edges by $0$. Each triple is reached increasingly through its least atom. From atom $1$ the sole continuation rises, and from every other atom exactly one outgoing edge has label zero, giving the unique rising continuation. The unique rising chain on the whole interval goes through atom $1$. In each case the rising chain is lexicographically first.
+\end{proof}
+
+\enlargethispage{3.4\baselineskip}
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{CFL25}
+
+
+\bibitem[AA26]{AA}
+H.~Al Aithan, \emph{An EL-shellable rank-uniform poset that is not UMEL-shellable},
+\href{https://arxiv.org/abs/2609.30323}{arXiv:2609.30323} (2026).
+
+
+
+
+\bibitem[BL25]{BL}
+P.~Br\"and\'en and L.~Saud Maia Leite, \emph{On chain polynomials of geometric lattices},
+\href{https://arxiv.org/abs/2508.13810v3}{arXiv:2508.13810v3} (2025).
+
+
+
+
+\bibitem[CFL25]{CFL}
+B.~Coron, L.~Ferroni and S.~Li, \emph{Chow polynomials of rank-uniform labeled posets},
+\href{https://arxiv.org/abs/2511.13819v2}{arXiv:2511.13819v2} (2025).
+
+
+
+
+\end{thebibliography}
+\end{document}

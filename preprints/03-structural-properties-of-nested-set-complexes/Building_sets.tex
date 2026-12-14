@@ -1,0 +1,332 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Joins of building sets and a Hilbert series comparison]{Joins of flag building sets and a comparison of nested and Chow polynomials}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We prove that flag building sets of a geometric lattice are closed under
+nonempty joins in the lattice of building sets. Complete building sets
+can fail this property, and both families can fail closure under meets.
+For an arbitrary building set we realize the Chow ring as a quotient
+of an Artinian reduction of the nested face ring by precisely as many
+independent linear forms as the excess of the atom count over the rank.
+This compares the two Hilbert series coefficientwise, with strictness in
+all positive degrees through the top degree for non-Boolean lattices.
+\end{abstract}
+\maketitle
+
+\section{Building sets and joins}
+
+These two observations concern questions of Coron, Ferroni, and Li in
+\cite[Question~9.3]{Gal1} and \cite[Question~6.2]{Nested}. The first
+question includes the sublattice problem, also numbered 9.4 in version~3
+of \cite{Gal1}. We use definitions and numbering from \cite{Gal4} below.
+
+Let $L$ be a geometric lattice. A building set $\mathcal G$ consists of
+nonzero elements of $L$. For each $X$ the maximal members below $X$,
+called its factors, give a product decomposition
+\[
+  \prod_{P\in\operatorname{fact}_{\mathcal G}(X)}
+       [\widehat0,P]\longrightarrow[\widehat0,X],
+       \qquad (Y_P)_P\longmapsto\bigvee_P Y_P .
+\]
+This map must be an isomorphism for all $X$. Every atom belongs to
+$\mathcal G$. The building sets ordered by inclusion form a lattice
+\cite{BD}. The \emph{full nested complex} has as faces those collections
+of members for which the join of every antichain of size at least two
+lies outside $\mathcal G$. The \emph{reduced} complex omits the cone
+vertices $\max\mathcal G$. A building set is flag when every pairwise
+nested collection is nested.
+
+\begin{theorem}\label{join}
+The join of any nonempty family of flag building sets of $L$ is flag.
+\end{theorem}
+
+\begin{proof}
+Write $\mathcal J$ for the join. Suppose $A_1,\ldots,A_s$ are pairwise
+incomparable members of $\mathcal J$, $s\ge2$, and no pair has join in
+$\mathcal J$. Put $X=\bigvee_i A_i$. Two members of a building set with
+nonzero meet have their join in the building set. Indeed, each lies
+under a factor of that join, and distinct factors have zero meet.
+Consequently $A_i\wedge A_j=\widehat0$ for $i\ne j$.
+
+Fix one constituent $\mathcal G$. Replace each $A_i$ by its
+$\mathcal G$-factors. The resulting collection is an antichain and is
+pairwise nested in $\mathcal G$. Factors of the same $A_i$ are
+pairwise nested by maximality. For factors $P\le A_i$, $Q\le A_j$
+with $i\ne j$, membership of $P\vee Q$ in $\mathcal G$ would put it in
+$\mathcal J$. Joining first with $A_i$ and then with $A_j$ would put
+$A_i\vee A_j$ in $\mathcal J$ by the nonzero-meet property, a
+contradiction. Flagness of $\mathcal G$ now gives a nested antichain
+with join $X$. It consists of all the $\mathcal G$-factors of $X$
+by \cite[Lemma~2.5]{Gal4}.
+
+In particular, every member of every constituent below $X$ lies below
+some $A_i$. Moreover, grouping the factors of $X$ for one fixed
+constituent yields a product decomposition
+$[\widehat0,X]\simeq\prod_i[\widehat0,A_i]$ via join.
+Define
+\[
+ \mathcal K=\{Y\in L:Y\nleq X\}
+ \ \cup\ \bigcup_{i=1}^s(\widehat0,A_i].
+\]
+This is a building set. For $Y\nleq X$ the only factor is $Y$.
+For $Y\le X$ its factors are the nonzero coordinates in the last
+product decomposition, and the interval below $Y$ is the product of
+the corresponding lower intervals. Thus $\mathcal K$ contains all
+constituents, but omits $X$. It follows that $X\notin\mathcal J$.
+Applying this argument to each antichain in a pairwise nested collection
+proves the theorem.
+\end{proof}
+
+\subsection{Two failures of closure}
+On a Boolean lattice, a building set contains the singletons and is
+closed under unions of intersecting members. Completeness means that
+there is an order in which the nonempty initial segments of every
+member are members \cite[Example~3.15]{Gal4}.
+
+\begin{proposition}
+Neither flag nor complete building sets need be closed under meets.
+Complete building sets need not be closed under joins either.
+\end{proposition}
+\begin{proof}
+Abbreviate subsets by strings. In $B_3$ take
+\[
+ \mathcal G=\{1,2,3,12,123\},\qquad
+ \mathcal H=\{1,2,3,13,123\}.
+\]
+The only minimal nonfaces for $\mathcal G$ are $\{1,2\}$ and
+$\{12,3\}$. Thus it is flag. It is complete in the order $1,2,3$.
+Interchange $2$ and $3$ for $\mathcal H$. The intersection is a
+building set, hence their meet. Its three singletons form a minimal
+nonface, and it has no two-element member. Both properties fail.
+
+In $B_4$ take the building sets of connected vertex subsets of the paths
+$1,2,3,4$ and $2,3,4,1$. Each is complete in its displayed path order.
+Their join consists of all nonempty connected vertex subsets of the
+four-cycle $1,2,3,4,1$. Indeed the four-cycle family contains each path
+family, and all connected subsets of size at least two are forced by
+taking unions of intersecting edges successively. In any proposed order
+let $v$ be last. The triple consisting of $v$ and its two neighbors is
+connected, but its two-element initial segment consists of the
+nonadjacent neighbors. Thus the join is not complete.
+\end{proof}
+
+\section{Comparing the two polynomials}
+
+Let $m$ and $r$ be the number of atoms and the rank of $L$. Put
+$c=|\max\mathcal G|$ and $d=r-c$. Use $h(t)$ for the $h$-polynomial of
+the reduced nested complex and $H(t)$ for the Hilbert series of the
+Chow ring. We write $\preceq$ for coefficientwise comparison of formal
+power series.
+
+\begin{theorem}\label{compare}
+For every building set of a geometric lattice,
+\[
+ H(t)\preceq h(t)\preceq (1-t)^{-(m-r)}H(t),
+ \qquad [t](h-H)=m-r .
+\]
+If $L$ is Boolean then $h=H$. Otherwise $[t^i]h>[t^i]H$ for
+$1\le i\le d$. In all cases both polynomials vanish in degrees above $d$.
+\end{theorem}
+
+\begin{proof}
+Work over $\mathbb R$. Let $R$ be the Stanley--Reisner ring of the
+full nested complex. This complex is a join of the reduced one with
+a simplex on $c$ vertices. It is Cohen--Macaulay, with facets of
+cardinality $r$, by \cite[Theorem~1.1 and Lemma~2.27]{Nested}, applied
+on each maximal factor. In particular
+$\operatorname{Hilb}(R,t)=h(t)/(1-t)^r$.
+
+By \cite[Equation~(6)]{Gal4}, the Chow ring is the quotient of $R$
+by the span $U$ of the $m$ linear forms
+\[
+ \theta_a=\sum_{\substack{F\in\mathcal G\\a\le F}}x_F ,
+ \qquad a\text{ an atom}.
+\]
+These forms are independent by their coefficients on atom variables.
+Their quotient is Artinian, so they span the entire linear space on
+restriction to each facet. Otherwise restriction to that facet would
+give an infinite-dimensional quotient. Choose $r$ generic linear
+combinations in $U$. Simultaneously on every facet they restrict to a
+basis, since there are finitely many facets and each determinant gives
+a nonempty open condition. They form a linear system of parameters
+because the coordinate spaces of the facets cover the zero locus of
+the face ideal. Cohen--Macaulayness makes the sequence regular.
+Hence its quotient $B$ has Hilbert series $h$.
+
+The map $B\to\operatorname{CH}(L,\mathcal G)$ has kernel generated by
+$m-r$ independent linear forms. This proves the first inequality and
+the degree-one identity. Lifts of any homogeneous basis of the Chow
+ring generate $B$ over the polynomial algebra acting by these forms.
+Indeed, subtracting a lift of the image of a homogeneous element leaves
+a sum of the forms times elements of smaller degree. This gives the
+second inequality by induction on degree.
+
+We verify strictness. The reduced complex is the join of the reduced
+complexes on the $c$ maximal factors. On each factor the reduced nested
+complex is homeomorphic to the order complex of the proper part of the
+corresponding interval \cite{FM}. Its last $h$-entry is the absolute
+M\"obius number of that interval, by the reduced Euler characteristic.
+For a rank-one factor the complex has only the empty face and contributes
+one. By products,
+\[
+ [t^d]h=|\mu_L(\widehat0,\widehat1)|,\qquad [t^d]H=1.
+\]
+The second equality follows from Poincar\'e duality on each factor,
+or from the monomial basis \cite[Theorem~5.2]{Gal4}.
+The absolute M\"obius number is at least two for a non-Boolean
+geometric lattice. In its simple matroid choose a non-coloop from a
+circuit. Both deletion and contraction are loopless and have positive
+absolute M\"obius numbers, which add to that of the original matroid.
+Thus the kernel above is nonzero in degree $d$. It is generated in
+degree one in a standard graded algebra, so vanishing in any degree
+from $1$ to $d$ would force vanishing in degree $d$. This proves
+strictness. In the Boolean case $m=r$ gives equality immediately.
+\end{proof}
+
+This comparison uses the standard face-ring presentation and does not
+imply that one polynomial inherits the real-rootedness of the other.
+
+\enlargethispage{3.4\baselineskip}
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review. The example
+on three elements was already present in an earlier private note.
+
+\begin{thebibliography}{CFL26a}
+
+
+\bibitem[BD24]{BD} S. Backman and R. Danner, \emph{Convex geometry of
+building sets}, \href{https://arxiv.org/abs/2403.05514}{arXiv:2403.05514}.
+
+
+
+
+\bibitem[CFL26a]{Nested} B. Coron, L. Ferroni, and S. Li,
+\emph{Structural properties of nested set complexes},
+\href{https://arxiv.org/abs/2601.05188v2}{arXiv:2601.05188v2}.
+
+
+
+
+\bibitem[CFL26b]{Gal1} B. Coron, L. Ferroni, and S. Li,
+\emph{Matroid analogues of Gal's conjecture},
+\href{https://arxiv.org/abs/2604.04550v1}{arXiv:2604.04550v1}.
+
+
+
+
+\bibitem[CFL26c]{Gal4} B. Coron, L. Ferroni, and S. Li,
+\emph{Matroid analogues of Gal's conjecture},
+\href{https://arxiv.org/abs/2604.04550v4}{arXiv:2604.04550v4}.
+
+
+
+
+\bibitem[FM05]{FM} E.~M. Feichtner and I. M\"uller, \emph{On the
+topology of nested set complexes}, Proc. Amer. Math. Soc.
+\textbf{133} (2005), 999--1006.
+
+
+
+
+\end{thebibliography}
+\end{document}

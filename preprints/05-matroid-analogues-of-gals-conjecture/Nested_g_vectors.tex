@@ -1,0 +1,302 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Face numbers from nested $g$-vectors]{The $g$-vector of a flag nested set complex is an $f$-vector}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We answer the flag case of Question~9.8 of Coron, Ferroni, and Li,
+including the maximal building set of every geometric lattice. More
+generally, the $g$-vector of a complex of dimension $d-1$ with a convex
+ear decomposition is an $f$-vector whenever its graph has clique number
+at most $d+1$. The argument combines Swartz's theorem on $g$-elements
+with split regular sequences and the theorem of Abedelfatah on the
+Eisenbud--Green--Harris conjecture for such sequences.
+\end{abstract}
+\maketitle
+
+\section{The statement}
+
+Let $\Delta$ be a simplicial complex on $n$ vertices of dimension $d-1$.
+Write
+\[
+ \sum_{i=0}^d h_i t^i=\sum_{F\in\Delta} t^{|F|}(1-t)^{d-|F|},
+ \qquad
+ g_i=h_i-h_{i-1}\quad(0\le i\le\lfloor d/2\rfloor),
+\]
+with $h_{-1}=0$. A vector is an $f$-vector if its entry in position $i$
+counts the faces of cardinality $i$ of some simplicial complex, allowing
+trailing zeros. In particular $f_0=1$ counts the empty face.
+
+A convex ear decomposition starts with the boundary of a simplicial
+$d$-polytope and attaches $(d-1)$-balls along their entire boundaries,
+each ball a subcomplex of the boundary of a simplicial $d$-polytope.
+Swartz proved that the $g$-vector of such a complex is the Hilbert
+function of a standard graded algebra \cite{Sw}. We use his stronger
+result on injectivity of multiplication.
+
+\begin{theorem}\label{main}
+Suppose $\Delta$ has a convex ear decomposition and its graph has
+no clique of size $d+2$. Then its $g$-vector is an $f$-vector.
+\end{theorem}
+
+A complex is flag when every clique of its graph is a face. In this case
+the clique number is $d$.
+
+\begin{corollary}\label{nest}
+For every geometric lattice $L$ and every flag building set $\mathcal G$,
+the $g$-vector of the reduced nested set complex
+$\mathcal N(L,\mathcal G)$ is an $f$-vector. In particular the
+$g$-vector of the order complex of the proper part of $L$ is an
+$f$-vector.
+\end{corollary}
+\begin{proof}
+Use the convex ear decomposition of Coron, Ferroni, and Li
+\cite[Theorem~1.3]{CFL1} and Theorem~\ref{main}. For the maximal
+building set, nested sets in the proper part are chains, so the complex
+is flag. If the reduced complex has only the empty face the conclusion
+is immediate.
+\end{proof}
+
+This proves the flag assertion in \cite[Question~9.8]{CFL2}. The
+complete building set assertion can involve larger cliques, as discussed
+below.
+
+\section{Cutting by one extra linear form}
+
+We work over an infinite field $k$ of characteristic zero and set
+$S=k[x_1,\ldots,x_n]$. A split quadric is a product of two linear forms.
+We recall the following input from the proof of
+\cite[Theorem~2.1]{CCV}, including the argument to specify the regular
+sequence used here.
+
+\begin{lemma}\label{split}
+If $I$ is a squarefree monomial ideal generated by quadrics and of
+height $c$, then $I$ contains an $S$-regular sequence of $c$ split
+quadrics.
+\end{lemma}
+\begin{proof}
+After permutation of the variables assume $(x_1,\ldots,x_c)$ is a
+minimal prime of height $c$. Assign each generating monomial to one
+of its factors $x_i$ with $i\le c$. Let $V_i$ be the span of the other
+factors in the monomials assigned to $x_i$. We claim that for generic
+$\ell_i\in V_i$, every selection of one form from each pair
+$\{x_i,\ell_i\}$ is linearly independent.
+
+Fix the set $A$ of indices where the selection uses $\ell_i$. For
+$B\subseteq A$, the variables spanning $\sum_{i\in B}V_i$, together
+with $x_j$ for $j\in[c]\setminus B$, generate an ideal containing $I$.
+Thus there are at least $|B|$ distinct variables in those $V_i$ outside
+$\{x_j:j\in[c]\setminus B\}$. In particular the same lower bound holds
+outside $\{x_j:j\in[c]\setminus A\}$. Hall's theorem chooses distinct
+representatives for $i\in A$ avoiding the already selected variables.
+This proves independence for some choices, hence on a nonempty Zariski
+open set. Intersect the finitely many open conditions.
+
+Every prime containing $(x_1\ell_1,\ldots,x_c\ell_c)$ contains a
+selection of $c$ independent linear forms. The ideal has height $c$,
+and its generators form a regular sequence since $S$ is Cohen--Macaulay.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The cases $d\le1$ are immediate. Otherwise $n\ge d+1$ by the first ear.
+Put $p=n-d-1$ and let $I_\Delta$ be the Stanley--Reisner ideal.
+Its quadratic part generates the face ideal of the clique complex
+of the graph of $\Delta$. The latter has height at least $p$ by
+the clique bound. Lemma~\ref{split} provides $p$ split quadrics
+$f_1,\ldots,f_p$ in $I_\Delta$ forming a regular sequence in $S$.
+
+Take generic linear forms $\theta_1,\ldots,\theta_d,\omega$.
+They can be chosen to satisfy the following two conditions simultaneously.
+\begin{enumerate}[(i)]
+\item The first $d$ forms are a linear system of parameters for
+$k[\Delta]$, and $\omega$ is a $g$-element in
+$A=k[\Delta]/(\theta_1,\ldots,\theta_d)$. Thus the maps
+\[
+  \omega^{d-2i}:A_i\longrightarrow A_{d-i}
+\]
+are injective for $0\le i\le\lfloor d/2\rfloor$.
+\item All $d+1$ forms constitute a linear system of parameters for
+$S/(f_1,\ldots,f_p)$.
+\end{enumerate}
+Indeed, condition (i) holds on a nonempty Zariski open set by
+\cite[Proposition~3.6 and Theorem~3.9]{Sw}. Condition (ii) also holds
+on a nonempty open set, since the quotient has dimension $n-p=d+1$.
+For instance one may require the linear forms to complement every
+selection of one factor from each $f_i$.
+
+As $\Delta$ is Cohen--Macaulay, $\dim_k A_i=h_i$. For
+$1\le i\le\lfloor d/2\rfloor$ multiplication by $\omega$ on $A_{i-1}$
+is injective, since a positive power is injective there. Consequently
+\[
+ \dim_k(A/\omega A)_i=g_i\qquad (0\le i\le\lfloor d/2\rfloor).
+\]
+On the other hand, $T=S/(\theta_1,\ldots,\theta_d,\omega)$ is a
+polynomial ring in $p$ variables. The images of the $f_i$ in $T$
+generate an ideal of finite colength by (ii), so they form a full
+regular sequence of split quadrics in $T$. The defining ideal of
+$A/\omega A$ in $T$ contains that sequence.
+
+For $p>0$, Abedelfatah's theorem \cite[Corollary~4.3]{Ab} now gives
+an ideal with the same quotient Hilbert function containing the squares
+of all $p$ variables. Taking its initial ideal preserves the Hilbert
+function and these squares. Every standard monomial is therefore
+squarefree. The supports of the standard monomials form a simplicial
+complex by divisibility. Retaining faces of size at most
+$\lfloor d/2\rfloor$ gives the required $f$-vector.
+If $p=0$, the quotient is $k$ and the complex consisting of the empty
+face suffices.
+\end{proof}
+
+\begin{remark}
+To see the limitation of the clique hypothesis, take $U_{r,n}$ with
+$r\ge3$, $n\ge r+1$, and the building set consisting of all atoms, the
+initial segments $[2],\ldots,[r-1]$, and the top. Below any proper
+flat the factors are the longest initial segment present and the
+remaining singletons, or just singletons if no such segment is present.
+Thus it is a building set, complete in the natural order by
+\cite[Remark~3.10]{CFL2}. The $n-1$ atoms other than the first form
+a clique since no pair among them joins to a building member.
+Here $d=r-1$, so for $n>r+1$ the clique has more than $d+1$ vertices.
+The proof gives no conclusion in this case.
+\end{remark}
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{CFL26a}
+
+
+\bibitem[Ab]{Ab} A. Abedelfatah, \emph{On the Eisenbud--Green--Harris conjecture},
+\href{https://arxiv.org/abs/1212.2653}{arXiv:1212.2653}.
+
+
+
+
+\bibitem[CCV]{CCV} G. Caviglia, A. Constantinescu, and M. Varbaro,
+\emph{On a conjecture by Kalai},
+\href{https://arxiv.org/abs/1212.3726}{arXiv:1212.3726}.
+
+
+
+
+\bibitem[CFL26a]{CFL1} B. Coron, L. Ferroni, and S. Li,
+\emph{Structural properties of nested set complexes},
+\href{https://arxiv.org/abs/2601.05188v2}{arXiv:2601.05188v2}.
+
+
+
+
+\bibitem[CFL26b]{CFL2} B. Coron, L. Ferroni, and S. Li,
+\emph{Matroid analogues of Gal's conjecture},
+\href{https://arxiv.org/abs/2604.04550v4}{arXiv:2604.04550v4}.
+
+
+
+
+\bibitem[Sw]{Sw} E. Swartz, \emph{$g$-elements, finite buildings and higher
+Cohen--Macaulay connectivity},
+\href{https://arxiv.org/abs/math/0512086}{arXiv:math/0512086}.
+
+
+
+
+\end{thebibliography}
+\end{document}

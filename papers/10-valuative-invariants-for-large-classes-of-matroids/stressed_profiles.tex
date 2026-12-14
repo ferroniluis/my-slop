@@ -1,0 +1,239 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Stressed subsets in elementary split matroids]{Prescribing the numbers of stressed subsets of elementary split matroids}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Ferroni and Schr\"oter ask which arrays of ranks and sizes of stressed subsets with nonempty cover occur in elementary split matroids. We give an exact integer feasibility test in dimension depending only on the number of specified subsets, and a formula counting labeled realizations. We strengthen the bound obtained by counting nonbases and give simultaneous asymptotically sharp bounds when the matroid rank and the permitted subset sizes are bounded. The proof combines two applications of R\"odl's packing theorem with random relabeling across ranks.
+\end{abstract}
+\maketitle
+
+\section{An exact test}
+Fix $0<k<n$. A stressed subset $F$ of a rank-$k$ matroid on $[n]$ has both $M|F$ and $M/F$ uniform. Its cover is the collection of $k$-sets meeting $F$ in more than $\operatorname{rk}F$ elements. In an elementary split matroid the stressed subsets with nonempty cover are exactly its nonempty proper cyclic flats \cite[Section~4]{FS}. Write $\lambda_{r,h}$ for the number of such sets of rank $r$ and size $h$.
+
+Problem~4.16 of \cite{FS} asks for the realizable arrays $\lambda$ and for better upper and lower bounds. The single entry $(k-1,k)$ already includes a constant-weight code problem. Our exact test is most useful when there are few specified flats. Section~\ref{asymp} allows their number to grow and treats fixed rank and bounded sizes. Neither result evaluates the general constant-weight packing number in closed form.
+
+Take a list $(r_i,h_i)_{1\le i\le m}$ with $\lambda_{r,h}$ copies of $(r,h)$. We require
+\begin{equation}\label{adm}
+ 0\le r_i<k,\qquad r_i<h_i,\qquad k-r_i\le n-h_i .
+\end{equation}
+An entry violating these inequalities is impossible. The empty list corresponds to the uniform matroid.
+
+\begin{theorem}\label{test}
+Under \eqref{adm}, $\lambda$ is realizable by an elementary split matroid if and only if there are nonnegative integers $(z_A)_{A\subseteq[m]}$ satisfying
+\[
+ \sum_A z_A=n,\quad
+ \sum_{A\ni i}z_A=h_i,\quad
+ \sum_{A\supseteq\{i,j\}}z_A\le r_i+r_j-k\quad(i<j).
+\]
+The number of labeled realizations on $[n]$ is
+\[
+ \frac{1}{\prod_{r,h}\lambda_{r,h}!}
+ \sum_{z\ {\rm feasible}}\frac{n!}{\prod_A z_A!}.
+\]
+In particular feasibility is decidable in polynomial time in the binary input length for each fixed $m$.
+\end{theorem}
+
+\begin{proof}
+We recall the underlying hypergraph description \cite{BKS} and verify the details needed here. If $F_i,F_j$ are distinct nonempty proper cyclic flats of an elementary split matroid, then
+\begin{equation}\label{pair}
+ |F_i\cap F_j|\le r_i+r_j-k.
+\end{equation}
+Indeed, their intersection is independent, since otherwise the closure of a circuit in it would be a smaller nonempty cyclic flat. Their union spans, since its closure is cyclic and strictly contains both. Now apply submodularity. These properties use the characterization by incomparability of the nonempty proper cyclic flats. In the case with loops or coloops there is at most one such flat.
+
+Conversely, take sets $F_i$ satisfying \eqref{adm} and \eqref{pair}, with $|F_i|=h_i$. Declare $I$ independent if
+\[
+ |I|\le k,\qquad |I\cap F_i|\le r_i\quad(1\le i\le m).
+\]
+When $|I|<k$ at most one indexed inequality is tight by \eqref{pair}. If $J$ is larger and independent, then some element of $J\setminus I$ is outside that tight set, if present, and augments $I$. This proves exchange. Also, \eqref{adm} ensures an element outside $I$ and the tight set whenever $|I|<k$, so the rank is $k$.
+
+Every $r_i$-subset of $F_i$ is independent by \eqref{pair}, and may be extended by any $k-r_i$ elements outside $F_i$, since the intersection with any $F_j$ then has size at most $r_i+r_j-k+k-r_i=r_j$. Thus $F_i$ is a cyclic flat of the stated rank, with uniform restriction and contraction. Every circuit of size at most $k$ is contained in some $F_i$ and has size $r_i+1$ by minimal dependence. Its closure is $F_i$. Since $F_i\cup F_j$ spans for $i\ne j$ by the extension property and \eqref{pair}, every nonempty proper cyclic flat is one of the $F_i$. The resulting matroid is elementary split. The sets are distinct and incomparable, since \eqref{pair} bounds the intersection strictly below either size.
+
+The system in the statement records the cardinalities $z_A$ of the membership classes $\{e:\{i:e\in F_i\}=A\}$. Every feasible allocation has the displayed multinomial count. The family of cyclic flats and their ranks determine the independent sets by the inequalities above, since every circuit of size at most $k$ has nonempty proper cyclic closure. Only permutations of equally typed indices preserve the same labeled matroid. This proves the formula. Finally there are $2^m$ integer variables, so the fixed-dimensional integer programming theorem of Lenstra \cite{L} applies.
+\end{proof}
+
+\section{Bounds from smaller sets}
+\begin{proposition}\label{shadow}
+For every integer $u\ge0$ with $\ell=k-2u-1\ge0$ one has
+\[
+ \sum_{r,h}\lambda_{r,h}\sum_{a\ge\max(0,r-u)}^\ell
+       \binom ha\binom{n-h}{\ell-a}\le\binom n\ell.
+\]
+The same bound holds after replacing $k$ by $n-k$ and $(r,h)$ by $(n-h-k+r,n-h)$.
+\end{proposition}
+\begin{proof}
+An $\ell$-set cannot meet two distinct flats $F_i,F_j$ in at least $r_i-u$ and $r_j-u$ elements respectively. Otherwise \eqref{pair} gives $\ell\ge k-2u$. Count the disjoint events. The dual statement uses complementation of cyclic flats.
+\end{proof}
+The normalized bound for $u=0$ implies \cite[Lemma~4.15]{FS}. Indeed, delete a uniformly chosen element of a uniform random $k$-set. If the original set meets $F$ in more than $r$ elements, the resulting uniform $(k-1)$-set meets it in at least $r$. In the sparse paving case the primal and dual bounds together replace $\binom nk$ by $\binom nk/\max(k+1,n-k+1)$, recovering \cite[Corollary~4.13]{FS}.
+
+\section{Simultaneous capacities at fixed rank}\label{asymp}
+Fix $k$ and $H$ and allow only types with $r<h\le H$ and $0\le r<k$. For $2r\ge k$ put $t_r=2r-k+1$. Then $1\le t_r\le r<h$. A necessary condition is
+\begin{equation}\label{cap}
+ \sum_h\lambda_{r,h}\binom h{t_r}\le\binom n{t_r}
+ \qquad(2r\ge k).
+\end{equation}
+Indeed no $t_r$-set can be in two rank-$r$ flats. At most one flat of rank below $k/2$ can occur, and if it has rank $a$, then every other rank $r$ must satisfy $a+r\ge k$.
+
+\begin{theorem}\label{packing}
+Given $k,H$ and $0<\varepsilon<1$, for every sufficiently large $n$ all integer arrays satisfying the low-rank conditions above and
+\[
+ \sum_h\lambda_{r,h}\binom h{t_r}\le(1-\varepsilon)\binom n{t_r}
+ \qquad (2r\ge k)
+\]
+are realizable by elementary split matroids. The threshold is independent of the array.
+\end{theorem}
+\begin{proof}
+If a single low-rank flat occurs, reserve its elements and make all other flats disjoint from it. This is compatible with \eqref{pair}. There remain $N=n-O(1)$ elements, so for large $n$ the bounds hold with $N$ and $\varepsilon/2$.
+
+First fix one rank $r$ and write $t=t_r$. We explain how to choose the requested numbers of $h$-sets of this rank with a surplus of at least $\delta N^t$ for \emph{each} allowed $h$, where $\delta>0$ depends only on the fixed parameters. Within this family every $t$-set must occur at most once.
+
+Put $\eta=\varepsilon/20$. By R\"odl's packing theorem \cite{R}, choose an integer $B>H$ large enough that for every allowed $h$ a $B$-set contains a family of at least
+\[
+ (1-\eta)\binom Bt/\binom ht
+\]
+$h$-sets with no repeated $t$-set. For $t=1$ the same assertion follows by taking disjoint sets. Next pack at least $(1-\eta)\binom Nt/\binom Bt$ such $B$-sets on $N$ elements without repeating a $t$-set, again by \cite{R}. Assign distinct $B$-sets to the different sizes, using for size $h$ exactly
+\[
+ \left\lceil
+ \frac{(\lambda_{r,h}+\delta N^t)\binom ht}{(1-\eta)\binom Bt}
+ \right\rceil
+\]
+blocks. There are enough blocks. Indeed $(1-\eta)^2>1-\varepsilon/2$, the extra load divided by $\binom Nt$ is bounded by a constant times $\delta$, and rounding costs at most $H$ blocks. Choose $\delta$ sufficiently small and then $N$ sufficiently large. Fill each assigned block with its corresponding packing. This proves the single-rank assertion.
+
+Now process ranks in increasing order. Suppose a family for rank $s$ is about to be added to previously retained families of ranks $r<s$. Randomly permute the $N$ elements of the new family. A fixed pair of old and new sets violates \eqref{pair} with probability
+\[
+ O(N^{-(r+s-k+1)}),
+\]
+by a union bound over subsets of the old set of size $r+s-k+1$, since all set sizes are bounded. By \eqref{cap} the two family sizes are $O(N^{t_r})$ and $O(N^{t_s})$. Thus the expected number of conflicting pairs for these ranks is at most
+\[
+ O(N^{t_r+t_s-(r+s-k+1)})=O(N^{t_s+r-s})=o(N^{t_s}).
+\]
+Summing over the finitely many earlier ranks still gives $o(N^{t_s})$. Choose a permutation attaining at most this bound and discard each new set involved in a conflict. The surplus guarantees enough sets of every size remain. Trim to the desired counts and continue. Theorem~\ref{test} now yields the required matroid.
+\end{proof}
+
+In particular the single-type maximum for fixed $k,r,h$ with $2r\ge k$ is asymptotic to $\binom n{t_r}/\binom h{t_r}$. For a single rank the packing result comes directly from design theory. The simultaneous assertion explains why the different ranks impose no further leading-order restrictions in this regime. This argument makes no uniform claim as $k$ or $H$ grows with $n$.
+
+\subsection*{Declaration of AI usage}
+This research draft was generated by ChatGPT for Luis Ferroni. It has not been independently refereed.
+\begin{thebibliography}{BKS}
+
+
+\bibitem{BKS} K. B\'erczi, T. Kir\'aly, T. Schwarcz, Y. Yamaguchi and Y. Yokoi, \emph{Hypergraph characterization of split matroids}, J. Combin. Theory Ser. A \textbf{194} (2023), 105697.
+
+
+
+
+\bibitem{FS} L. Ferroni and B. Schr\"oter, \emph{Valuative invariants for large classes of matroids}, J. London Math. Soc. \textbf{110} (2024), e12984. \href{https://arxiv.org/abs/2208.04893}{arXiv:2208.04893}.
+
+
+
+
+\bibitem{L} H. W. Lenstra, Jr., \emph{Integer programming with a fixed number of variables}, Math. Oper. Res. \textbf{8} (1983), 538--548.
+
+
+
+
+\bibitem{R} V. R\"odl, \emph{On a packing and covering problem}, European J. Combin. \textbf{6} (1985), 69--78.
+
+
+
+
+\end{thebibliography}
+\end{document}

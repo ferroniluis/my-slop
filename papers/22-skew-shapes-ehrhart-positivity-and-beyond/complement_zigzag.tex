@@ -1,0 +1,184 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Order polynomials of width-two posets]{Order polynomials of complementary zigzags and two classes of width-two posets}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Ferroni, Morales and Panova conjecture coefficientwise positivity for the order polynomial of every width-two poset. We prove it when the incomparability graph is a forest, including all complementary zigzags, and when one chain in a two-chain partition has size at most two. The argument counts descents by increasing sequences of incomparable pairs and applies a direct estimate to the linear coefficient.
+\end{abstract}
+\maketitle
+
+\section{Two classes}
+For a poset $P$ with $n$ elements let $\Omega(P;t)$ count weakly order-preserving maps $P\to[t]$. The incomparability graph has vertex set $P$ and an edge for each incomparable pair.
+
+\begin{theorem}\label{main}
+The polynomial $n!\,\Omega(P;t)$ has nonnegative integer coefficients in each of the following cases.
+\begin{enumerate}[(i)]
+\item The incomparability graph of $P$ is a forest.
+\item The poset can be partitioned into two chains, one of size at most two.
+\end{enumerate}
+\end{theorem}
+
+Each class is hereditary under induced subposets. A forest has no triangle, so the first class too has width at most two. Thus the theorem gives two cases of \cite[Conjecture~7.1]{FMP}. In particular, in the complementary zigzag of \cite[Remark~7.3]{FMP}, the relations $x_i<x_{i+2}$ and $x_i<x_{i+3}$ imply $x_i<x_j$ for every $j\ge i+2$. Its incomparability graph is a path. This proves positivity for all sizes in the family tested there up to size $200$.
+
+\section{Increasing pairs}
+Write the two chains in increasing order as $A=(a_1,\ldots,a_p)$ and $B=(b_1,\ldots,b_q)$, with $p+q=n$. Form the board
+\[
+ D=\{(i,j):a_i\text{ and }b_j\text{ are incomparable}\}.
+\]
+Let $h_k$ count selections of $k$ cells whose row and column indices both increase strictly, with $h_0=1$.
+
+\begin{lemma}\label{linear}
+For $n\ge1$ we have
+\[
+ \Omega(P;t)=\sum_k h_k\binom{t+n-1-k}{n},
+ \qquad n[t]\Omega(P;t)=\sum_k\frac{(-1)^k h_k}{\binom{n-1}{k}} .
+\]
+\end{lemma}
+\begin{proof}
+Give $P$ the natural labeling which always takes a minimal remaining element of $A$ when possible. Every incomparable $a_i,b_j$ receives the smaller label on $a_i$. Indeed, if $b_j$ were selected first, a first remaining $a_\ell$ with $\ell\le i$ would have to be blocked by a remaining predecessor from $B$, forcing $b_j<a_i$.
+
+Thus descents of a linear extension occur exactly at consecutive incomparable pairs $b_j,a_i$. They give cells with both indices increasing. Conversely, for a chosen sequence of cells, the prefix just before the pair $b_j,a_i$ must consist of all $a_\ell$ with $\ell<i$ and all $b_s$ with $s<j$. This set is an ideal because a predecessor outside it would make $a_i,b_j$ comparable. Both letters are then available. These prescriptions are nested by strict increase of both indices. Fill each intervening gap in increasing label order, including the initial and final gaps. This gives a linear extension. No extra descent can occur immediately before $b_j$ or after $a_i$, and the filling is forced if there are no other descents.
+
+Sorting a weakly order-preserving map by value, breaking ties by increasing label, now gives the first identity. A word with $k$ specified strict rises contributes the displayed binomial. Taking its linear coefficient gives the second identity.
+\end{proof}
+
+\section{The estimates}
+\begin{proof}[Proof of Theorem~\ref{main}]
+First suppose the graph is a forest. There are at most $n-1$ cells in $D$. Increasing selections are closed under taking subsets, so double counting inclusions between consecutive sizes yields
+\[
+ (k+1)h_{k+1}\le(n-1-k)h_k.
+\]
+The unsigned terms of the alternating sum in Lemma~\ref{linear} are nonincreasing. Pairing successive terms proves $[t]\Omega(P;t)\ge0$.
+
+For the second class, a chain of size zero or one in the partition gives a forest. Suppose the sizes are two and $m\ge2$. The two row intervals of $D$ have lengths $x,y$. Reversing the poset if needed, take $x\le y$. The second row starts weakly to the right of the first if both are nonempty, since every predecessor of $a_1$ is a predecessor of $a_2$. Thus at most $x(x+1)/2$ of the $xy$ row pairs fail strict column increase. Consequently
+\[
+ h_1=x+y,\qquad h_2\ge xy-x(x+1)/2,\qquad h_j=0\quad(j>2).
+\]
+By Lemma~\ref{linear}, $m(m+1)n[t]\Omega(P;t)$ is at least
+\[
+ m(m+1)-m(x+y)+2xy-x(x+1).
+\]
+This expression is affine in $y$. Its values at $y=x$ and $y=m$ are $(m-x)(m-x+1)$ and $(x+1)(m-x)$, respectively. Both are nonnegative.
+
+Finally, for either class, splitting the target chain into two consecutive pieces gives
+\[
+ \Omega(P;s+t)=\sum_{J\text{ ideal of }P}
+       \Omega(J;s)\,\Omega(P\setminus J;t).
+\]
+For $k\ge2$, extracting $s t^{k-1}$ expresses $k[t^k]\Omega(P;t)$ as a sum of products of coefficients for smaller subposets. The empty and full ideals contribute zero. Induction therefore proves nonnegativity in all degrees, as in \cite[Theorem~3.4]{FMP}. Integrality after multiplication by $n!$ follows from Lemma~\ref{linear}.
+\end{proof}
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FMP}
+
+
+\bibitem[FMP]{FMP}
+L.~Ferroni, A.~H.~Morales and G.~Panova,
+\emph{Skew shapes, Ehrhart positivity, and beyond},
+Proc. London Math. Soc. \textbf{133} (2026), e70204.
+\href{https://arxiv.org/abs/2503.16403v3}{arXiv:2503.16403v3}.
+
+
+\end{thebibliography}
+\end{document}

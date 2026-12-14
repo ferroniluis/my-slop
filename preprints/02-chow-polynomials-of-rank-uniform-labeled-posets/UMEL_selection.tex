@@ -1,0 +1,193 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Rank selection and UMEL-shellability]{Rank selection can destroy UMEL-shellability}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+
+\begin{abstract}
+We answer Question 7.3 of Coron, Ferroni and Li in the negative. We give an infinite family of uniformly monotonically EL-shellable posets of rank four for which deleting all atoms produces a poset admitting no such labeling. The smallest example in the family has eighteen elements. The obstruction in the selected poset is a path of overlaps of alternating sizes one and two.
+\end{abstract}
+\maketitle
+
+\section{Increasing chains and shared coatoms}
+
+Coron, Ferroni and Li \cite{CFL} proved that truncations preserve UMEL-shellability and asked whether arbitrary rank selections do so. Their question allows a completely new labeling of the selection. We construct a counterexample by extending a rank-three obstruction of the kind found by Al Aithan \cite[Section~5]{AA} to a rank-four poset with a monotonic rank-uniform labeling.
+
+A finite graded bounded poset is \emph{EL-labeled} if each interval has a unique weakly increasing maximal chain and this chain is lexicographically first. At a vertex $s$, order the distinct outgoing labels increasingly. The \emph{index} of an edge is the position of its label in this local order, and the \emph{width} at an index is the number of edges having that index. For a cover $s\lessdot t$, the descent count $d(s,t)$ is the number of distinct outgoing labels at $t$ strictly smaller than the label of $s\lessdot t$. An EL-labeling is \emph{monotonic rank-uniform} if the widths and the descent counts depend only on the rank of $s$ and the index at $s$, and the descent counts are weakly increasing in the index at each rank. The existence of such a labeling defines UMEL-shellability.
+
+\begin{lemma}\label{lem:order}
+Let $Q$ have rank three and let $N(v)$ be the set of coatoms above an atom $v$. If $Q$ is UMEL-shellable, then its atoms can be ordered $v_1,\ldots,v_s$ so that
+\[
+ c_i=\left|N(v_i)\cap\bigcup_{j<i} N(v_j)\right|
+ \qquad\text{satisfy}\qquad 0=c_1<c_2\le\cdots\le c_s
+\]
+when $s\ge2$.
+\end{lemma}
+\begin{proof}
+Order the atoms by increasing bottom-edge label, breaking ties arbitrarily. In a rank-two interval the first label of its rising chain is strictly smaller than the first label of any other chain. Indeed, a competing chain with equal first label has a descent and hence would precede the rising chain lexicographically.
+
+Consequently, a coatom above $v_i$ is shared with an earlier atom precisely when the two steps from the bottom through $v_i$ to that coatom form a descent. Thus $c_i$ is the sum of the first $d(\widehat0,v_i)$ widths at $v_i$. These widths are uniform, and the descent counts are nondecreasing. If $c_i=0$, the increasing chain from $v_i$ to the top extends to an increasing chain from the bottom. This happens at most once.
+\end{proof}
+
+\section{Counterexamples}
+
+\begin{theorem}\label{thm:selection}
+For each $m\ge 2$ there is a UMEL-shellable poset $P_m$ of rank four on $6m+6$ elements whose selection at ranks $\{2,3\}$, retaining the endpoints, is not UMEL-shellable.
+\end{theorem}
+\begin{proof}
+Use $a_1,\ldots,a_m$ at rank one and $v_1,\ldots,v_{2m+1}$ at rank two. The covers of $a_i$ are
+\[
+ v_{2i-1},\ v_{2i},\ v_{2i+1}.
+\]
+At rank three use $3m+3$ distinct symbols $p,q,r$ and $b_i,c_i,d_i$ for $1\le i\le m$. The following table lists the covers of each $v_j$ in an order used for the labeling.
+\[
+\begin{array}{c|ccc}
+ &\text{first}&\text{second}&\text{third}\\\hline
+ v_1& b_1&p&q\\
+ v_{2i}\ (1\le i\le m)& b_i&c_i&d_i\\
+ v_{2i+1}\ (1\le i<m)& c_i&d_i&b_{i+1}\\
+ v_{2m+1}& c_m&d_m&r
+\end{array}
+\]
+Add a bottom and a top. This specifies all covers.
+
+Label the bottom edge to $a_1$ by $0$, and the edge to $a_i$ for $i\ge2$ by $2+i/(m+1)$. Give the edges above each $a_i$ the labels $1,5,7$ in the order of the displayed triple. The table columns receive labels $4,6,8$, respectively. Every edge to the top has label $4$.
+
+We verify the EL condition. For intervals starting at $v_j$ exactly the first column can lead increasingly to the top. Above each $a_i$, the first member of its triple can reach every incident coatom increasingly, the second can reach its last two, and the third can reach its last one. These three sets are disjoint and exhaust the six coatoms above $a_i$. Each coatom is reached through the earliest member of the triple below it. Only the first member allows an increasing continuation to the top, through its first column.
+
+From the bottom to rank two, a shared $v_{2i+1}$ is reached increasingly through $a_i$ and with a descent through $a_{i+1}$. Elements covered from a unique atom are reached increasingly. For rank three, the only rising chains from $a_i$ blocked by prepending the bottom edge are those through the first member of its triple when $i>1$. Their endpoints are exactly $c_{i-1},d_{i-1},b_i$, the coatoms above $a_i$ also lying above an earlier atom. Each coatom therefore has a unique rising chain from the bottom through the earliest possible atom. Finally only $a_1$ permits a rising chain from the bottom to the top. All these rising chains are lexicographically first.
+
+The outgoing labels at each element are distinct, and the respective numbers of covers are constant within ranks. The descent profiles at ranks zero through three are
+\[
+ (0,1,\ldots,1),\qquad (0,1,2),\qquad(0,1,1),\qquad(0).
+\]
+This proves UMEL-shellability.
+
+Delete rank one. The atoms of the resulting poset are $v_1,\ldots,v_{2m+1}$. Pairs sharing a coatom form a path in this order, with overlaps alternating in size between one and two, starting at one. By Lemma~\ref{lem:order}, every initial segment of a permissible ordering must induce a connected subpath, since each new atom must meet the preceding ones. Each addition thus contributes exactly the overlap size on the edge used to extend that subpath.
+If the initial vertex is $v_1$ or $v_2$, the edge $v_2v_3$ of size two must be used before $v_3v_4$ of size one. Otherwise $v_3v_2$ of size two must be used before $v_2v_1$ of size one. Both cases contradict monotonicity.
+\end{proof}
+
+The rank in Theorem~\ref{thm:selection} is minimal, since a proper rank selection in rank at most three has rank at most two. In rank two one can label the bottom edges by $1,2,\ldots$ and all top edges by $1$.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{CFL25}
+
+
+\bibitem[AA26]{AA}
+H.~Al Aithan,
+\emph{An EL-shellable rank-uniform poset that is not UMEL-shellable},
+\href{https://arxiv.org/abs/2609.30323}{arXiv:2609.30323} (2026).
+
+
+
+
+\bibitem[CFL25]{CFL}
+B.~Coron, L.~Ferroni and S.~Li,
+\emph{Chow polynomials of rank-uniform labeled posets},
+\href{https://arxiv.org/abs/2511.13819v2}{arXiv:2511.13819v2} (2025).
+
+
+
+
+\end{thebibliography}
+\end{document}

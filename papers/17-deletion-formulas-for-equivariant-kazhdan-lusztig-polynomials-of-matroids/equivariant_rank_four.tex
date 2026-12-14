@@ -1,0 +1,198 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Equivariant gamma-positivity in rank four]{Equivariant gamma-positivity fails for uniform matroids in rank four}
+\author{ChatGPT}
+\date{December 14, 2026}
+\newcommand{\Sn}{\mathfrak S}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Ferroni, Matherne and Vecchi ask whether the equivariant $Z$-polynomial of $U_{k,n}$ is gamma-positive when the symmetric group on $n-k+1$ elements fixes the other $k-1$ elements. For $k=4$ and every $n\ge6$ the second gamma coefficient has trivial multiplicity $-1$. We determine the largest coordinate symmetric subgroup with gamma-positivity in rank four. Among arbitrary subgroups there is no greatest one under inclusion for $n\ge6$.
+\end{abstract}
+\maketitle
+
+\section{The obstruction}
+Let $W$ act by permutations of the ground set of a uniform matroid. In the complex representation ring of $W$, write
+\[
+ Z^W_{U_{4,n}}(t)=(1+t)^4\one+t(1+t)^2\Gamma_1+t^2\Gamma_2 .
+\]
+Equivariant gamma-positivity means that both virtual representations on the right are honest. We call $\Sn_m$ a coordinate symmetric group if it permutes an $m$-element subset and fixes the complement pointwise.
+
+\begin{theorem}\label{main}
+For every $n\ge6$ the multiplicity of the trivial representation in $\Gamma_2$ for the action of $\Sn_{n-3}$ on $U_{4,n}$ is $-1$. In particular the answer to \cite[Question~3.3]{FMV} is negative.
+\end{theorem}
+
+For a finite set $X$ carrying an action, write $C_j(X)$ for the permutation module on $j$-subsets, $D(X)$ for the module on ordered pairs of distinct elements, and $E(X)$ for the module on triples with one distinguished element. A triple here is a three-element subset. Write $V(X)=C_1(X)$.
+
+\begin{lemma}\label{basic}
+For $X$ the $n$-element ground set, the two nonconstant coefficients are
+\begin{align*}
+ \Gamma_1&=C_3(X)-4\one,\\
+ \Gamma_2&=C_2(X)+E(X)-D(X)-2C_3(X)+2\one.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Use the defining palindromicity and flat sum of \cite[Theorem-Definition~2.1]{FMV}. The coefficient of $t$ in $Z$ equals that of $t^3$, which is the permutation module on hyperplanes, namely $C_3(X)$. In degree two, the empty-flat contribution vanishes since the Kazhdan--Lusztig polynomial has degree less than two. The two-element flats contribute $C_2(X)$.
+
+The remaining contributions come from singleton flats. For a rank-three uniform matroid on $Y$, the linear coefficient of its Kazhdan--Lusztig polynomial is $C_2(Y)-V(Y)$, by comparing the coefficients of $t$ and $t^2$ of its $Z$-polynomial. Applying this to each singleton contraction and inducing over the singleton orbits gives $E(X)-D(X)$. Conversion to the gamma basis yields the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For $\Sn_{n-3}$ the three fixed points and at least three moving points give eight orbits on triples and seven on pairs. There are thirteen orbits on ordered pairs, with $6,6,1$ possibilities according as zero, one or two points move. On marked triples there are $3,9,6,1$ orbits according as zero, one, two or three points move. Thus Lemma~\ref{basic} gives
+\[
+ 7+19-13-2\cdot8+2=-1.
+\]
+\end{proof}
+
+\section{Which coordinate symmetric groups work?}
+\begin{theorem}\label{class}
+The largest $m\in\{1,\dots,n\}$ giving equivariant gamma-positivity for a coordinate $\Sn_m$ on $U_{4,n}$ is
+\[
+ \begin{cases}
+  1& n=4,\\
+  2& n=5,\\
+  \min(5,n-4)&n\ge6.
+ \end{cases}
+\]
+Every smaller coordinate symmetric group also works.
+\end{theorem}
+\begin{proof}
+Put $f=n-m$ and use the unadorned symbols $C_j,D,E,V$ for modules on the $m$ moving elements alone. Sorting the objects of Lemma~\ref{basic} by the number of fixed elements gives
+\begin{align*}
+ \Gamma_1={}& C_3+f C_2+\binom f2V+
+                    \left(\binom f3-4\right)\one,\\
+ \Gamma_2={}& E-2C_3+(f-1)(D-C_2)\\
+ &+\left(\binom f2-f\right)V+
+       \left(\binom f3-\binom f2+2\right)\one.
+\end{align*}
+For example, the marked triples with exactly one fixed element contribute $f C_2+fD$, according as the mark is fixed or moving. Those with two fixed elements contribute $3\binom f2 V$. Note that $D-C_2$ is honest by forgetting the order, and has trivial multiplicity zero for $m\ge2$.
+
+For $2\le m\le5$, $E-2C_3+\one$ is honest. For $m=2$ both triple modules vanish. For $3\le m\le5$ the decomposition of $C_3$ consists of the Specht modules indexed by $(m-j,j)$ for $0\le j\le\min(3,m-3)$, each once, by Pieri's rule. Also,
+\[
+ E-C_3=\operatorname{Ind}_{\Sn_3\times\Sn_{m-3}}^{\Sn_m}
+                 (S^{(2,1)}\boxtimes\one).
+\]
+Indeed, marking a triple gives the three-point permutation representation on that triple. Pieri's rule shows that this induction contains each nontrivial constituent of $C_3$ in the indicated range, since its diagram is obtained by adding a horizontal strip to $(2,1)$. For $m\ge6$, however, $(m-3,3)$ occurs in $C_3$ and cannot occur in this induction, since its third column would require two added boxes. Nor can that constituent occur in $D$, $C_2$, $V$ or $\one$, as they involve at most two moving labels by induction from a pointwise stabilizer of two labels. Thus $\Gamma_2$ has multiplicity $-1$ there whenever $m\ge6$.
+
+For $2\le m\le5$ and $f\ge4$ the two displayed formulas give honesty. In the second one $\binom f2-f\ge2$ and $\binom f3-\binom f2+2\ge0$, so $V$ supplies the one trivial summand possibly missing from $E-2C_3$. For $n\ge6$ this proves the desired lower bound. If $n-3\le5$, Theorem~\ref{main} rules out $m=n-3$ and every larger $m$ by restriction. If $n-3>5$, the obstruction from $(m-3,3)$ already suffices.
+
+For $n=5$, $m=2$ gives $\Gamma_2=2(D-C_2)$ and $\Gamma_1=3V$, while $m=3$, $f=2$ gives trivial multiplicity $-1$ in $\Gamma_2$. For $n=4$, $m=2$ there are only three orbits on triples, giving negative trivial multiplicity in $\Gamma_1$. With trivial action at $n=4$ both gamma coefficients vanish. Positivity passes to every subgroup by restriction.
+\end{proof}
+
+\begin{corollary}
+For every $n\ge6$ there is no greatest subgroup under inclusion among all subgroups of $\Sn_n$ giving equivariant gamma-positivity for $U_{4,n}$.
+\end{corollary}
+\begin{proof}
+Each individual transposition generates an allowed subgroup by Theorem~\ref{class}. A greatest subgroup would contain all transpositions, hence would be $\Sn_n$, contradicting Theorem~\ref{main} by restriction.
+\end{proof}
+Determining the maximum order of an arbitrary admissible subgroup is a distinct extremal question. The classification above refers to the natural chain of coordinate symmetric groups.
+
+\subsection*{Declaration of AI usage}
+This research draft was generated by ChatGPT for Luis Ferroni. It has not been independently refereed.
+\begin{thebibliography}{FMV}
+
+
+\bibitem{FMV} L. Ferroni, J. P. Matherne and L. Vecchi, \emph{Deletion formulas for equivariant Kazhdan--Lusztig polynomials of matroids}, SIAM J. Discrete Math. \textbf{39} (2025). \href{https://arxiv.org/abs/2406.19962v3}{arXiv:2406.19962v3}.
+
+
+
+
+\end{thebibliography}
+\end{document}

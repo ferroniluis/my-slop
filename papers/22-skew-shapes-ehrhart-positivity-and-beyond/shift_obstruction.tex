@@ -1,0 +1,185 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Shifts in order polynomials]{A height obstruction for product formulas for skew order polynomials}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}
+\begin{abstract}
+Ferroni, Morales and Panova conjecture a positive expansion of the normalized order polynomial of a skew shape into monic products of linear factors with shifts at most the width of the diagram. The $3\times3$ square violates this bound. We determine the smallest possible upper bound for every straight shape and exhibit counterexamples that are skew even after rotation.
+\end{abstract}
+\maketitle
+
+\section{The obstruction}
+Let $P$ be a nonempty finite poset of size $n$. Its order polynomial $\Omega(P;t)$ counts weakly order-preserving maps to $[t]$. Write $H(P)$ for the number of elements in a longest chain. For $s\ge0$, let $\mathcal M_s$ consist of nonempty sums of products
+\[
+ \prod_{j=1}^n(t+a_j),\qquad a_j\in\{0,\ldots,s\},
+\]
+for a fixed degree $n$ within each sum. In \cite[Conjecture~6.9]{FMP}, the proposed bound for $n!\,\Omega(P_{\lambda/\mu};t)$ is $s=\lambda_1$ when $\lambda_1\ge\ell(\lambda)$. This is Conjecture~6.7 of the first preprint.
+
+\begin{lemma}\label{obstruction}
+If $n!\,\Omega(P;t)\in\mathcal M_s$, then $s\ge H(P)-1$. This bound also applies with arbitrary positive real weights on the products.
+\end{lemma}
+\begin{proof}
+Reciprocity \cite[Section~3.15]{Stanley} identifies $(-1)^n\Omega(P;-q)$ with the number of strictly order-preserving maps $P\to[q]$ for positive integers $q$. This number vanishes for $q<H(P)$. At $t=-s-1$ each product in the sum has strict sign $(-1)^n$. Thus $s+1\ge H(P)$.
+\end{proof}
+
+\begin{theorem}
+Conjecture~6.9 of \cite{FMP} is false. In particular every rectangle of width $w$ and height $h$ with $w\ge h\ge3$ is a counterexample.
+\end{theorem}
+\begin{proof}
+The cell poset of the rectangle has height $w+h-1$. Lemma~\ref{obstruction} forces $s\ge w+h-2>w$. For the $3\times3$ square one can see the contradiction directly in the boxed plane partition formula
+\[
+ 9!\,\Omega(P_{(3,3,3)};t)
+ =42t(t+1)^2(t+2)^3(t+3)^2(t+4).
+\]
+At $t=-4$ this is zero, whereas a product of nine allowed factors is strictly negative.
+\end{proof}
+
+Even excluding straight diagrams and their rotations does not suffice. For $w\ge5$, remove the northwest and southeast corner cells of a $w\times w$ square. This is the skew shape
+$\lambda/\mu=(w^{w-1},w-1)/(1)$.
+A chain runs from $(1,2)$ to $(w-1,w)$, taking unit steps right and down. Its $2w-3$ elements force $s\ge2w-4>w$.
+
+\section{An exact replacement for straight shapes}
+\begin{theorem}
+For a nonempty straight shape $\lambda$ the least $s$ for which $|\lambda|!\,\Omega(P_{\lambda};t)\in\mathcal M_s$ is
+\[
+ s=\max_{1\le i\le\ell(\lambda)}(i+\lambda_i-2).
+\]
+\end{theorem}
+\begin{proof}
+Every saturated chain from $(1,1)$ to $(i,\lambda_i)$ has $i+\lambda_i-1$ cells, and a longest chain has such endpoints. Thus the proposed value is $H(P_\lambda)-1$ and the lower bound follows from Lemma~\ref{obstruction}.
+
+Set $H=H(P_\lambda)$. The inequality $\lambda_i\le H+1-i$ says that $\lambda$ lies in the staircase $(H,H-1,\ldots,1)$. Take its dominant permutation $w_\lambda$ in $\mathfrak S_{H+1}$, as in \cite[Section~6.1]{FMP}. By Fomin and Kirillov \cite[Theorem~2.1]{FK}, in the form of \cite[Theorem~6.3]{FMP}, substituting $t-1$ for the bound on plane partition entries gives
+\[
+ |\lambda|!\,\Omega(P_\lambda;t)
+ =\sum_{\mathbf r\in\operatorname{RW}(w_\lambda)}
+   \prod_{j=1}^{|\lambda|}(t+r_j-1).
+\]
+Every simple transposition index $r_j$ lies in $[H]$, so all shifts lie between zero and $H-1$.
+\end{proof}
+
+In particular the correct shift bound for straight shapes depends on the smallest containing staircase. For general skew shapes height alone can underestimate the necessary shifts. The four-cell zigzag in \cite[Section~6.2]{FMP} has height two but requires a shift of two. The argument here leaves open whether the bound $\lambda_1+\ell(\lambda)-2$, sharp on rectangles, suffices for arbitrary skew diagrams.
+
+
+\enlargethispage{3.5\baselineskip}
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FMP}
+
+
+\bibitem[FMP]{FMP}
+L.~Ferroni, A.~H.~Morales and G.~Panova,
+\emph{Skew shapes, Ehrhart positivity, and beyond},
+Proc. London Math. Soc. \textbf{133} (2026), e70204.
+\href{https://arxiv.org/abs/2503.16403v3}{arXiv:2503.16403v3}.
+
+
+\bibitem[FK]{FK}
+S.~Fomin and A.~N.~Kirillov,
+\emph{Reduced words and plane partitions}, J. Algebraic Combin. \textbf{6} (1997), 311--319.
+
+
+\bibitem[Sta]{Stanley}
+R.~P.~Stanley, \emph{Enumerative Combinatorics}, vol.~1, second ed., Cambridge University Press, 2012.
+
+
+\end{thebibliography}
+\end{document}

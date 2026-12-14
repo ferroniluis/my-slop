@@ -1,0 +1,259 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Type $B$ Whitney numbers and Poincar\'e polynomials]{A Whitney number formula for the Poincar\'e polynomials of the type $B$ analogues of $\overline{\mathcal M}_{0,n+1}$}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+
+\begin{abstract}
+Ferroni, Pagaria and Vecchi asked for a closed formula for the type $B$ Poincar\'e polynomials in terms of the two Whitney arrays of the signed partition lattices. We obtain such a formula by differentiating a suitable multiple of the generating function after a change of variable. One term of the derivative produces the two Whitney arrays directly. The second requires a binomial convolution with the reversed characteristic polynomials of the same lattices. We give both a formal series identity and a finite version.
+\end{abstract}
+\maketitle
+\enlargethispage{2pt}
+
+\section{The formula}
+
+Let $B_n(x)$ be the Poincar\'e polynomial of $\overline{\mathcal M}^{B}_{0,n}$ in the grading of Ferroni, Pagaria and Vecchi \cite{FPV}, so that $x$ records half the cohomological degree. Put $B_0=1$. In \cite[Theorem~5.2]{FPV} the analogous type $A$ polynomials are given by a diagonal sum of products of Stirling numbers of the two kinds. We answer \cite[Problem~5.3]{FPV} by finding a corresponding formula in type $B$.
+
+Write $w(m,j)$ and $W(m,j)$ for the signed Whitney number of the first kind and the Whitney number of the second kind of the type $B$ partition lattice of rank $m$, both indexed by \emph{corank} $j$. Our conventions give
+\begin{align*}
+ \sum_{j=0}^m w(m,j)y^j &= \prod_{a=1}^m (y-2a+1),\\
+ W(m+1,j)&= W(m,j-1)+(2j+1)W(m,j).
+\end{align*}
+Here $W(0,0)=1$ and entries outside the triangle vanish. The first identity is the characteristic polynomial formula for the type $B$ arrangement. For the second, a new letter can start a nonzero block pair, join the zero block, or join an existing pair with either choice of sign. See also \cite{SS}.
+
+Define the polynomials
+\[
+ T_{m,k}=\sum_{j=k}^m w(m,j)W(j,k)x^{m-j},
+ \qquad C_m=T_{m,0}=\prod_{a=1}^m(1-(2a-1)x)
+\]
+for $0\le k\le m$, and set
+\begin{equation}\label{eq:U}
+ U_{m,k}=(1+x)T_{m,k}
+   +2x\sum_{d=0}^{m-k}\binom md C_d T_{m-d,k}.
+\end{equation}
+All the lattice data in the answer enter through $T$. The next theorem uses formal power series in $x$.
+
+\begin{theorem}\label{thm:main}
+For $r\ge 1$ set
+\[
+ D_r=(1-x)^r\sum_{k\ge 0} x^k U_{r-1+k,k},
+ \qquad D_0=1+x.
+\]
+Then for every $n\ge 1$,
+\begin{equation}\label{eq:answer}
+ B_n(x)=\frac{n!}{1+x}\sum_{r=0}^n
+ \frac{D_r}{r!}\left(\frac{-2x}{1+x}\right)^{n-r}.
+\end{equation}
+Equivalently, one can use the following finite sum in the same formula:
+\begin{equation}\label{eq:finite}
+ D_r=\sum_{k=0}^{r-1} U_{r-1+k,k}
+ \sum_{h=k}^{r-1}(-1)^{h-k}\binom{r-1+h}{h-k}
+ \left(\frac{x}{1-x}\right)^h
+ \qquad(r\ge 1).
+\end{equation}
+\end{theorem}
+
+Formula \eqref{eq:finite} uses only lattices of rank at most $2n-2$. Its apparent poles cancel as polynomial identities. Alternatively, in the series formula one can discard every term with $k\ge r$ and work modulo $x^n$ throughout \eqref{eq:answer}, since $\deg B_n=n-1$. The first values are
+\[
+ D_1=1+3x,\qquad D_2=1+6x+x^2,\qquad
+ D_3=1+15x+15x^2+x^3.
+\]
+For instance, \eqref{eq:answer} gives $B_3=1+8x+x^2$.
+
+\section{A coordinate for both Whitney arrays}
+
+Over $\mathbb Q[x]$ consider the series
+\[
+ u=(1+xz)^{1/x}-1,\qquad
+ F=(1+xz)^{(1-x)/(2x)}.
+\]
+In particular $u=z+O(z^2)$ and $u'=F^2$.
+
+\begin{lemma}\label{lem:arrays}
+For every $k\ge 0$,
+\[
+ F\frac{u^k}{2^k k!}=\sum_{m\ge k}T_{m,k}\frac{z^m}{2^m m!}.
+\]
+Replacing $F$ on the left by $(1+x)F+2xF^2$ replaces $T_{m,k}$ on the right by $U_{m,k}$.
+\end{lemma}
+\begin{proof}
+The two triangular arrays have column generating functions
+\begin{align*}
+ \sum_{m\ge j}w(m,j)\frac{v^m}{2^m m!}
+  &=(1+v)^{-1/2}\frac{(\tfrac12\log(1+v))^j}{j!},\\
+ \sum_{j\ge k}W(j,k)\frac{s^j}{j!}
+  &=e^s\frac{(e^{2s}-1)^k}{2^k k!}.
+\end{align*}
+For the first identity take the coefficient of $y^j$ in the binomial expansion of $(1+v)^{(y-1)/2}$. The second follows by differentiating the right side and using the recurrence for $W$. Substituting $v=xz$ and summing the first identity against $x^{-j}W(j,k)$ gives the second generating function evaluated at $s=\log(1+xz)/(2x)$, times $(1+xz)^{-1/2}$. This proves the first assertion. As $F$ itself is the column $k=0$, multiplication by an additional $F$ gives the convolution in \eqref{eq:U}.
+\end{proof}
+
+\section{Proof of the formula}
+
+Let $A=A(t,x)$ denote the type $A$ generating function of \cite{FPV}. In their normalization the corresponding series in type $B$ is
+\[ B=B(t,x)=\sum_{n\ge 0} B_n(x)\frac{t^n}{2^n n!}. \]
+We use the following identities from \cite[Theorems~4.1 and~4.6]{FPV}.
+\begin{align*}
+ A^x-x^2 A&=1-x^2+(1-x)xt,\\
+ (1+x+xt)B&= A^{(1+x)/2}+xA.
+\end{align*}
+Setting $z=(A^x-1)/x$ gives $A=1+u$ and
+\begin{equation}\label{eq:coord}
+ t=\frac{z-xu}{1-x}=z-\frac{x}{1-x}(u-z).
+\end{equation}
+The key point is that $H(t)=(1+x+xt)B(t,x)$ has an especially simple derivative in this coordinate. Indeed
+\[
+ H(t(z))=(1+xz)F+x(1+u),
+ \qquad 2\frac{d}{dz}H(t(z))=(1+x)F+2xF^2.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $E_r=2^r r![t^r]H(t)$. Then $E_0=1+x$. For $r\ge 1$, coefficient extraction on the derivative and a formal change of variable in a residue give
+\begin{equation}\label{eq:res}
+ E_r=2^{r-1}(r-1)!\operatorname{Res}_{z=0}
+  \frac{(1+x)F+2xF^2}{t(z)^r}\,dz.
+\end{equation}
+This substitution is valid since $t(z)=z+O(z^2)$. In the $x$-adic expansion
+\[
+ t(z)^{-r}=(1-x)^r\sum_{k\ge 0}\binom{r-1+k}{k}
+      x^k u^k z^{-r-k},
+\]
+the $k$th term contributes only from order $x^k$ onward. By Lemma~\ref{lem:arrays}, the required coefficient of $((1+x)F+2xF^2)u^k$ at degree $r-1+k$ is
+\[
+ \frac{2^k k!}{2^{r-1+k}(r-1+k)!}\, U_{r-1+k,k}.
+\]
+The factorials and powers of two cancel, proving $E_r=D_r$.
+
+For a finite expansion, use the second expression in \eqref{eq:coord} to obtain
+\[
+ t(z)^{-r}=z^{-r}\sum_{h\ge 0}\binom{r-1+h}{h}
+ \left(\frac{x}{1-x}\right)^h\left(\frac{u-z}{z}\right)^h.
+\]
+Only $h\le r-1$ can contribute to the residue. Expand $(u-z)^h$ by the binomial theorem and apply the same coefficient calculation to the term in $u^k$. The remaining factor is
+\[
+ \binom{r-1+h}{h}\binom hk\bigg/\binom{r-1+k}{k}
+ =\binom{r-1+h}{h-k},
+\]
+with sign $(-1)^{h-k}$. This proves \eqref{eq:finite}. Finally, expand $(1+x+xt)^{-1}$ as a geometric series in $t$ and multiply by $H(t)$. Extracting the coefficient of $t^n/(2^n n!)$ gives \eqref{eq:answer}.
+\end{proof}
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{SS22}
+
+
+\bibitem[FPV26]{FPV}
+L.~Ferroni, R.~Pagaria and L.~Vecchi,
+\emph{The Poincar\'e polynomial of the type $B$ analogue of $\overline{\mathcal M}_{0,n+1}$},
+Moduli \textbf{3} (2026), \href{https://arxiv.org/abs/2603.01956v3}{arXiv:2603.01956v3}.
+
+
+
+
+\bibitem[SS24]{SS}
+B.~E.~Sagan and J.~P.~Swanson, \emph{$q$-Stirling numbers in type $B$},
+European J. Combin. \textbf{118} (2024), Paper No.~103899.
+
+
+
+
+\end{thebibliography}
+\end{document}

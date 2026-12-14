@@ -1,0 +1,263 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Unimodality of augmented Chow functions]{Unimodality of augmented Chow functions and a central dip in the $Z$-polynomial}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+
+\begin{abstract}
+Ferroni, Matherne and Vecchi asked whether both Kazhdan--Lusztig--Stanley functions can be nonnegative while the $Z$-function fails unimodality. We give rank-four examples with the characteristic kernel and an arbitrarily large ratio of the first to the second coefficient after the constant term. We also show that nonnegativity of the right KLS function alone implies unimodality of the right augmented Chow function, and dually on the left. In the original criterion, nonnegativity of the left KLS function and unimodality of $Z$ are independently necessary as hypotheses, even with strictly positive $Z$.
+\end{abstract}
+\maketitle
+
+\section{Two criteria}
+
+Let $P$ be a locally finite poset with a weak rank $\rho$. Thus $\rho_{st}$ is a positive integer for $s<t$ and is additive on adjacent intervals. Write $\bar a_{st}=x^{\rho_{st}}a_{st}(x^{-1})$ for reversal, and use convolution as multiplication in the incidence algebra. A kernel $\kappa$ has diagonal entries $1$, degrees at most the interval ranks, and $\bar\kappa=\kappa^{-1}$. Its right and left KLS functions $f,g$ have diagonal entries $1$, degrees strictly below half the interval rank off the diagonal, and satisfy
+\[
+ \bar f=\kappa f,\qquad \bar g=g\kappa.
+\]
+Let $H$ be the Chow function, defined by $H^{-1}=(x\delta-\kappa)/(x-1)$ with $\delta$ the identity. Following \cite{FMV}, put
+\[
+ Z=g\bar f=\bar g f,\qquad F=H\bar f,\qquad G=\bar g H.
+\]
+Inequalities and shape properties for functions are understood on every interval. Nonnegativity always refers to coefficients.
+
+Ferroni, Matherne and Vecchi \cite[Theorem~3.17(ii)]{FMV} prove that $F$ is unimodal if $g$ is nonnegative and $Z$ is nonnegative and unimodal. Their Remark~3.18 asks about weakening these conditions and about the relationship between the signs of $f,g$ and unimodality of $Z$. Here is an alternative sufficient condition.
+
+\begin{theorem}\label{thm:criterion}
+If $f$ is nonnegative, then $F$ is nonnegative and unimodal. If $g$ is nonnegative, then $G$ is nonnegative and unimodal.
+\end{theorem}
+\begin{proof}
+Assume $f\ge0$. Fix $s<t$ and put $n=\rho_{st}$. By \cite[Proposition~3.4 and Theorem~3.12]{FMV}, $H_{sw}$ for $w>s$ is nonnegative and unimodal, symmetric about $(\rho_{sw}-1)/2$. Expand
+\[
+ F_{st}=H_{st}+\bar f_{st}+\sum_{s<w<t} H_{sw}\bar f_{wt}.
+\]
+In degrees zero through $\lfloor n/2\rfloor$ the first summand is weakly increasing, including the two equal middle coefficients when $n$ is even. The second vanishes in this range. In each remaining summand put $m=\rho_{wt}$. Each monomial $a_i x^i$ of $f_{wt}$ contributes $a_i x^{m-i}H_{sw}$, a nonnegative unimodal polynomial centered at
+\[
+ m-i+\frac{n-m-1}{2}=\frac n2+\frac{m-2i-1}{2}\ge\frac n2.
+\]
+Thus every contribution is weakly increasing through $\lfloor n/2\rfloor$. Symmetry of $F_{st}$ about $n/2$ by \cite[Proposition~3.15]{FMV} finishes the proof. Reversing the poset gives the left statement.
+\end{proof}
+
+\section{Both KLS functions nonnegative}
+
+For an ordinarily graded poset let $\zeta_{st}=1$ for every $s\le t$. Its characteristic kernel is $\chi=\zeta^{-1}\bar\zeta$, so $g=\zeta$. It follows that
+\begin{equation}\label{eq:characteristic}
+ Z_{st}=\sum_{s\le w\le t}x^{\rho_{sw}}f_{wt}.
+\end{equation}
+Symmetry of $Z$ and the degree bound on $f$ determine $f$ successively. On every interval the constant coefficient of $f$ is $1$, by comparison with the leading term of $Z$. On intervals of rank at most two this gives $f=1$. In ranks three and four the same comparison at degrees $1$ and $\rho_{st}-1$ gives
+\[
+ f_{st}=1+(\#\text{ coatoms}-\#\text{ atoms})x,
+\]
+where the counts are internal to the interval. Indeed proper upper intervals contribute only through their constant terms to these two degrees.
+
+\begin{proposition}\label{prop:dip}
+For each $m\ge 2$ there is a bounded graded poset of rank four with both KLS functions nonnegative for its characteristic kernel and
+\[
+ Z_{\widehat0\widehat1}=1+(m^2+1)x+2mx^2+(m^2+1)x^3+x^4.
+\]
+\end{proposition}
+\begin{proof}
+Use $m$ atoms $a_1,\ldots,a_m$. At rank two place $m$ elements $b_1,\ldots,b_m$ covering every atom and $m$ elements $c_i$ each covering only $a_i$. Use one coatom covering all $b_j$ and, for each $i$, another $m$ coatoms covering only $c_i$. Add a bottom and a top.
+
+Every interval of rank three has equally many atoms and coatoms. These counts are $m+1$ above each $a_i$, $m$ below the common coatom, and one below each of the others. Therefore $f=1$ on proper intervals. On the full interval $f=1+(m^2+1-m)x$. Substitution in \eqref{eq:characteristic} gives the claimed polynomial, whose drop at the center is $(m-1)^2$.
+\end{proof}
+
+\section{Sharpness of the original criterion}
+
+If $g\ge0$ and $Z$ is unimodal, then $Z\ge0$ is automatic. Indeed, the two endpoint coefficients of $Z_{st}$ both equal $g_{st}(0)$ by symmetry and the identity $Z=g\bar f$. We now show that neither $g\ge0$ nor unimodality of $Z$ can be dropped, even if $Z$ has strictly positive coefficients on every interval. We use \cite[Theorem~3.16]{FMV} in the form
+\begin{equation}\label{eq:rec}
+ F_{st}= Z_{st}+\sum_{s<w\le t}
+       \frac{\bar g_{sw}-xg_{sw}}{x-1}F_{wt}.
+\end{equation}
+
+\begin{example}[Nonnegative $g$ alone]
+Take the ordinal sum of antichains of sizes $1,3,4,1,1$ with its characteristic kernel. This is a variation on \cite[Remark~4.29]{FMV}. Here $g=\zeta$. Above an atom the right KLS polynomial is $1-3x$, and the full interval has $f=1-2x$. Thus \eqref{eq:characteristic} gives $Z=1+x-5x^2+x^3+x^4$ on the full interval. In \eqref{eq:rec} the rank-two, rank-three and top contributions are respectively
+\[
+ 4x(1+2x+x^2),\qquad (x+x^2)(1+x),\qquad x+x^2+x^3.
+\]
+Hence $F=1+7x+6x^2+7x^3+x^4$, positive but not unimodal.
+\end{example}
+
+\begin{example}[Positive unimodal $Z$ alone]
+Use the chain $0<3<4<5<6$ with weak rank given by subtraction. The table prescribes $f$ and $g$ on every nonsingleton interval. Set all diagonal values to one. In the last two columns, vectors list coefficients in increasing degree.
+\[
+\setlength{\arraycolsep}{3pt}\renewcommand{\arraystretch}{1.13}
+\begin{array}{c|cc|cc}
+ [s,t]& f_{st}&g_{st}&Z_{st}&F_{st}\\\hline
+ {[0,3]}&3+3x&3+3x&(3,3,3,3)&(3,6,6,3)\\
+ {[0,4]}&1+x&1-8x&(1,1,9,1,1)&(1,11,20,11,1)\\
+ {[0,5]}&1+x-2x^2&1-x+14x^2&(1,1,1,1,1,1)&(1,7,13,13,7,1)\\
+ {[0,6]}&1+x-2x^2&1+7x^2&(1,1,1,3,1,1,1)&(1,7,11,10,11,7,1)\\
+ {[3,4]}&3&3&(3,3)&(3,3)\\
+ {[3,5]}&1&1&(1,6,1)&(1,7,1)\\
+ {[3,6]}&1-2x&1&(1,1,1,1)&(1,3,3,1)\\
+ {[4,5]}&2&2&(2,2)&(2,2)\\
+ {[4,6]}&1&1&(1,2,1)&(1,3,1)\\
+ {[5,6]}&1&1&(1,1)&(1,1)
+\end{array}
+\]
+Here is a verification that these data come from a single nondegenerate kernel. Set $\kappa=\bar f f^{-1}$, so $\bar\kappa=\kappa^{-1}$. All entries of $f,g$ satisfy the required strict degree bounds. Direct multiplication $\sum_{s\le w\le t}g_{sw}x^{t-w} f_{wt}(x^{-1})$ gives the $Z$ column. Its symmetry proves $g\bar f=\bar g f$, and hence $g\kappa=\bar g$. The leading coefficient of $\kappa_{st}$ is $f_{st}(0)>0$, by comparing top degrees in $\bar f=\kappa f$.
+
+The $F$ column follows from \eqref{eq:rec}. In particular the four terms added to $Z_{06}$ are
+\begin{align*}
+ &3(x+x^2)F_{36}+(x-7x^2+x^3)F_{46}\\
+ &\qquad +(x+x^4)F_{56}
+  + x+x^2+8x^3+x^4+x^5.
+\end{align*}
+The $Z$ column is positive and unimodal throughout, while $F_{06}$ has a strict dip in degree three.
+\end{example}
+
+\begin{example}[Nonnegative $g$ and strictly positive $Z$]
+Use the chain $0<3<4<5<8$ with the same weak rank convention.
+We list all off-diagonal entries of $f$ and $g$, and the coefficients
+of $Z=g\bar f$ in increasing degree.
+\[
+\setlength{\arraycolsep}{4pt}\renewcommand{\arraystretch}{1.13}
+\begin{array}{c|cc|c}
+ [s,t]&f_{st}&g_{st}&Z_{st}\\\hline
+ {[0,3]}&3+x&3+x&(3,1,1,3)\\
+ {[0,4]}&1+9x&1&(1,9,3,9,1)\\
+ {[0,5]}&1+3x+2x^2&1&(1,3,3,3,3,1)\\
+ {[0,8]}&1+x+x^2+61x^3&1+x+x^2&(1,1,2,64,24,64,2,1,1)\\
+ {[3,4]}&3&3&(3,3)\\
+ {[3,5]}&1&1&(1,9,1)\\
+ {[3,8]}&1+23x^2&1+3x+x^2&(1,3,2,2,3,1)\\
+ {[4,5]}&3&3&(3,3)\\
+ {[4,8]}&1-8x&1+x&(1,1,3,1,1)\\
+ {[5,8]}&3+x&3+x&(3,1,1,3)
+\end{array}
+\]
+The entries again satisfy the strict degree bounds. Direct multiplication
+gives the symmetric last column, so the preceding verification with
+$\kappa=\bar f f^{-1}$ applies here too. This kernel is nondegenerate.
+From \eqref{eq:rec} the coefficient vectors of $F_{38},F_{48},F_{58}$
+are respectively
+\[
+ (1,7,10,10,7,1),\qquad (1,2,5,2,1),\qquad (3,4,4,3).
+\]
+On the full interval the same recurrence gives
+\begin{align*}
+ F_{08}={}& Z_{08}+3(x+x^2)F_{38}+(x+x^2+x^3)F_{48}\\
+ &+(x+x^2+x^3+x^4)F_{58}\\
+ &+x+2x^2+3x^3+3x^4+3x^5+2x^6+x^7 .
+\end{align*}
+Its coefficient vector is $(1,9,38,137,110,137,38,9,1)$. Thus $F$ can
+fail unimodality even when $g\ge0$ and all coefficients of $Z$ are positive.
+\end{example}
+
+The dual kernels give the corresponding conclusions for $G$. These examples concern general weakly ranked posets. Proposition~\ref{prop:dip} uses the ordinary rank function and does not assert that its posets are geometric lattices.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FMV24}
+
+
+\bibitem[FMV24]{FMV}
+L.~Ferroni, J.~P.~Matherne and L.~Vecchi,
+\emph{Chow functions for partially ordered sets},
+\href{https://arxiv.org/abs/2411.04070}{arXiv:2411.04070} (2024).
+
+
+
+
+\end{thebibliography}
+\end{document}

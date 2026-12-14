@@ -1,0 +1,282 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Reversing lucky sets]{Reversing lucky sets in two parking protocols}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We prove Conjecture~5.1 of Avila, Ferroni, and Morales on the distribution of lucky sets of vector parking functions. We give a bijection that exchanges luck in the endpoint protocol with bad luck in the first-space-unavailable protocol, reversing the order of the cars. The key observation is that the preferences that can complete a fixed prefix form an initial interval. Among these preferences the number of blocked spaces is precisely the number of admissible choices of an endpoint to delete.
+\end{abstract}
+\maketitle
+
+\section{The two protocols}
+
+Fix positive integers $y_1,\ldots,y_n$ and put $u_i=\sum_{j=1}^i y_j$,
+$u_0=0$ and $U=\{u_1<\cdots<u_n\}$. Write $\mathcal P(U)$ for the set
+of words of $n$ positive integers whose increasing rearrangement
+$b_1\le\cdots\le b_n$ satisfies $b_i\le u_i$ for all $i$.
+The empty set of endpoints has just the empty word.
+
+Cars arrive in word order. Each car parks in the first available space
+weakly to the right of its preference, if one exists. A car is lucky if it
+parks at its preferred space. We use the two conventions in
+\cite[Section~5.1]{AFM}.
+\begin{enumerate}[(i)]
+\item In the protocol of Ferreri, Harris, Martinez, and Swartz
+\cite{FHMS}, only the spaces in $U$ are available, each with capacity one.
+Write $L_U(w)$ for the lucky set.
+\item In the protocol of Avila, Ferroni, and Morales with $\ell=1$, all
+spaces from $2$ through $u_n$ are available. Write $A_U(w)$ for the lucky
+set. A car that fails to park is unlucky.
+\end{enumerate}
+For $D\subseteq[n]$ put $\rho_n(D)=\{n+1-i:i\in D\}$.
+
+\begin{theorem}\label{main}
+There is a bijection $\Phi_U:\mathcal P(U)\longrightarrow\mathcal P(U)$
+such that
+\[
+ A_U(\Phi_U(w))=[n]\setminus\rho_n(L_U(w)).
+\]
+In particular, for each $D\subseteq[n]$ the number of words with endpoint
+lucky set $D$ equals the number with $\ell=1$ lucky set
+$[n]\setminus\rho_n(D)$.
+\end{theorem}
+
+This proves both the set identity and its univariate specialization in
+\cite[Conjecture~5.1]{AFM}. In the construction, the first car of the
+endpoint protocol corresponds to the last car of the second protocol.
+These cars need not have the same preference.
+
+\section{Completing a prefix}
+
+In the second protocol we may temporarily allow all spaces $2,3,\ldots$
+without a right boundary. For preferences at most $u_n$ this does not
+change any lucky set. A car parking past the boundary would have failed,
+and its presence there cannot affect availability at any preferred space.
+
+\begin{lemma}\label{greedy}
+For a finite set of available spaces, a word can park successfully if
+and only if its preferences can be matched injectively to weakly larger
+available spaces. In particular, when the two sets have the same size,
+success is equivalent to the coordinatewise comparison of the two sorted
+lists. For fixed preferences the set of occupied spaces after successful
+parking is independent of the order of arrival.
+\end{lemma}
+\begin{proof}
+Given a feasible matching, move the first car to its greedy choice.
+If another car was assigned that space, give it the first car's old
+assignment, which is at least as large. Induction proves the first
+assertion. Sorting a feasible matching by removing inversions proves the
+second. For the last assertion, interchange two consecutive cars.
+If their first choices among the currently available spaces differ, each
+gets its choice in either order. If these choices coincide, the two cars
+occupy that space and the next available one in either order.
+\end{proof}
+
+For a word $v$ of length $n-1$, set $c_i=\#\{a:v_a\le u_i\}$. Suppose
+$v$ can be completed, meaning that $vp\in\mathcal P(U)$ for some $p$.
+Then $c_i\ge i-1$ and $c_n=n-1$. Define
+\[
+ k=k(v)=\min\{i:c_i<i\}.
+\]
+Thus $c_k=k-1$. Write $U_j=U\setminus\{u_j\}$.
+\begin{lemma}\label{prefix}
+For a completable prefix $v$ the following statements hold.
+\begin{enumerate}[(i)]
+\item The possible last preferences are exactly $[u_k]$.
+\item We have $v\in\mathcal P(U_j)$ exactly for $1\le j\le k$.
+\item Just before the last car arrives in the second protocol,
+exactly $k$ spaces of $[u_k]$ are unavailable, including space $1$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+The test for $vp$ is $c_i+\mathbf 1_{\{p\le u_i\}}\ge i$ for all $i$.
+The first deficit therefore gives (i). For $U_j$ the tests are
+$c_i\ge i$ for $i<j$ and $c_i\ge i-1$ for $i>j$, proving (ii).
+
+Exactly $k-1$ cars in $v$ have preferences at most $u_k$. In increasing
+order these preferences satisfy $b_i\le u_i$ for $1\le i<k$. They can
+therefore be assigned the distinct spaces $u_i+1\le u_k$, all at least $2$.
+Lemma~\ref{greedy} shows that all these cars park within $[2,u_k]$
+in their actual arrival order. Cars preferring spaces past $u_k$ never
+interfere. Counting the blocked first space proves (iii).
+\end{proof}
+
+\section{A reversible algorithm}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Set $\Phi_\varnothing$ equal to the identity. Given a nonempty endpoint
+word $aw$, let $j$ be the index with $u_{j-1}<a\le u_j$. The first car
+takes $u_j$. By Lemma~\ref{greedy}, $w\in\mathcal P(U_j)$ and its lucky
+cars are computed with those remaining endpoints. Form
+$v=\Phi_{U_j}(w)$ recursively. The prefix $v$ is completable, since one
+may append $u_j$ and match the other preferences to $U_j$.
+By Lemma~\ref{prefix}, $j\le k(v)$.
+
+For this fixed $v$ list the blocked spaces of $[u_k]$ in increasing order
+as $d_1,\ldots,d_k$ and the available ones as $e_1,\ldots,e_{u_k-k}$.
+Set $\Phi_U(aw)=vp$, where
+\[
+ p=\begin{cases}
+ d_j,&a=u_j,\\
+ e_{a-j+1},&u_{j-1}<a<u_j.
+ \end{cases}
+\]
+Indeed, deleting the endpoints $u_1,\ldots,u_k$ from $[u_k]$ gives each
+remaining $a$ in the $j$th gap the rank $a-j+1$. The last car is unlucky
+exactly when the first endpoint car was lucky. The lucky set of $v$ is
+unchanged when the right boundary is extended from $\max U_j$ to $u_n$,
+by the observation preceding Lemma~\ref{greedy}. For $v$ empty the same
+assertion is vacuous. Induction gives the stated reversal.
+
+Conversely, from $vp$ recover $k$ and the two lists. If $p=d_j$, take
+$a=u_j$. If $p=e_s$, take the $s$th element of
+$[u_k]\setminus\{u_1,\ldots,u_k\}$ as $a$, and recover its gap $j$.
+In either case $j\le k$, so $v\in\mathcal P(U_j)$ and we recover
+$w=\Phi_{U_j}^{-1}(v)$. The word $aw$ parks successfully at the endpoints
+by construction. This proves bijectivity.
+\end{proof}
+
+\begin{example}
+Let $U=\{4,7,12\}$. The endpoint word $(7,2,4)$ has lucky set $\{1\}$.
+After deleting $7$ the word $(2,4)$ with endpoints $\{4,12\}$ maps to
+$(5,3)$. For this prefix $k=3$, and the blocked spaces are $1,3,5$.
+The second blocked space gives $\Phi_U(7,2,4)=(5,3,3)$, whose first two
+cars are lucky and whose last car parks at $4$.
+\end{example}
+
+\begin{corollary}
+Put $H_U(x_1,\ldots,x_n)=\sum_{w\in\mathcal P(U)}
+\prod_{i\in L_U(w)}x_i$. Then $H_\varnothing=1$ and
+\[
+ \sum_{v\in\mathcal P(U)}\prod_{i\notin A_U(v)}x_{n+1-i}
+ =H_U(x_1,\ldots,x_n)
+ =\sum_{j=1}^n(y_j-1+x_1)H_{U_j}(x_2,\ldots,x_n).
+\]
+\end{corollary}
+\begin{proof}
+The first equality follows from the bijection. The first endpoint car has
+one lucky choice and $y_j-1$ unlucky choices for each endpoint $u_j$.
+\end{proof}
+
+\subsection*{Declaration of AI usage}
+This manuscript was generated by ChatGPT for mathematical review.
+
+\begin{thebibliography}{FHMS25}
+
+
+
+
+\bibitem[AFM26]{AFM} N. Avila, L. Ferroni, and A.~H. Morales,
+\emph{Luck and magic for Pitman--Stanley polytopes and parking functions},
+\href{https://arxiv.org/abs/2603.19194v2}{arXiv:2603.19194v2}, 2026.
+
+
+
+
+\bibitem[FHMS25]{FHMS} M. Ferreri, P.~E. Harris, L. Martinez, and E. Swartz,
+\emph{Enumerating vector parking functions and their outcomes based on specified lucky cars},
+\href{https://arxiv.org/abs/2508.13917}{arXiv:2508.13917}, 2025.
+
+
+
+
+\end{thebibliography}
+\end{document}

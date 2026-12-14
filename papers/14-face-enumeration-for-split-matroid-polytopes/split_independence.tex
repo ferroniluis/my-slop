@@ -1,0 +1,232 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Faces of independence polytopes]{Faces of independence polytopes of split matroids}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We express the face polynomial of the independence polytope of a matroid as a sum of base-polytope face polynomials over its flats. For a connected split matroid the difference between the independence and base enumerators is a sum of explicit corrections indexed by the ranks and sizes of individual proper cyclic flats. This gives a formula using exactly the input of the known base-polytope formula and answers Problem~3.1 of Ferroni and Schr\"oter. We also give finite formulas for intersecting cuts and distinguish two interpretations of supporting cube splits.
+\end{abstract}
+\maketitle
+
+\section{The formula}
+For a matroid $M$ on $E$ write $P(M)$ and $I(M)$ for the convex hulls of the indicator vectors of its bases and independent sets, respectively. Write $f_P(t)=\sum_{d\ge0}f_d(P)t^d$ for the enumerator of nonempty faces, including $P$. Ferroni and Schr\"oter \cite[Theorem~2.5]{FS} computed $f_{P(M)}$ for connected split matroids using the sizes and ranks of proper cyclic flats together with data on their modular pairs. Their Problem~3.1 asks for the corresponding formula for $I(M)$.
+
+Put $n=|E|$ and $k=\operatorname{rk}M$. Let $\lambda_{r,h}$ count nonempty proper cyclic flats of rank $r$ and size $h$. Define
+\begin{align*}
+ C_{n,k}(t)&=\sum_{i=0}^{k-1}\binom ni(1+t)^{n-i},\\
+ D_{r,h}(t)&=\sum_{\substack{r\le a\le h,\ 0\le b\le n-h\\a+b<k}}
+ \binom ha\binom{n-h}b(1+t)^{n-a-b}.
+\end{align*}
+Here $D_{r,h}$ uses the fixed parameters $n,k$. Denote the face polynomial of the hypersimplex $\Delta_{r,h}$ by $H_{r,h}$. Explicitly,
+\[
+ H_{r,h}(t)=\binom hr+\sum_{\ell=2}^h\binom h\ell
+ \left(\sum_{j=1}^{\ell-1}\binom{h-\ell}{r-j}\right)t^{\ell-1}.
+\]
+Indeed a nonvertex face has $\ell$ varying coordinates of sum $j$ strictly between zero and $\ell$. Out-of-range binomial coefficients vanish.
+
+\begin{theorem}\label{split}
+If $M$ is connected and split, with $n\ge2$, then
+\begin{align*}
+ f_{I(M)}(t)={}& f_{P(M)}(t)+C_{n,k}(t)\\
+ &+\sum_{r,h}\lambda_{r,h}
+ \bigl(H_{r,h}(t)C_{n-h,k-r}(t)-D_{r,h}(t)\bigr).
+\end{align*}
+\end{theorem}
+Consequently \cite[Theorem~2.5]{FS} supplies the only term involving pairs of cyclic flats. In particular, even if the base enumerator is supplied separately, the additional data needed in this formula consist only of $n,k$ and the table $\lambda$. Direct sums give Cartesian products for both polytopes. A single loop contributes the factor $1$ to both enumerators, and a single coloop contributes $1$ to the base enumerator and $2+t$ to the independence enumerator.
+
+\section{A decomposition for arbitrary matroids}
+Write $\mathcal L(M)$ for the lattice of flats. We use $x(S)=\sum_{e\in S}x_e$. The independence polytope is described by $x\ge0$ and $x(S)\le \operatorname{rk}S$ for $S\subseteq E$. For instance, for any linear functional one can discard negative weights, sort the remaining weights, and express its positive part as a nonnegative combination of indicators of nested initial segments. The greedy independent set attains all those rank bounds, proving the description by linear optimization.
+
+\begin{theorem}\label{all}
+For every matroid,
+\[
+ f_{I(M)}(t)=\sum_{F\in\mathcal L(M)}
+       f_{P(M|F)}(t)(1+t)^{n-|F|}.
+\]
+More precisely, the nonempty faces correspond bijectively to triples $(F,G,S)$ where $F$ is a flat, $G$ is a nonempty face of $P(M|F)$ and $S\subseteq E\setminus F$. The face has dimension $\dim G+|S|$.
+\end{theorem}
+\begin{proof}
+At a relative interior point of a face, call a set tight if its rank bound is an equality. Submodularity and feasibility imply that unions of tight sets are tight. The closure of a tight set is tight by nonnegativity. Hence there is a largest tight set $F$, and it is a flat.
+
+The face of $I(M)$ cut out by $x(F)=\operatorname{rk}F$ is the product
+\[
+ P(M|F)\times I(M/F).
+\]
+Indeed its independent sets are precisely the unions of a basis of $F$ and an independent set in the contraction. Every face of this product is a product of faces. In the contraction factor no nonempty rank constraint can be tight in the relative interior, since that would enlarge $F$. Thus only coordinate zero equations are active there. If $S$ denotes the coordinates left free, the resulting face has dimension $|S|$, since $M/F$ is loopless.
+
+Conversely, given $(F,G,S)$, take the indicated product face, setting all contraction coordinates outside $S$ to zero. A point with restriction in the relative interior of $G$ and all coordinates on $S$ sufficiently small and positive is in the relative interior of that product face. Every rank bound on a strict superset of $F$ is slack, because $F$ is flat. If a tight set were not contained in $F$, its union with $F$ would contradict this slackness. Thus the construction recovers $F$, and the product factors recover $G$ and $S$ uniquely.
+\end{proof}
+
+\section{Counting proper flats in the split case}
+\begin{proof}[Proof of Theorem~\ref{split}]
+Write $\mathcal Z$ for the nonempty proper cyclic flats and $r_Z$ for their ranks. We use the split condition \cite[Section~2]{FS} in the form
+\[
+ |Z\cap W|\le r_Z+r_W-k\qquad (Z,W\in\mathcal Z,\ Z\ne W).
+\]
+In particular $M|Z$ is uniform. Indeed for any flat $F$, deleting the coloops of $M|F$ leaves a cyclic flat of $M$, since the remaining set is a union of circuits and is closed in $F$. If $M|Z$ contained a circuit of size at most $r_Z$, its closure would be a nonempty cyclic flat strictly inside $Z$, contrary to the displayed inequality.
+
+A set $A$ of size less than $k$ is an independent flat exactly when
+\[
+ |A\cap Z|<r_Z\qquad(Z\in\mathcal Z).
+\]
+Necessity follows from uniformity on $Z$ and $|Z|>r_Z$. Conversely, if $A$ is dependent or has an element outside it in its closure, there is a circuit in $A$ or a circuit with just one element outside $A$. Its closure is a nonempty proper cyclic flat of rank at most $|A|$, contradicting the strict inequalities. For $|A|<k$ at most one $Z$ can violate its strict inequality, since two violations give $|A|\ge r_Z+r_W-|Z\cap W|\ge k$. In Theorem~\ref{all}, independent proper flats therefore contribute
+\[
+ C_{n,k}(t)-\sum_{r,h}\lambda_{r,h}D_{r,h}(t),
+\]
+where $a,b$ count the chosen elements inside and outside the exceptional cyclic flat.
+
+Every dependent proper flat has the form $Z\cup B$ with $Z\in\mathcal Z$ and $B$ its set of coloops in the restriction. To verify the converse, fix $Z$ and any $B\subseteq E\setminus Z$ with $|B|<k-r_Z$. The closure of $Z\cup B$ is proper, and its cyclic part contains $Z$, so it must equal $Z$ by incomparability of the proper cyclic flats. Every element in that closure outside $Z$ is a coloop of the restriction and must belong to every spanning subset of the closure. Hence the closure is exactly $Z\cup B$ and the restriction has base polytope $\Delta_{r_Z,|Z|}$ times a point. Summing over $B$ gives $H_{r_Z,|Z|} C_{n-|Z|,k-r_Z}$ for each $Z$. The remaining flat $E$ contributes $f_{P(M)}$.
+\end{proof}
+
+\begin{example}
+In rank two the formula becomes
+\[
+ f_{I(M)}=f_{P(M)}+(1+t)^n
+     +\sum_{a=1}^s H_{1,h_a}(t)(1+t)^{n-h_a},
+\]
+where $h_1,\dots,h_s$ include singleton parallel classes. This also follows from Theorem~\ref{all} by listing the flats. For class sizes $2,1,1$ the base polytope is a square pyramid and the independence enumerator is $10+23t+21t^2+8t^3+t^4$.
+\end{example}
+
+\section{Intersecting cuts and supporting splits}
+We give two finite formulas in the generality of \cite[Question~3.2 and Problem~3.3]{FS}. They can use exponentially many terms. We make no minimality assertion about the data. A different approach for base polytopes uses the weighted quasisymmetric enumerator of generalized permutohedra \cite{GPS}.
+
+Let $B$ be the cube or a hypersimplex and let $P$ be its intersection with oriented closed half-spaces $a_jx\le b_j$ indexed by $J$. For each nonempty face $Q$ of $B$ let $V_Q$ be the linear space parallel to its affine hull. For $D\subseteq J$ set $\epsilon(Q,D)=1$ if the system
+\[
+ x\in\operatorname{relint} Q,\qquad
+ a_jx=b_j\ (j\in D),\qquad a_jx<b_j\ (j\in J\setminus D)
+\]
+is feasible and set it to zero otherwise. Then
+\begin{equation}\label{cuts}
+ f_P(t)=\sum_{Q,D}\epsilon(Q,D)\,
+ t^{\dim Q-\operatorname{rank}(a_j|_{V_Q}:j\in D)}.
+\end{equation}
+Indeed, every nonempty stratum is the relative interior of precisely one face, by its active inequalities. The strict inequalities leave an open subset of the stated affine solution space. This also proves the formula for redundant cuts. The feasibility tests are ordinary linear programs with a common slack variable for the strict inequalities. For matroid polytopes it suffices to take the cyclic-flat inequalities, together with the total rank inequality in the independence case. For any subset, pass to its closure and remove the coloops of the restriction. The cyclic part gives its rank bound and each removed coloop contributes at most one, proving sufficiency. Formula~\eqref{cuts} accounts for simultaneous cuts by their full restricted rank, including dependencies among their normals.
+
+There is a second interpretation of the data in Problem~3.3. Suppose we know all oriented supporting cube splits of a positive-dimensional $0/1$-polytope $P$, without assuming their half-spaces cut out $P$ over the reals. They still determine the face numbers. First recover the set $V$ of cube vertices satisfying the half-spaces. For a missing cube vertex $v$, let $m$ be its minimum Hamming distance to a vertex of $P$. Then $1\le m<n$ because $P$ has at least two vertices. The affine Hamming distance function
+\[
+ d_v(x)=\sum_{v_i=0}x_i+\sum_{v_i=1}(1-x_i)
+\]
+gives the supporting split $d_v(x)\ge m$. The hyperplane meets the interior of the cube but cuts no edge in its relative interior, since each edge changes $d_v$ by one between integral endpoints. Hence $V$ is exactly the vertex set of $P$, allowing supporting hyperplanes that contain $P$.
+
+For an explicit finite sum, write $\rho(W)$ for the affine dimension of a nonempty $W\subseteq V$. For $w_0\in W$ let $\eta(W)$ be the feasibility indicator of
+\[
+ a\cdot(w-w_0)=0\ (w\in W),\qquad
+ a\cdot(v-w_0)\le-1\ (v\in V\setminus W).
+\]
+Then $f_P(t)=\sum_{\varnothing\ne W\subseteq V}\eta(W)t^{\rho(W)}$, since a strict exposing gap on a finite set can be scaled to at least one. A point has enumerator $1$. These formulas distinguish the use of a defining family of real cuts from the use of all supporting splits. They do not give a short expression from pairwise split statistics alone.
+
+\subsection*{Declaration of AI usage}
+This research draft was generated by ChatGPT for Luis Ferroni. It has not been independently refereed.
+\begin{thebibliography}{GPS}
+
+
+\bibitem{FS} L. Ferroni and B. Schr\"oter, \emph{Face enumeration for split matroid polytopes}, Combin. Probab. Comput. \textbf{34} (2025), 528--544. \href{https://arxiv.org/abs/2310.05487}{arXiv:2310.05487}.
+
+
+
+
+\bibitem{GPS} V. Gruji\'c, M. Pe\v{s}ovi\'c and T. Stojadinovi\'c, \emph{Weighted quasisymmetric enumerator for generalized permutohedra}, J. Algebraic Combin. (2020). \href{https://doi.org/10.1007/s10801-019-00874-x}{doi:10.1007/s10801-019-00874-x}.
+
+
+
+
+\end{thebibliography}
+\end{document}

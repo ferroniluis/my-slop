@@ -1,0 +1,229 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Free bases of almost all matroids]{Free bases and circuit-hyperplanes of almost all matroids}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+For a uniformly random labeled matroid, the number of free bases is asymptotic in probability to the number of circuit-hyperplanes. This proves the free-basis assertion of Ferroni and Vecchi and the free-subset assertion of Ferroni, Nasr and Vecchi. In particular almost all matroids have Kazhdan--Lusztig polynomials of maximum possible degree. The proof combines a theorem of Pendavingh and van der Pol with independent choices of bases within one color class of the Johnson graph. These choices also show that the coefficient in the maximum possible degree avoids any prescribed value with high probability.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+Let $M$ be uniform among all matroids with ground set $[n]$. All probabilities concern labeled matroids. Write $r=r(M)$ and $N=\binom nr$. A \emph{circuit-hyperplane} is a set which is both a circuit and a hyperplane. A basis $B$ of a matroid with at least two bases is \emph{free} if $B\cup\{e\}$ is a circuit for every $e\notin B$. Let $H$ and $F$ count the circuit-hyperplanes and free bases, respectively.
+
+\begin{theorem}\label{th:main}
+With probability tending to one as $n\to\infty$,
+\[
+ H\ge\frac{N}{5n}, \qquad |F-H|\le\frac{N}{n^2}.
+\]
+In particular, $F/H$ tends to one in probability, with any convention on $H=0$.
+\end{theorem}
+
+The estimate for $H$ is due to Pendavingh and van der Pol \cite[Theorem~5.3]{PvdP}. The comparison with $F$ addresses \cite[Remark~4.5]{FV}. The distinction matters because the existence of a circuit-hyperplane was the assertion of Bansal, Pendavingh and van der Pol \cite[Conjecture~22]{BPvdP}. Relaxing that hyperplane produces a free basis in a different matroid. A comparison of the two counts in the same random matroid calls for an additional argument.
+
+A free basis is a free subset in the sense of \cite[Definition~3.6]{FNV}, so the theorem also answers the question following Corollary~4.7 there. The result uses no assumption on the asymptotic proportion of sparse paving matroids.
+
+\section{A conditional distribution}
+
+Fix $0<r<n$. The Johnson graph $J(n,r)$ has the $r$-subsets as vertices, with edges corresponding to single-element exchanges. Say that a vertex is \emph{active} if every neighbor is a basis.
+
+\begin{lemma}\label{lem:choices}
+Let $C$ be a stable set of $J(n,r)$. Under the uniform law on rank-$r$ matroids, expose the basis indicators outside $C$. This determines the active vertices in $C$. Conditional on this information, the basis indicators at the active vertices in $C$ are independent fair bits. This remains true if we also expose the indicators on the inactive vertices in $C$.
+\end{lemma}
+
+\begin{proof}
+Every neighbor of a vertex in $C$ lies outside $C$. An active basis is free, since all $r$-subsets of each of its one-element extensions are bases. Conversely a free basis is active. An active nonbasis is a circuit-hyperplane. Indeed, deleting any of its elements leaves an independent $(r-1)$-set, and adding any outside element yields a set containing a basis. Conversely each circuit-hyperplane is active, since its $(r-1)$-subsets span it.
+
+An active nonbasis can be added to the bases by relaxation, and an active basis can be removed by tightening \cite[Lemma~21]{BPvdP}, \cite[Lemma~4.2]{FV}. Either change preserves every other basis indicator and the active set in $C$. Given any completion of the exposure, we can therefore switch any specified subset of the active vertices. For each fixed pattern on the inactive vertices that occurs, all binary patterns on the active vertices occur exactly once, since a matroid is determined by its bases. Uniformity proves the assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:variance}
+For every $0<r<n$ one has
+\[
+ \mathbb E[(F-H)^2\mid r(M)=r]\le n\binom nr.
+\]
+\end{proposition}
+\begin{proof}
+Color $X$ by $\sum_{x\in X}x$ modulo $n$. An exchange changes the color, so the $n$ color classes are stable. In color $i$ let $A_i$ be the number of active vertices and let $D_i$ be the number of free bases minus the number of circuit-hyperplanes. Conditional on the other colors, $D_i$ is a sum of $A_i$ independent symmetric signs by Lemma~\ref{lem:choices}, with conditional second moment $A_i$. Hence, taking expectations at fixed rank,
+\[
+ \mathbb E(F-H)^2
+ \le n\sum_i\mathbb E D_i^2=n\mathbb E\sum_i A_i
+ \le n\binom nr.
+\]
+Only Cauchy--Schwarz is used across colors.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:main}]
+By \cite[Theorems~3.4 and~5.3]{PvdP}, with probability tending to one the rank lies in $[n/3,2n/3]$ and $H\ge N/(5n)$. For every rank in this interval Proposition~\ref{prop:variance} bounds the conditional probability of $|F-H|>N/n^2$ by $n^5/N$, uniformly tending to zero since $N\ge\binom n{\lfloor n/3\rfloor}$. Averaging over ranks proves both simultaneous estimates.
+\end{proof}
+
+\section{The maximum possible degree}
+
+Write $P_M(t)$ for the Kazhdan--Lusztig polynomial of $M$ and set $d_r=\lfloor(r-1)/2\rfloor$ for $r>0$. Let $K(M)=[t^{d_r}]P_M(t)$ when $M$ is loopless of positive rank, and put $K(M)=0$ otherwise. We use \cite[Theorem~1.3 and Corollary~3.8]{FV}. For $r\ge3$, relaxing any circuit-hyperplane adds the same polynomial
+\[
+ p_r(t)=P_{U_{r,r+1}}(t)-P_{U_{r-1,r}}(t),
+ \qquad \kappa_r=[t^{d_r}]p_r(t)>0.
+\]
+
+\begin{corollary}
+With probability tending to one, $M$ is loopless of rank $r\ge3$ and
+\[
+ K(M)\ge \kappa_r\frac{N}{6n^2}.
+\]
+In particular $\deg P_M=d_r$ with probability tending to one.
+\end{corollary}
+\begin{proof}
+On the high-probability event of Theorem~\ref{th:main} and $n/3\le r\le 2n/3$, some color contains at least $F/n\ge N/(6n^2)$ free bases for $n\ge30$. Tighten these bases successively, which is possible by stability of the color class. The resulting matroid has a circuit-hyperplane of size $r\ge3$ and hence is loopless, since a loop would lie in this hyperplane and violate minimal dependence. Reversing the operations preserves looplessness. At the tightened end the Kazhdan--Lusztig coefficients are nonnegative by \cite{BHM}. Each reverse step adds $\kappa_r$ in degree $d_r$.
+\end{proof}
+
+\begin{corollary}
+For arbitrary integers $b_{n,r}$,
+$\Pr(K(M)=b_{n,r(M)})\to0$.
+\end{corollary}
+\begin{proof}
+At any rank $r\in[n/3,2n/3]$ and for a fixed color $i$, expose the other colors and the inactive indicators of that color. If $A_i\ge N/(5n^2)$, Lemma~\ref{lem:choices} and the relaxation formula show that $K$ has the conditional law of a constant plus $\kappa_r$ times a $\mathrm{Binomial}(A_i,1/2)$ random variable. Indeed the completion with all active vertices of this color declared nonbases is loopless by the argument above for sufficiently large $n$. The largest atom is $O(A_i^{-1/2})$ by the central binomial coefficient bound. Thus the probability at fixed rank of any prescribed value together with $A_i\ge N/(5n^2)$ is $O(n/\sqrt N)$. Summing over the colors gives $O(n^2/\sqrt N)$, uniformly negligible on the rank interval. Since $\sum_i A_i\ge H$, a qualifying color exists with high probability by Theorem~\ref{th:main}. Averaging completes the proof.
+\end{proof}
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{BPvdP}
+
+
+
+
+\bibitem[BPvdP]{BPvdP} N.~Bansal, R.~Pendavingh and J.~van der Pol,
+\emph{On the number of matroids}, Combinatorica \textbf{35} (2015), 253--277.
+\href{https://arxiv.org/abs/1206.6270}{arXiv:1206.6270}.
+
+
+
+
+\bibitem[BHM$^+$]{BHM} T.~Braden, J.~Huh, J.~P.~Matherne, N.~Proudfoot and B.~Wang,
+\emph{Singular Hodge theory for combinatorial geometries},
+\href{https://arxiv.org/abs/2010.06088}{arXiv:2010.06088}.
+
+
+
+
+\bibitem[FNV]{FNV} L.~Ferroni, G.~D.~Nasr and L.~Vecchi, \emph{Stressed hyperplanes and Kazhdan--Lusztig gamma-positivity for matroids},
+\href{https://arxiv.org/abs/2110.08869v2}{arXiv:2110.08869v2}.
+
+
+
+
+\bibitem[FV]{FV} L.~Ferroni and L.~Vecchi,
+\emph{Matroid relaxations and Kazhdan--Lusztig non-degeneracy},
+\href{https://arxiv.org/abs/2104.14531}{arXiv:2104.14531}.
+
+
+
+
+\bibitem[PvdP]{PvdP} R.~Pendavingh and J.~van der Pol,
+\emph{On the number of bases of almost all matroids},
+\href{https://arxiv.org/abs/1602.04763v3}{arXiv:1602.04763v3}.
+
+
+
+
+\end{thebibliography}
+\end{document}

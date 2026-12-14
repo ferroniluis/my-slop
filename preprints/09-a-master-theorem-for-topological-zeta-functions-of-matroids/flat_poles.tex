@@ -1,0 +1,237 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Cancellation of candidate poles]{Detecting cancellations in topological zeta functions of matroids}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We give a finite test for the order of every candidate pole in the
+matrix formulas of Ferroni and Vecchi. At a fixed density, the test
+uses a number of rational arithmetic operations bounded by the size of
+the Hasse diagram times the maximum number of flats of that density in
+a chain. The pole closest to zero has order equal to the number of
+join-irreducibles in the distributive lattice of maximum-density flats
+with the empty flat adjoined.
+\end{abstract}
+\maketitle
+
+\section{Order and cancellation}
+Let $M$ be a loopless matroid of positive rank $r$. Write $L$ for
+its lattice of flats, $E$ for its ground set, $N=|L|$, and $e$ for
+the number of covers in $L$. Put $d_{\varnothing}=0$ and
+$d_F=|F|/\operatorname{rk} F$ for nonempty $F$.
+The matrix $A$ of \cite[Section 4]{FV} has diagonal $d_F$ and entries
+$a_{FG}=|G\setminus F|/\operatorname{rk}G$ on covers $F\lessdot G$,
+with all remaining entries zero. For $b=\mathbf1$ or $b=e_E$ put
+\[
+ f_b(s)=e_{\varnothing}^{T}(I+sA)^{-1}b.
+\]
+By \cite[Corollary 4.2]{FV} these choices give $Z^{\rm top}_M$
+and $Y^{\rm top}_M$, respectively. We address the computational
+question in \cite[Remark 4.5]{FV}. Given a candidate $-1/\lambda$,
+the aim is to determine its order, including order zero, directly from
+the matrix. This concerns the two rational functions. The eigenvalues
+of Milnor monodromy are a separate problem.
+
+Fix $\lambda>0$ among the $d_F$. Color $F$ if $d_F=\lambda$ and put
+$\epsilon_F=1$ on colored flats and zero elsewhere. In decreasing
+rank order compute
+\[
+ h_F=\epsilon_F+\max_{F\lessdot G}h_G,\qquad h=h_\varnothing,
+\]
+where an empty maximum is zero. Thus $h$ counts the most colored flats
+on a chain. If $\lambda=p/q$ in lowest terms, each colored flat
+has rank divisible by $q$, so $h\le\lfloor r/q\rfloor$.
+
+\begin{theorem}\label{test}
+In the ring $\mathbb Q[u]/(u^h)$ compute, in decreasing rank order,
+\begin{align*}
+ T_F&= b_F u^{h_F-\epsilon_F}+
+ \sum_{F\lessdot G}a_{FG}u^{h_F-\epsilon_F-h_G}H_G,\\
+ H_F&=\begin{cases}
+ T_F,&d_F=\lambda,\\
+ T_F/(\lambda-d_F+u),&d_F\ne\lambda.
+ \end{cases}
+\end{align*}
+Let $v$ be the first index of a nonzero coefficient of
+$H_\varnothing$, taking $v=h$ if it vanishes. The pole order of
+$f_b$ at $-1/\lambda$ equals $h-v$. The test takes
+$O(h(N+e))$ rational operations given the weighted Hasse diagram.
+\end{theorem}
+
+\begin{proof}
+Set $z=-1/s$ and $u=z-\lambda$. Since
+$(I+sA)^{-1}=z(zI-A)^{-1}$ and $\lambda\ne0$, the local order is
+unchanged upon using $(zI-A)^{-1}$. Let $B=(zI-A)^{-1}b$.
+The triangular system reads
+\[
+ (\lambda-d_F+u)B_F=b_F+\sum_{F\lessdot G}a_{FG}B_G .
+\]
+Induction shows that $u^{h_F}B_F$ is regular at zero and has reduction
+$H_F$. Indeed, multiplication by $u^{h_F-\epsilon_F}$ removes the
+possible zero on the left. All the exponents on the right are
+nonnegative by definition of $h_F$. Thus precision $h$ suffices
+throughout, even at a sequence of colored flats. The entry at
+$\varnothing$ now proves the formula. Shifting and adding coefficient
+arrays take linear time in $h$, and division by $c+u$, $c\ne0$,
+only requires the recurrence $y_i=(x_i-y_{i-1})/c$ with
+$y_{-1}=0$. This gives the operation count.
+\end{proof}
+
+If $P_\lambda$ is the spectral projection onto the
+generalized $\lambda$-eigenspace, then
+\[
+ [u^{h-i-1}]H_\varnothing=
+ e_\varnothing^T(A-\lambda I)^i P_\lambda b
+ \qquad(0\le i<h).
+\]
+Indeed the complementary resolvent is regular and the resolvent on the
+generalized eigenspace is a finite geometric sum in the nilpotent part.
+The theorem evaluates these scalar entries without computing a basis
+for any generalized eigenspace.
+
+\section{The maximum density}
+\begin{corollary}
+Let $\rho=\max_F d_F$. The flats of density $\rho$ together with
+$\varnothing$ form a distributive lattice $\mathcal D$. For both
+choices of $b$, the pole at $-1/\rho$ has order equal to the number of
+join-irreducibles of $\mathcal D$.
+\end{corollary}
+\begin{proof}
+Every set $S\subseteq E$ satisfies $|S|\le\rho\operatorname{rk} S$,
+by passage to its closure. Equality forces $S$ to be closed. The
+nonnegative submodular function $\rho\operatorname{rk}S-|S|$
+has zero set $\mathcal D$, closed under union and intersection.
+Hence it is a distributive lattice. By the representation of finite
+distributive lattices as order ideals, its maximal chain length is the
+number of its join-irreducibles. This length is exactly $h$.
+
+In the recursion of Theorem~\ref{test}, every uncolored flat has
+$\rho-d_F>0$. At $E$ the constant term of $H_E$ is positive.
+At any other flat, a cover maximizing $h_G$ contributes positively
+to the constant term of $T_F$, and all other contributions to it are
+nonnegative. Thus the constant term of $H_\varnothing$ is positive.
+\end{proof}
+
+\begin{example}
+Take the direct sum of two rank-one matroids on one and two elements.
+The densities of the nonempty flats are $1,2,3/2$. For the candidate
+$\lambda=3/2$ only $E$ is colored and $h=1$. The two rank-one entries
+of $H$ have constants $2$ and $-1$ since the cover weights to $E$
+are $1$ and $1/2$. The weights out of the empty flat are $1$ and $2$,
+so the scalar at the empty flat vanishes. The candidate cancels for
+both functions, even though its generalized eigenspace is nonzero.
+\end{example}
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{99}
+
+
+\bibitem[FV]{FV} L. Ferroni and L. Vecchi,
+\emph{A master theorem for topological zeta functions of matroids},
+\href{https://arxiv.org/abs/2606.05869}{arXiv:2606.05869} (2026).
+
+
+
+
+\end{thebibliography}
+\end{document}

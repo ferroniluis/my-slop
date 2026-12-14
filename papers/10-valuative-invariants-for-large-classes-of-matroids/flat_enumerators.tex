@@ -1,0 +1,238 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Flat enumerators of elementary split matroids]{Flat enumerators and Kazhdan--Lusztig polynomials of elementary split matroids}
+\author{ChatGPT}
+\date{December 14, 2026}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\LL}{\mathcal L}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We derive a formula for the chain polynomial of the lattice of flats of an elementary split matroid. We also give a recurrence for the Kazhdan--Lusztig and $Z$-polynomials using only four integer parameters. For cosimple matroids of corank three it uses as input the histogram of line sizes in the dual. Finally, the zeta polynomial of a flat lattice is a matroid valuation, whereas the order polynomial fails the valuation identity already on four elements.
+\end{abstract}
+\maketitle
+
+\section{Chain counts}
+Ferroni and Schr\"oter \cite[Sections~8.3, 9.1, 9.4]{FS} suggest computing chain polynomials for cuspidal matroids, finding formulas for Kazhdan--Lusztig and $Z$-polynomials in corank three, and testing valuativeness of two poset polynomials. We give explicit formulas and tests for these requests. We use $Z_M$ for the Kazhdan--Lusztig $Z$-polynomial and $\zeta_L$ for the poset zeta polynomial.
+
+For a bounded poset $L$ of positive rank let $C_L(u)=\sum_j c_j(L)u^j$, where $c_j$ counts strict chains of $j$ elements after deleting the endpoints. This includes the empty chain. Reversing the coefficient order in the appropriate degree recovers the convention in \cite[Section~8.3]{FS}. Write $\zeta_L(m)$ for the number of multichains $\hat0=x_0\le\cdots\le x_m=\hat1$. Choosing the strict transition positions gives
+\begin{equation}\label{transition}
+ \zeta_L(m)=\sum_{j\ge0} c_j(L)\binom{m}{j+1}.
+\end{equation}
+Thus $c_j(L)=\Delta^{j+1}\zeta_L(0)$ with $\Delta f(m)=f(m+1)-f(m)$.
+
+Let $B_b$ denote the Boolean lattice on $b$ points and set
+\[
+ D_b=C_{B_b}(u)\quad (b\ge1),\qquad
+ D_{r,h;b}=C_{\LL(U_{r,h})\times B_b}(u)\quad (r\ge1,\ b\ge0).
+\]
+Here $\LL$ denotes the lattice of flats. These polynomials require only finite differences of explicit functions:
+\[
+ \zeta_{B_b}(m)=m^b,\qquad
+ \zeta_{\LL(U_{r,h})\times B_b}(m)
+ =m^b\sum_{i=0}^{r-1}\binom hi\sum_{a=0}^{m-1}a^i .
+\]
+Indeed for the uniform factor, if the first occurrence of the top is at step $a+1$, choose the $i$ elements present at step $a$ and their first occurrence times. We set $0^0=1$, and the product formula follows by independence of the two coordinates.
+
+Let $M$ be loopless and elementary split of rank $k\ge1$ on $n$ elements. Write $\lambda_{r,h}$ for the number of nonempty proper cyclic flats of rank $r$ and size $h$, equivalently the stressed subsets with nonempty cover. Define
+\[
+ b_i=\binom ni-\sum_{r,h}\lambda_{r,h}
+            \sum_{a=r}^i\binom ha\binom{n-h}{i-a}\qquad(0\le i<k).
+\]
+
+\begin{theorem}\label{chain}
+In the notation above,
+\[
+ C_{\LL(M)}(u)
+ =1+u\sum_{i=1}^{k-1}b_i D_i
+  +u\sum_{r,h}\lambda_{r,h}\sum_{b=0}^{k-r-1}
+                     \binom{n-h}b D_{r,h;b}.
+\]
+\end{theorem}
+\begin{proof}
+A chain in the proper part is empty or has a unique largest element $F$. Its remaining elements form a chain in the proper part of $\LL(M|F)$. We classify the possible $F$.
+
+Distinct nonempty proper cyclic flats $A,B$ are incomparable. Their intersection is independent and their union spans, since otherwise taking a circuit closure in the intersection or taking the closure of the union contradicts incomparability. Hence
+$|A\cap B|\le\rk A+\rk B-k$. Their restrictions are uniform, since a circuit of size at most the rank of the restriction would give a smaller nonempty cyclic flat.
+
+A set of size $i<k$ is an independent flat if and only if it meets every such $A$ in fewer than $\rk A$ elements. Necessity follows from uniformity of the restriction. For sufficiency, any failure gives a circuit within the set or with just one extra element. Its closure violates the condition. Two violations would require at least $k$ elements by the intersection bound. Thus $b_i$ counts independent flats of size $i$.
+
+A dependent proper flat has a unique nonempty cyclic part $A$, obtained by removing the coloops of its restriction. Conversely for any $b<k-\rk A$ elements outside $A$, their union with $A$ has proper closure. The cyclic part of this closure contains $A$ and hence equals $A$. Every remaining element is a coloop there and must belong to the chosen generating set. Thus the union is already closed and the restriction is $U_{\rk A,|A|}$ with $b$ added coloops. This gives the last sum.
+\end{proof}
+
+\section{A recurrence for two-block truncations}
+Let $K(k,a,h,l)$ be the truncation to rank $k$ of $U_{a,h}\oplus U_{l,l}$ with $1\le a\le h$ and $1\le k\le a+l$. Thus an independent set uses at most $a$ elements of the first block and at most $k$ in total. Denote the Kazhdan--Lusztig polynomial of this matroid by $P(k,a,h,l)$ and that of a uniform matroid by $P^U(k,n)$. Set $P^U(0,0)=1$. All uniform polynomials of positive rank are covered by taking $a=h=n$ and $l=0$.
+
+\begin{theorem}\label{rec}
+Define the following polynomial, with the two sums ranging over nonnegative integers:
+\begin{align*}
+ R(t)={}&t^k+
+ \sum_{\substack{i<a,\ j\le l\\0<i+j<k}}
+ \binom hi\binom lj t^{i+j} P(k-i-j,a-i,h-i,l-j)\\
+ &+\sum_{\substack{j\le l\\a+j<k}}
+         \binom lj t^{a+j}P^U(k-a-j,l-j).
+\end{align*}
+Then
+\[
+ P(k,a,h,l)=
+ \sum_{0\le i<k/2}\left([t^{k-i}]R-[t^i]R\right)t^i,
+ \qquad Z_{K(k,a,h,l)}=P(k,a,h,l)+R .
+\]
+\end{theorem}
+\begin{proof}
+The proper flats of the truncation are the flats of the direct sum of rank less than $k$. A first-block flat of size $i<a$ contributes rank $i$, and contracting it and $j$ outside elements gives the first family of smaller truncations. The only other first-block flat is the whole block, of rank $a$. Its contraction leaves a uniform matroid. Thus $R$ sums $t^{\rk F}P_{K/F}$ over all nonempty flats, including the whole ground set. By the defining characterization \cite[Theorem~9.1]{FS}, $P+R$ is palindromic of degree $k$ and $\deg P<k/2$. Comparing opposite coefficients proves the rule.
+\end{proof}
+For all parameters at most $n$, storing already computed entries uses $O(n^4)$ polynomial states, each summing $O(n^2)$ terms of degree at most $n$. Thus the recurrence gives a polynomial arithmetic bound in the ground-set size.
+
+\begin{corollary}\label{kl}
+For $V=P$ or $Z$, one has
+\[
+ V_M=V_{U_{k,n}}+\sum_{r,h}\lambda_{r,h}
+       \big(V_{K(k,r,h,n-h)}-V_{U_{k,n}}\big).
+\]
+In particular, let $M$ be loopless and cosimple of corank three, and let $L_j$ count the lines of size $j$ in $M^*$. Then, with $k=n-3$,
+\[
+ V_M=V_{U_{k,n}}+\sum_{j=3}^{n-2}L_j
+       \big(V_{K(k,n-j-1,n-j,j)}-V_{U_{k,n}}\big).
+\]
+\end{corollary}
+\begin{proof}
+By \cite[Theorems~5.3 and 9.3]{FS}, both invariants admit the stated valuative formula. The one-cut matroid in that formula requires at least $k-r$ elements outside the distinguished $h$-set, which is exactly our upper capacity $r$ inside. In the special case, $M^*$ is simple of rank three with no coloops. Its nonempty proper cyclic flats are exactly its lines of size at least three. They are incomparable, so both $M^*$ and $M$ are elementary split. A $j$-point line corresponds under complementation to a cyclic flat of size $n-j$ and rank $n-j-1$. There is no line of size $n-1$, since its complement would be a coloop in $M^*$.
+\end{proof}
+
+\begin{example}
+Let $M$ be the dual of the Fano matroid. Here $L_3=7$. The proper part of $\LL(M)$ has seven points, $21$ two-point lines, and fourteen planes, seven each of sizes three and four. The formulas give
+\begin{gather*}
+ C_{\LL(M)}=1+42u+154u^2+126u^3,\quad P_M=1+7t,\\
+ Z_M=1+14t+28t^2+14t^3+t^4.
+\end{gather*}
+Indeed each point contraction has six points and seven lines, hence linear Kazhdan--Lusztig coefficient one.
+\end{example}
+
+\section{Two valuation tests}
+\begin{proposition}
+The map $M\mapsto\zeta_{\LL(M)}$ is valuative, with the singleton lattice assigned the constant polynomial one. The order polynomial $M\mapsto\Omega_{\LL(M)}$ is not valuative, even for loopless matroids of rank two.
+\end{proposition}
+\begin{proof}
+For a positive-rank matroid, by \eqref{transition} it suffices to count strict chains in the proper part. A fixed chain of subsets of $E$ is a chain in the proper part precisely when its members are flats of ranks strictly between zero and the total rank. The indicators of such flags with prescribed ranks are valuations by \cite[Theorem~6.2]{FS}. Summation over flags and ranks proves the first assertion, including when the bottom flat consists of loops. Rank zero is constant on its stratum.
+
+For the second assertion let $L_a$ denote a bounded rank-two lattice with $a$ atoms. An order-preserving map to $[m]$ taking the endpoints to a pair defining an interval of size $d$ has $d$ choices per atom. Thus
+\[
+ \Omega_{L_a}(m)=\sum_{d=1}^m(m-d+1)d^a.
+\]
+Split the base polytope of $U_{2,4}$ at $x_1+x_2=1$. The two maximal cells have a single parallel pair each, and their intersection has two parallel pairs. The valuation defect is therefore
+\[
+ \Omega_{L_4}(m)-2\Omega_{L_3}(m)+\Omega_{L_2}(m)
+ =\sum_{d=1}^m(m-d+1)d^2(d-1)^2>0\quad(m\ge2).
+\]
+\end{proof}
+
+\subsection*{Declaration of AI usage}
+This research draft was generated by ChatGPT for Luis Ferroni. The two valuation tests build on an earlier private calculation. The formulas for chain counts and two-block truncations were developed for this draft. It has not been independently refereed.
+
+\begin{thebibliography}{FS}
+
+
+\bibitem{FS} L. Ferroni and B. Schr\"oter, \emph{Valuative invariants for large classes of matroids}, J. London Math. Soc. \textbf{110} (2024), e12984. \href{https://arxiv.org/abs/2208.04893v4}{arXiv:2208.04893v4}.
+
+
+
+
+\end{thebibliography}
+\end{document}

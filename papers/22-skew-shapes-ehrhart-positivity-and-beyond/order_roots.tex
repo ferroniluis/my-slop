@@ -1,0 +1,186 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Roots of order polynomials]{Prescribed multiplicities of roots of order polynomials in the unit interval}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+
+\begin{abstract}
+Ferroni, Morales and Panova ask which numbers of roots in $(0,1)$ can occur for the order polynomial of a finite poset. Every nonnegative integer occurs, under either convention for counting roots. More generally, a disjoint union of stars realizes any prescribed list of multiplicities. We give an explicit bound on the number of elements required.
+\end{abstract}
+\maketitle
+
+\section{The construction}
+For a positive integer $t$, the weak order polynomial $\Omega(P;t)$ counts the order-preserving maps from a finite poset $P$ to the chain $[t]$. The question in \cite[Section~8.6]{FMP} concerns the real zeros of this polynomial strictly between $0$ and $1$. A single example with one zero would suffice for the count with multiplicity, since disjoint union corresponds to multiplication. To control distinct zeros, we use stars of different sizes.
+
+\begin{theorem}\label{main}
+Let $a_1,\ldots,a_k$ be positive integers. There is a poset on $\sum_{j=1}^k(4j+1)a_j$ elements whose order polynomial has exactly $k$ distinct zeros in $(0,1)$, of multiplicities $a_1,\ldots,a_k$ in increasing order. Its Hasse diagram is a forest of stars.
+\end{theorem}
+
+In particular, $k$ simple zeros can be realized on $2k^2+3k$ elements. For one zero of multiplicity $k$ it suffices to take $5k$ elements. The one-element poset realizes zero roots, and adding isolated elements to any example leaves all multiplicities in $(0,1)$ unchanged.
+
+Let $P_m$ have one maximum over an antichain of size $4m$, where $m\geq 1$. Conditioning on the image of the maximum gives
+\[
+ \Omega(P_m;t)=\sum_{j=1}^t j^{4m}
+ =t^{4m}+\frac{B_{4m+1}(t)}{4m+1}
+ \qquad(t\in\mathbb Z_{>0}),
+\]
+where $B_n$ denotes the Bernoulli polynomial. The last expression agrees with $\Omega(P_m;t)$ as a polynomial. We will show that each $P_m$ supplies one simple zero and that these zeros are strictly increasing. For instance,
+\[
+  \Omega(P_1;t)=\frac{t(t+1)(2t+1)(3t^2+3t-1)}{30}
+\]
+has its unique positive zero at $(\sqrt{21}-3)/6$.
+
+\section{The roots of stars}
+
+We recall the needed facts about Bernoulli polynomials. They are specified by $B_0=1$, $B_n'=nB_{n-1}$ and $\int_0^1B_n(x)\,dx=0$ for $n\geq1$. These identities imply
+\[
+ B_n(1-x)=(-1)^nB_n(x),\qquad
+ B_n(x+1)-B_n(x)=n x^{n-1}\quad(n\ge1).
+\]
+Indeed, reflection follows by uniqueness, and the difference identity follows by induction after differentiation, using $B_n(1)=B_n(0)$ for $n\geq2$. Thus odd $B_n$ with $n\geq3$ vanish at $0,1/2,1$, giving the power sum formula above by telescoping.
+
+\begin{lemma}
+For $m\geq1$ let $g_m(x)=-B_{4m+1}(x)/(4m+1)$. On $0<x<1/2$ the function $g_m$ is positive and strictly concave. Moreover,
+\[
+ g_{m+1}(x)>\tfrac1{16}g_m(x).
+\]
+\end{lemma}
+
+\begin{proof}
+The polynomial $B_3(x)=x(x-1/2)(x-1)$ is positive on the given interval. Each successive odd Bernoulli polynomial has second derivative a positive multiple of its predecessor and vanishes at both endpoints of the interval. Its sign therefore alternates with each step, proving the first assertion.
+
+For the comparison, the Fourier expansion on $[0,1]$ is
+\[
+ g_m(x)=A_m\sum_{j\ge1}\frac{\sin(2\pi j x)}{j^{4m+1}},
+ \qquad A_m=\frac{2(4m)!}{(2\pi)^{4m+1}}.
+\]
+Indeed, integrating by parts recursively gives Fourier coefficient $-n!/(2\pi i j)^n$ for $B_n$ at each $j\ne0$, starting with $B_1(x)=x-1/2$. For $n\ge2$ the resulting series converges absolutely and represents the continuous periodic extension. Since $|\sin(j\theta)|\le j\sin\theta$ for $0\le\theta\le\pi$, and $\sum_{j\ge2}j^{-4m}\le\int_1^\infty u^{-4}\,du=1/3$, we get
+\[
+ \tfrac23 A_m\sin(2\pi x)\le g_m(x)\le\tfrac43 A_m\sin(2\pi x).
+\]
+Consequently $g_{m+1}(x)/g_m(x)\ge (5\cdot6\cdot7\cdot8)/(2(2\pi)^4)>1/16$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The polynomial $x^{4m}-g_m(x)$ is strictly convex on $[0,1/2]$. It vanishes at $0$, has negative derivative there by strict concavity and positivity of $g_m$, and is positive at $1/2$. It has exactly one further zero $r_m$ in this interval, and its derivative at $r_m$ is positive. Reflection gives $g_m(x)<0$ for $1/2<x<1$, excluding further roots. By the lemma,
+\[
+ g_{m+1}(r_m)> r_m^{4m}/16>r_m^{4m+4}.
+\]
+Hence $r_{m+1}>r_m$. Taking the disjoint union of $a_j$ copies of $P_j$ for each $1\leq j\leq k$ proves the assertion.
+\end{proof}
+
+The same Fourier bounds show that $r_m\to1/2$, since $A_m\to\infty$ and at any fixed $0<x<1/2$ we eventually have $g_m(x)>x^{4m}$. The construction uses disconnected posets for multiple roots. It leaves open how many distinct roots can occur under a connectedness requirement.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FMP}
+
+
+\bibitem[FMP]{FMP}
+L.~Ferroni, A.~H.~Morales and G.~Panova,
+\emph{Skew shapes, Ehrhart positivity, and beyond},
+Proc. London Math. Soc. \textbf{133} (2026), e70204.
+\href{https://arxiv.org/abs/2503.16403v3}{arXiv:2503.16403v3}.
+
+
+\end{thebibliography}
+\end{document}

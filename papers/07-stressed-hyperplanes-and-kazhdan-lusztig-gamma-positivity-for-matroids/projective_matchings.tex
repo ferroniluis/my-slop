@@ -1,0 +1,184 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Matchings and subspaces]{Matchings, subspaces and the $\gamma$-polynomial of a projective geometry}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We encode subspaces of a finite vector space by decorated matchings on a path and arbitrary subsets of the unmatched vertices. Dimension is the number of edges plus the size of the chosen subset. This gives a direct interpretation of the $\gamma$-coefficients of the matroid $Z$-polynomial of a projective geometry, as asked by Ferroni, Nasr and Vecchi. The enumeration is the classical Rogers--Szeg\H{o} recurrence.
+\end{abstract}
+\maketitle
+
+\section{Subspaces and matchings}
+
+Fix a prime power $q$. On the path with vertices $1,\ldots,r$, decorate each selected edge $\{i,i+1\}$ of a matching $D$ with a nonzero vector in $\mathbb F_q^i$. Write $V(D)$ for the set of endpoints and $|D|$ for the number of edges. A matching need not cover every vertex.
+
+\begin{theorem}\label{th:matching}
+There is a bijection from subspaces $W\subseteq\mathbb F_q^r$ to pairs $(D,S)$ consisting of a decorated matching and a subset $S\subseteq[r]\setminus V(D)$ such that
+\[
+ \dim W=|D|+|S|.
+\]
+\end{theorem}
+
+\begin{proof}
+At every stage use the standard coordinates on the current vector space. For each subspace $U\subseteq\mathbb F_q^{r-1}$ fix an isomorphism $\phi_U:U^*\to U$, for instance by mapping the dual of its reduced row echelon basis to that basis. For $0\ne v\in\mathbb F_q^{r-1}$ fix
+$\psi_v:\mathbb F_q^{r-1}/\langle v\rangle\to\mathbb F_q^{r-2}$.
+For example, represent each coset by the vector vanishing at the first nonzero position of $v$, then delete that position.
+
+For $r=0$ take the empty pair. For $r\ge1$ put $H=\mathbb F_q^{r-1}\oplus 0$, and let $p$ be projection onto the first $r-1$ coordinates. We distinguish three cases.
+\begin{enumerate}[(i)]
+\item If $W\subseteq H$, leave $r$ unmatched and outside $S$. Continue on $[r-1]$ with $p(W)$.
+\item If $e_r\in W$, leave $r$ unmatched and put it in $S$. Continue on $[r-1]$ with $p(W)$, whose dimension is $\dim W-1$.
+\item In the remaining case $p|_W$ is injective and $W$ is the graph of a nonzero functional $\lambda:U\to\mathbb F_q$ on $U=p(W)$. Select the edge $\{r-1,r\}$ and decorate it with $v=\phi_U(\lambda)$. Continue on $[r-2]$ with the subspace $\psi_v(U/\langle v\rangle)$, of dimension $\dim W-1$. This case requires $r\ge2$.
+\end{enumerate}
+The last vertex tells us which case to reverse. In the first two cases lift the recursively recovered subspace to $H$ and add the last coordinate line precisely in case~(ii). In case~(iii) use $\psi_v^{-1}$ and take the full preimage under the quotient map to recover $U$. Now $\phi_U^{-1}(v)$ recovers $\lambda$ and hence $W$. The dimension changes give the stated statistic.
+\end{proof}
+
+\section{The gamma expansion}
+
+Let $M=\operatorname{PG}(r-1,q)$ for $r\ge1$. As the flats are subspaces and upper intervals are modular, all flat contractions have Kazhdan--Lusztig polynomial $1$ \cite[Proposition~2.14]{EPW}. Hence
+\[
+ Z_M(t)=\sum_{W\subseteq\mathbb F_q^r\text{ subspace}}t^{\dim W}.
+\]
+The following formula answers the question preceding Proposition~5.17 of \cite{FNV}.
+
+\begin{corollary}
+The coefficient of $u^k$ in $\gamma_M(u)$ counts decorated matchings of size $k$. Explicitly,
+\[
+ \gamma_M(u)=\sum_{\substack{I\subseteq[r-1]\\
+                       I\text{ has no consecutive elements}}}
+ u^{|I|}\prod_{i\in I}(q^i-1).
+\]
+\end{corollary}
+\begin{proof}
+For fixed decorated $D$, summing over $S$ gives $t^{|D|}(1+t)^{r-2|D|}$ by Theorem~\ref{th:matching}. Compare this with
+$Z_M(t)=(1+t)^r\gamma_M(t/(1+t)^2)$.
+\end{proof}
+
+Writing $R_r$ for the subspace enumerator, the three cases of the bijection yield the Rogers--Szeg\H{o} recurrence
+\[
+ R_r=(1+t)R_{r-1}+(q^{r-1}-1)tR_{r-2},
+ \qquad R_0=1,\quad R_1=1+t.
+\]
+
+
+\enlargethispage{3.4\baselineskip}
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FNV}
+
+
+
+
+\bibitem[EPW]{EPW} B.~Elias, N.~Proudfoot and M.~Wakefield,
+\emph{The Kazhdan--Lusztig polynomial of a matroid}, Adv. Math. \textbf{299} (2016), 36--70.
+\href{https://arxiv.org/abs/1412.7408}{arXiv:1412.7408}.
+
+
+
+
+\bibitem[FNV]{FNV} L.~Ferroni, G.~D.~Nasr and L.~Vecchi, \emph{Stressed hyperplanes and Kazhdan--Lusztig gamma-positivity for matroids}, Int. Math. Res. Not. IMRN \textbf{2023} (2023), no.~24. \href{https://arxiv.org/abs/2110.08869v2}{arXiv:2110.08869v2}.
+
+
+
+
+\end{thebibliography}
+\end{document}

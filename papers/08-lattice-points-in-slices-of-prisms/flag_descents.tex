@@ -1,0 +1,214 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Flag descents with unequal color bounds]{Flag descents with unequal color bounds and the volumes of prism slices}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Ferroni and McGinnis relate flag descents of colored permutations to an Eulerian convolution and to volumes of prism slices. We show that their identities hold at all levels precisely when the color bounds are weakly increasing. For arbitrary ordered bounds we give a corrected statistic that counts a descent with multiplicity. A triangular bijection extending that of Han and Josuat-Verg\`es proves the convolution for each underlying permutation. We also give the corresponding volume-preserving map.
+\end{abstract}
+\maketitle
+
+\section{The order of the bounds}
+
+Let $\mathbf c=(c_1,\ldots,c_n)$ be a vector of positive integers. A coloring is a vector $s$ of integers with $0\le s_i<c_i$. Following Ferroni and McGinnis \cite[Section~6.2]{FM}, for $\sigma\in\mathfrak S_n$ let
+\begin{align*}
+ D(\sigma,s)&=\{1\le i<n:s_i>s_{i+1}\text{ or } (s_i=s_{i+1}\text{ and }\sigma_i>\sigma_{i+1})\},\\
+ F(\sigma,s)&=s_n+\sum_{i\in D(\sigma,s)}c_{i+1}.
+\end{align*}
+Write $A_n(t)=\sum_{\sigma\in\mathfrak S_n}t^{\operatorname{des}(\sigma)}$ for the ordinary Eulerian polynomial and $[r]_t=1+t+\cdots+t^{r-1}$. The convolution in \cite[Corollaries~1.6 and~6.2]{FM} is equivalent to
+\begin{equation}\label{eq:identity}
+ \sum_{\sigma,s} t^{F(\sigma,s)}=A_n(t)\prod_{i=1}^n[c_i]_t .
+\end{equation}
+The discussion following Corollary~6.2 asks for a direct combinatorial argument. For equal bounds one is already available in Han and Josuat-Verg\`es \cite[Proposition~20 and equation~(9)]{HJV}. For unequal bounds, the order matters.
+
+\begin{example}
+Let $\mathbf c=(2,1)$. For $s=(0,0)$ the two permutations give exponents $0$ and $1$. For $s=(1,0)$ both give exponent $1$. Thus the left side of \eqref{eq:identity} is $1+3t$, while the right side is $(1+t)^2$.
+\end{example}
+
+Put $s_0=0$, $d_1=0$ and $d_i=\mathbf 1_{\{\sigma_{i-1}>\sigma_i\}}$ for $2\le i\le n$. Define
+\begin{equation}\label{eq:correct}
+ q_i=\left\lceil\frac{s_{i-1}+d_i-s_i}{c_i}\right\rceil,
+ \qquad
+ \widehat F(\sigma,s)=s_n+\sum_{i=1}^n c_i q_i .
+\end{equation}
+
+\begin{theorem}\label{th:main}
+For every $\mathbf c$ and each fixed $\sigma$,
+\[
+ \sum_s t^{\widehat F(\sigma,s)}=t^{\operatorname{des}(\sigma)}\prod_{i=1}^n[c_i]_t .
+\]
+Moreover $F\le\widehat F$ pointwise. Identity~\eqref{eq:identity} holds if and only if $c_1\le\cdots\le c_n$.
+\end{theorem}
+
+\begin{proof}
+Fix $\sigma$. Send $s$ to the coloring $b$ with
+\[
+ b_i=s_i-s_{i-1}-d_i+c_i q_i.
+\]
+This is the least nonnegative residue of $s_i-s_{i-1}-d_i$ modulo $c_i$. Conversely, recover $s_i$ successively as the least nonnegative residue of $s_{i-1}+d_i+b_i$ modulo $c_i$. For constant bounds this inverse is exactly the map in \cite[Proposition~20]{HJV}. Summing the equations gives
+\[
+ \widehat F(\sigma,s)=\operatorname{des}(\sigma)+\sum_i b_i ,
+\]
+which proves the factorization.
+
+We have $q_1=0$. For $i\ge2$ the numerator in \eqref{eq:correct} is greater than $-c_i$, and is positive precisely when $i-1\in D(\sigma,s)$. Thus $q_i\ge0$ and $F$ replaces each $q_i$ by $\mathbf 1_{\{q_i>0\}}$. If $c_{i-1}\le c_i$ then $s_{i-1}+d_i\le c_i$, so $q_i\le1$.
+
+Conversely, if $c_{i-1}>c_i$, choose $s_{i-1}=c_i$, $s_i=0$ and a permutation with $d_i=1$. Then $q_i=2$. Hence $F<\widehat F$ for this pair and $F\le\widehat F$ for all pairs. The sums of the exponents on the two sides of \eqref{eq:identity} differ, so the polynomials differ as well.
+\end{proof}
+
+\section{The slice volume}
+
+Write $C=\sum_i c_i$ and $\mathbf c'=(\mathbf c,1)$. For $0\le k<C$ an integer, let
+\[
+ R_{k+1,\mathbf c'}=\{(x,u):0\le x_i\le c_i,\ 0\le u\le1,\ \textstyle\sum_i x_i+u=k+1\}.
+\]
+Use normalized volume in the affine lattice of this $n$-dimensional slice.
+
+\begin{corollary}\label{cor:vol}
+For all ordered bounds,
+\[
+ \operatorname{Vol}_{\mathrm{norm}}(R_{k+1,\mathbf c'})
+ =\#\{(\sigma,s):\widehat F(\sigma,s)=k\}.
+\]
+The same count equals the number of $\mathbf c'$-compatible decorated ordered set partitions of type $(k+1,n+1)$ in the sense of \cite{FM}.
+\end{corollary}
+
+\begin{proof}
+For the volume statement, the factorization in \cref{th:main} and the independently proved volume formula \cite[Corollary~6.1]{FM} suffice. We give the geometric argument to identify where the order of the bounds enters.
+
+Projecting off the last coordinate is an affine lattice isomorphism onto the slab $k\le\sum_i x_i\le k+1$ in the box. Its normalized volume is $n!$ times ordinary volume in the projected coordinates. We may discard all boundaries of measure zero. On $\prod_i[0,c_i)$ set $a_0=0$ and let
+\[
+ x_i=a_i-a_{i-1}+c_i\left\lceil\frac{a_{i-1}-a_i}{c_i}\right\rceil.
+\]
+Each $x_i$ is the residue of $a_i-a_{i-1}$ in $[0,c_i)$. Recover $a_i$ successively by reducing $x_i+a_{i-1}$ to this interval. The map is a bijection, piecewise affine with triangular linear part having diagonal entries one. Adding $c_i$ only once at a descent, as in \cite[Section~6.2]{FM}, can leave $x_i$ negative when $c_{i-1}>c_i$.
+
+Write $a_i=s_i+u_i$ with $s_i$ integral and $0<u_i<1$, disregarding ties among the $u_i$. Let $\sigma_i$ be the rank of $u_i$ in increasing order. Then the ceiling in the last display equals $q_i$ in \eqref{eq:correct}. Indeed, for $i\ge2$ the difference $u_{i-1}-u_i$ lies in $(-1,0)$ or $(0,1)$, so rounding $a_{i-1}-a_i$ up to an integer gives $s_{i-1}-s_i+d_i$. Rounding further up to a multiple of $c_i$ gives $c_i q_i$. The first ceiling is zero. Consequently
+\[
+ \left\lfloor\sum_i x_i\right\rfloor
+ =\left\lfloor a_n+\sum_i c_i q_i\right\rfloor=\widehat F(\sigma,s).
+\]
+Each pair $(\sigma,s)$ describes a region of ordinary volume $1/n!$. This proves the first assertion. The second follows by evaluating the $h^*$-polynomial in \cite[Theorem~1.7]{FM} at $1$.
+\end{proof}
+
+Thus one can retain the original statistic in \cite[Theorem~1.4 and Corollaries~1.6, 6.2 and~6.3]{FM} by sorting the bounds first. The slice volume is invariant under this reordering. For the original ordered vector, \eqref{eq:correct} provides the formula at every level.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{HJV}
+
+
+\bibitem[FM]{FM} L.~Ferroni and D.~McGinnis,
+\emph{Lattice points in slices of prisms},
+Canad. J. Math. \textbf{77} (2025), 1013--1040.
+\href{https://doi.org/10.4153/S0008414X24000233}{doi:10.4153/S0008414X24000233}.
+
+
+
+
+\bibitem[HJV]{HJV} G.-N.~Han and M.~Josuat-Verg\`es,
+\emph{Flag statistics from the Ehrhart $h^*$-polynomial of multi-hypersimplices},
+Electron. J. Combin. \textbf{23} (2016), Paper 1.55.
+\href{https://doi.org/10.37236/5538}{doi:10.37236/5538}.
+
+
+\end{thebibliography}
+\end{document}

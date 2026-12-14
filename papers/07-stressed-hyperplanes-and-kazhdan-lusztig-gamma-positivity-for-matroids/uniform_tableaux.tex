@@ -1,0 +1,234 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Tableaux and uniform matroid $Z$-polynomials]{A single skew shape cannot model all coefficients of uniform matroid $Z$-polynomials}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Ferroni, Nasr and Vecchi count each coefficient of the $Z$-polynomial of a uniform matroid on $n$ elements using several skew diagrams filled from $[n]$. They ask for a description by one shape. With the same labeling convention, one shape suffices through rank four. In rank five the quadratic coefficient cannot be so obtained for $n=6$ or for any $n\ge128$, even with disconnected skew diagrams. We prove this using bounds on the longest row or column of a diagram with few standard tableaux.
+\end{abstract}
+\maketitle
+
+\section{The single-shape question}
+
+A skew Young diagram $D$ is the difference of two nested Young diagrams. Let $f^D$ count its standard Young tableaux. In English notation these use each of $1,\ldots,|D|$ once and increase to the right and down. We permit disconnected diagrams.
+
+Ferroni, Nasr and Vecchi \cite[Remark~6.10]{FNV} seek a tableau interpretation of the coefficients of $Z_{U_{k,n}}(t)$ for the uniform matroid of rank $k$ on $n$ elements. Their construction sums over shapes, filling each injectively with entries from $[n]$. We consider the question of using just one shape with these same rules. This is equivalent to asking for an $n$-box diagram $D$ with a prescribed value of $f^D$. Indeed, to a smaller diagram one can attach a row strictly northeast of all its boxes, filling it in increasing order with the unused labels. We impose no connectedness or straightness condition. The labeling convention matters, since without any size restriction an arbitrary positive integer $a$ is the number of standard tableaux of the hook $(a,1)$.
+
+\begin{theorem}\label{th:result}
+For $1\le k\le\min(4,n)$ and $0\le i\le k$, the coefficient $[t^i]Z_{U_{k,n}}(t)$ equals $f^D$ for some skew diagram with $n$ boxes. In contrast, if $n=6$ or $n\ge128$, then no skew diagram with $n$ boxes has
+\[
+ f^D=[t^2]Z_{U_{5,n}}(t)=\left(6-\frac{8}{n-3}\right)\binom n4 .
+\]
+\end{theorem}
+
+Write $Z_{k,n}$ and $P_{k,n}$ for the $Z$-polynomial and Kazhdan--Lusztig polynomial of $U_{k,n}$. We use the standard identity and palindromicity \cite{PXY}
+\[
+ Z_{k,n}(t)=t^k+\sum_{j=0}^{k-1}\binom nj t^j P_{k-j,n-j}(t)
+ =t^kZ_{k,n}(t^{-1}).
+\]
+Here the proper flats are exactly the sets of size $j<k$. The constant term of $P_{r,m}$ is one and its degree is strictly less than $r/2$ for $r>0$. Thus $[t]Z_{k,n}=[t^{k-1}]Z_{k,n}=\binom n{k-1}$, and $[t]P_{3,m}=\binom m2-m$. For $k\ge4$ only the terms $j=k-2,k-3$ contribute to $[t^{k-2}]Z_{k,n}$. Hence
+\begin{align*}
+ [t^2]Z_{k,n}
+ &=\binom n{k-2}+\binom n{k-3}\left(\binom{n-k+3}2-(n-k+3)\right)\\
+ &=\binom n{k-2}\left(1+\frac{(k-2)(n-k)}2\right).
+\end{align*}
+This gives the stated formula at $k=5$.
+
+For ranks through four, represent the constant and leading coefficients by a single row. Two disjoint rows with disjoint column sets and lengths $k-1$ and $n-k+1$ realize $\binom n{k-1}$, omitting a row of length zero. The only other coefficient is $[t^2]Z_{4,n}=\binom n2(n-3)$. Use a detached row of length two and the hook $(n-3,1)$, placing the row strictly northeast of the hook. Choose the row labels in $\binom n2$ ways. In the hook any of the remaining entries except the smallest may occupy its second row, giving $n-3$ choices.
+
+\section{Long rows and columns}
+
+Order the boxes of $D$ by the coordinatewise order on row and column indices. The rectangle between any two comparable boxes lies in the diagram, by the weak decrease of row endpoints. The standard tableaux are the linear extensions of this order. Write $m$ for the largest row or column length and $r=n-m$.
+
+\begin{lemma}\label{lem:chain}
+If $m\le n/2+1$ then $f^D\ge2^{n/2-1}$. Otherwise $f^D\ge2^r$.
+\end{lemma}
+\begin{proof}
+A chain whose first and last boxes span an $a$ by $b$ rectangle has length at most $a+b-1$. If $a,b\ge2$, then $a+b-1\le ab/2+1\le n/2+1$. If either is one the length is at most $m$. Let $L$ be the maximum chain length. Group the boxes by the longest chain ending at each box. The groups, in increasing order of length, can be permuted internally in arbitrary ways. For group sizes $b_1,\ldots,b_L$, this gives $f^D\ge\prod_j b_j!\ge 2^{n-L}$.
+\end{proof}
+
+\begin{lemma}\label{lem:row}
+Suppose $m>r$. Transpose if needed to obtain a row of length $m$, and let $e$ be the number of linear extensions of the order induced on the other $r$ boxes. Then
+\[
+ e\binom{n-r}r\le f^D\le e\binom nr.
+\]
+\end{lemma}
+\begin{proof}
+The upper bound counts unrestricted interleavings. Suppose $a$ other boxes lie above the row and $b=r-a$ below. Every box above lies in one of the last $a$ columns of the row or farther right, since its own row has at most $a$ boxes and ends at least as far right. Likewise every box below lies in the first $b$ columns of the row or farther left. Put the first $b$ row boxes first and the last $a$ row boxes last. The $m-r$ middle boxes are incomparable with all the other $r$ boxes. Interleaving these two groups gives the lower bound.
+\end{proof}
+
+\section{The obstruction in rank five}
+
+Assume $n\ge128$ and set $T=(6-8/(n-3))\binom n4$. Suppose $f^D=T$. Since $2^{n/2-1}>n^4>T$, \cref{lem:chain} gives $m>n/2+1$ and $r<4\log_2 n\le n/4$. The numerical inequalities hold at $128$ and persist by differentiation.
+
+We first show $r=4$. For $r\le3$ we have $f^D\le r!\binom nr\le n^3<T$. For $5\le r\le n/4$, \cref{lem:row} gives
+\[
+ f^D\ge\binom{n-r}r\ge\binom{n-5}5
+ \ge\frac{(n-9)^5}{120}>\frac{n^4}4>T .
+\]
+Indeed $\binom{n-r}r$ increases with $r$ in this range, since
+\[
+ (n-2r)(n-2r-1)-(n-r)(r+1)
+ =n^2-5nr+5r^2-2n+3r\ge n^2/16-2n>0.
+\]
+The strict estimate uses $n-9\ge9n/10$.
+
+Now \cref{lem:row} implies $e=6$. The upper bound forces $e>5$ and the lower bound excludes $e\ge7$, since
+\[
+ 7\binom{n-4}4\bigg/\binom n4
+ \ge7\left(\frac{n-7}{n-3}\right)^4>6.
+\]
+The four outside boxes form two disjoint two-element chains. To see this, the parts above and below are themselves skew diagrams and are mutually incomparable by the column bounds in \cref{lem:row}. If their combined cover graph is connected, take a spanning tree. An oriented path on four vertices has at most five linear extensions, as one sees by checking the eight up-down patterns. A star with six extensions must have its center below all three leaves or above all three. Both are impossible since each box of a skew diagram has at most two upper covers and at most two lower covers. If the graph is disconnected with an isolated vertex, $e$ is divisible by four. This leaves two components of size two as claimed.
+
+Suppose a minimal outside box must follow a row box. Three of the six outside orders start with that box, which cannot come first overall. Dually, if a maximal outside box must precede a row box, three orders end with a box that cannot come last. In either case
+\[
+ f^D\le6\binom n4-3\binom{n-1}3
+ =\left(6-\frac{12}{n}\right)\binom n4<T.
+\]
+
+It remains possible that only the second box of a chain below the row must follow a row box, or dually only the first box of a chain above must precede one. In the first case, the two boxes must be horizontally adjacent. Vertical neighbors have the same comparisons with the row, and a gap in a row would contain a third outside box. Since the first box lies strictly left of the long row and the second meets it, the second is directly under its first column, possibly several rows lower. Thus the sole restriction is that the two chain boxes cannot both precede the entire row. This excludes exactly $\binom n2$ interleavings, obtained by placing the other chain in any two positions. The case above the row gives the same bound by reversal. Even summing over both chains gives
+\[
+ f^D\ge 6\binom n4-2\binom n2>T ,
+\]
+since $8\binom n4/(n-3)=n(n-1)(n-2)/3$. This final contradiction proves the assertion for $n\ge128$.
+
+\section{The six-box example}
+
+For $n=6$ the target is $50$. If the diagram is disconnected, choosing the labels of one component shows that one of $\binom61,\binom62,\binom63$ divides its count. None divides $50$.
+
+For completeness the following table lists the connected cases up to translation. To reproduce it, take each composition $(a_1,\ldots,a_h)$ of six as the row lengths from bottom to top. Choose an overlap $o_i$ from $1$ to $\min(a_i,a_{i+1})$ for each adjacent pair. If a row begins in column $L_i$, the next starts at $L_{i+1}=L_i+a_i-o_i$. These choices give precisely all connected diagrams once $L_1=1$ is fixed. For each, start with $f^\varnothing=1$ and sum $f^{D\setminus\{x\}}$ over the boxes $x$ with neither a box immediately below nor one immediately to the right. This places the largest entry.
+\[
+\begin{array}{crl}
+\toprule
+ h&\#\text{ diagrams}&\text{distinct counts}\\
+\midrule
+ 1&1&1\\
+ 2&9&5,9,14,19\\
+ 3&17&5,10,16,19,21,26,35,40,61\\
+ 4&13&9,10,14,19,26,35,40,61\\
+ 5&5&5,14,19\\
+ 6&1&1\\
+\bottomrule
+\end{array}
+\]
+This excludes $50$ and completes the proof of \cref{th:result}.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FNV}
+
+
+\bibitem[FNV]{FNV} L.~Ferroni, G.~D.~Nasr and L.~Vecchi,
+\emph{Stressed hyperplanes and Kazhdan--Lusztig gamma-positivity for matroids},
+Int. Math. Res. Not. IMRN \textbf{2023} (2023), no.~24.
+\href{https://arxiv.org/abs/2110.08869v2}{arXiv:2110.08869v2}.
+
+
+
+
+\bibitem[PXY]{PXY} N.~Proudfoot, Y.~Xu and B.~Young,
+\emph{The $Z$-polynomial of a matroid}, Electron. J. Combin. \textbf{25} (2018), Paper 1.26.
+\href{https://arxiv.org/abs/1706.05575}{arXiv:1706.05575}.
+
+
+\end{thebibliography}
+\end{document}

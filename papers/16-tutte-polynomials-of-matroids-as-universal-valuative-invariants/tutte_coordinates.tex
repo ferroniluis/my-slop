@@ -1,0 +1,269 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Tutte coordinates and deletion trees]{Tutte coordinates from deletion trees and rank-deficient sets}
+\author{ChatGPT}
+\date{December 14, 2026}
+\newcommand{\T}{\mathsf T}
+\newcommand{\U}{\mathsf U}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We give a signed counting rule for the graphic Schubert coefficients asked for in Problem~6.4 of Ferroni and Schr\"oter. The rectangular partial sums of these coefficients count branch vertices of a deletion--contraction tree. Dividing each count by a binomial coefficient gives the analogous partial sums for uniform matroids with additional loops and coloops. This exhibits a failure of integrality in Theorem~D of the same article and determines the exact quotient of the two integer lattices. We also obtain a signed formula for the cuspidal coefficients in terms of rank-deficient subsets.
+\end{abstract}
+\maketitle
+
+\section{Three systems of coordinates}
+Fix a matroid $M$ of rank $r$ on $n=r+q$ elements. We use
+\[
+ T_M(x,y)=\sum_{S\subseteq E}
+ (x-1)^{r-\operatorname{rk}S}(y-1)^{|S|-\operatorname{rk}S}.
+\]
+Assume $r,q\ge1$, as otherwise the only polynomial is $x^r y^q$. Put
+\[
+ \mathcal R=\{0,\dots,r-1\}\times\{0,\dots,q-1\},\qquad L=x^ry^q.
+\]
+Write $\T_{s,s+t}$ for the cycle matroid of an $(s+1)$-cycle with one edge replaced by $t$ parallel copies. For $s=1$ the original cycle is a pair of parallel edges. For $(a,b)\in\mathcal R$ write
+\[
+ G_{ab}=x^a y^b T_{\T_{r-a,n-a-b}},\qquad
+ U_{ab}=x^a y^b T_{\U_{r-a,n-a-b}},
+\]
+where $\U$ denotes a uniform matroid. The powers add $a$ coloops and $b$ loops. Adjoining $L$ to each family gives the systems in Theorems~E and D, respectively, of Ferroni and Schr\"oter \cite{FS}. Their Problem~6.4 asks for a combinatorial explanation of the coefficients in the first system. We treat both simultaneously. Section~\ref{sec:cusp} addresses their related question for Theorem~C.
+
+\section{A counting rule for the graphic Schubert coefficients}
+Construct a binary tree rooted at $M$. Whenever a matroid has an element which is neither a loop nor a coloop, choose such an element and branch into its contraction and deletion. Stop when every element is a loop or coloop. The choices can vary at different nodes.
+
+For $(i,j)\in\mathcal R$, let $A_{ij}$ count the internal nodes reached by exactly $r-1-i$ contractions and $q-1-j$ deletions. Put
+\[
+ B_{ij}=\binom{n-2-i-j}{r-1-i}.
+\]
+Use the operator $\nabla D_{ij}=D_{ij}-D_{i-1,j}-D_{i,j-1}+D_{i-1,j-1}$, with array entries of negative index set to zero.
+
+\begin{theorem}\label{tree}
+The numbers $A_{ij}$ are independent of all choices in the tree. The following two expansions are unique over $\mathbb Q$:
+\begin{align*}
+ T_M &=\varepsilon L+\sum_{(i,j)\in\mathcal R}(\nabla A_{ij})G_{ij},\\
+ T_M &=\varepsilon L+\sum_{(i,j)\in\mathcal R}
+                    \bigl(\nabla(A/B)_{ij}\bigr)U_{ij}.
+\end{align*}
+Here $A/B$ denotes entrywise division and $\varepsilon$ equals one if $M$ consists entirely of loops and coloops and zero otherwise. The two rectangular partial sums through $(i,j)$ are $A_{ij}$ and $A_{ij}/B_{ij}$, respectively. The second is the probability that a uniformly chosen word of $r-1-i$ contractions and $q-1-j$ deletions ends at an internal node, counting premature termination as failure.
+\end{theorem}
+\begin{proof}
+At a node of rank $s$ and corank $t$ put the weight $x^s y^t$. The sum of the two child weights minus the weight of an internal node is
+\[
+ x^{s-1}y^t+x^s y^{t-1}-x^s y^t=(x+y-xy)x^{s-1}y^{t-1}.
+\]
+The leaf weights sum to $T_M$ by deletion--contraction. Telescoping gives
+\begin{equation}\label{eq:tree}
+ T_M=L+(x+y-xy)\sum_{(i,j)\in\mathcal R}A_{ij}x^iy^j.
+\end{equation}
+This proves independence of the choices. Each path is encoded by its word, and there are $B_{ij}$ candidate words of the required content.
+
+For the minimal matroid one has
+\[
+ T_{\T_{s,s+t}}
+ =x^sy^t+(x+y-xy)(1+x+\cdots+x^{s-1})(1+y+\cdots+y^{t-1}).
+\]
+Indeed, for $t=1$ this is the cycle polynomial $y+x+\cdots+x^s$. Adding a parallel copy gives by deletion the previous graph and by contraction an $s$-cycle and $t-1$ loops. For $s=1$ the contracted $1$-cycle means a loop. The formula follows by induction. Consequently the array in \eqref{eq:tree} for $G_{ab}$ is $\mathbf1_{i\ge a,j\ge b}$.
+
+For $U_{ab}$ the only branching elements lie in its uniform summand. As long as its remaining rank and corank are positive every word is possible. Its array is therefore $B_{ij}\mathbf1_{i\ge a,j\ge b}$. Taking mixed differences inverts rectangular summation in both cases. Finally, the coefficient of $L$ is one minus the sum of the remaining coefficients by \eqref{eq:tree}. In either expansion this sum equals $A_{r-1,q-1}$, the indicator that the root branches. Uniqueness follows since $L$ and the $(x+y-xy)x^iy^j$ are independent, as seen by first setting $x=y=2$ and then cancelling the common factor.
+\end{proof}
+
+For instance the coefficient of $G_{00}$ counts paths of length $n-2$ ending in a pair of ordinary elements. More generally, each coefficient is a signed sum of four node counts. Cancellation can be essential, since the partial sums need not increase in either coordinate.
+
+\section{The integral obstruction}
+Theorem~D in \cite{FS} asserts integrality for the uniform family. This assertion already fails at rank two on four elements. A triangle with a doubled edge has polynomial
+\[
+ G_{00}=x^2+xy+y^2+x+y.
+\]
+Of the five polynomials in the uniform family only $U_{00}=x^2+y^2+2x+2y$ has a nonzero coefficient of $x$. Indeed every other one has a loop or a coloop and a nonempty uniform core, or equals $L$. Thus the $U_{00}$ coefficient must be $1/2$. Explicitly,
+\[
+ G_{00}=\tfrac12(U_{00}+U_{10}+U_{01}-U_{11}).
+\]
+Theorem~E remains integral by Theorem~\ref{tree}.
+
+\begin{corollary}
+Let $\mathcal T$ be the integer span of all Tutte polynomials at fixed $n,r$, and $\mathcal U$ the integer span of $L$ and the $U_{ij}$. Then
+\[
+ \mathcal T/\mathcal U\ \cong\
+ \bigoplus_{(i,j)\in\mathcal R}\mathbb Z/B_{ij}\mathbb Z .
+\]
+In particular $\mathcal T=\mathcal U$ exactly when $\min(r,q)\le1$. The least positive integer clearing all uniform coordinates simultaneously for every matroid of this size and rank is the least common multiple of the $B_{ij}$.
+\end{corollary}
+\begin{proof}
+Use $L$ and $(x+y-xy)x^iy^j$ as independent coordinates. The arrays for $G_{ab}-L$ form an integral basis of the whole rectangular array lattice by mixed differences. The arrays for $U_{ab}-L$ form its image under the diagonal map with entries $B_{ij}$. The assertions follow.
+\end{proof}
+
+The distinction in the proof of \cite[Proposition~3.4 and Lemma~3.5]{FS} is between a homomorphism on the subgroup generated by the chosen polynomials and a homomorphism on the ambient group. An inverse defined on the subgroup need not extend integrally. Here the functional extracting the $U_{00}$ coordinate on $\mathcal U$ would have to take value $1/2$ on the displayed $G_{00}$, so no integer-valued extension to $\mathcal T$ exists. This issue concerns integral extensions. It leaves the rational coefficient formula intact.
+
+\section{A subset formula for cuspidal coefficients}\label{sec:cusp}
+For $(a,b)\in\mathcal R$ choose $F$ of size $h=r-a+b$ and let $K_{ab}$ be the matroid with bases the $r$-sets meeting $F$ in at most $r-1-a$ elements. This is the rank-$r$ truncation of the direct sum of $\U_{r-1-a,h}$ on $F$ and a free matroid on its complement. In the lower-bound convention of \cite{FS} it is $\Lambda_{a+1,r,n-h,n}$, after exchanging the two blocks. Together with $\U_{r,n}$ these are the cuspidal matroids of Theorem~C.
+
+For $(i,j)\in\mathcal R$ put
+\[
+ N_{ij}=\#\{S\subseteq E:|S|=r-i+j,\ \operatorname{rk}S<r-i\}.
+\]
+Define, for $a\le i$, $b\le j$,
+\[
+ W_{ab}^{ij}=\sum_{t=0}^{\min(i-a,j-b)}
+ \binom{q+i-j}{i-a-t}\binom{r+j-i}{j-b-t}\binom{n-2+t}{t}.
+\]
+\begin{theorem}\label{cus}
+In the expansion
+\[
+ T_M=T_{\U_{r,n}}+\sum_{(a,b)\in\mathcal R}c_{ab}
+              (T_{K_{ab}}-T_{\U_{r,n}}),
+\]
+the unique coefficients are
+\[
+ c_{ab}=\sum_{i\ge a,\ j\ge b}(-1)^{i-a+j-b}W_{ab}^{ij}N_{ij},
+ \qquad (i,j)\in\mathcal R\ \text{in the sum}.
+\]
+\end{theorem}
+Each summand counts a deficient set, choices of $i-a-t$ elements outside it and $j-b-t$ inside it, and a multiset of size $t$ on $n-1$ symbols, with a sign depending on the two indices.
+
+\begin{proof}
+Let $N_M(x,y)=\sum N_{ij}x^i y^j$. The rank expansion gives
+\[
+ T_M(1+x,1+y)-T_{\U_{r,n}}(1+x,1+y)=(xy-1)N_M(x,y).
+\]
+Indeed, decreasing the rank of a set by one multiplies its monomial by $xy$. For a set of size $r-i+j$, the drop from rank $r-i$ to rank $r-i-1$ occurs precisely when the set is counted by $N_{ij}$.
+
+In $K_{ab}$ a set of size $r-i+j$ has rank below $r-i$ exactly when it uses at most $a-i$ elements outside $F$. Thus it omits $b-j-t$ elements of $F$ and uses $a-i-t$ outside, for some $t\ge0$. This gives the array
+\[
+ N_{ij}(K_{ab})=\sum_{t\ge0}
+       \binom{q+a-b}{a-i-t}\binom{r-a+b}{b-j-t}.
+\]
+It is supported in $i\le a,\ j\le b$, with diagonal entry one. Therefore the arrays form an integral basis.
+
+To invert, let $C(X,Y)=\sum c_{ab}X^aY^b$. Work in Laurent series at infinity, writing $[\,\cdot\,]_+$ for projection onto terms with both exponents nonnegative. The preceding array formula says
+\[
+ N_M(x,y)=\left[
+ \frac{(1+x^{-1})^q(1+y^{-1})^r}{1-(xy)^{-1}}
+ C\left(x\frac{1+x^{-1}}{1+y^{-1}},
+        y\frac{1+y^{-1}}{1+x^{-1}}\right)\right]_+ .
+\]
+The displayed change of variables has inverse
+\[
+ x=X\frac{1-X^{-1}}{1-Y^{-1}},\qquad
+ y=Y\frac{1-Y^{-1}}{1-X^{-1}}.
+\]
+Both substitutions, and multiplication by the prefactor or its inverse, preserve the span of terms having at least one negative exponent, since they only lower exponents relative to a leading monomial. Thus intermediate projections can be dropped before the final projection. Using $xy=XY$ yields
+\[
+ C(X,Y)=\left[
+ \sum_{i,j} N_{ij}X^iY^j
+ \frac{(1-X^{-1})^{q+i-j}(1-Y^{-1})^{r+j-i}}
+      {(1-(XY)^{-1})^{n-1}}
+ \right]_+ .
+\]
+The coefficient of $X^aY^b$ is the asserted signed count.
+\end{proof}
+
+\enlargethispage{3.4\baselineskip}
+\subsection*{Declaration of AI usage}
+This research draft was generated by ChatGPT for Luis Ferroni. An earlier private calculation gave a triangular recursion for the graphic Schubert coefficients. The deletion-tree interpretation, the lattice comparison and the cuspidal inversion are developed here. The draft has not been independently refereed.
+\begin{thebibliography}{FS}
+
+
+\bibitem{FS} L. Ferroni and B. Schr\"oter, \emph{Tutte polynomials of matroids as universal valuative invariants}, Combinatorial Theory \textbf{5} (2025), no.~2, Paper~3. \href{https://arxiv.org/abs/2403.17696v3}{arXiv:2403.17696v3}.
+
+
+
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,546 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cc}{\mathbf c}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\Py}{\operatorname{Pyr}}
+\newcommand{\coef}[2]{[#1]#2}
+\newcommand{\leco}{\preceq}
+\title[The simplex and augmented Chow polynomials]{The simplex minimizes the gamma vectors of augmented Chow polynomials}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We prove the simplex-minimality conjecture of Faustini, Ferroni and Piazza
+for the two augmented Chow polynomials of face lattices of convex polytopes.
+We show that every nonsimplex already satisfies the claimed lower bound
+after dropping all the positive-degree toric terms in a formula of those
+authors. The proof reduces to a comparison between binomial Eulerian
+polynomials and two specializations of the $\cc\dd$-index of an iterated
+pyramid over a square. We include the exact finite checks in the proof.
+\end{abstract}
+\maketitle
+
+\section{The geometric reduction}
+Write $p\leco q$ when $q-p$ has nonnegative coefficients. For a polynomial
+$h(x)$ symmetric about $m/2$ write $\gamma(h;t)$ for the unique polynomial
+satisfying
+\[
+ h(x)=(1+x)^m\gamma\bigl(h;x/(1+x)^2\bigr).
+\]
+For an $n$-polytope $P$, let $F_P(x)$ be the right augmented Chow polynomial
+of its face lattice for the Eulerian kernel, in the conventions of
+\cite{FFP}. Its center is $(n+1)/2$. The left version is $F_{P^*}$, where
+$P^*$ is the polar dual.
+
+\begin{theorem}\label{main}
+For every convex $n$-polytope $P$ and the $n$-simplex $\Delta_n$,
+\[
+ \gamma(F_{\Delta_n};t)\leco \gamma(F_P;t),\qquad
+ \gamma(F_{\Delta_n};t)\leco \gamma(F_{P^*};t).
+\]
+\end{theorem}
+This is the conjecture following Theorem~1.6 of \cite{FFP}. The proof
+below applies to arbitrary convex polytopes, including nonrational ones.
+
+For a noncommutative polynomial $w$ in $\cc,\dd$ put
+$E(w)=w(1,2t)$. Let $B(w)$ be the result of keeping only words ending
+in $\cc$, deleting that final letter and applying $E$. We also use the
+version deleting an initial $\cc$ when $w$ is invariant under reversal.
+Let $\Phi(P)$ be the $\cc\dd$-index of $P$, of degree $n$ in weights $1,2$.
+
+\begin{lemma}\label{drop}
+For every $P$,
+\[
+ E(\Phi(P))+t B(\Phi(P))\leco\gamma(F_P;t).
+\]
+\end{lemma}
+\begin{proof}
+Use \cite[Propositions 6.7 and 6.8]{FFP}. In their equation (13), the
+last sum counts all words with $q$ letters $\dd$, with weight $2^q$.
+In the first sum take $\ell=q-1$. Then the toric functional is
+$g_0^0=1$, and the words are precisely those ending in $\cc$ with
+$q-1$ letters $\dd$, with weight $2^{q-1}$. These give the required
+bound in degree $q>0$. All omitted terms evaluate nonnegatively on
+$\Phi(P)$ by their Proposition 6.7(ii). The constant terms equal one.
+\end{proof}
+
+Define the derivation $G$ by $G(\cc)=\dd$ and $G(\dd)=\cc\dd$, and put
+$\Py(w)=w\cc+G(w)$. The pyramid formula and monotonicity theorem
+\cite[Theorem 2.2 and Corollary 5.2]{BE} give
+\[
+ \Phi(\Delta_n)=\Py^n(1),\qquad
+ \Phi(P)\succeq \Py(\Phi(J))
+\]
+for each facet $J$. This inequality also holds for vertex figures by
+duality, since $\Py$ commutes with reversal. Every nonsimplex of
+dimension $n\ge3$ has either a facet or a vertex figure that is a
+nonsimplex. Indeed, otherwise $P$ is simple and simplicial. The neighbors
+of each vertex then form a clique, since each two edges there lie in a
+triangular two-face. The resulting clique of $n+1$ vertices exhausts
+their degrees and the graph is connected. Inducting down to a polygon
+with at least four sides, and using positivity of the operator $\Py$, gives
+\begin{equation}\label{square}
+ \Phi(P)\succeq\Py^n(1)+\Py^{n-2}(\dd)
+ \qquad(P\text{ a nonsimplex}).
+\end{equation}
+The right side is the index of the $(n-2)$-fold pyramid over a square.
+
+\section{Four series and the comparison to be proved}
+All series in $z$ below have polynomial coefficients in $t$.
+For any series $Y$ write $Y_n=n![z^n]Y$ and $Y_{n,k}=[t^k]Y_n$.
+Indices outside the support are taken to give zero. A prime means
+differentiation in $z$. Define
+\begin{align*}
+ S_n&=E(\Py^n(1)), & V_n&=B(\Py^n(1)),\\
+ Q_n&=E(\Py^{n-2}(\dd)), & Z_n&=B(\Py^{n-2}(\dd)),
+\end{align*}
+with $Q_n=Z_n=0$ for $n<2$. Put $R'=S$, $R(0)=0$.
+Let $A_0=1$ and $A_{n+1}=\gamma(F_{\Delta_n};t)$.
+In view of Lemma~\ref{drop} and \eqref{square}, it suffices to show
+\begin{equation}\label{goal}
+ A_{n+1}\leco S_n+Q_n+t(V_n+Z_n)\qquad(n\ge2).
+\end{equation}
+
+Here are the series identities used in the proof. Set $C=1+2tR$. Then
+\begin{align}
+ S&=1+R+tR^2, & S'&=CS, & V'&=CV+1,\label{idone}\\
+ Q''&=2tS^2, & Z''&=2tSV, & V_{n,k}&=(k+1)R_{n,k},\label{idtwo}\\
+ A'&=(1+tR)A.\label{idthree}
+\end{align}
+To see this, write $c(z)=e^{zG}\cc$, $d(z)=e^{zG}\dd$ and
+$w(z)=e^{z\Py}1$. The product rule gives
+$e^{z\Py}(u)=(e^{zG}u)w(z)$, so
+$c'=d$, $d'=cd$, $w'=cw$.
+After applying $E$ these three series are $C,2tS,S$,
+respectively. This proves the identities for $S$ and $Q$.
+For $V$ and $Z$ use deletion of the first letter, since both seeds are
+invariant under reversal. Let $m$ be the initial-$\cc$ deletion of
+$c(z)$ followed by $E$. Deleting the first letter in $w'=cw$ gives
+$V'=mS$. Doing so in $d'=cd$ gives $m''=2tmS$, hence $m'=2tV$.
+Consequently $V''=2tSV+CV'=(CV)'$, with $V'(0)=1$. Deleting the
+first letter of $d(z)w(z)$ proves the formula for $Z''$.
+Differentiating $R'=1+R+tR^2$ in $t$ shows that
+$R+t\partial_tR$ solves the same initial value problem as $V$.
+
+For completeness, $S_n$ is the gamma polynomial of the Eulerian
+polynomial of permutations on $n+1$ letters, by specialization of
+the flag $h$-vector of a Boolean lattice. In the Boolean case the right
+KLS polynomial is $1$ on every interval. Thus
+\cite[Theorem 6.1 and its proof]{FFP} give
+$F_{\Delta_{m-1}}(x)=1+x\sum_{j=1}^m\binom mj\mathcal E_j(x)$,
+where $\mathcal E_j$ is the ordinary Eulerian polynomial. With
+$a=1/(1+x)$, $b=x/(1+x)$, $t=ab$, normalization gives
+$A=e^{az}(1+bR)$. Differentiation gives \eqref{idthree}.
+
+We record the recurrences, with
+$D_n p=(1+2nt)p+t(1-4t)\partial_tp$.
+\begin{equation}\label{Ds}
+ S_{n+1}=D_nS_n,\quad Q_{n+1}=D_nQ_n\ (n\ge2),\quad
+ A_{n+1}=D_n A_n-ntA_{n-1}.
+\end{equation}
+The first identity holds for all $n\ge0$. Both operator formulas for
+$S,Q$ follow by applying $E\Py$ to words of degree $n$. For the last,
+put $L=(1-2tz)\partial_z-t(1-4t)\partial_t$.
+The first recurrence yields $LS=S$, whence $LR=1+(1-2t)R$
+by differentiation and the initial value.
+Using \eqref{idthree} gives $(LA/A)'=-t$ and $(LA/A)(0)=1$.
+This proves the third recurrence. Two more useful identities follow
+from $C^2=1-4t+4tS$ and \eqref{idone}--\eqref{idtwo}:
+\begin{align}
+ 3Q_n&=S_n+(4t-1)S_{n-2} &&(n\ge2),\label{Qform}\\
+ 3Z_n&=V_n+(4t-1)V_{n-2}-C_{n-2} &&(n\ge2).\label{Zform}
+\end{align}
+
+\section{Bounds on adjacent Eulerian gamma coefficients}
+Write $r_{n,j}=R_{n,j}$. Thus $r_{1,0}=1$, and for $n\ge2$
+\begin{equation}\label{rrec}
+ r_{n,j}=(j+1)r_{n-1,j}+2(n-2j)r_{n-1,j-1}.
+\end{equation}
+The positive entries have $n\ge 2j+1$, $j\ge0$.
+For $s\ge1$ put
+$w(j,s)=s r_{2j+1+s,j}/r_{2j+s,j}$.
+We shall use the following elementary estimates.
+\begin{lemma}\label{ratios}
+For $j\ge0$ and $s\ge1$,
+\[
+ L_0(j,s)\le w(j,s)\le \min\{U(j,s),(j+1)(j+s)\},
+\]
+where
+\begin{align*}
+ 100 L_0(j,s)&=75j^2+55js+85j+90s,\\
+ 100 U(j,s)&=84j^2+66js+10s^2+220j+100s.
+\end{align*}
+Moreover, for $n\ge3$ and $j\ge1$,
+\begin{equation}\label{four}
+ n(n-1) r_{n-2,j-1}\le 4 r_{n,j}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $j=0$ the ratio is $s$. For $j\ge1$, \eqref{rrec} twice gives
+\[
+ w(j,s)=(j+1)s+
+ \left(1-\frac{(j+1)(s-1)}{w(j,s-1)}\right)w(j-1,s+1),
+\]
+where the factor in parentheses is one for $s=1$. The true factor
+is nonnegative. Substitute the bound for $w(j-1,s+1)$ first, then
+the one for $w(j,s-1)$, using induction on $2j+s$. To check the
+substitution for a proposed upper bound $p$ it suffices to check
+$p(j,1)\ge j+1+p(j-1,2)$ and
+\begin{align*}
+ &p(j,s-1)\big(p(j,s)-(j+1)s-p(j-1,s+1)\big)\\
+ &\hspace{35mm}+(j+1)(s-1)p(j-1,s+1)\ge0
+ \qquad(s\ge2).
+\end{align*}
+Both follow by expanding in $j-1,s-2$ with nonnegative
+coefficients (in the first inequality expand in $j-1$).
+For $L_0$ the reversed differences have the same property.
+
+For \eqref{four} take $n=2j+1+s$, $s\ge0$. The assertion is
+automatic outside this range. The recurrence gives
+\[
+ 2w(j-1,s+1)r_{n-2,j-1}=r_{n,j}-(j+1)r_{n-1,j}
+ \le \frac{j}{j+s}r_{n,j},
+\]
+using the upper bound $(j+1)(j+s)$ when $s>0$.
+Now $8(j+s)L_0(j-1,s+1)\ge jn(n-1)$ by expansion in
+$j-1,s$. This proves the claim.
+\end{proof}
+
+\section{A bound for binomial Eulerian polynomials}
+The main estimate has a small margin. The choice of constants leaves
+room for the terms of lower index in \eqref{Qform} and \eqref{Zform}.
+\begin{proposition}\label{mainestimate}
+For $n\ge8$,
+\[
+ A_{n+1}\leco \frac{3997}{3000}S_n+\frac43 tV_n .
+\]
+\end{proposition}
+\begin{proof}
+Put $b=997/3000$, $M=m-1$ with $m$ as in Section 2, and
+$H=1+(1+b)R+\frac23 M$. Then $H'=(1+b)S+\frac43tV$.
+We compare $A$ with $H$ using \eqref{idthree}. In small degrees we
+use the exact initial conditions by setting
+\[
+ f=\sum_{a=1}^7 (H_a-A_a)\frac{z^a}{a!},\qquad J=H-f .
+\]
+We have $J_n=A_n$ for $n\le7$, and $J_8\succeq A_8$ by direct
+calculation. It suffices to show
+\begin{equation}\label{defect}
+ [z^n]\big(J'-(1+tR)J\big)\succeq0\qquad(n\ge8),
+\end{equation}
+since the multiplier $1+tR$ has nonnegative coefficients.
+
+To evaluate the difference, the identity
+\[
+ m'-(1+tR)m=tz-1-M/2
+\]
+follows by using $m'=2tV$, $Sm=1+CV$ and
+$V'=1+CV$. For instance, differentiating both sides and subtracting
+gives $t(Sm-1-CV)=0$, and both sides start at $-1$.
+Consequently
+\[
+ H'-(1+tR)H=b+\tfrac23tz-\tfrac13 tR-\tfrac13 M.
+\]
+Write $f_{a,i}=[z^at^i]f$ in ordinary powers, and
+$(n)_a=n!/(n-a)!$. The constant in $t$ in \eqref{defect} vanishes.
+The coefficient of $t^{j+1}$, multiplied by $n!$, is
+\begin{align}
+ D(n,j)={}&\left(bn-\tfrac23(j+1)\right)r_{n-1,j}
+    -\tfrac13 r_{n,j}\notag\\
+ &+\sum_{a=2}^7\sum_{i=0}^{\lfloor a/2\rfloor}
+ f_{a,i}(n)_a r_{n-a,j-i}.\label{defcoef}
+\end{align}
+Here we used $M_{n,j+1}=2(j+1)r_{n-1,j}$.
+The appendix verifies \eqref{defcoef} is nonnegative for $8\le n\le512$.
+
+We now treat the infinite range $n>512$. We may take $n=2j+1+s$
+with $s\ge0$, since all terms vanish for larger $j$. The only negative
+$f_{a,i}$ are $f_{3,1}=-1/3000$ and $f_{5,2}=-131/45000$.
+Moreover $f_{2,0}=b/2$, $f_{2,1}=1/6$.
+Applying \eqref{four} once and twice, respectively, and using
+$b-4/3000-16\cdot131/45000>7/25$, gives the lower bound
+\begin{align}
+ D(n,j)\ge{}&
+ \left(\tfrac{7}{25}n-\tfrac23(j+1)\right)r_{n-1,j}
+ -\tfrac13 r_{n,j}\notag\\
+ &+n(n-1)\left(\tfrac4{25}r_{n-2,j}
+       +\tfrac16 r_{n-2,j-1}\right).
+ \label{lowD}
+\end{align}
+If $j<100$, then $s\ge j$ and Lemma~\ref{ratios} gives
+$r_{n,j}\le2(j+1)r_{n-1,j}$. Thus the first line suffices.
+
+Suppose $j\ge100$. Write $N=n(n-1)$,
+$W=U(j-1,s+1)$, $X=U(j,s-1)$, $K=N-4W$.
+Here $K>0$ by expansion in $j-100,s$. In \eqref{lowD}, use
+\[
+ r_{n,j}=(j+1)r_{n-1,j}+2w(j-1,s+1)r_{n-2,j-1}.
+\]
+The coefficient of $r_{n-2,j-1}$ becomes at least $K/6$.
+This settles $s=0$, since $r_{n-1,j}=0$ in this case.
+For $s\ge1$ divide through by $r_{n-1,j}>0$. By the ratio bounds
+the result is at least
+\begin{equation}\label{rat}
+ \tfrac7{25}n-j-1+\frac{4N(s-1)}{25X}
+ +\frac{K}{12W}\left(\frac{L_0(j,s)}s-j-1\right).
+\end{equation}
+Indeed, for the last term first replace the denominator
+$2w(j-1,s+1)$ of the nonnegative ratio
+$r_{n-2,j-1}/r_{n-1,j}$ by $2W$, then use the lower bound for
+$w(j,s)$. The middle term is zero for $s=1$.
+
+Here is a polynomial certificate for \eqref{rat}. Let $T$ denote
+\eqref{rat} times $12WXs$. For $s\ge j$, substitute
+$j=100+x$, $s=j+y$. The resulting polynomial has nonnegative
+coefficients. On the four intervals $i/4\le s/j\le(i+1)/4$,
+$i=0,1,2,3$, use
+\[
+ j=100+x,\qquad s=\frac{j(i+(i+1)y)}{4(1+y)}.
+\]
+In each case $(1+y)^7T$ has nonnegative coefficients in $x,y$,
+as checked in the appendix. The substitutions cover the intervals
+for $x,y\ge0$ including the limiting endpoints by continuity.
+This proves \eqref{defect}, hence the proposition.
+\end{proof}
+
+\section{Completion of the proof}
+For $2\le n\le256$, \eqref{goal} follows directly from the
+recurrences, as checked below. For $n>256$ we distinguish two ranges.
+
+\smallskip\noindent
+\emph{Large indices.} Fix $k\ge26$.
+From \eqref{Qform}, \eqref{Zform} and $C=1+2tR$ we have
+\begin{align*}
+ 3(Q_{n,k}+Z_{n,k-1})
+ &\ge S_{n,k}+V_{n,k-1}-S_{n-2,k}-V_{n-2,k-1}.
+\end{align*}
+Indeed $4V_{n-2,k-2}-C_{n-2,k-1}=(4k-6)r_{n-2,k-2}\ge0$.
+By \eqref{rrec} and Lemma~\ref{ratios},
+\[
+ S_{n-2,k}\le\frac{S_{n,k}}{(k+1)^2},\qquad
+ V_{n-2,k-1}=k r_{n-2,k-1}
+ \le \frac{4k S_{n,k}}{n(n-1)(k+1)} .
+\]
+Since $1/27^2+4/(257\cdot256)<3/1000$, adding
+$S_{n,k}+V_{n,k-1}$ and using Proposition~\ref{mainestimate}
+gives \eqref{goal}.
+
+\smallskip\noindent
+\emph{Small indices.} Let $Y_n=S_n+Q_n$. We show
+$A_{n+1,k}\le Y_{n,k}$ for $k<26$ and $n\ge256$.
+The initial comparisons are in the appendix. Note $Q_n\leco S_n$
+by $\dd\leco\Py^2(1)$ and positivity of $\Py$. Also $A\succeq R$,
+since $A-1-R$ starts at zero and its derivative is
+$(1+tR)(A-1-R)+tR$. Thus for $k<26$, $n\ge256$,
+\[
+ 2Y_{n,k}\le4r_{n+1,k}\le 8(k+1)r_{n,k}\le(n+1)A_{n,k},
+\]
+using $w(k,n-2k)\le(k+1)(n-k)$. In the induction step,
+$D_{n+1}$ preserves the comparison in these degrees because its
+coefficient formula uses only the same and preceding index, with
+nonnegative multipliers. Hence in degrees below $26$ we have
+\[
+ A_{n+2}=D_{n+1}A_{n+1}-(n+1)tA_n
+ \leco D_{n+1}Y_n-2tY_n=D_nY_n=Y_{n+1}.
+\]
+This finishes \eqref{goal}. The reduction in Section 1 proves
+Theorem~\ref{main}, using duality for the left polynomial.
+\hfill$\square$
+
+\appendix
+\section{Exact finite verifications}
+The code uses integer arithmetic for the coefficient recurrences
+and rational polynomial arithmetic for the substitutions in \eqref{rat}.
+The table \texttt{R[n]} stores $r_{n,k}$, and \texttt{extra} is
+$Z_{n,k-1}$ by \eqref{Zform}. The function \texttt{diff} is
+$3000(H_{s,i}-A_{s,i})$.
+The variable \texttt{v} checks $3000D(n,j)$.
+\begingroup\footnotesize\linespread{1.035}\selectfont
+\begin{verbatim}
+"""Finite checks for the simplex bound. Python 3 and SymPy."""
+from math import comb
+from collections import Counter
+import sympy as sp
+
+def D(n,p):
+    return Counter({k:(k+1)*p[k]+2*(n+2-2*k)*p[k-1]
+                    for k in range((n+1)//2+1)})
+
+R = [Counter(), Counter({0:1})]
+A = [Counter({0:1}), Counter({0:1})]
+Q = [Counter(), Counter(), Counter({1:2})]
+for n in range(1,514):
+    R.append(D(n-1,R[n]))
+    row = D(n,A[n])
+    for k in row:
+        row[k] -= n*A[n-1][k-1]
+    A.append(row)
+    if n >= 2:
+        Q.append(D(n,Q[n]))
+for n in range(2,257):
+    for k in range((n+1)//2+1):
+        gap = R[n+1][k]+Q[n][k]-A[n+1][k]
+        if n == 256 and k < 26:
+            assert gap >= 0
+        if n == 2:
+            extra = 0
+        else:
+            extra = (k*R[n][k-1]-k*R[n-2][k-1]
+                     +(4*k-6)*R[n-2][k-2])//3
+        assert gap+k*R[n][k-1]+extra >= 0
+
+def diff(s,i):
+    return 3997*R[s][i]+4000*i*R[s-1][i-1]-3000*A[s][i]
+
+assert min(diff(8,k) for k in range(5)) >= 0
+for n in range(8,513):
+    for j in range((n-1)//2+1):
+        v = (997*n-2000*(j+1))*R[n-1][j]-1000*R[n][j]
+        for s in range(2,8):
+            v += comb(n,s)*sum(diff(s,i)*R[n-s][j-i]
+                               for i in range(s//2+1))
+        assert v >= 0
+
+j,r,x,y = sp.symbols("j r x y")
+def pos(p):
+    assert min(sp.Poly(p.cancel(),x,y).coeffs()) >= 0
+
+def U(a,b):
+    return (84*a*a+66*a*b+10*b*b+220*a+100*b)/100
+def L(a,b):
+    return (75*a*a+55*a*b+85*a+90*b)/100
+
+n = 2*j+r+1
+W,X = U(j-1,r+1),U(j,r-1)
+C = n*(n-1)-4*W
+T = ((7*n/25-j-1)*12*W*X*r
+     +4*n*(n-1)*(r-1)*12*W*r/25
+     +C*(L(j,r)-(j+1)*r)*X).expand()
+pos(T.subs({j:x+100,r:x+100+y},simultaneous=True))
+for i in range(4):
+    a = 100+x
+    b = a*(i+(i+1)*y)/(4*(1+y))
+    pos((1+y)**7*T.subs({j:a,r:b},simultaneous=True))
+print("All finite checks passed.")
+\end{verbatim}
+\endgroup
+\enlargethispage{4.0\baselineskip}
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{99}
+
+
+\bibitem[BE]{BE} L. J. Billera and R. Ehrenborg,
+\emph{Monotonicity of the cd-index for polytopes},
+Math. Z. \textbf{233} (2000), 421--441.
+
+
+
+
+\bibitem[FFP]{FFP} T. Faustini, L. Ferroni and L. Piazza,
+\emph{Stellahedral geometry of partially ordered sets},
+\href{https://arxiv.org/abs/2609.22078v3}{arXiv:2609.22078v3} (2026).
+
+
+
+
+\end{thebibliography}
+\end{document}

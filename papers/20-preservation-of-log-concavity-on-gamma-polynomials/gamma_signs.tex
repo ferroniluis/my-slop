@@ -1,0 +1,162 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Signs in the gamma transform]{The sign transition of a mixed coefficient in the gamma transform}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Ferroni, Panova and Venturello study the signs of the mixed coefficients of the log-concavity differences in the gamma basis. We recast their binomial expression in terms of the distance between the indices. For fixed indices, the coefficient either remains positive as the ambient degree grows or crosses zero exactly once in the continuous parameter.
+\end{abstract}
+\maketitle
+
+\section{The sign test}
+Write
+\[
+ h(x)=\sum_{j=0}^{\lfloor n/2\rfloor}\gamma_j x^j(1+x)^{n-2j},
+ \qquad h_i=[x^i]h(x),
+ \qquad c_{jk}=[\gamma_j\gamma_k](h_i^2-h_{i-1}h_{i+1}).
+\]
+We take coefficients outside the usual index range to be zero. By symmetry we may assume $0\le i\le n/2$. The discussion following \cite[Remark~3.2]{FPV} raises the issue of characterizing negative coefficients. The calculation below is a reformulation of the binomial expression used there in proving their sign pattern lemma.
+
+\begin{proposition}
+Fix $0\le j<k\le i$, and set $s=2i-j-k+2$, $d=k-j$, $r=n-2i$. Then $c_{jk}$ has the sign of
+\[
+ (s-d^2)(2r^2+r+s-1)+s(s-1)(3r+s-1).
+\]
+If $d^2\le s$, the coefficient is strictly positive for every $n\ge2i$. If $d^2>s$, the expression has a unique positive real zero $r_*$ and $c_{jk}<0$ exactly for $n>2i+r_*$. Equality at the threshold gives zero.
+\end{proposition}
+\begin{proof}
+Put $a=i-j$, $b=i-k$. Taking the coefficient in the three products and dividing by positive binomial factors gives
+\[
+ \frac{c_{jk}}{\binom{n-2j}{a}\binom{n-2k}{b}}
+ =2-\frac{a(b+r)}{(a+r+1)(b+1)}
+   -\frac{b(a+r)}{(b+r+1)(a+1)}.
+\]
+Multiplication by $2(a+1)(a+r+1)(b+1)(b+r+1)$ and substitution of $s=a+b+2$ and $d=a-b$ gives
+\[
+ s(s+r-1)(s+2r)-d^2(2r^2+r+s-1),
+\]
+which equals the stated expression. For $d^2\le s$ its sign is immediate. Otherwise it is quadratic in $r$ with negative leading coefficient and positive constant term $(s-1)(s^2-d^2)$, proving the assertion.
+\end{proof}
+
+\section{Boundary cases and an example}
+On the diagonal $c_{jj}>0$ for $j\le i$ by the strict log-concavity of a row of Pascal's triangle, including endpoints with zeros outside the row. When $k=i+1$ is an admissible index and $j\le i$,
+\[
+ c_{j,i+1}=-\binom{n-2j}{i-j-1}.
+\]
+All coefficients with $k>i+1$ or $i<j\le k$ vanish. These cases complete the test.
+
+For $i=k=3$, $j=0$, the normalized expression in the proof reduces to $2-3r/(r+4)$. Thus the mixed coefficient of $\gamma_0\gamma_3$ is positive for $6\le n<14$, zero for $n=14$ and negative thereafter. As in \cite{FPV}, a negative mixed coefficient on its own does not contradict log-concavity after substitution of a log-concave gamma sequence.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FPV}
+
+
+\bibitem[FPV]{FPV}
+L.~Ferroni, G.~Panova and L.~Venturello,
+\emph{Preservation of log-concavity on gamma polynomials},
+Proc. Amer. Math. Soc. \textbf{154} (2026).
+\href{https://arxiv.org/abs/2502.08948v2}{arXiv:2502.08948v2}.
+
+
+\end{thebibliography}
+\end{document}

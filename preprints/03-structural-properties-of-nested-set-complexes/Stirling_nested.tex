@@ -1,0 +1,317 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Stirling permutations and nested sets]{Colored Stirling permutations and nested sets of type $B$}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}
+\begin{abstract}
+We interpret the $h$-vector of the minimal nested set complex of the
+type $B$ partition lattice by descents on Stirling permutations. Each
+letter strictly inside an outer block receives one of two colors.
+This answers Question~6.4 of Coron, Ferroni, and Li. We also give
+explicit injections for the adjacent-level and degree-reflection
+inequalities of ordinary Stirling permutations. The reflection in
+Problem~6.3 of the same paper needs an index correction.
+\end{abstract}
+\maketitle
+
+\section{Stirling permutations in type \texorpdfstring{$B$}{B}}
+
+A Stirling permutation on $[n]$ uses each letter twice, with only larger
+letters between its occurrences. Write $\mathcal Q_n$ for their set, and
+$\operatorname{des}(\pi)$ for the number of strict descents between
+consecutive letters. No terminal descent is counted. Reading from the
+left, cut after the second occurrence of the first letter, then repeat
+on the remaining suffix. Call the resulting factors the \emph{outer
+blocks}, and denote their number by $b(\pi)$. Both occurrences of every
+letter lie in the same outer block, since two pairs of occurrences
+cannot cross.
+
+Let $\Pi_n^B$ be the lattice of signed partitions and let
+$\mathcal G_{\min}$ be its minimal building set. We use the reduced
+nested set complex, removing the top element. A complex of dimension
+$d-1$ has $h$-polynomial
+$\sum_F t^{|F|}(1-t)^{d-|F|}$, summed over all faces, including the
+empty face.
+
+\begin{theorem}\label{typeB}
+For $n\ge1$ we have
+\[
+ h\bigl(\mathcal N(\Pi_n^B,\mathcal G_{\min}),t\bigr)
+   =\sum_{\pi\in\mathcal Q_n}2^{n-b(\pi)}t^{\operatorname{des}(\pi)}.
+\]
+Thus $h_i$ counts Stirling permutations with $i$ descents, with one
+independent sign per distinct letter other than the first letter of
+each outer block.
+\end{theorem}
+
+For example, $1122$ has two outer blocks and $1221$ has one, while
+$2211$ has two. Their contributions sum to $1+3t$. For $n=3,4$ the
+polynomials are $1+14t+15t^2$ and $1+47t+183t^2+105t^3$.
+
+\subsection{Binary trees with signs}
+Represent a signed partition by a zero block containing $0$ and some
+pairs $\{i,-i\}$, and opposite pairs of nonzero blocks. A nonzero pair
+is described by a subset of $[n]$ and a choice of signs on it, modulo
+simultaneous negation. The order is refinement.
+The minimal building set consists of the following two types.
+\begin{itemize}
+\item A set $C$ containing $0$ and at least one other element of
+$\{0,\ldots,n\}$ represents the zero block with absolute values $C$.
+\item A signed set $C\subseteq[n]$ of size at least two, modulo
+simultaneous negation, represents a single opposite pair.
+\end{itemize}
+All unused letters are singleton pairs. Indeed the interval below a
+signed partition is the product of a type $B$ partition lattice on the
+nonzero indices in the zero block and ordinary partition lattices on the
+supports of its other pairs. The nontrivial factors are irreducible.
+For ordinary partitions this follows since atoms sharing an index lie
+in a three-atom rank-two interval and are therefore in the same direct
+factor. In type $B$, the two zero atoms on $i,j$ and both signed atoms
+on $\{i,j\}$ all lie in a four-atom rank-two interval, giving the same
+conclusion. This also covers rank one directly.
+
+The supports of building members in a nested set are laminar, meaning
+that any two are disjoint or one contains the other. Inclusions of two
+nonzero supports require agreement of the signs on the smaller one,
+up to common negation. To verify these statements, recall that a set
+is nested if the join of every antichain of size at least two is outside
+the building set. Overlapping incomparable members generate one
+nontrivial block pair, or a zero block if the signs conflict or a zero
+block occurs. Their join therefore belongs to the building set.
+Compatible inclusions give comparable elements. For a disjoint family
+of two or more members the join has several nontrivial factors and is
+outside the building set. These checks also prove sufficiency.
+
+Add the full support at the root and all individual leaves. The resulting
+hierarchy is a rooted tree with unordered children, whose leaves are
+$0,\ldots,n$. Each nonleaf has at least two children. For maximal
+nested sets the tree is binary, by the dimension formula
+\cite[Lemma~2.27]{CFL}, since it then has exactly $n$ internal nodes.
+Conversely a compatible binary hierarchy is maximal by the same count.
+At each internal node off the path from $0$ to the root there are two
+choices for the relative sign of its two children. In detail, represent
+each signed child by its unique signing with positive minimum, using a
+positive sign on single leaves. Fix the signs on the child with smaller
+minimum and choose whether to negate the other child. This constructs
+precisely the two extensions modulo overall negation. A node on the
+path carries a zero block, and has no sign choice.
+
+\subsection{Labels and words}
+Order the atoms by their unsigned pairs $(i,j)$, $0\le i<j\le n$,
+in lexicographic order, breaking sign ties arbitrarily. Here a pair
+$(0,j)$ denotes the atom supported by a zero block. As for any atom
+order on a geometric lattice this gives an admissible labeling.
+For an internal node the label is the least atom joining its two
+children, with single leaves contributing no lower flat. Its unsigned
+pair is the pair of child minima. Indeed, away from the zero path
+the least crossing pair has a unique compatible sign. On the zero path
+the zero atom on the other child's minimum is available and precedes
+every nonzero atom. Distinct nodes have distinct unsigned label pairs
+since the node is the lowest common ancestor of that pair of leaves.
+Consequently sign choices have no effect on comparisons of labels.
+By \cite[Proposition~3.6]{CFL}, the $h$-polynomial enumerates these
+trees by the number of child-to-parent decreases between internal nodes.
+
+\begin{proof}[Proof of Theorem~\ref{typeB}]
+For clarity we describe the underlying ordinary tree correspondence
+of \cite[Theorem~5.2]{CFL}. In a tree with minimum leaf $m$ traverse
+the path from $m$ toward the root. Let $T_1,\ldots,T_b$ be the sibling
+subtrees met in that order, with respective minima $a_1,\ldots,a_b$.
+Write the word
+\[
+ \pi(T)=a_1\pi(T_1)a_1\ a_2\pi(T_2)a_2\ \cdots\
+         a_b\pi(T_b)a_b,
+\]
+where a leaf has empty word. This is a Stirling permutation on the
+labels other than $m$. The outer blocks recover the sibling subtrees
+recursively and hence recover the tree uniquely.
+
+Within each nontrivial sibling subtree we count descents inductively.
+Its root label has first coordinate $a_i>m$, so the edge from that root
+to the path is a decrease. This accounts for the descent just before
+the closing $a_i$. A singleton subtree has neither of these descents.
+Along the path, the labels $(m,a_i)$ decrease precisely when $a_i>a_{i+1}$,
+accounting for the descents between outer blocks. This proves equality
+of the two statistics. At $m=0$ the path contains $b$ internal nodes,
+leaving $n-b$ independent signs. Each such node is indexed by the larger
+of its child minima, giving exactly the letters internal to the outer
+blocks. The stated formula follows.
+\end{proof}
+
+\section{Injections for ordinary Stirling permutations}
+
+Write $\mathcal Q_{n,k}$ for the subset with $k$ descents. The reflection
+in \cite[Corollary~5.4 and Problem~6.3]{CFL} is printed as $n-k$.
+With their convention for descents, $\mathcal Q_{n,n}$ is empty while
+$\mathcal Q_{n,0}$ is nonempty. Even for $k=1$ the requested inequality
+fails at $n=3$, whose descent polynomial is $1+8t+6t^2$. The reflection
+in the actual degree is $n-1-k$.
+
+\begin{theorem}\label{inject}
+Put $D=n-1$. There are explicit injections
+\[
+ \mathcal Q_{n,k}\longrightarrow\mathcal Q_{n,D-k}
+       \quad (0\le k\le D/2),\qquad
+ \mathcal Q_{n,k}\longrightarrow\mathcal Q_{n,k+1}
+       \quad (0\le k<D/2).
+\]
+\end{theorem}
+
+\begin{proof}
+Represent a nonempty word recursively as $A\,m\,B\,m\,C$ where $m$
+is its smallest letter. Each of the three subwords is a Stirling
+permutation on a separate set of letters. The corresponding rooted tree
+has minimum $m$ at its root and three child slots, left, middle and
+right, holding the respective trees. This bijects the words with
+increasing ternary trees. A nonempty $A$ adds a descent into the first
+$m$, and a nonempty $B$ adds one into the second $m$. Hence the number
+of descents is the total number of left and middle edges. In particular
+it is at most $D$, attained by a left chain.
+
+Fix the tree except that a node with exactly one occupied slot among
+left and right may put that child in either slot. This partitions the
+trees into Boolean lattices, with a subset recording the nodes at which
+the free child is on the left. Order the free nodes by their labels.
+If there are $s$ free nodes, $p$ nodes using both outer slots, and $b$
+middle edges, then
+\[
+ D=s+2p+b,\qquad
+ \operatorname{des}=p+b+\text{size of the subset}.
+\]
+
+Here is a deterministic chain decomposition of the Boolean lattice on
+$s$ ordered elements. Start with the one-element chain at $s=0$.
+When the last element is added, replace each chain
+$C_0\subset\cdots\subset C_r$ by the two chains
+\[
+ C_0\subset\cdots\subset C_r\subset C_r\cup\{s\},
+ \qquad
+ C_0\cup\{s\}\subset\cdots\subset C_{r-1}\cup\{s\},
+\]
+omitting the second if $r=0$. Induction shows these partition all
+subsets and that endpoint sizes add to $s$. Thus the endpoint descent
+numbers on any resulting chain add to $D+b$. A chain containing level
+$k\le D/2$ reaches at least level $D-k$. Send each tree to the unique
+tree of that level on its chain, or to the next tree when $k<D/2$
+for the second injection. The chain and the original level recover
+the input, proving injectivity.
+\end{proof}
+
+Theorem~\ref{typeB} addresses the coefficient interpretation. The further
+real-rootedness expectation after Question~6.4 does not follow from the
+injections, which apply to uncolored words.
+
+\enlargethispage{3.5\baselineskip}
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{CFL26}
+
+
+\bibitem[CFL26]{CFL} B. Coron, L. Ferroni, and S. Li,
+\emph{Structural properties of nested set complexes},
+\href{https://arxiv.org/abs/2601.05188v2}{arXiv:2601.05188v2}, 2026.
+
+
+
+
+\end{thebibliography}
+\end{document}

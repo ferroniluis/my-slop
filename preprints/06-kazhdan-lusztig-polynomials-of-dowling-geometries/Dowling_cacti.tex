@@ -1,0 +1,353 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Inverse polynomials of Dowling geometries]{Triangular cacti and the inverse polynomials of Dowling geometries}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We give positive combinatorial formulas for the inverse Kazhdan--Lusztig
+and inverse $Z$-polynomials of all Dowling geometries, including braid
+matroids. In the first formula each block of a set partition carries a
+cyclically ordered forest of rooted triangular cacti, with the least label
+among the roots. In the second the least-label condition is replaced by a
+choice of one of three decorations. These formulas answer Problem~5.1 and
+the subsequent question of Ferroni and Larson. Unrooted forests also
+interpret the zero-parameter specialization in their Remark~5.5.
+\end{abstract}
+\maketitle
+
+\section{The models}
+
+For a finite group $G$ of order $q$ write $D_n$ for its Dowling geometry
+of rank $n$. We write $P_M,Q_M,Y_M$ for the Kazhdan--Lusztig, inverse
+Kazhdan--Lusztig, and inverse $Z$-polynomials of a matroid $M$, respectively.
+When $q=1$, $D_n$ is the braid matroid $K_{n+1}$.
+
+A \emph{triangular cactus} is a connected simple graph in which each edge
+lies on a unique cycle and that cycle is a triangle. A single vertex is
+allowed. A cactus with $a$ triangles has $2a+1$ vertices.
+Ferroni and Larson used these graphs to describe the leading coefficients
+of braid Kazhdan--Lusztig polynomials in odd rank \cite[Section~2]{FL24}.
+We use the same graphs, with additional structure, to treat every
+coefficient in the inverse problem \cite[Problem~5.1]{FL26}.
+
+Begin with a partition of $[n]$. In each block $B$ give each element except
+$\min B$ a color from $G$. Independently, put a forest of rooted triangular
+cacti on $B$, including all vertices. Let $d$ denote its number of roots,
+one per component, and $a$ its number of triangles.
+Use one of the following rules throughout the partition.
+\begin{itemize}
+\item[(Q)] Require that $\min B$ be a root. Give the roots a cyclic order.
+The weight of this block is $t^a$.
+\end{itemize}
+\begin{itemize}
+\item[(Y)] Allow any roots. Choose one of three types for this block.
+In the first two types the roots are cyclically ordered, with respective
+weights $t^a$ and $t^{a+d}$. The third type is available only when $d=2$,
+takes an unordered pair of roots, and has weight $t^{a+1}$.
+\end{itemize}
+A cyclic order is taken up to rotation. In particular it is unique on a
+one- or two-element set. The weight of an object is the product over its
+blocks, with empty product one.
+
+\begin{theorem}\label{main}
+The weight enumerators of the objects in {\rm(Q)} and {\rm(Y)} are,
+respectively, $Q_{D_n}(t)$ and $Y_{D_n}(t)$.
+\end{theorem}
+
+For example, the single-block objects of size three in (Q) consist of
+two cyclic orders of the isolated vertices and one rooted triangle, each
+with $q^2$ colorings. Adding partitions with two or three blocks gives
+\[
+ Q_{D_3}(t)=(1+q)(1+2q)+q^2t.
+\]
+In (Y), switching the first two types and keeping the third fixed gives a
+weight-reversing involution, since a block has $2a+d$ vertices.
+
+\section{Generating functions for the two rules}
+
+All series below are formal exponential generating functions in the
+label variable $z$. We suppress the indeterminate $t$ in arguments
+when there is no ambiguity. Let $W=W(z,t)$ count rooted triangular cacti
+with weight $t$ per triangle. Removing the root separates its incident
+triangles into an unordered set of unordered pairs of rooted cacti.
+Indeed, two branches meeting elsewhere would give an additional cycle
+through an edge of one of the incident triangles. Conversely, joining
+such pairs at a new root produces a rooted triangular cactus. Thus
+\begin{equation}\label{eq:root}
+ W=z\exp(tW^2/2),\qquad zW'=\frac{W}{1-tW^2}.
+\end{equation}
+Let $S$ and $V$ count uncolored single blocks for (Q) and (Y).
+
+\begin{lemma}\label{blocks}
+We have
+\begin{align}
+ zS'&=\frac{W}{1-W},\label{eq:S}\\
+ S&=-(1-t)\log(1-W)+tW+\tfrac12 tW^2,\label{eq:S2}\\
+ V&=-\log(1-W)-\log(1-tW)+\tfrac12 tW^2.\label{eq:V}
+\end{align}
+\end{lemma}
+\begin{proof}
+On a prescribed label set of size $m$, fix its least element as a root.
+The rooted cactus at this root has series $W/z$ on the other labels,
+since fixing the root at one specified label divides its count by the
+size of its vertex set. The other cacti form a linearly ordered list,
+starting just after the distinguished root in the cyclic order. This
+proves $S'=(W/z)/(1-W)$. By \eqref{eq:root},
+$dS/dW=(1-tW^2)/(1-W)$, which integrates to \eqref{eq:S2}.
+In (Y) the first two types are cycles of objects counted by $W$ and $tW$.
+The third type contributes $tW^2/2$.
+\end{proof}
+
+Denote the two enumerating polynomials by $A_n^{(q)}$ and $B_n^{(q)}$,
+in the order stated in the theorem. Let $A^{(q)}$ and $B^{(q)}$ be their
+exponential generating functions. The factor $q^{m-1}$ for coloring a
+block of size $m$ and the exponential formula give
+\begin{equation}\label{eq:AB}
+ A^{(q)}(z)=\exp\big(S(qz)/q\big),\qquad
+ B^{(q)}(z)=\exp\big(V(qz)/q\big).
+\end{equation}
+
+\begin{lemma}\label{primitive}
+Define $R(z)=\int_0^z A^{(1)}(s)\,ds$ formally. Then
+\[
+ 1-tR(z)=(1-tW)(1-W)^t\exp(tW),\qquad
+ V=S-\log(1-tR).
+\]
+\end{lemma}
+\begin{proof}
+The first right-hand side has constant term one and derivative
+with respect to $W$ equal to
+\[
+ -t(1-tW^2)(1-W)^{t-1}\exp(tW).
+\]
+Multiplying by $W'=\exp(tW^2/2)/(1-tW^2)$ gives $-t\exp(S)$ by
+\eqref{eq:S2}. This proves the first assertion. Taking logarithms and
+using \eqref{eq:V} gives the second.
+\end{proof}
+
+\section{Verification by inverse \texorpdfstring{$Z$}{Z}-polynomials}
+
+We use the characterization in \cite[Theorem~2.2]{BFMN}. The inverse
+Kazhdan--Lusztig polynomial of a rank-zero matroid is $1$. For positive
+rank $r$ its degree is strictly less than $r/2$, and the polynomial
+\begin{equation}\label{eq:Y}
+ Y_M(t)=\sum_{F\in\mathcal L(M)}
+ |\mu(M/F)|\,t^{r-\operatorname{rk} F}Q_{M|F}(t)
+\end{equation}
+is palindromic with respect to degree $r$. Here $\mu$ denotes the
+M\"obius number of a lattice of flats. Given the values for proper flats,
+these properties determine $Q_M$, since the term for the top flat is
+$Q_M$ and it affects only the lower half. They also imply that $Q$ and
+$Y$ multiply over direct sums. Indeed the proposed product satisfies the
+degree condition, and the sum \eqref{eq:Y} factors by the product
+description of the flats, using induction for proper restrictions.
+
+A flat of $D_n$ can be specified by a zero block of size $m_0\ge0$ and
+an unordered family of $k$ nonempty blocks of sizes $m_1,\ldots,m_k$
+covering the remaining labels. Each nonzero block has $q^{m_i-1}$
+possible labelings. Its contribution to the restriction is $K_{m_i}$,
+while the zero block contributes $D_{m_0}$. The contraction has lattice
+that of $D_k$ \cite[Section~4]{FL26}. Write $b_k=|\mu(D_k)|$.
+For clarity, the M\"obius recursion gives
+\begin{equation}\label{eq:b}
+ \sum_{k\ge0}b_k\frac{z^k}{k!}=(1-qz)^{-1/q}.
+\end{equation}
+Indeed, summing $\mu(F,\widehat1)$ over all flats gives zero unless
+$n=0$. Consequently
+$e^z\sum_{k\ge0}(-1)^k b_k((e^{qz}-1)/q)^k/k!=1$.
+Changing variables proves \eqref{eq:b}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+The polynomials $A_n^{(q)}$ satisfy the degree bound since a nonempty
+forest has at least one root. The polynomials $B_n^{(q)}$ are palindromic
+by the involution above. Both constant-index polynomials are one.
+
+Compute the right side of \eqref{eq:Y} for all $D_n$ using the candidate
+$A_{m_0}^{(q)}$ for the zero block and $A_{m_i-1}^{(1)}$ for each nonzero
+block, since $K_{m_i}$ has rank $m_i-1$. The exponential generating
+function of one nonzero block is
+\[
+ \sum_{m\ge1} q^{m-1}A_{m-1}^{(1)}\frac{z^m}{m!}
+ =\frac{R(qz)}q.
+\]
+Thus the full sum has generating function
+\begin{align*}
+ A^{(q)}(z)\sum_{k\ge0}\frac{b_k}{k!}
+    \left(\frac{tR(qz)}q\right)^k
+ &=A^{(q)}(z)(1-tR(qz))^{-1/q}\\
+ &=\exp(V(qz)/q)=B^{(q)}(z),
+\end{align*}
+by \eqref{eq:b}, Lemma~\ref{primitive}, and \eqref{eq:AB}.
+Induction on $n$, simultaneously for all $q$, now proves the theorem.
+Every proper flat has restriction factors of rank less than $n$, so its
+candidate values are already known to be correct at the induction step.
+\end{proof}
+
+\begin{corollary}
+On $m\ge1$ labels the number of uncolored blocks in (Q) with $i$ triangles,
+for $0\le 2i<m$, is
+\[
+ \frac{(m-1)!(m-2i)m^{i-1}}{2^i i!}.
+\]
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:S} and extract $[z^mt^i]W^{m-2i}$ by Lagrange inversion
+in \eqref{eq:root}. The result is $(m-2i)m^{i-1}/(2^ii!)$.
+Multiplication by $(m-1)!$ gives the count.
+\end{proof}
+
+\section{A specialization of the ordinary polynomial}
+
+Ferroni and Larson \cite[Remark~5.5]{FL26} also ask about the constant
+term in $q$ of $P_{D_n}(t/q^2)$, treating $q$ as a formal variable.
+The same class of graphs occurs without roots or cyclic orders.
+
+\begin{proposition}
+The constant term $C_n(t)=[q^0]P_{D_n}(t/q^2)$ enumerates forests of
+triangular cacti on $[n]$ by number of triangles. In particular
+\[
+ \sum_{n\ge0}C_n(t)\frac{z^n}{n!}=\exp(W-tW^3/3).
+\]
+\end{proposition}
+\begin{proof}
+By \cite[Theorem~1.1]{FL26} a simple quasi series-parallel matroid
+on $[n]$ with rank $r$ and $c$ components contributes $q^{2r-n-c}t^{n-r}$.
+The exponent of $q$ is a sum of the quantities
+$2\operatorname{rk}(B)-|B|-1$ over its components. These are
+nonnegative by \cite[Proposition~2.10]{FL24}. Equality in every component
+leaves exactly the triangular cacti by \cite[Proposition~2.11]{FL24},
+including singletons. A component of size $2i+1$ has rank $i+1$ and
+contributes $i$ to $n-r$. If $U$ is the series of unrooted triangular
+cacti, then $zU'=W$. Equation~\eqref{eq:root} gives $U=W-tW^3/3$,
+and taking sets proves the formula.
+\end{proof}
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review. The final
+section revisits a calculation from an earlier private research note.
+
+\begin{thebibliography}{BFMN25}
+
+
+\bibitem[BFMN25]{BFMN} T. Braden, L. Ferroni, J.~P. Matherne, and N. Nepal,
+\emph{Inverse Kazhdan--Lusztig polynomials of matroids under deletion},
+\href{https://arxiv.org/abs/2510.01086}{arXiv:2510.01086}.
+
+
+
+
+\bibitem[FL24]{FL24} L. Ferroni and M. Larson,
+\emph{Kazhdan--Lusztig polynomials of braid matroids},
+Commun. Amer. Math. Soc. \textbf{4} (2024), 64--79.
+\href{https://arxiv.org/abs/2303.02253}{arXiv:2303.02253}.
+
+
+
+
+\bibitem[FL26]{FL26} L. Ferroni and M. Larson,
+\emph{Kazhdan--Lusztig polynomials of Dowling geometries},
+\href{https://arxiv.org/abs/2605.04043}{arXiv:2605.04043}, 2026.
+
+
+
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,211 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Increasing forests for braid and Dowling geometries]{Increasing forests for the $\gamma$-coefficients of braid matroids and Dowling geometries}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We give a positive combinatorial formula for the $\gamma$-polynomial of the braid matroid, answering Problem~5.22 of Ferroni, Nasr and Vecchi. The objects are increasing forests in which every root has at most one child and every nonroot of positive even outdegree has one of two colors. The same formula, with an additional color on every edge, applies to Dowling geometries. The proof uses the generating functions of Ferroni and Larson.
+\end{abstract}
+\maketitle
+
+\section{An increasing forest model}
+
+For a loopless matroid $M$ of rank $n$, let $P_M$ be its Kazhdan--Lusztig polynomial and let $\mathscr L(M)$ be its lattice of flats. Its $Z$-polynomial and $\gamma$-polynomial are related by
+\[
+ Z_M(t)=\sum_{F\in\mathscr L(M)}t^{\operatorname{rk} F}P_{M/F}(t)
+       =(1+t)^n\gamma_M\left(\frac{t}{(1+t)^2}\right).
+\]
+The nonnegativity of $\gamma_M$ is known for all matroids \cite[Theorem~1.8]{FMSV}. Ferroni, Nasr and Vecchi asked for a combinatorial formula when $M$ is the graphic matroid of the complete graph \cite[Problem~5.22]{FNV}. We use the notation $K_{n+1}$ for this matroid. It is the Dowling geometry $Q_n(G)$ for the trivial group $G$.
+
+Fix an integer $q\ge1$. Let $\mathscr F_{n,q}$ consist of rooted forests on $[n]$ in which the components form an unordered set, and the children of each vertex are linearly ordered. Require that labels increase along each path away from the root and that every root have at most one child. Give each edge a color from $[q]$. At every nonroot vertex of positive even outdegree choose one of two marks. These choices are all independent. Write $d(v)$ for the number of children of $v$, and put
+\[
+ w(F)=\#\{\text{components of size at least two}\}
+       +\sum_{v\text{ not a root}}\left\lfloor\frac{d(v)}2\right\rfloor .
+\]
+
+\begin{theorem}\label{th:forest}
+For every finite group $G$ of order $q$ and $n\ge0$,
+\[
+ \gamma_{Q_n(G)}(u)=\sum_{F\in\mathscr F_{n,q}}u^{w(F)}.
+\]
+In particular, $[u^i]\gamma_{K_{n+1}}(u)$ counts the forests of weight $i$ with just one edge color.
+\end{theorem}
+
+A component on $b\ge2$ vertices contributes at most $1+\lfloor(b-2)/2\rfloor=\lfloor b/2\rfloor$ to the weight. The unique forest of weight zero consists of isolated vertices.
+
+\begin{example}
+For $n=4$ the single nonsingleton component of a weight-one forest is an increasing path on any set of at least two vertices. A weight-two forest has either two disjoint edges or one component with the root attached to a vertex with two children. In the latter case the minimum two labels are forced, the two children may be ordered in two ways and their parent receives one of two marks. We get
+\[
+ \gamma_{Q_4(G)}(u)=1+(6q+4q^2+q^3)u+(3q^2+4q^3)u^2.
+\]
+\end{example}
+
+\section{The inverse series}
+
+Ferroni and Larson \cite[Theorem~1.1 and Propositions~2.3 and~2.8]{FL},
+\cite[Theorem~1.1 and Proposition~3.2]{FLD} give
+\begin{equation}\label{eq:exp}
+ \sum_{n\ge0} Z_{Q_n(G)}(t)\frac{x^n}{n!}
+       =\exp\left(\frac1q C(qx,t)\right),
+\end{equation}
+where $C(0,t)=0$ and
+\[
+ C_x(x,t)=1+t+t g(x,t),\qquad
+ g(x,t)=\left(\log(1+x)+t^{-1}\log(1+tx)-x\right)^{\langle-1\rangle}.
+\]
+The inverse is compositional in $x$. To see why their rank enumerator gives \eqref{eq:exp}, their description counts labeled quasi series-parallel matroids by corank in $Z$. Palindromicity of $Z$ makes the rank and corank enumerators equal. Their exponential formula assigns $q^{b-1}$ choices of group labels to a connected component of size $b$.
+
+The derivative of the series inverted in $g$ is
+\[
+ \frac{1}{1+x}+\frac{1}{1+tx}-1
+    =\frac{1-tx^2}{(1+x)(1+tx)}.
+\]
+Set $u=t/(1+t)^2$, $H(z,u)=(1+t)g(z/(1+t),t)$ and
+$B(z,u)=C(z/(1+t),t)$. By inverse differentiation,
+\begin{align}
+ H_z&=\frac{1+H+uH^2}{1-uH^2}
+       =1+\sum_{j\ge0}u^j H^{2j+1}
+          +2\sum_{j\ge1}u^j H^{2j},\label{eq:h}\\
+ B_z&=1+uH.\label{eq:b}
+\end{align}
+Both series have zero constant term in $z$. The differential equations determine their coefficients recursively in $\mathbb Q[u]$, so the notation in terms of $u$ is justified. Substitution of $x=z/(1+t)$ into \eqref{eq:exp} now gives
+\begin{equation}\label{eq:final}
+ \sum_{n\ge0}\gamma_{Q_n(G)}(u)\frac{z^n}{n!}
+   =\exp\left(\frac1q B(qz,u)\right).
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{th:forest}]
+First ignore edge colors. Consider increasing plane trees with arbitrary root degree, in which every vertex, including the root, contributes $\lfloor d(v)/2\rfloor$ to the weight. Each vertex of positive even outdegree has one of two marks. Their exponential generating function by size and weight satisfies \eqref{eq:h}. Indeed, remove the smallest label, necessarily the root. The remaining ordered list of $d$ trees on a partition of the remaining labels contributes $H^d$ by the labeled product rule. A leaf has weight zero. For $d=2j+1$ the root contributes $u^j$, and for $d=2j>0$ the two marks give $2u^j$. On the left differentiation accounts for the removed minimum, since $[z^k/k!]H_z$ counts the trees on $k+1$ labels.
+
+A component of the desired forest is either a singleton or has a smallest vertex with exactly one child. Removing that vertex in the second case leaves a tree of the kind just counted. The extra weight is one for the component, proving \eqref{eq:b} for the component series. Coloring the $b-1$ edges of a component of size $b$ changes $B(z,u)$ to $B(qz,u)/q$. Taking an unordered set of components exponentiates the series. Equation~\eqref{eq:final} proves the assertion.
+\end{proof}
+
+\enlargethispage{3.4\baselineskip}
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FMSV}
+
+
+
+
+\bibitem[FL]{FL} L.~Ferroni and M.~Larson, \emph{Kazhdan--Lusztig polynomials of braid matroids}, Commun. Amer. Math. Soc. \textbf{4} (2024). \href{https://arxiv.org/abs/2303.02253}{arXiv:2303.02253}.
+
+
+
+
+\bibitem[FLD]{FLD} L.~Ferroni and M.~Larson, \emph{Kazhdan--Lusztig polynomials of Dowling geometries}, \href{https://arxiv.org/abs/2605.04043}{arXiv:2605.04043} (2026).
+
+
+
+
+\bibitem[FMSV]{FMSV} L.~Ferroni, J.~P.~Matherne, M.~Stevens and L.~Vecchi, \emph{Hilbert--Poincar\'e series of matroid Chow rings and intersection cohomology}, Adv. Math. \textbf{449} (2024). \href{https://arxiv.org/abs/2212.03190}{arXiv:2212.03190}.
+
+
+
+
+\bibitem[FNV]{FNV} L.~Ferroni, G.~D.~Nasr and L.~Vecchi, \emph{Stressed hyperplanes and Kazhdan--Lusztig gamma-positivity for matroids}, Int. Math. Res. Not. IMRN \textbf{2023} (2023), no.~24. \href{https://arxiv.org/abs/2110.08869v2}{arXiv:2110.08869v2}.
+
+
+
+
+\end{thebibliography}
+\end{document}

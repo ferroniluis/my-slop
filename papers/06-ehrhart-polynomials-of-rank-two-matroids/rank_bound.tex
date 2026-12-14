@@ -1,0 +1,264 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Real zeros for rank-two matroids]{Real zeros of rank-two matroid $h^*$-polynomials with small parallel classes}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Ferroni, Jochemko and Schr\"oter proposed a uniform bound on the correction terms in their formula for the Ehrhart $h^*$-polynomial of a rank-two matroid. We prove their inequality~(15) for $n\ge 32(a+1)$, where $a$ is the size of the parallel class. Thus the largest class may grow linearly in the ground-set size. In this range the $h^*$-polynomial has $\lfloor n/2\rfloor$ distinct negative zeros. The proof expresses each correction term as a sum of entries of a symmetric power of a plane rotation. A three-term relation bounds the first entry and a geometric series controls the rest.
+\end{abstract}
+\maketitle
+
+\section{The correction inequality}
+
+Let $M$ be a loopless rank-two matroid on $n$ elements with parallel classes of sizes $a_1,\ldots,a_\ell$. Write $P(M)$ for the convex hull of its basis indicators. For a lattice polytope $P$ of dimension $d$, define $h^*(P,t)$ by
+\[
+ \sum_{j\ge0}|jP\cap\mathbb Z^n|t^j=\frac{h^*(P,t)}{(1-t)^{d+1}}.
+\]
+If $\ell\ge3$, then $M$ is connected and Ferroni, Jochemko and Schr\"oter \cite[Proposition~5.1]{FJS} give
+\begin{align}
+ h^*(P(M),t)&=\sum_{j\ge0}\binom n{2j}t^j-\sum_{i=1}^{\ell}p^*_{a_i,n}(t),\label{eq:fjs}\\
+ p^*_{a,n}(t)&=\sum_{k=1}^a\sum_{j\ge1}\binom kj\binom{n-k-1}{j-1}t^j.\notag
+\end{align}
+We take binomial coefficients to be zero outside their natural range.
+
+Fu \cite[Theorem~1.1]{Fu} disproved real-rootedness for arbitrary rank-two matroids, including a family with three parallel classes, two of which grow to nearly half the ground-set size. The following theorem resolves the separate estimate proposed in \cite[Section~6.1, equation~(15)]{FJS}.
+
+\begin{theorem}\label{th:bound}
+For integers $a\ge1$ and $n\ge32(a+1)$, and for $0<y\le1$,
+\[
+ \left|y^{n/2}p^*_{a,n}\left(\frac{y-1}{y}\right)\right|<\frac an .
+\]
+\end{theorem}
+
+\begin{corollary}\label{cor:roots}
+If $n\ge32(1+\max_i a_i)$, then $h^*(P(M),t)$ has $\lfloor n/2\rfloor$ distinct negative zeros.
+\end{corollary}
+
+\begin{proof}
+We give the sign argument of \cite{FJS} for completeness. The class bound implies $\ell\ge3$. The polynomial has degree at most $D=\lfloor n/2\rfloor$ by \eqref{eq:fjs}. Set
+\[
+ f(\theta)=(\cos\theta)^n h^*(P(M),-\tan^2\theta),
+ \qquad 0\le\theta<\pi/2.
+\]
+Taking real parts in the binomial expansion of $(\cos\theta+i\sin\theta)^n$ gives the contribution $\cos(n\theta)$ from the first sum in \eqref{eq:fjs}. Theorem~\ref{th:bound} with $y=\cos^2\theta$ gives
+\[
+ |f(\theta)-\cos(n\theta)|<\sum_i a_i/n=1.
+\]
+Thus $f$ has sign $(-1)^j$ at $\theta=j\pi/n$ for $0\le j\le D$. When $n$ is even the last value is understood as a one-sided limit. Each correction then tends to zero since $\deg p^*_{a_i,n}\le a_i<n/2$. This gives one distinct negative root in each of $D$ disjoint intervals, exhausting the degree bound.
+\end{proof}
+
+\section{A rotation matrix}
+
+Write $m=a+1$, $c=\sqrt y$, $s=\sqrt{1-y}$, and suppose first that $0<y<1$. On the real homogeneous polynomials of degree $n$ in $X,Y$ take the basis
+\[
+ e_j=\sqrt{\binom nj}\,X^jY^{n-j},\qquad 0\le j\le n,
+\]
+to be orthonormal. Define the matrix $U$ by
+\[
+ e_k(cX-sY,sX+cY)=\sum_{j=0}^n U_{j,k} e_j(X,Y).
+\]
+It is orthogonal. Indeed, the kernel
+$\sum_j e_j(X,Y)e_j(X',Y')=(XX'+YY')^n$
+is unchanged by simultaneous rotation of both arguments, giving $UU^{\mathsf T}=I$. Replacing $s$ by $-s$ gives the inverse and amounts to conjugation by the reflection $Y\mapsto -Y$. Hence $|U_{k,j}|=|U_{j,k}|$.
+
+\begin{lemma}\label{lem:column}
+We have
+\[
+ c^n p^*_{a,n}(-s^2/c^2)
+ =\sum_{r=1}^{\lfloor m/2\rfloor}(-1)^r
+ \sqrt{\frac{\binom n{m-2r}}{\binom nm}}\ U_{m-2r,m}.
+\]
+\end{lemma}
+\begin{proof}
+By Fu's subset interpretation \cite[equation~(2.2)]{Fu},
+\[
+ [t^j]p^*_{a,n}(t)=\sum_{r\ge1}\binom m{j+r}\binom{n-m}{j-r}.
+\]
+Indeed, both sides count $2j$-subsets of $[n]$ with more than $j$ elements in $[m]$. The sum in \eqref{eq:fjs} defining the correction sorts them according to their $(j+1)$st smallest element $k+1$. The last display sorts them according to $j+r$ elements in $[m]$.
+
+To obtain $X^{m-2r}Y^{n-m+2r}$ in $(cX-sY)^m(sX+cY)^{n-m}$, choose $j+r$ copies of $-sY$ and $j-r$ copies of $sX$. The sign is $(-1)^{j+r}$, and the remaining factors contribute $c^{n-2j}$. Comparing with the normalization of $U$ proves the formula.
+\end{proof}
+
+\section{The first entry}
+
+\begin{lemma}\label{lem:entry}
+For $m\ge2$ and $n\ge32m$,
+\[
+ |U_{m-2,m}|^2\le\frac56\,\frac{m-1}{m}.
+\]
+\end{lemma}
+\begin{proof}
+Consider the column of the rotation matrix with entries $v_j=U_{j,m-2}$, so $|v_m|=|U_{m-2,m}|$. Put $B_j=\sqrt{(j+1)(n-j)}$ and $d_j=j-m+2+(n-2j)s^2$. The operator $X\partial_X$ has eigenvalue $m-2$ on $e_{m-2}$. Conjugating it by the rotation gives $(cX-sY)(c\partial_X-s\partial_Y)$. Thus, for $1\le j<n$,
+\begin{equation}\label{eq:jac}
+ d_jv_j=cs(B_{j-1}v_{j-1}+B_jv_{j+1}).
+\end{equation}
+Set $C=|v_m|$ and $R=(1-C^2)^{1/2}$. By Cauchy--Schwarz at $j=m$,
+\[
+ d_m^2 C^2\le c^2s^2(B_{m-1}^2+B_m^2)R^2.
+\]
+Since $d_m^2=(2+(n-2m)s^2)^2\ge8(n-2m)s^2$ and the sum of squares is at most $(2m+1)n$,
+\[
+ C^2\le \frac{2m+1}{2m+1+15/2}.
+\]
+For $2\le m\le6$ this is at most $5(m-1)/(6m)$, as follows by cross multiplication.
+
+For larger $m$ we use two adjacent equations. Write $A=d_m/(csB_{m-1})$. If $A\ge1$, the equation at $m$ gives
+\[
+ C^2\le (1+B_m^2/B_{m-1}^2)R^2\le\tfrac52 R^2.
+\]
+If $A<1$, solve \eqref{eq:jac} at $m-1$ for $v_m$ and apply Cauchy--Schwarz again. Here $B_{m-2}\le B_{m-1}$, and
+\[
+ 0<d_{m-1}\le d_m+2s^2\le(1+2/(n-2m))d_m\le\tfrac{11}{10}d_m .
+\]
+Consequently
+\[
+ C^2\le\left(\frac{d_{m-1}^2}{c^2s^2 B_{m-1}^2}
+       +\frac{B_{m-2}^2}{B_{m-1}^2}\right)R^2
+ \le\left((11/10)^2+1\right)R^2<\tfrac52R^2.
+\]
+In either case $C^2\le5/7\le5(m-1)/(6m)$ for $m\ge7$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:bound}]
+The value at $y=1$ is zero. For $0<y<1$, put
+$w_r=\sqrt{\binom n{m-2r}/\binom nm}$.
+Then
+\[
+ w_1\le\frac{\sqrt{m(m-1)}}{n-m},\qquad
+ \frac{w_{r+1}}{w_r}\le\frac m{n-m}\le\frac1{31}
+\]
+whenever the next weight occurs. Bound the first matrix entry by Lemma~\ref{lem:entry} and the others by one. Lemma~\ref{lem:column} yields
+\begin{align*}
+ \left|c^n p^*_{a,n}(-s^2/c^2)\right|
+ &\le \frac{\sqrt{m(m-1)}}{n-m}
+ \left(\sqrt{\frac{5(m-1)}{6m}}+\frac1{30}\right)\\
+ &\le \frac{m-1}{n}\,\frac{32}{31}
+ \left(\sqrt{5/6}+\frac{\sqrt2}{30}\right)
+ < \frac{m-1}{n}.
+\end{align*}
+This is the desired bound.
+\end{proof}
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FJS}
+
+
+
+
+\bibitem[FJS]{FJS} L.~Ferroni, K.~Jochemko and B.~Schr\"oter,
+\emph{Ehrhart polynomials of rank two matroids},
+Adv. Appl. Math. \textbf{141} (2022), 102410.
+\href{https://arxiv.org/abs/2106.08183v3}{arXiv:2106.08183v3}.
+
+
+
+
+\bibitem[Fu]{Fu} H.~Fu,
+\emph{Real-rootedness and ultra log-concavity of rank-two matroid Ehrhart $h^*$-polynomials},
+\href{https://arxiv.org/abs/2609.37439v2}{arXiv:2609.37439v2} (2026).
+
+
+
+
+\end{thebibliography}
+\end{document}

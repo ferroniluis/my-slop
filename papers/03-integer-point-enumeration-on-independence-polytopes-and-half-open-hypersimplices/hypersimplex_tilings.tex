@@ -1,0 +1,179 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Disjoint tilings by half-open hypersimplices]{Disjoint tilings by dilated half-open hypersimplices}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+Ferroni asked which polytopes admit disjoint tilings by dilated half-open hypersimplices. For the tiles in his coordinate model we show that the only possibilities are dilated uniform-matroid independence polytopes. Even if each tile may be translated and its coordinate directions independently reversed, every tiling uses a single box and one orientation. The proof uses connectedness of the sections perpendicular to the box diagonal.
+\end{abstract}
+\maketitle
+
+\section{The tiling convention}
+
+Fix $d\ge1$ and put $\sigma(x)=\sum_{i=1}^d x_i$. In the notation of \cite[(3.1)]{F} the tiles $T_k=\Delta'_{k,d+1}$ are
+\[
+ \begin{aligned}
+ T_1&=\{x\in[0,1]^d:\sigma(x)\le1\},\\
+ T_k&=\{x\in[0,1]^d:k-1<\sigma(x)\le k\}\quad(2\le k\le d).
+ \end{aligned}
+\]
+The first tile is closed. A tiling here means a finite disjoint union as sets, including the prescribed boundary points, as in \cite[(3.2)]{F}. This convention allows one to add lattice-point counts. The question following that equation asks which polytopes have such tilings by dilates.
+
+\begin{theorem}\label{th:rigid}
+Suppose a nonempty convex polytope $P\subset\mathbb R^d$ is tiled by sets of the form $b+\lambda D T_k$, where $\lambda>0$, $b\in\mathbb R^d$ and $D$ is a diagonal matrix with entries in $\{-1,1\}$. The parameters may initially vary with the tile. Then all tiles have the same $b,\lambda,D$, and for some $1\le h\le d$ the tiling consists of the layers $1,\ldots,h$ exactly once. In particular
+\[
+ P=b+\lambda D\{x\in[0,1]^d:\sigma(x)\le h\}.
+\]
+Conversely each such set has the displayed layer tiling.
+\end{theorem}
+
+Coordinate permutations preserve each $T_k$. Setting $D=I$ and $b=0$ gives precisely the classification for positive dilations. Allowing translations alone gives translates of those same dilates. The polytope inside braces is the independence polytope of the rank-$h$ uniform matroid on $d$ elements.
+
+\section{Proof of the classification}
+
+\begin{lemma}
+All sign matrices in a tiling as in Theorem~\ref{th:rigid} coincide.
+\end{lemma}
+\begin{proof}
+For $d=1$ all tiles are closed intervals, and connectedness gives a single tile. Assume $d\ge2$. The closures of the tiles cover $P$ and have pairwise disjoint interiors. Join interior points of any two tiles by a generic segment in the interior of $P$. The points may be perturbed inside their tiles to avoid all faces of codimension at least two of the closures and to cross each encountered facet transversely. This is possible since there are finitely many faces.
+
+At each crossing, the segment passes between two tiles whose closures locally fill opposite half-balls. No third closure can contain the crossing point, since a full-dimensional convex polytope is the closure of its interior. Exactly one of the two tiles must omit the crossing point. Its missing facet lies in a plane normal to $D\mathbf1$, where $\mathbf1=(1,\ldots,1)$. Since $d\ge2$, this plane cannot coincide with a coordinate facet of its neighbor. The other tile therefore meets the plane along its closed upper sum facet. The two outward normals are opposite, and the lower facet has outward normal $-D\mathbf1$ while an upper facet has outward normal $D'\mathbf1$. These vectors have the same length, so $D'=D$. Propagating along the segment proves the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:rigid}]
+Apply the common sign change to reduce to $D=I$. At each height $t$, intersect the tiling with the hyperplane $\sigma(x)=t$. Every tile gives either the empty set or a closed box section, since the strict inequality on the sum is constant on this hyperplane. Each nonempty section of $P$ is convex, hence connected. A finite disjoint cover by relatively closed sets therefore has exactly one nonempty member.
+
+It follows that the height intervals of the tiles partition the closed interval $\sigma(P)$. For a tile $b+\lambda T_k$ the interval is
+\[
+ [\sigma(b),\sigma(b)+\lambda]\quad(k=1),\qquad
+ (\sigma(b)+(k-1)\lambda,\sigma(b)+k\lambda]\quad(k>1).
+\]
+The first tile in height order has $k=1$ and no later tile does.
+
+Consider two consecutive tiles meeting in height at $t$. The upper section of the lower tile and the missing lower section of the upper tile coincide as closed sets. Indeed, the latter belongs to $P$ by closedness and hence to the former by uniqueness of the tile at height $t$. Conversely, join a point of the former to an interior point of the upper tile. By convexity and uniqueness at every intermediate height, the segment apart from its lower endpoint belongs to the upper tile. Its lower endpoint is therefore in that tile's closure.
+
+The lower tile has $k<d$, since its top section for $k=d$ would be a point whereas the missing lower section of the next tile has positive dimension for $d\ge2$. For $1\le j<d$, a section
+\[
+ b+\lambda\{x\in[0,1]^d:\sigma(x)=j\}
+\]
+has minimum $b_i$ and maximum $b_i+\lambda$ in each coordinate $i$, as witnessed by the indicators of $j$-subsets. Thus the common section determines both $b$ and $\lambda$ uniquely. Its height now determines $j$ as well, so the two layer indices are $k$ and $k+1$. Induction proves the claim. The converse follows by taking the union of the indicated layers.
+\end{proof}
+
+\begin{remark}
+Arbitrary rotations of individual tiles would change the question. In dimension two, join $T_1$ to the triangle with vertices $(0,0),(1,0),(1/2,-1/2)$ after removing its horizontal edge, including the endpoints. This second tile is a rotated translate of $2^{-1/2}T_2$. Their disjoint union is a convex quadrilateral of area $3/4$ with unequal side lengths, outside the classification. The theorem concerns the coordinate model and allows all symmetries of its coordinate directions.
+\end{remark}
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{F}
+
+
+
+
+\bibitem[F]{F} L.~Ferroni, \emph{Integer point enumeration on independence polytopes and half-open hypersimplices}, Discrete Math. \textbf{344} (2021), no.~8, 112446.
+\href{https://arxiv.org/abs/2012.04711}{arXiv:2012.04711}.
+
+
+
+
+\end{thebibliography}
+\end{document}

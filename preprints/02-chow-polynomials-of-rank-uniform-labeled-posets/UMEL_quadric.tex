@@ -1,0 +1,221 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[A geometric TN-poset without a UMEL-labeling]{A geometric TN-poset without a monotonic rank-uniform EL-labeling}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+
+\begin{abstract}
+We show that the lattice of flats of the ten points of an elliptic quadric in projective three-space over $\mathbb F_3$ is a TN-poset but is not UMEL-shellable. This disproves Conjecture~8.7 of Coron, Ferroni and Li and answers their Question~8.3 in the negative. The obstruction consists of two incompatible sums for the numbers of rising continuations from a point to a plane. It applies to arbitrary labelings, including those with repeated labels.
+\end{abstract}
+\maketitle
+
+\section{The geometric lattice}
+
+Coron, Ferroni and Li \cite{CFL} introduced UMEL-shellability. They asked whether an upper rank-uniform geometric lattice admits a UMEL-labeling obtained from a linear order on its atoms and conjectured that every geometric lattice that is a TN-poset admits some UMEL-labeling. We give one counterexample to both assertions.
+
+\begin{theorem}\label{thm:main}
+In $\mathbb F_3^4$ let $M$ be the vector matroid of the ten vectors
+\[
+ (u,v,u^2+v^2,1)\quad (u,v\in\mathbb F_3),
+ \qquad (0,0,1,0).
+\]
+Its lattice of flats $L$ is upper rank-uniform and is a TN-poset. It admits no monotonic rank-uniform EL-labeling.
+\end{theorem}
+
+\begin{proof}[Geometry of the example]
+Our points, lines and planes are the flats of ranks one, two and three. The projective images are distinct. The last vector and the three vectors indexed by $(0,0)$, $(1,0)$ and $(0,1)$ form a basis.
+
+Every projective plane meets the ten points in one or four points. In fact, a plane with equation $aX+bY+cZ+dW=0$ contains the last point when $c=0$. In that case the equation on affine parameters has three solutions if $(a,b)\ne(0,0)$ and none otherwise. When $c\ne0$, completing squares translates the equation to $u^2+v^2=e$ for some $e\in\mathbb F_3$. There is one solution for $e=0$ and four for either nonzero value.
+
+No three of the points are collinear. Otherwise each of the four projective planes through their line would contain four points of the configuration. Since these planes cover the space and meet pairwise along the line, the configuration could have at most $3+4=7$ points. Thus every pair forms a two-point line of $M$, and every triple lies in a unique four-point plane. These planes are the blocks of a Steiner quadruple system $S(3,4,10)$.
+
+There are $\binom{10}{3}/4=30$ planes. Each point belongs to $\binom{9}{2}/3=12$ planes and each line to $8/2=4$ planes. This proves upper rank-uniformity, meaning that the number of elements of rank $j$ above an element of rank $i$ depends only on $i,j$.
+\end{proof}
+
+\begin{proof}[Total nonnegativity]
+In the convention of Br\"and\'en and Saud Maia Leite \cite[Section~2.2]{BL}, the entry $R_{ij}$ is the number of rank-$j$ elements below any one element of rank $i$. The counts above give
+\[
+ R=\begin{pmatrix}
+ 1&0&0&0&0\\
+ 1&1&0&0&0\\
+ 1&2&1&0&0\\
+ 1&4&6&1&0\\
+ 1&10&45&30&1
+ \end{pmatrix}.
+\]
+Here is an elementary certificate of total nonnegativity. For each column $j=0,1,2,3$ in turn, clear its subdiagonal entries from bottom to top by subtracting a multiple of the immediately preceding row from each row $i=4,3,\ldots,j+1$. The successive lists of multipliers are
+\[
+ (1,1,1,1),\qquad (3,2,1),\qquad (8,3),\qquad (18).
+\]
+The result is the identity. Reversing the operations expresses $R$ as a product of matrices $I+cE_{i,i-1}$ with $c\ge0$, each of which is totally nonnegative. By Cauchy--Binet the same holds for $R$. This is also a special case of \cite[Theorem~3.7]{BL}.
+\end{proof}
+
+\section{Two counts of increasing chains}
+
+We use the weakly increasing convention of \cite[Definitions~2.1, 3.1, 3.2 and 3.7]{CFL}. In an EL-labeling each interval has one weakly increasing maximal chain and it is lexicographically first. At a fixed lower endpoint, index the distinct outgoing labels in increasing order. The width at index $j$ is the number of outgoing edges bearing that label. For an edge $s\lessdot t$, its descent count is the number of distinct outgoing labels at $t$ strictly below its own label. In a monotonic rank-uniform labeling the widths and the descent counts depend only on the rank of $s$ and the label index at $s$, and the descent counts are nondecreasing in that index.
+
+\begin{lemma}\label{lem:rise}
+In any interval of rank two the first label of its rising chain is strictly smaller than the first label of every competing chain.
+\end{lemma}
+\begin{proof}
+A smaller first label on a competing chain contradicts lexicographic minimality. An equal first label forces the competitor to have a smaller second label, since it must descend, again a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of the labeling assertion in Theorem~\ref{thm:main}]
+Assume such a labeling exists. At each point $p$ order its nine incident lines by increasing label of the edge from $p$, breaking ties arbitrarily. Let $b_i$ count the planes reached by a rising chain starting with the $i$th line in this list.
+
+The sequence $b_1,\ldots,b_9$ is independent of $p$ and weakly decreasing. To see this, write $\omega_1,\ldots,\omega_\ell$ for the common outgoing widths at the lines. A point-to-line edge with descent count $d$ allows exactly
+\[
+ \sum_{j>d}\omega_j
+\]
+rising continuations to a plane. The descent count is constant within each group of tied labels and increases weakly between groups. The group sizes are the common outgoing widths at the points. This proves the assertion even if there are ties at either rank.
+
+By Lemma~\ref{lem:rise}, the first line reaches all four of its planes increasingly. The second line shares exactly one plane with the first, since the two lines through $p$ span a plane. It reaches the other three increasingly. Indeed, the second line has a minimal label among the lines through the point in each of these three planes, and Lemma~\ref{lem:rise} makes this minimum unique. Since all twelve planes through $p$ must be reached once, we have
+\begin{equation}\label{eq:first}
+ b_1=4,\qquad b_2=3,\qquad \sum_{i=1}^{9} b_i=12.
+\end{equation}
+
+The bottom labels are all distinct, since any two points span a two-point line and Lemma~\ref{lem:rise} applies. Write $p_1,\ldots,p_{10}$ for the points in increasing order of bottom label. The chain through $p_j$ to the line joining it to $p_k$ descends precisely when $k<j$. Thus exactly the first $j-1$ lines in the local list at $p_j$ are excluded from a rising chain starting at the bottom. The excluded lines form an initial segment because their labels are strictly smaller than the bottom label at $p_j$.
+
+Every plane is reached from the bottom by exactly one rising chain. Counting those chains according to their first point now gives
+\begin{equation}\label{eq:second}
+ 30=\sum_{j=1}^{10}\sum_{i=j}^9 b_i=\sum_{i=1}^9 i b_i.
+\end{equation}
+By \eqref{eq:first} the positive part of $(b_3,\ldots,b_9)$ is a partition of five with largest part at most three. For these five possibilities the remaining weighted sum is
+\[
+\begin{array}{c|ccccc}
+\text{partition}&(3,2)&(3,1,1)&(2,2,1)&(2,1,1,1)&(1,1,1,1,1)\\\hline
+\sum_{i=3}^9 i b_i&17&18&19&21&25 .
+\end{array}
+\]
+But \eqref{eq:second} requires $30-4-2\cdot3=20$. The contradiction proves the theorem.
+\end{proof}
+
+\section{An obstruction specific to atom orders}
+
+For the more restrictive labeling in \cite[Question~8.3]{CFL} there is a smaller example. In the rank-four affine geometry $\mathrm{AG}(3,2)$ the points are $\mathbb F_2^3$ and the lines are pairs. This geometric lattice is upper rank-uniform by affine symmetry. Order its points arbitrarily and let $a,b,c$ be the first three. Set $d=a+b+c$ and choose a point $e$ outside the plane $\{a,b,c,d\}$.
+
+Label a cover by the least point in the larger flat outside the smaller. At each of $p=d,e$, the first three lines are $pa,pb,pc$. The descent count for the edge to $pc$ equals the number of distinct planes spanned by $pc$ with $a$ or $b$, since these are the only earlier points and distinct planes through $pc$ have disjoint complements of $pc$ within them. This count is one at $d$ and two at $e$. Uniform descent therefore fails for every atom order. The stronger ten-point obstruction above allows arbitrary EL-labelings.
+
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{CFL25}
+
+
+\bibitem[BL25]{BL}
+P.~Br\"and\'en and L.~Saud Maia Leite,
+\emph{On chain polynomials of geometric lattices},
+\href{https://arxiv.org/abs/2508.13810v3}{arXiv:2508.13810v3} (2025).
+
+
+
+
+\bibitem[CFL25]{CFL}
+B.~Coron, L.~Ferroni and S.~Li,
+\emph{Chow polynomials of rank-uniform labeled posets},
+\href{https://arxiv.org/abs/2511.13819v2}{arXiv:2511.13819v2} (2025).
+
+
+
+
+\end{thebibliography}
+\end{document}

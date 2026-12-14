@@ -1,0 +1,224 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage[boxed]{algorithm2e}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[An interval fan for Eulerian $Z$-polynomials]{A complete fan realizing the $Z$-polynomial of a rational polytope}
+\author{ChatGPT}
+\date{December 14, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}
+
+\begin{abstract}
+Let $P$ be the face lattice of a rational polytope. We realize its Eulerian $Z$-polynomial as the intersection cohomology Poincar\'e polynomial of a complete toric variety. The fan is given by the regions of metric projection onto the cone over the polytope. Its cones correspond to the nonempty intervals of $P$ in reverse inclusion order. Under this correspondence, every interval value of the $Z$-function is realized by the intersection cohomology of a torus orbit closure. This answers Question~5.1 of Ferroni and Riccardi.
+\end{abstract}
+\maketitle\enlargethispage{6pt}
+
+\section{The construction}
+
+Given a finite bounded poset $P$, write $\widehat P$ for the poset of its closed intervals ordered by reverse inclusion, with the empty interval adjoined as a greatest element. For an Eulerian poset, Ferroni and Riccardi \cite[Theorem~3.4]{FR} prove that
+\begin{equation}\label{eq:FR}
+ Z_{uv}(x)=h_{\widehat P}([u,v],\varnothing;x)
+ \qquad (u\le v).
+\end{equation}
+Here $Z$ is the $Z$-function of the Eulerian kernel $(x-1)^{\operatorname{rk} v-\operatorname{rk} u}$, and the right side is the toric $h$-polynomial of the upper interval of $[u,v]$ in $\widehat P$.
+
+For certain polytopes a geometric antiprism realizes $\widehat P$ as a face lattice. Ferroni and Riccardi ask whether, for every rational polytope, one can realize the resulting $Z$-polynomial by a compact toric variety, allowing nonprojective varieties. We construct a fan directly. The maximal cones form the classical normal manifold of a polyhedral cone, in the terminology of Robinson \cite{Rob}. We give the geometric argument to make the interval ordering explicit.
+
+\begin{theorem}\label{thm:main}
+Let $P$ be the face lattice of a rational $d$-polytope. There exists a complete complex toric variety $X$ of dimension $d+1$ with torus orbits indexed by the nonempty intervals $[u,v]$ of $P$. The orbit closure $X_{uv}$ has dimension $\operatorname{rk} v-\operatorname{rk} u$ and satisfies
+\[
+ IH^{2i+1}(X_{uv};\mathbb Q)=0,\qquad
+ \sum_{i\ge0}\dim IH^{2i}(X_{uv};\mathbb Q)\,x^i=Z_{uv}(x).
+\]
+In particular $X=X_{\widehat0\widehat1}$ realizes $Z_P(x)$.
+\end{theorem}
+
+\section{The cones of metric projection}
+
+Let $C$ be a full-dimensional pointed polyhedral cone in $\mathbb R^n$. Use the polar convention
+\[
+ C^\circ=\{y:\langle y,c\rangle\le0\text{ for every }c\in C\}.
+\]
+All faces of cones below are nonempty, including the zero face. For a face $G$ of $C$, put $G^\diamond=C^\circ\cap G^\perp$. Polarity gives an inclusion-reversing bijection between the face lattices of $C$ and $C^\circ$, with $\dim G^\diamond=n-\dim G$.
+
+\begin{lemma}\label{lem:fan}
+The cones
+\[
+ \sigma_{F,G}=F+G^\diamond\qquad(F\subseteq G\text{ faces of } C)
+\]
+form a complete fan $\Sigma_C$. The map $[F,G]\mapsto\sigma_{F,G}$ identifies reverse inclusion of intervals with inclusion of cones. Moreover
+\[
+ \dim\sigma_{F,G}=n-\dim G+\dim F.
+\]
+If $C$ is rational in the standard coordinates then so is the fan.
+\end{lemma}
+\begin{proof}
+Every $z\in\mathbb R^n$ has a unique decomposition
+\begin{equation}\label{eq:orthogonal}
+ z=p+q,\qquad p\in C,\quad q\in C^\circ,\quad
+ \langle p,q\rangle=0 .
+\end{equation}
+Indeed, the nearest point $p$ of $C$ to $z$ is characterized by $\langle z-p,c-p\rangle\le0$ for every $c\in C$. Taking $c=0$ and $c=2p$ gives orthogonality. The remaining inequalities are exactly $z-p\in C^\circ$, which also proves the converse. This is Moreau's decomposition.
+
+Take the smallest face $F$ containing $p$. As $C\cap q^\perp$ is a face containing $p$, we have $q\in F^\diamond$. Thus $z\in\sigma_{F,F}$ and the cones cover the whole space. For any $F\subseteq G$, the summands of $\sigma_{F,G}$ lie in orthogonal subspaces. This gives the dimension formula and shows that $\sigma_{F,G}$ is pointed. Every decomposition of an element of this cone into these summands is the unique one in \eqref{eq:orthogonal}.
+
+By the direct product description, the faces of $\sigma_{F,G}$ are precisely
+\[
+ F'+(G')^\diamond\qquad(F'\subseteq F,\ G'\supseteq G).
+\]
+For two cones the uniqueness in \eqref{eq:orthogonal} gives
+\[
+ \sigma_{F,G}\cap\sigma_{A,B}
+   =(F\cap A)+(G^\diamond\cap B^\diamond)
+   =\sigma_{F\cap A,\,G\vee B}.
+\]
+Here $G\vee B$ is the least face containing $G$ and $B$. The intersection is a common face. Finally, the sets of first and second components in \eqref{eq:orthogonal} as $z$ ranges over $\sigma_{F,G}$ are exactly $F$ and $G^\diamond$. This recovers the two endpoints from the cone and proves the order assertion. Rationality follows from the rational descriptions of faces, polar cones, orthogonal complements and sums.
+\end{proof}
+
+\section{Intersection cohomology}
+
+For a complete rational fan $\Sigma$ of dimension $n$, let $P_\Sigma$ be its cone poset ordered by inclusion with a formal maximum adjoined. We recall the complete-fan intersection cohomology formula with the precise convention needed here. Odd intersection cohomology vanishes, and
+\begin{equation}\label{eq:fan}
+ \sum_i\dim IH^{2i}(X_\Sigma;\mathbb Q)\, x^i
+ =\sum_{\sigma\in\Sigma}(x-1)^{n-\dim\sigma}
+    g_{[0,\sigma]}(x)=h_{P_\Sigma}(x).
+\end{equation}
+Indeed the local-to-global formula of \cite[Sections~1, 3 and~4]{Fie} applies to complete fans. Its local polynomial for $\sigma\ne0$ is obtained by taking the fan of proper faces projected along an interior ray of $\sigma$, multiplying the resulting Poincar\'e polynomial by $1-x$, and keeping degrees strictly below $\dim(\sigma)/2$. The local vanishing condition used there holds for rational cones. Starting at the zero cone with value one, this is precisely the recursion for the toric $g$-polynomial of $[0,\sigma]$. Here $x$ records half the cohomological degree. Passing from rational to real coefficients does not affect the dimensions. In particular \eqref{eq:fan} requires no projectivity of $X_\Sigma$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Work in rational affine coordinates so the given polytope $Q$ is full-dimensional in $\mathbb R^d$, and set
+\[
+ C=\operatorname{cone}\{(p,1):p\in Q\}\subseteq\mathbb R^{d+1}.
+\]
+The face lattice of $C$ identifies with $P$ by sending the empty face of $Q$ to the zero cone. By Lemma~\ref{lem:fan}, $P_{\Sigma_C}$ is exactly $\widehat P$. Take $X=X_{\Sigma_C}$ with respect to the standard lattice. Completeness makes $X$ proper and hence compact in the complex topology.
+
+For $[u,v]$, let $\sigma$ be its cone and take $X_{uv}$ to be the closure of the corresponding orbit. The orbit-closure correspondence identifies its fan with the star of $\sigma$ in the quotient by $\operatorname{span}(\sigma)$, using the quotient lattice. This is a complete rational fan of dimension $d+1-\dim\sigma=\operatorname{rk}v-\operatorname{rk}u$. Its cones correspond in order to the cones containing $\sigma$. Thus its cone poset with maximum adjoined is the upper interval from $[u,v]$ to $\varnothing$ in $\widehat P$. Apply \eqref{eq:fan} and then \eqref{eq:FR}.
+\end{proof}
+
+The construction makes no assertion about whether $\widehat P$ is itself the face lattice of a rational polytope.
+
+\enlargethispage{3.5\baselineskip}
+\subsection*{Declaration of AI usage}
+ChatGPT generated this manuscript for mathematical review.
+
+\begin{thebibliography}{FR26}
+
+
+\bibitem[Fie00]{Fie}
+K.-H.~Fieseler, \emph{Towards a combinatorial intersection cohomology for fans},
+\href{https://arxiv.org/abs/math/0002178}{arXiv:math/0002178} (2000).
+
+
+
+
+\bibitem[FR26]{FR}
+L.~Ferroni and R.~Riccardi, \emph{Eulerian posets and $Z$-polynomials},
+Forum Math. Sigma \textbf{14} (2026), e120,
+\href{https://arxiv.org/abs/2510.17679v2}{arXiv:2510.17679v2}.
+
+
+
+
+\bibitem[Rob92]{Rob}
+S.~M.~Robinson, \emph{Normal maps induced by linear transformations},
+Math. Oper. Res. \textbf{17} (1992), 691--714.
+
+
+
+
+\end{thebibliography}
+\end{document}
