@@ -1,0 +1,498 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\IfFileExists{algorithm2e.sty}{\usepackage[boxed]{algorithm2e}}{}
+\usepackage{subcaption}
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry} 
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\aaa}{\mathbf{a}}
+\newcommand{\bbb}{\mathbf{b}}
+\newcommand{\ccc}{\mathbf{c}}
+\newcommand{\ddd}{\mathbf{d}}
+\newcommand{\cdindex}{\widetilde{\Psi}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\rev}{\mathrm{rev}}
+\newcommand{\HH}{\mathrm{H}}
+\newcommand{\cdwords}{\mathbb{Z}\langle \ccc,\ddd\rangle}
+
+\title{Nonnegativity of the complete $cd$-index}
+\hypersetup{pdftitle={Nonnegativity of the complete cd-index}}
+
+% \author{}
+% \address{}
+% \email{}
+
+\begin{document}
+
+\begin{abstract}
+    We prove Billera and Brenti's conjecture that the complete $cd$-index of a Bruhat interval has nonnegative coefficients. As a consequence, we prove the conjecture of Ferroni, Matherne, and Vecchi on the $\gamma$-positivity of the $R$-Chow polynomials of Bruhat intervals. The idea is to keep track of the first edge of a path as we reverse a reflection order, one dihedral subgroup at a time.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+To compute the $cd$-index of a Bruhat interval $[u,v]$ one can fix a reflection order and record the ascents and descents along the maximal chains from $u$ to $v$.
+What happens if we do the same for \emph{all} the directed paths from $u$ to $v$ in the Bruhat graph?
+
+In their study of Kazhdan--Lusztig polynomials, Billera and Brenti \cite{billera-brenti} showed that the resulting polynomial can still be written in terms of $\ccc$ and $\ddd$.
+They called it the \emph{complete $cd$-index} of $[u,v]$.
+
+Consider, for instance, the interval $[1234,3412]$ in the symmetric group $\mathfrak{S}_4$. We have
+\[
+    \cdindex_{1234,3412}=\ccc^3+2\ccc\ddd+\ddd\ccc+\ccc.
+\]
+The first three terms constitute the usual $cd$-index.
+The last term comes from multiplying by $(1\,3)$ and $(2\,4)$ in either order, giving two paths of length two, one ascending and one descending.
+
+The purpose of this paper is to prove the following conjecture of Billera and Brenti \cite[Conjecture~6.1]{billera-brenti}.
+
+\begin{theorem}\label{thm:main}
+    Let $(W,S)$ be a Coxeter system and let $u,v\in W$ with $u<v$ in Bruhat order.
+    Then the complete $cd$-index of $[u,v]$ has nonnegative coefficients.
+\end{theorem}
+
+With $\deg\ccc=1$ and $\deg\ddd=2$, the ordinary $cd$-index is the top homogeneous component.
+Its nonnegativity follows from Karu's theorem for Gorenstein* posets \cite{karu-fans}, since Bruhat intervals are Eulerian and shellable.
+Blanco \cite{blanco} described the complete $cd$-index of dihedral intervals and gave a method to compute it in universal Coxeter groups.
+Karu \cite{karu} proved nonnegativity for words containing at most one $\ddd$, and Fan and He \cite{fan-he} for words of the form $\ddd\ccc^i\ddd\ccc^j$.
+
+Our starting point is an observation of Karu \cite[Theorem~5.1]{karu}.
+If we only consider paths whose first label belongs to an initial segment of the reflection order, the resulting polynomial can be written uniquely in the form
+\[
+    F(\ccc,\ddd)+\aaa G(\ccc,\ddd),
+\]
+where $\aaa$ stands for an ascent.
+We will prove that, for a suitable choice of the reflection order, both $F$ and $G$ have nonnegative coefficients.
+At first sight there is little to be gained from this, since taking all the paths gives $G=0$.
+The point is that we can compute $F$ by looking at the first edge of a path.
+To compute $G$ we will reverse the order in a number of steps, at each of which it will suffice to look at the first \emph{two} edges.
+This will allow us to argue by induction.
+
+As an application of Theorem~\ref{thm:main} we obtain the following conjecture of Ferroni, Matherne, and Vecchi \cite[Conjecture~6.13]{ferroni-matherne-vecchi}.
+
+\begin{corollary}\label{cor:chow}
+    The $R$-Chow polynomial of every Bruhat interval is $\gamma$-positive.
+\end{corollary}
+
+\subsection*{Declaration of AI usage}
+The proof and the text of this draft were generated by ChatGPT in response to a question of Luis Ferroni.
+
+\section{Bruhat paths}
+
+Let $T$ be the set of reflections of $(W,S)$ and let $\ell$ be the length function.
+The Bruhat graph has a directed edge $x\xrightarrow{t}tx$ whenever $t\in T$ and $\ell(tx)>\ell(x)$.
+The difference $\ell(tx)-\ell(x)$ is odd, but it need not be one.
+
+For $t\in T$, let $\alpha_t$ be the corresponding positive root in the standard geometric representation of $W$.
+A total order $\prec$ on $T$ is a \emph{reflection order} if, whenever $s\prec t$ and $\alpha_r$ is a linear combination of $\alpha_s$ and $\alpha_t$ with both coefficients strictly positive, we have $s\prec r\prec t$ \cite[(2.2)]{dyer}.
+
+Let $\aaa$ and $\bbb$ be two noncommuting variables, and set
+\[
+    \ccc\coloneqq\aaa+\bbb,\qquad \ddd\coloneqq\aaa\bbb+\bbb\aaa.
+\]
+The weight $\wt_\prec(\Delta)$ of a path $\Delta$ with labels $t_1,\ldots,t_n$ is the word of length $n-1$ whose $i$-th letter is $\aaa$ if $t_i\prec t_{i+1}$ and $\bbb$ otherwise.
+A path consisting of a single edge has weight $1$.
+By \cite[Proposition~2.9]{billera-brenti}, we have
+\begin{equation}\label{eq:paths}
+    \cdindex_{u,v}(\ccc,\ddd)=\sum_{\Delta:u\to v}\wt_\prec(\Delta).
+\end{equation}
+Thus this sum is independent of the reflection order.
+In fact, by \cite[Remark~4.13]{billera-brenti} and \cite[Corollary~1.5]{gao-et-al}, the complete $cd$-index is determined by the poset structure of $[u,v]$.
+
+We fix $[u,v]$ and denote by $T_0$ the finite set of labels appearing in the interval.
+By the subword property we may work in the standard parabolic subgroup on the support of $v$, since reflection orders restrict to this subgroup \cite[Remark~2.4(ii)]{dyer}.
+In particular, we may assume that $S$ is finite.
+
+\subsection{Restricting the first edge}
+
+For an edge $e$ in $[u,v]$, let $\Phi_\prec(e)$ be the sum of the weights of all paths that start with $e$ and end at $v$.
+For $u\leq x<v$ and $I\subseteq T_0$, let
+\[
+    \Phi_\prec(x,I)\coloneqq
+    \sum_{\substack{t\in I\\x\to tx\leq v}}\Phi_\prec(x\to tx).
+\]
+Thus $\Phi_\prec(x,T_0)=\cdindex_{x,v}$.
+
+We recall Karu's argument \cite[Section~5]{karu}.
+His convention of labeling $x\to y$ by $x^{-1}y$ agrees with ours upon inverting all vertices.
+
+\begin{lemma}\label{lem:first}
+    Each of the above polynomials $\Phi$ can be written uniquely as
+    \[
+        \Phi=F+\aaa G,\qquad F,G\in\cdwords.
+    \]
+    Denote the corresponding polynomials by $F_\prec(e),G_\prec(e)$ and $F_\prec(x,I),G_\prec(x,I)$, respectively.
+    If $e:x\xrightarrow{t}y$ and $y<v$, then
+    \begin{equation}\label{eq:first}
+        F_\prec(e)=\ccc F_\prec(y,I_t)+\ddd G_\prec(y,I_t),
+        \qquad I_t\coloneqq\{s\in T_0:s\prec t\}.
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    Let $\overline{\Phi}$ denote the polynomial obtained by interchanging $\aaa$ and $\bbb$ in $\Phi$.
+    Since this operation fixes $\ccc$ and $\ddd$, we have
+    \begin{equation}\label{eq:bar}
+        \Phi-\overline{\Phi}=(\aaa-\bbb)G,
+    \end{equation}
+    which proves uniqueness since left multiplication by $\aaa-\bbb$ is injective.
+
+    We argue by induction on $\ell(v)-\ell(x)$.
+    If $y=v$, then $\Phi_\prec(e)=1$.
+    Otherwise, write $\Phi_\prec(y,I_t)=F+\aaa G$.
+    Since two consecutive labels cannot coincide, we obtain
+    \begin{align*}
+        \Phi_\prec(e)
+        &=\aaa\big(\cdindex_{y,v}-F-\aaa G\big)+\bbb(F+\aaa G)\\
+        &=\ccc F+\ddd G+\aaa\big(\cdindex_{y,v}-2F-\ccc G\big).
+    \end{align*}
+    This proves the assertion for $e$.
+    Adding over the first edges gives the result for $\Phi_\prec(x,I)$.
+\end{proof}
+
+Notice that $G_\prec(e)$ may well have negative coefficients.
+Already in an interval of rank two the two edges leaving the bottom element yield $\aaa$ and $\bbb=\ccc-\aaa$, in increasing order of their labels.
+This explains why we consider initial segments.
+
+\section{Reversing a reflection order}
+
+Fix a linear form $h$ positive on the simple roots and put $p_t\coloneqq\alpha_t/h(\alpha_t)$.
+We say that an order on $T_0$ is \emph{geometric} if it orders the points $p_t$ by increasing values of a linear form $f$, without ties.
+Such an order extends to a reflection order.
+Indeed, we can perturb $f$ without changing the order on $T_0$ so as to avoid the countably many equalities $f(p_s)=f(p_t)$ for distinct $s,t\in T$.
+The assertion follows since normalizing a positive linear combination of two roots gives a point between the two normalized roots.
+
+For each plane $P$ spanned by two roots indexed by $T_0$, let $B_P\coloneqq\{t\in T_0:\alpha_t\in P\}$.
+
+\begin{lemma}\label{lem:reverse}
+    For a generic choice of $h$, every geometric order $\prec$ can be reversed by a sequence of geometric orders
+    \[
+        \prec\;=\;\prec_0,\ \prec_1,\ \ldots,\ \prec_N\;=\;\prec^{\rev}
+    \]
+    in which each step consists of reversing a consecutive block $B_P$.
+    Each plane occurs exactly once.
+\end{lemma}
+
+\begin{proof}
+    Choose $h$ so that it does not vanish identically on any line of intersection of two distinct planes under consideration.
+    In particular, the lines $P\cap\ker h$ are pairwise distinct.
+    For distinct $s,t\in B_P$, the difference $p_s-p_t$ spans $P\cap\ker h$.
+
+    Let $f$ induce $\prec$, and order the points according to $g+\lambda f$, where $g$ is a generic linear form and $\lambda$ decreases from $+\infty$ to $-\infty$.
+    For each $P$ there is exactly one value of $\lambda$ for which $g+\lambda f$ vanishes on $P\cap\ker h$.
+    These values are distinct, since a coincidence for two distinct lines imposes a nontrivial linear equation on $g$.
+    At each such value precisely the points indexed by $B_P$ tie, and their order is reversed.
+\end{proof}
+
+Henceforth we fix $h$ as in Lemma~\ref{lem:reverse}.
+Notice that, immediately before reversing a block, its elements are still in their original relative order, since any two roots span a unique plane.
+
+\subsection{Paths in a dihedral group}
+
+The reflections whose roots lie in $P$ form the set of reflections of a dihedral reflection subgroup $D$ of $W$.
+Writing a coset of $D$ as $Dz$ with $z$ of minimum length, the map $w\mapsto wz$ identifies the labeled Bruhat graph of $D$ with the one induced on $Dz$.
+We refer to \cite[Proposition~2.7 and Remark~2.11]{dyer-et-al} for these facts.
+By the \emph{rank} of $wz$ in this coset we mean $\ell_D(w)$, which should not be confused with $\ell(wz)-\ell(z)$.
+
+The reflections of $D$ are precisely its elements of odd length.
+Thus $x\to y$ is an edge if and only if $\ell_D(y)-\ell_D(x)$ is a positive odd integer.
+If we fix the endpoints of a path and the ranks of its internal vertices, we have two choices for each internal vertex, independently of all the others.
+The following observation explains why this is useful.
+See also \cite[Lemma~3.20 and Proposition~4.6]{esposito-marietti-stella}.
+
+\begin{lemma}\label{lem:dihedral}
+    Fix a reflection order in a dihedral group. Whether a path has an ascent or a descent at an internal vertex depends only on that vertex.
+    Of the two choices at any given intermediate rank, one gives an ascent and the other a descent.
+    For a fixed preceding vertex, the choice giving an ascent has the smaller incoming label.
+\end{lemma}
+
+\begin{proof}
+    Let $s\prec t$ be the two simple reflections and put $m=\operatorname{ord}(st)$, possibly infinite.
+    For $1\leq k\leq m$ denote by $s_k$ and $t_k$ the alternating words of length $2k-1$ beginning with $s$ and $t$, respectively.
+    These are the $k$-th reflections from the beginning and from the end of the reflection order \cite[(2.1)]{dyer}.
+
+    Let $x$ and $y$ be the two elements of rank $j$, with reduced expressions starting with $s$ and $t$, respectively.
+    For any preceding vertex $w$ of rank $i$, the incoming labels $xw^{-1}$ and $yw^{-1}$ are $s_k$ and $t_{k'}$ for some $k,k'$ with $k+k'=j+1$.
+    Indeed, in one of the two products all $i$ letters of $w^{-1}$ cancel, and in the other the concatenation is alternating.
+    Thus the two alternating expressions, possibly nonreduced, have lengths $j-i$ and $j+i$.
+    Since $k+k'\leq m$, we have $s_k\prec t_{k'}$.
+
+    There are exactly $j$ edges entering $x$, one for each element of rank $j-1,j-3,\ldots$.
+    Their labels are distinct and, by the preceding argument, all belong to $\{s_1,\ldots,s_j\}$.
+    Hence they exhaust this initial segment.
+    Thus every outgoing label at $x$ is larger than every incoming label.
+    The same argument at $y$ gives the opposite inequality.
+\end{proof}
+
+\subsection{The effect of reversing one block}
+In the proof of \cite[Theorem~5.1]{esposito-marietti-stella}, Esposito, Marietti, and Stella pair increasing paths before and after a braid move.
+We use a similar idea for arbitrary paths, keeping track of the first label.
+
+Suppose that $\prec'$ is obtained from $\prec$ by reversing a consecutive block $B=B_P$.
+Given two consecutive edges $x\to y\to z$ in $[u,v]$ with labels in $B$, denote by $y'$ the other vertex of the same rank as $y$ in the corresponding dihedral coset.
+The path $x\to y'\to z$ is still directed, so $y'$ belongs to $[u,v]$ and both new labels belong to $B$.
+
+Let $I\subseteq T_0$ be such that $I\cap B$ is an initial segment of $B$ for $\prec$.
+We denote by $\mathscr{E}_B(x,I)$ the set of paths $x\to y\to z$ as above for which the label of $x\to y$ belongs to $I$ and the label of $x\to y'$ does not.
+
+\begin{lemma}\label{lem:block}
+    With the above notation, we have
+    \begin{equation}\label{eq:block}
+        \Phi_\prec(x,I)-\Phi_{\prec'}(x,I)
+        =(\aaa-\bbb)
+        \sum_{(x\to y\to z)\in\mathscr{E}_B(x,I)}
+            \Phi_\prec(y\to z).
+    \end{equation}
+\end{lemma}
+
+\begin{proof}
+    In a path from $x$ to $v$, consider all maximal stretches of consecutive edges whose labels belong to $B$.
+    In each stretch fix the endpoints and the ranks of the internal vertices in the dihedral coset, leaving the rest of the path unchanged.
+    The two choices at each internal vertex are independent and all new labels in the stretch still belong to $B$.
+    Thus the stretches stay in the same positions and we have partitioned the paths into sets of size $2^k$, where $k$ counts the internal vertices of the stretches.
+
+    What happens if we require that the first label belong to $I$?
+    In each set, either we discard all the paths, we keep all of them, or we keep exactly half of them.
+    Indeed, only the choice of the vertex immediately following $x$ can affect the first label.
+    The last case occurs precisely when the paths we keep begin with a pair of edges in $\mathscr{E}_B(x,I)$.
+
+    Now switch every vertex for which we still have a choice, and reverse the order on $B$.
+    This pairs the paths we kept in the two orders.
+    At each vertex where we changed our choice the two operations cancel each other by Lemma~\ref{lem:dihedral}.
+    Any comparison involving a label outside $B$ is unaffected, since $B$ is consecutive.
+
+    The only comparison left to consider is the first one when the choice was forced.
+    In this case we kept the smaller of the two incoming labels, so an ascent becomes a descent.
+    Thus a word $\aaa w$ is paired with $\bbb w$.
+    For each $x\to y\to z$ in $\mathscr{E}_B(x,I)$ every continuation from $z$ to $v$ is allowed, so the sum of the words $w$ is precisely $\Phi_\prec(y\to z)$.
+\end{proof}
+
+For instance, take the dihedral group $I_2(5)$ with simple reflections $s\prec t$, and consider the paths with successive ranks $0,1,4,5$.
+Of the four such paths, exactly two start with the label $s$.
+Their weights add up to $\aaa\aaa+\aaa\bbb=\aaa\ccc$.
+After reversing the order the same two paths give $\bbb\bbb+\bbb\aaa=\bbb\ccc$, so the difference is $(\aaa-\bbb)\ccc$.
+
+\section{Proof of the main result}
+
+\begin{proposition}\label{prop:positive}
+    For every geometric order $\prec$, every $u\leq x<v$ and every initial segment $I$ of $\prec$, both $F_\prec(x,I)$ and $G_\prec(x,I)$ have nonnegative coefficients.
+\end{proposition}
+
+\begin{proof}
+    We argue by induction on $\ell(v)-\ell(x)$, the case of rank one being clear.
+    By \eqref{eq:first} and the induction hypothesis, $F_\prec(e)$ has nonnegative coefficients for every edge $e$ leaving $x$.
+    Adding over the edges with labels in $I$ proves the assertion for $F_\prec(x,I)$.
+
+    To deal with $G_\prec(x,I)$, take a sequence of orders as in Lemma~\ref{lem:reverse} and let $B_i$ be the block reversed at the $i$-th step.
+    We keep the set $I$ fixed throughout.
+    Although $I$ need no longer be an initial segment of $\prec_{i-1}$, its intersection with $B_i$ is an initial segment of $B_i$, since the order there still agrees with $\prec$.
+
+    Since reversing the order interchanges ascents and descents, summing \eqref{eq:block} over all steps and using \eqref{eq:bar} gives
+    \begin{align*}
+        (\aaa-\bbb)G_\prec(x,I)
+        &=\Phi_\prec(x,I)-\overline{\Phi_\prec(x,I)}\\
+        &=(\aaa-\bbb)\sum_{i=1}^N
+        \sum_{(x\to y\to z)\in\mathscr{E}_{B_i}(x,I)}
+        \Phi_{\prec_{i-1}}(y\to z).
+    \end{align*}
+    Cancelling $\aaa-\bbb$ on the left and using the uniqueness in Lemma~\ref{lem:first} gives
+    \begin{equation}\label{eq:second}
+        G_\prec(x,I)=\sum_{i=1}^N
+        \sum_{(x\to y\to z)\in\mathscr{E}_{B_i}(x,I)}
+        F_{\prec_{i-1}}(y\to z).
+    \end{equation}
+    Indeed, the left-hand side is already a polynomial in $\ccc$ and $\ddd$.
+    Each summand is nonnegative by the first part of the argument applied at $y$, since $x<y$ and $\prec_{i-1}$ is geometric.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+    Take $x=u$ and $I=T_0$ in Proposition~\ref{prop:positive}.
+    In this case $\Phi_\prec(u,T_0)=\cdindex_{u,v}$, so by uniqueness $F_\prec(u,T_0)=\cdindex_{u,v}$ and $G_\prec(u,T_0)=0$.
+\end{proof}
+
+Equations~\eqref{eq:first} and~\eqref{eq:second} give a rule for counting the coefficient of a $cd$-word.
+Start at $F_\prec(u,T_0)$.
+At $F_\prec(x,I)$ choose an edge with label in $I$.
+At $G_\prec(x,I)$ choose two edges as in \eqref{eq:second} and switch to $\prec_{i-1}$.
+Upon reaching $v$, count the path if and only if the word is empty.
+Otherwise remove the first letter, discarding the path if there is none.
+Continue at the new vertex with $F$ for $\ccc$ and $G$ for $\ddd$, using $I_t$ for the last label $t$ in the current order.
+For fixed reversing sequences no path is counted twice, since the two labels in \eqref{eq:second} determine $i$.
+
+\subsection{The \texorpdfstring{$R$}{R}-Chow polynomial}
+
+Recall that the $R$-Chow polynomials, also called Coxeter Chow polynomials, are given recursively by $\HH_{u,u}(x)=1$ and
+\[
+    \HH_{u,v}(x)=\sum_{u<z\leq v}\frac{R_{u,z}(x)}{x-1}\HH_{z,v}(x),
+\]
+where $R_{u,z}(x)$ is the usual $R$-polynomial. Gao, Gui, Zeng, and Zhang \cite{gao-et-al} realized $\HH_{u,v}(x)$ as the Hilbert series of the Chow ring of $[u,v]$.
+
+\begin{proof}[Proof of Corollary~\ref{cor:chow}]
+    We may assume that $r=\ell(v)-\ell(u)>0$.
+    By \cite[Theorem~6.10]{ferroni-matherne-vecchi}, we have
+    \[
+        \HH_{u,v}(x)=x^{\frac{r-1}{2}}\,
+        \cdindex_{u,v}\big(x^{-1/2}+x^{1/2},2\big).
+    \]
+    Each occurrence of a word with $p$ letters $\ccc$ and $q$ letters $\ddd$ contributes
+    \[
+        2^q x^i(1+x)^{r-1-2i},\qquad i=\frac{r-1-p}{2}.
+    \]
+    By \eqref{eq:paths}, $p+2q$ is one less than the length of a path from $u$ to $v$. Since every edge increases length by an odd number, $p+2q\leq r-1$ and $p+2q\equiv r-1\pmod{2}$. Hence $i$ is a nonnegative integer, and Theorem~\ref{thm:main} gives the desired nonnegativity in the $\gamma$-basis.
+\end{proof}
+
+For instance, going back to the example in the introduction, we obtain
+\[
+    \HH_{1234,3412}(x)=(1+x)^3+7x(1+x).
+\]
+The terms $2\ccc\ddd$, $\ddd\ccc$, and $\ccc$ contribute $4$, $2$, and $1$ to the coefficient $7$, respectively.
+
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{DFHM24}
+
+\bibitem[BB11]{billera-brenti}
+Louis~J. Billera and Francesco Brenti, \emph{Quasisymmetric functions and
+  {Kazhdan--Lusztig} polynomials}, Israel J. Math. \textbf{184} (2011),
+  317--348.
+
+\bibitem[Bla11]{blanco}
+Sa{\'u}l~A. Blanco, \emph{The complete {$cd$}-index of dihedral and universal
+  {Coxeter} groups}, Electron. J. Combin. \textbf{18} (2011), no.~1, Paper 174.
+
+\bibitem[DFHM24]{dyer-et-al}
+Matthew Dyer, Susanna Fishel, Christophe Hohlweg, and Alice Mark, \emph{Shi
+  arrangements and low elements in {Coxeter} groups}, Proc. Lond. Math. Soc.
+  (3) \textbf{129} (2024), no.~2, Paper No. e12624.
+
+\bibitem[Dye93]{dyer}
+Matthew~J. Dyer, \emph{Hecke algebras and shellings of {Bruhat} intervals},
+  Compositio Math. \textbf{89} (1993), no.~1, 91--115.
+
+\bibitem[EMS25]{esposito-marietti-stella}
+Francesco Esposito, Mario Marietti, and Salvatore Stella, \emph{Flip
+  combinatorial invariance and {Weyl} groups}, 2025,
+  \href{https://arxiv.org/abs/2509.16433v2}{arXiv:2509.16433v2}.
+
+\bibitem[FH15]{fan-he}
+Neil J.~Y. Fan and Liao He, \emph{On the non-negativity of the complete
+  {$cd$}-index}, Discrete Math. \textbf{338} (2015), no.~11, 2037--2041.
+
+\bibitem[FMV24]{ferroni-matherne-vecchi}
+Luis Ferroni, Jacob~P. Matherne, and Lorenzo Vecchi, \emph{Chow functions for
+  partially ordered sets}, 2024,
+  \href{https://arxiv.org/abs/2411.04070v3}{arXiv:2411.04070v3}.
+
+\bibitem[GGZZ26]{gao-et-al}
+Yibo Gao, Tao Gui, Shixuan Zeng, and Shanwei Zhang, \emph{Chow rings and
+  {Hodge} theory of {Bruhat} intervals}, 2026,
+  \href{https://arxiv.org/abs/2612.10756}{arXiv:2612.10756}.
+
+\bibitem[Kar06]{karu-fans}
+Kalle Karu, \emph{The {$cd$}-index of fans and posets}, Compos. Math.
+  \textbf{142} (2006), no.~3, 701--718.
+
+\bibitem[Kar13]{karu}
+\bysame, \emph{On the complete {$cd$}-index of a {Bruhat} interval}, J.
+  Algebraic Combin. \textbf{38} (2013), no.~3, 527--541.
+
+\end{thebibliography}
+
+\end{document}
