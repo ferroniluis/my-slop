@@ -1,0 +1,361 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[T1]{fontenc}
+\IfFileExists{BOONDOX-r-calo.tfm}{%
+    \usepackage[cal=boondoxo,scr=euler]{mathalfa}%
+}{%
+    \usepackage{lmodern}
+    \usepackage[scr=euler]{mathalfa}%
+}
+\usepackage{microtype}
+\usepackage[backref=page,linktocpage]{hyperref}
+\usepackage{cleveref}
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry}
+\linespread{1.1}
+\setlength{\emergencystretch}{1em}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\M}{\mathsf{M}}
+\newcommand{\N}{\mathsf{N}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\mm}{\mathfrak{m}}
+\newcommand{\sh}[1]{\langle #1\rangle}
+\newcommand{\kk}{\Bbbk}
+\newcommand{\EE}{\mathcal{E}}
+\newcommand{\pP}{{}_pP}
+\newcommand{\pZ}{{}_pZ}
+\newcommand{\ann}{\operatorname{ann}}
+
+\title[A product inequality for matroid $p$-KL polynomials]{A product inequality for the $p$-Kazhdan--Lusztig polynomials of matroids}
+\hypersetup{pdftitle={A product inequality for the p-Kazhdan-Lusztig polynomials of matroids}}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Let $F$ be a flat of a matroid $\M$. We prove that the product of
+the $p$-Kazhdan--Lusztig polynomials of $\M/F$ and $\M|F$ is bounded
+coefficientwise by the $p$-Kazhdan--Lusztig polynomial of $\M$.
+We construct a surjection on parity modules that splits over the
+graded M\"obius algebra of the restriction. The proof works in
+every characteristic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Braden, Huh, Matherne, Proudfoot, and Wang \cite{Parity} introduced
+the parity module of a matroid over a field of characteristic $p$.
+Its Hilbert series is the $p$-$Z$-polynomial $\pZ_\M(t)$.
+The Hilbert series of its quotient by the positive part of the
+graded M\"obius algebra is the $p$-Kazhdan--Lusztig polynomial
+$\pP_\M(t)$. In characteristic zero these specialize to the usual
+$Z$-polynomial and Kazhdan--Lusztig polynomial.
+
+For a flat $F$ of $\M$, the authors of \cite[Corollary~1.22]{Parity}
+proved that
+\[
+          \pZ_{\M/F}(t)\,\pZ_{\M|F}(t)\preceq\pZ_\M(t),
+\]
+where $\preceq$ denotes coefficientwise comparison. Passing to
+the quotients introduces an extra constraint. We need a map that
+kills the images of every point operator outside $F$.
+We construct such a map and obtain the following result.
+
+\begin{theorem}\label{thm:product}
+Let $\M$ be a finite loopless matroid, let $F$ be a flat of $\M$,
+and let $p$ be a prime or zero. Then
+\[
+          \pP_{\M/F}(t)\,\pP_{\M|F}(t)\preceq\pP_\M(t).
+\]
+\end{theorem}
+
+Equality holds if $F$ is a union of connected components, by
+the tensor product formula for parity modules \cite[Theorem~B(c)]{Parity}.
+For general $F$ the proof uses only the defining properties of
+parity modules and their behavior under contraction. In particular,
+it does not require the degree bound for ordinary Kazhdan--Lusztig
+polynomials, which can fail when $p$ is positive.
+
+\section{Extending a map from the top flat}
+
+We use $\kk=\mathbb{F}_p$ for $p$ prime and $\kk=\mathbb{Q}$
+for $p=0$. All modules are finite-dimensional and graded.
+All maps preserve degrees.
+
+For a matroid $\N$ with lattice of flats
+$\LL(\N)$, the graded M\"obius algebra $H(\N)$ over $\kk$ has basis
+$\{y_X:X\in\LL(\N)\}$ with $\deg y_X=\rk X$ and multiplication
+\[
+ y_Xy_Y=
+ \begin{cases}
+  y_{X\vee Y}&\text{if }\rk(X\vee Y)=\rk X+\rk Y,\\
+  0&\text{otherwise}.
+ \end{cases}
+\]
+The operators $y_e$ for points $e$, i.e., rank-one flats, generate
+$H(\N)$. If $X\leq Y$, extending a basis of $X$ to one of $Y$
+shows that $y_Y$ is a multiple of $y_X$.
+
+For an upper set $A$ of $\LL(\N)$ and an $H(\N)$-module $V$, write
+\[
+             V_A=\sum_{X\in A} y_X V,\qquad
+             \ann_A V=\bigcap_{X\in A}\ker(y_X\colon V\to V).
+\]
+Recall from \cite[Definition~1.1]{Parity} that $V$ is \emph{coflabby}
+if it satisfies the first identity below for all upper sets $A,B$,
+\emph{flabby} if it satisfies the second, and \emph{pure} if it
+satisfies both.
+\begin{equation}\label{eq:pure}
+      V_A\cap V_B=V_{A\cap B},\qquad
+      \ann_A V+\ann_B V=\ann_{A\cap B}V.
+\end{equation}
+
+The following elementary lifting argument is related to
+\cite[Proposition~8.6]{Parity}. We separate the hypotheses on the
+source and the target because we will apply it to a quotient of
+a parity module.
+
+\begin{lemma}\label{lem:lift}
+Write $L$ for the top flat of $\N$. If $U$ is coflabby and $V$ is
+flabby over $H(\N)$, every graded linear map $y_LU\to y_LV$
+extends to an $H(\N)$-module map $U\to V$.
+\end{lemma}
+
+\begin{proof}
+Fix a flat $J$. A point $e$ of $\N/J$ corresponds to a cover $J_e$
+of $J$. On $y_JV$ let $y_e$ act by any representative of $e$,
+and put $K_e=\ker(y_e|_{y_JV})$. This is well defined since
+$y_e y_J=y_{J_e}$. For different points $e,e'$ of $\N/J$ one has
+\begin{equation}\label{eq:ker}
+      K_e+K_{e'}=\ker(y_e y_{e'}|_{y_JV}).
+\end{equation}
+Indeed, under $V\twoheadrightarrow y_JV$ the inverse image of
+$K_e$ is $\ker y_{J_e}$. Applying flabbiness to the principal
+upper sets of $J_e$ and $J_{e'}$ gives $\ker y_{J_e}+\ker y_{J_{e'}}
+=\ker y_{J_e\vee J_{e'}}$. The last operator is $y_Jy_e y_{e'}$,
+which proves \eqref{eq:ker}. Moreover the $K_e$ generate a
+distributive lattice. Their inverse images do, by the second
+identity in \eqref{eq:pure} and the equality
+$\ann_A V\cap\ann_B V=\ann_{A\cup B}V$.
+
+Starting with the given map, process the flats in decreasing order
+of rank. Suppose a module map $T$ has been defined on the sum for
+the previous flats, taking $y_XU$ into $y_XV$ for each of them.
+At $J$, coflabbiness says that the part of $y_JU$ already treated
+is exactly $\sum_{X>J}y_XU$. For each homogeneous basis vector $u$
+of a complement, we seek $v\in y_JV$ such that
+\[
+                   y_e v=T(y_e u)\qquad(e\text{ a point of }\N/J).
+\]
+The equation for $e$ has a solution $v_e$ since
+$T(y_eu)\in y_{J_e}V=y_e y_JV$. For distinct $e,e'$ we have
+$y_e y_{e'}(v_e-v_{e'})=0$ by linearity over $H(\N)$ on the
+previous sum. Hence the cosets $v_e+K_e$ meet pairwise by
+\eqref{eq:ker}.
+
+They have a common point. If $v$ belongs to the cosets indexed by
+$S$, then for a further point $q$ we have
+\[
+ v-v_q\in\bigcap_{e\in S}(K_e+K_q)
+        =\Big(\bigcap_{e\in S}K_e\Big)+K_q .
+\]
+Subtract the first component from $v$ to include $q$. Taking the
+degree $\deg u$ component of a common point gives $T(u)$.
+The point operators in $J$ kill both $u$ and $T(u)$, so the extension
+respects every generator.
+\end{proof}
+
+\section{The surjection}
+
+Write $\EE(\N)$ for the parity module over $\kk$, and put
+$\overline V=V/\mm_\N V$ for an $H(\N)$-module $V$, where
+$\mm_\N=H^{>0}(\N)$. Write $(V\sh a)^b=V^{b-a}$. We use the
+following facts from \cite[Theorems~A and B, \S1.2, Proposition~2.4]{Parity}.
+The module $\EE(\N)$ is pure and indecomposable. For its top flat
+$L$, the space $y_L\EE(\N)$ is a line in degree $\rk L$. For every
+flat $X$,
+\begin{equation}\label{eq:contract}
+       y_X\EE(\N)\simeq\EE(\N/X)\sh{\rk X},\qquad
+       \Hilb(\overline{\EE(\N)},t)=\pP_\N(t).
+\end{equation}
+The first isomorphism is over the algebra of the contraction.
+
+\begin{lemma}\label{lem:blocks}
+Let $B$ be a graded vector space and set $D=\EE(\N)\otimes B$,
+with $H(\N)$ acting on the first factor. An $H(\N)$-endomorphism
+of $D$ which fixes $y_LD$ pointwise is invertible.
+\end{lemma}
+
+\begin{proof}
+A homogeneous basis of $B$ writes $D$ as a sum of shifts of
+$\EE(\N)$. For one copy and an endomorphism $A$ fixing its
+$y_L$-line, the decomposition
+\[
+                D=\ker A^m\oplus\operatorname{im} A^m
+                     \qquad(m\gg0)
+\]
+is a decomposition into graded submodules. The image contains
+the line, so indecomposability forces $\ker A^m=0$.
+
+For several copies, separate the first one and write the endomorphism
+in blocks as $\left(\begin{smallmatrix}A&C\\ D'&R\end{smallmatrix}\right)$.
+The first block $A$ is invertible by the preceding argument.
+The off-diagonal blocks vanish on the respective $y_L$-images,
+so $R-D'A^{-1}C$ still fixes the $y_L$-image of the remaining copies.
+Induction makes this block invertible. Block elimination proves the claim.
+\end{proof}
+
+\pagebreak[3]
+\begin{proposition}\label{prop:surjection}
+There is a surjection of graded $H(\M)$-modules
+\[
+        \EE(\M)\twoheadrightarrow
+        \EE(\M|F)\otimes\overline{\EE(\M/F)}
+\]
+where the points in $F$ act on the first factor and those outside
+$F$ act by zero. It admits a section over $H(\M|F)$.
+\end{proposition}
+
+\begin{proof}
+Put $U=\EE(\M)$, $B=\overline{\EE(\M/F)}$,
+$D=\EE(\M|F)\otimes B$, and $f=\rk F$. We first kill the operators
+outside $F$. Let
+\[
+      A=\{X\in\LL(\M):X\nleq F\},\qquad Q=U/U_A.
+\]
+Every $X\in A$ contains a point outside $F$, so $U_A$ is exactly
+the sum of the images of those point operators. The quotient $Q$
+is coflabby over $H(\M|F)$. Indeed, for an upper set $C$ of
+$[\varnothing,F]$, the set $C\cup A$ is upper in $\LL(\M)$ and
+$Q_C=U_{C\cup A}/U_A$. The first identity of \eqref{eq:pure}
+descends to these quotients. The same identity gives
+\[
+         y_FQ\simeq y_F U\bigg/\sum_{X>F}y_XU
+              \simeq B\sh f\simeq y_FD.
+\]
+Here the middle isomorphism follows from \eqref{eq:contract} by
+taking the quotient by $\mm_{\M/F}$ after contraction.
+
+The module $D$ is pure over $H(\M|F)$, being a direct sum of
+shifts of $\EE(\M|F)$. By Lemma~\ref{lem:lift} the displayed
+isomorphism extends to $Q\to D$. Both modules are killed by
+the points outside $F$, so the composite $T\colon U\to Q\to D$
+is $H(\M)$-linear and maps $y_F U$ onto $y_F D$.
+
+For the reverse map, view $U$ as a module over $H(\M|F)$.
+It remains flabby. For an upper set $C$ in $[\varnothing,F]$
+put $\widehat C=\{X:X\cap F\in C\}$. This is the upper set
+generated by $C$ in $\LL(\M)$, so $\ann_C U=\ann_{\widehat C}U$,
+and taking hats preserves intersections. Flabbiness follows from
+\eqref{eq:pure}.
+
+Choose a graded linear section $y_F D\to y_F U$ of the restriction
+of $T$. By Lemma~\ref{lem:lift} it extends to an $H(\M|F)$-linear
+map $S\colon D\to U$. Now $TS$ fixes $y_F D$ pointwise, so it
+is invertible by Lemma~\ref{lem:blocks}. Thus $S(TS)^{-1}$ is
+the desired section and $T$ is surjective.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:product}]
+On the target of Proposition~\ref{prop:surjection}, the ideal
+$\mm_\M$ acts through $\mm_{\M|F}$ on the first factor.
+Taking quotients therefore gives a graded surjection
+\[
+       \overline{\EE(\M)}\twoheadrightarrow
+       \overline{\EE(\M|F)}\otimes\overline{\EE(\M/F)}.
+\]
+Taking Hilbert series gives the result by \eqref{eq:contract}.
+\end{proof}
+
+\pagebreak[3]
+\section{An application to projective geometries}
+
+Let $E$ denote the ground set of $\M$.
+For a flag $\varnothing=F_0<F_1<\cdots<F_s=E$, successive
+applications of Theorem~\ref{thm:product} give
+\[
+       \prod_{i=1}^{s}\pP_{(\M|F_i)/F_{i-1}}(t)
+               \preceq \pP_\M(t).
+\]
+Indeed, cutting at $F_{s-1}$ gives the last factor and the polynomial of
+$\M|F_{s-1}$. We can iterate because every factor has nonnegative
+coefficients.
+
+\begin{corollary}
+If $q$ is a power of a prime $p$ and $r\geq1$, then
+\[
+       (1+t)^{\lfloor r/2\rfloor}\preceq \pP_{\mathrm{PG}(r-1,q)}(t).
+\]
+\end{corollary}
+
+\begin{proof}
+Identify the flats with the subspaces of $\mathbb{F}_q^r$.
+Choose a flag with rank differences two and, if $r$ is odd, one
+final difference of one. Each rank-two interval is the lattice of subspaces of a
+two-dimensional quotient, and hence has $q+1$ points. On such an interval all proper flats are $p$-resonant
+in the terminology of \cite[\S1.2]{Parity}. Indeed, the condition
+is vacuous at the points and at the bottom it says $q+1\equiv1\pmod p$.
+By \cite[Proposition~1.9]{Parity}, the linear coefficient of its
+$p$-Kazhdan--Lusztig polynomial is $(q+2)-(q+1)=1$.
+Every factor has constant term one, so the flag inequality gives
+the claim.
+\end{proof}
+
+\begin{thebibliography}{BHM$^+$26}
+
+\bibitem[BHM$^+$26]{Parity}
+Tom Braden, June Huh, Jacob~P. Matherne, Nicholas Proudfoot, and Botong Wang,
+\emph{The parity module of a matroid}, 2026,
+\href{https://arxiv.org/abs/2610.20234}{arXiv:2610.20234}.
+
+\end{thebibliography}
+
+\end{document}

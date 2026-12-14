@@ -1,0 +1,609 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[T1]{fontenc}
+\IfFileExists{BOONDOX-r-calo.tfm}{%
+    \usepackage[cal=boondoxo,scr=euler]{mathalfa}%
+}{%
+    \usepackage{lmodern}
+    \usepackage[scr=euler]{mathalfa}%
+}
+\usepackage{microtype}
+\usepackage[backref=page,linktocpage]{hyperref}
+\usepackage{cleveref}
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry}
+\linespread{1.1}
+\setlength{\emergencystretch}{1em}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\M}{\mathsf{M}}
+\newcommand{\N}{\mathsf{N}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Hilb}{\operatorname{Hilb}}
+\newcommand{\mm}{\mathfrak{m}}
+\newcommand{\sh}[1]{\langle #1\rangle}
+\newcommand{\crk}{\operatorname{crk}}
+\newcommand{\Soc}{\operatorname{Soc}}
+\newcommand{\QQ}{\mathbb{Q}}
+
+
+\title[Two inequalities on Kazhdan--Lusztig polynomials]{Two inequalities on Kazhdan--Lusztig polynomials of matroids}
+\hypersetup{pdftitle={Two inequalities on Kazhdan-Lusztig polynomials of matroids}}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We prove that the Kazhdan--Lusztig polynomial of a matroid dominates,
+coefficientwise, the product of the Kazhdan--Lusztig polynomials of
+the restriction to a flat and the contraction by that flat.
+We also bound each coefficient of positive degree by a sum of products
+of coefficients of total degree one less. Together the two inequalities
+show that the Kazhdan--Lusztig polynomial of a matroid has no internal zeros.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\M$ be a loopless matroid of rank $r$ on a finite set $E$.
+Write $P_\M(t)$ for its Kazhdan--Lusztig polynomial and put
+$p_i(\M)=[t^i]P_\M(t)$, with $p_i(\M)=0$ for $i<0$.
+Elias, Proudfoot, and Wakefield \cite[\S2]{EPW} asked whether the
+coefficients of $P_\M(t)$ are log-concave and have no internal zeros.
+Cheng and Liu \cite{CL} showed that the coefficients can fail even
+to be unimodal. We prove that the assertion about zeros holds for
+every matroid.
+
+Our first inequality compares the polynomial of $\M$ with the
+polynomials of the two intervals obtained by cutting the lattice of
+flats $\LL(\M)$ at a flat $F$. Throughout, $A(t)\preceq B(t)$ means
+that $B(t)-A(t)$ has nonnegative coefficients.
+
+\begin{theorem}\label{thm:product}
+For every flat $F$ of $\M$ we have
+\[
+    P_{\M/F}(t)\,P_{\M|F}(t)\preceq P_\M(t).
+\]
+\end{theorem}
+
+If $F$ is a union of connected components, this is the direct sum
+formula of \cite[Proposition~2.7]{EPW}. In general, the two polynomials
+on the left also give information in the opposite direction, provided
+we use several flats and change the degree by one.
+
+\begin{theorem}\label{thm:upper}
+For every $i\geq 0$ we have
+\[
+    p_{i+1}(\M)\ \leq\
+    \sum_{j=0}^i\ \sum_{\substack{F\in\LL(\M)\\\crk F=2j+1}}
+       p_j(\M/F)\,p_{i-j}(\M|F),
+\]
+where $\crk F=r-\rk F$.
+\end{theorem}
+
+\begin{corollary}\label{cor:support}
+Let $s_i$ be the number of flats of odd corank at most $2i+1$.
+Then $p_{i+1}(\M)\leq s_i\,p_i(\M)$ for all $i\geq0$. In particular,
+the support of $P_\M(t)$ is $\{0,1,\ldots,\deg P_\M\}$.
+\end{corollary}
+
+\begin{proof}
+By nonnegativity \cite[Theorem~1.2]{BHM} and Theorem~\ref{thm:product},
+each of the $s_i$ summands in Theorem~\ref{thm:upper} satisfies
+\[
+ p_j(\M/F)\,p_{i-j}(\M|F)
+ \leq [t^i]\big(P_{\M/F}(t)P_{\M|F}(t)\big)\leq p_i(\M).
+\]
+Thus a zero forces the next coefficient to vanish. The constant
+coefficient is one \cite[Proposition~2.11]{EPW}.
+\end{proof}
+
+Our proofs use elementary linear algebra, starting from the
+intersection cohomology modules of Braden, Huh, Matherne, Proudfoot,
+and Wang \cite{BHM}. We list the properties we use in Section~\ref{sec:modules}.
+We obtain both inequalities by extending linear maps one flat
+at a time. For the first we extend a quotient map and
+a section. For the second we construct a family of maps to
+separate all vectors except those in top degree.
+
+\section{The modules and their stalks}\label{sec:modules}
+
+Let $\N$ be a loopless matroid of rank $n$. Its graded M\"obius algebra
+$H(\N)$ has a basis $\{y_X:X\in\LL(\N)\}$ over $\QQ$, with
+$\deg y_X=\rk X$ and multiplication
+\[
+ y_Xy_Y=
+ \begin{cases}
+ y_{X\vee Y} &\text{if }\rk(X\vee Y)=\rk X+\rk Y,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\]
+The elements $y_p$ indexed by points, i.e., rank-one flats, generate
+the algebra. In fact $y_X$ is the product over any basis of $X$.
+We write $\mm_\N=H^{>0}(\N)$. For a graded module $V$ put
+\[
+ \overline V=V/\mm_\N V,\qquad
+ \Soc V=\{v\in V:\mm_\N v=0\},\qquad
+ (V\sh a)^b=V^{b-a}.
+\]
+Module maps preserve degree. On $y_XV$ the point
+operators act through the contraction $\N/X$. A point of $\N/X$
+acts by any representative of the corresponding cover of $X$,
+since these representatives have the same product with $y_X$.
+
+We use the following results from \cite[Theorems~1.6, 1.9, and 3.21,
+Lemma~6.2(1)]{BHM}. The intersection cohomology module $I(\N)$
+is finite-dimensional and nonnegatively graded. It has a perfect
+pairing in complementary degrees summing to $n$ for which the
+point operators are self-adjoint.
+\par
+For a flat $X$ of rank $x$ we have the contraction formula
+and the following Hilbert series identities.
+\begin{gather}
+ y_X I(\N)\simeq I(\N/X)\sh{x},\label{eq:contract}\\
+ \Hilb(\overline{I(\N)},t)=P_\N(t),\qquad
+ \Hilb(I(\N),t)=\sum_{X\in\LL(\N)}t^{\rk X}P_{\N/X}(t).
+ \label{eq:hilbert}
+\end{gather}
+The orthogonal complement of $\mm_\N I(\N)$ is precisely the socle.
+Consequently
+\begin{equation}\label{eq:socle}
+    \dim(\Soc I(\N))^{n-i}=p_i(\N).
+\end{equation}
+For $n>0$, the bound $\deg P_\N<n/2$ \cite[Theorem~2.2]{EPW}
+puts $\overline{I(\N)}$ strictly below degree $n/2$ and $\Soc I(\N)$
+strictly above it. For $n=0$, both are $\QQ$ in degree zero.
+
+For $F\in\LL(\M)$ write $f=\rk F$ and $I_F=I(\M|F)$.
+We regard $I_F$ as an $H(\M)$-module by letting the points outside
+$F$ act by zero. In particular $I_E=I(\M)$. The \emph{stalk} of
+an $H(\M)$-module $V$ at $F$ is
+\[
+ V(F)=\left(y_FV\bigg/\sum_{G>F}y_GV\right)\sh{-f}.
+\]
+Thus $V(\varnothing)=\overline V$ and
+$I_E(F)\simeq\overline{I(\M/F)}$ by \eqref{eq:contract}.
+The space $y_F I_F$ is a line in degree $f$, so $I_F(F)\simeq\QQ$
+in degree zero.
+
+\subsection{The map needed for the second inequality}
+
+We explain the role of the odd coranks before constructing the map.
+
+\begin{proposition}\label{prop:d}
+There is a map of graded $H(\M)$-modules
+\begin{equation}\label{eq:d}
+    d\colon I_E\longrightarrow
+       \bigoplus_{j\geq0}\ \bigoplus_{\crk F=2j+1}
+              I_F\sh j^{\oplus p_j(\M/F)}
+    \qquad\text{with}\qquad \ker d=y_E I_E.
+\end{equation}
+\end{proposition}
+
+This is also the description of the first map of the minimal
+Rouquier complex in \cite[Propositions~8.12 and 8.16,
+Corollary~8.24]{BHM}. We give a direct construction in
+Sections~\ref{sec:construction} and~\ref{sec:degrees}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:upper} assuming Proposition~\ref{prop:d}]
+The map $d$ sends socle to socle. Its kernel is concentrated in
+degree $r$, so its restriction to $(\Soc I_E)^{r-i-1}$ is injective.
+For a summand indexed by $F$ the corresponding degree in $I_F$ is
+\[
+                r-i-1-j=f-(i-j).
+\]
+Thus \eqref{eq:socle} gives $p_{i+1}(\M)$ on the left and
+$p_j(\M/F)\,p_{i-j}(\M|F)$ for the copies indexed by $F$ on the right.
+The terms with $j>i$ vanish.
+\end{proof}
+
+\section{Extending a map and proving the product inequality}\label{sec:lift}
+
+For an upper set $U$ in the lattice of flats put $V_U=\sum_{X\in U}y_XV$.
+For a module $V$ we consider the condition
+\begin{equation}\label{eq:intersection}
+                 V_U\cap V_{U'}=V_{U\cap U'}.
+                 \tag{A}
+\end{equation}
+For $V=I(\N)$, choose a graded complement $C_X$ to
+$\sum_{Y>X}y_YV$ in $y_XV$ for every $X$. By descending induction
+$y_XV=\sum_{Y\geq X} C_Y$. By \eqref{eq:contract} the Hilbert
+series of $C_X$ is $t^{\rk X}P_{\N/X}(t)$. These series already add up
+to the Hilbert series of $V$ by \eqref{eq:hilbert}, so the sum of all
+the $C_X$ is direct. In particular $V_U=\bigoplus_{X\in U} C_X$,
+which proves \eqref{eq:intersection}.
+
+The same argument applies to $I_F$ extended by zero, using only
+the $C_X$ with $X\leq F$. It also applies to direct sums and shifts.
+For such a sum $V$, the subspaces $\ker y_p$ generate a distributive
+lattice. Indeed, they are the orthogonal complements of the spaces
+$y_pV$ for the direct sum pairing. For distinct points $p,q$,
+\begin{equation}\label{eq:kernels}
+             \ker y_p+\ker y_q=\ker(y_py_q),
+\end{equation}
+since $y_pV\cap y_qV=y_{p\vee q}V=y_py_qV$. Both statements hold
+on $y_JV$ for the points of $\M/J$. By \eqref{eq:contract} this
+module is a sum of shifts of the modules $I((\M|G)/J)$ with $G\geq J$,
+and we use their own perfect pairings.
+
+The following elementary extension argument is related to
+\cite[Proposition~8.6]{Parity}. We need it for sources satisfying
+only \eqref{eq:intersection}.
+
+\begin{lemma}\label{lem:extension}
+Let $W$ be an $H(\M|F)$-module satisfying \eqref{eq:intersection}
+in $[\varnothing,F]$. Let $V$ be a direct sum of shifts of modules
+$I_G$, restricted to the subalgebra $H(\M|F)$.
+Every graded linear map $y_FW\to y_FV$ extends to an
+$H(\M|F)$-module map $W\to V$.
+\end{lemma}
+
+\begin{proof}
+Process the flats $J\leq F$ in decreasing order of rank. Suppose
+we have a module map $T$ on the sum already treated that sends
+$y_LW$ into $y_LV$ for each of the previous flats $L$.
+This holds initially at $F$, where every point of $\M|F$ acts by zero.
+By \eqref{eq:intersection} the part of $y_JW$ already treated is
+$\sum_{J<L\leq F}y_LW$. Take a homogeneous vector $u$ in a basis
+of a complement to this sum.
+
+For each point $p$ of $(\M|F)/J$ choose $v_p\in y_JV$ with
+$y_pv_p=T(y_pu)$. This is possible by the condition at the cover
+of $J$ corresponding to $p$. For two such points $p\ne q$,
+\[
+        y_qy_pv_p=T(y_qy_pu)=y_py_qv_q.
+\]
+Thus the cosets $v_p+\ker y_p$ in $y_JV$ meet pairwise by
+\eqref{eq:kernels}. They have a common point. Indeed, if $v$
+lies in the cosets indexed by $S$ and $q\notin S$, then
+\[
+  v-v_q\in\bigcap_{p\in S}(\ker y_p+\ker y_q)
+    =\Big(\bigcap_{p\in S}\ker y_p\Big)+\ker y_q.
+\]
+Subtracting the first component from $v$ gives a point in the
+cosets indexed by $S\cup\{q\}$. Take the homogeneous component
+of degree $\deg u$ of a common point for $T(u)$. This respects
+all point operators, including those in $J$, which act by zero.
+Repeating for the other basis vectors completes the step.
+\end{proof}
+
+\begin{corollary}\label{cor:lift}
+Suppose $W$ satisfies \eqref{eq:intersection} over $H(\M)$.
+Any graded linear map $W(F)\to B$ to a graded vector space lifts
+to an $H(\M)$-module map $W\to B\otimes I_F$ inducing it at $F$.
+\end{corollary}
+
+\begin{proof}
+Take $U=\{X:X\nleq F\}$ and set $Q=W/W_U$. The points outside
+$F$ kill $Q$. For an upper set $A$ of $[\varnothing,F]$ we have
+$Q_A=W_{A\cup U}/W_U$, so $Q$ satisfies \eqref{eq:intersection}
+in that interval. Also $y_FQ=W(F)\sh f$ by \eqref{eq:intersection}.
+Identify $y_FI_F$ with $\QQ\sh f$ and apply Lemma~\ref{lem:extension}
+to $Q$ and $B\otimes I_F$. Composing with $W\to Q$ gives the lift.
+\end{proof}
+
+\subsection{Weights}
+
+Call $f+2a$ the \emph{weight} of $I_F\sh a$. The same observation
+will control the two maps in the proof of Theorem~\ref{thm:product} and
+all the maps in the construction of Proposition~\ref{prop:d}.
+
+\begin{lemma}\label{lem:weight}
+A nonzero graded module map $I_F\sh a\to I_G\sh b$ strictly
+decreases weight unless $F=G$ and $a=b$, in which case it is scalar.
+\end{lemma}
+
+\begin{proof}
+Choose a maximal flat $J$ such that the map is nonzero on
+$y_J I_F\sh a$. Then $J\leq F,G$. Write $h=\rk J$ and $g=\rk G$.
+After lowering degrees by $h$, the restriction induces a nonzero map
+\[
+ \overline{I((\M|F)/J)}\sh a\longrightarrow
+           \big(\Soc I((\M|G)/J)\big)\sh b.
+\]
+Indeed, every point operator of $\M/J$ sends the source of the
+restriction into a higher flat, where the original map vanishes.
+If the induced map is nonzero in degree $c$, the degree bounds
+in Section~\ref{sec:modules} give
+\[
+            b+\frac{g-h}{2}\ \leq\ c\ \leq\ a+\frac{f-h}{2}.
+\]
+The first inequality is strict unless $G=J$, and the second is strict
+unless $F=J$. Hence $g+2b\leq f+2a$, with equality only if $F=G=J$
+and $a=b$. In that case subtract the scalar map agreeing on the
+line $y_F I_F\sh a$. A nonzero remainder would force a strict
+inequality by the same argument.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:product}]
+Put $B=I_E(F)=\overline{I(\M/F)}$ and $D=B\otimes I_F$.
+By Corollary~\ref{cor:lift} the identity on $B$ lifts to a map
+$T\colon I_E\to D$. In particular $T$ maps $y_F I_E$ onto $y_FD$,
+since every $y_G$ with $G>F$ kills $D$.
+
+Choose a graded linear section $y_FD\to y_FI_E$. By
+Lemma~\ref{lem:extension} it extends to an $H(\M|F)$-module map
+$S\colon D\to I_E$. The composite $TS$ fixes $y_F D$ pointwise.
+It is $H(\M)$-linear since points outside $F$ kill $D$. Order the copies
+of $I_F$ by their shifts. By Lemma~\ref{lem:weight} the matrix of $TS$
+is block triangular, with scalar entries on each diagonal block.
+Since it fixes $y_FD$, every diagonal block is the identity.
+
+Thus $TS$ is invertible and $T$ is surjective. Reducing the
+$H(\M)$-linear map $T$ modulo $\mm_\M$ gives
+\[
+           \overline{I(\M)}\twoheadrightarrow
+           \overline{I(\M/F)}\otimes\overline{I(\M|F)}.
+\]
+Taking Hilbert series proves the inequality.
+\end{proof}
+
+\section{Constructing the maps}\label{sec:construction}
+
+We now construct the map in \eqref{eq:d}. The point of continuing
+the construction beyond the first map is that exactness will force
+the shifts in its target.
+
+\subsection{An embedding that is injective on stalks}
+
+Let $W$ be a finite-dimensional graded $H(\M)$-module satisfying
+\eqref{eq:intersection}. We construct a map
+\[
+            \iota\colon W\longrightarrow D(W)
+                 =\bigoplus_{F\in\LL(\M)} B_F\otimes I_F
+\]
+by processing the flats in decreasing order of rank. Suppose a map
+to the sum $D_{\rm old}$ indexed by the previous flats has been chosen.
+At $F$ set
+\[
+        B_F=\ker\big(W(F)\longrightarrow D_{\rm old}(F)\big).
+\]
+By Corollary~\ref{cor:lift}, a graded retraction $W(F)\to B_F$ lifts to a
+map $W\to B_F\otimes I_F$. Append it to the previous maps.
+
+The resulting map on the stalk at $F$ is injective. In fact, it
+sends $B_F$ onto the entire new summand $B_F\otimes I_F(F)$,
+with zero components in the old summands. Later summands have
+zero stalk at $F$, so both statements persist to the end.
+
+\begin{lemma}\label{lem:strict}
+The map $\iota$ is injective. Identifying $W$ with its image,
+we have $W\cap D(W)_U=W_U$ for every upper set $U$.
+The quotient $W'=D(W)/W$ satisfies \eqref{eq:intersection}, and
+for every $F$ there is an exact sequence
+\[
+        0\longrightarrow W(F)\longrightarrow D(W)(F)
+             \longrightarrow W'(F)\longrightarrow0.
+\]
+\end{lemma}
+
+\begin{proof}
+Whenever $U$ contains all flats strictly above $F$ and omits $F$,
+property \eqref{eq:intersection} gives
+\[
+        V_{U\cup\{F\}}/V_U\simeq V(F)\sh f
+        \qquad (V=W,\ D(W)).
+\]
+Adding flats one at a time therefore gives a filtration on which
+$\iota$ is injective on every successive quotient. This proves
+injectivity. Starting the filtration with any prescribed upper
+set $U$ gives injectivity of $W/W_U\to D(W)/D(W)_U$ as well.
+
+Write $D=D(W)$. If $u\in D_U$ and $v\in D_{U'}$ have the same
+image in $W'$, then
+\[
+      u-v\in W\cap D_{U\cup U'}=W_U+W_{U'}.
+\]
+We may thus change the two representatives by elements of $W_U$
+and $W_{U'}$ to make them agree in $D_U\cap D_{U'}=D_{U\cap U'}$.
+This proves \eqref{eq:intersection} for $W'$. Finally,
+$0\to W_U\to D_U\to W'_U\to0$ is exact for every $U$.
+Taking the successive quotients for $\{G:G>F\}\subseteq\{G:G\geq F\}$
+gives the stalk assertion.
+\end{proof}
+
+\subsection{Iteration}
+
+Start with $D^0=I_E$ and $W^{(1)}=I_E/y_E I_E$. The latter satisfies
+\eqref{eq:intersection}, since $y_E I_E$ belongs to the submodule
+associated with every nonempty upper set. For $k\geq1$ let
+\[
+            D^k=D(W^{(k)}),\qquad W^{(k+1)}=D^k/W^{(k)}.
+\]
+Composing the quotient maps with the embeddings just constructed gives
+an exact sequence
+\[
+  0\longrightarrow y_E I_E\longrightarrow D^0
+    \xrightarrow{d^0}D^1\xrightarrow{d^1}D^2\longrightarrow\cdots.
+\]
+It terminates. Indeed, a nonzero stalk $D(W)(J)$ requires $J\leq G$
+for some $G$ with $B_G\ne0$, hence $W(G)\ne0$. At each maximal flat
+$F$ with $W(F)\ne0$ the only contribution to $D(W)(F)$ comes from
+$B_F=W(F)$. Thus $W'(F)=0$ there, and the maximum rank of a flat
+with nonzero stalk strictly decreases. A module with all stalks zero
+vanishes by the filtration in Lemma~\ref{lem:strict}.
+
+For every $F$, the complex $y_F D^\bullet$ is exact in positive
+positions with initial kernel $y_E I_E$. Apply
+Lemma~\ref{lem:strict} to the upper set $\{G:G\geq F\}$ at each step, using $y_E I_E\subseteq y_F I_E$ at the first.
+Likewise $D^\bullet(F)$ is exact for $F<E$, since the initial
+quotient preserves these stalks.
+
+\section{Determining the degrees}\label{sec:degrees}
+
+\subsection{Common kernels}
+
+Fix $F$ and lower the degrees in $y_F D^\bullet$ by $f=\rk F$.
+Write $C_F^\bullet=(y_F D^\bullet)\sh{-f}$. For a set $S$ of points
+of $\M/F$ let $K_S(C_F^\bullet)$ be the subcomplex killed by every
+$y_p$ with $p\in S$. In particular, $K_\varnothing(C_F^\bullet)=C_F^\bullet$.
+
+\begin{lemma}\label{lem:vanish}
+In cohomological position $k$ and internal degree $a$ we have
+\[
+         H^k\big(K_S(C_F^\bullet)\big)^a=0
+                   \qquad\text{if } a<r-f-k .
+\]
+\end{lemma}
+
+\begin{proof}
+Induct on $|S|$ simultaneously for all flats. For $S=\varnothing$
+this is the exactness just proved, since the only cohomology is
+in position zero and internal degree $r-f$.
+
+Let $q\notin S$ be another point of $\M/F$, let $F'$ be its
+corresponding cover of $F$, and let $S'$ consist of the images of
+$S$ after contracting $q$, with repetitions removed. There is a
+short exact sequence of complexes
+\[
+ 0\longrightarrow K_{S\cup\{q\}}(C_F^\bullet)
+ \longrightarrow K_S(C_F^\bullet)
+ \xrightarrow{\,y_q\,}K_{S'}(C_{F'}^\bullet)\longrightarrow0.
+\]
+The extra shift at $F'$ makes the last map degree preserving.
+For surjectivity, if $y_qv$ is killed by all the points of $S$,
+then \eqref{eq:kernels} and distributivity on $y_FD^k$ give
+\[
+ v\in\bigcap_{p\in S}(\ker y_p+\ker y_q)
+      =\Big(\bigcap_{p\in S}\ker y_p\Big)+\ker y_q .
+\]
+The first component is a preimage killed by $S$.
+
+In degree $a<r-f-k$ the middle complex has zero cohomology in
+position $k$ by induction. The right complex has zero cohomology
+in position $k-1$ since $|S'|\leq |S|$ and
+$r-(f+1)-(k-1)=r-f-k$. Exactness of the cohomology sequence gives
+the assertion on the left. We take negative positions to be zero.
+\end{proof}
+
+\subsection{The weights of the summands}
+
+\begin{lemma}\label{lem:linear}
+Every summand $I_F\sh a$ of $D^k$ has weight $f+2a=r-k$.
+\end{lemma}
+
+\begin{proof}
+For $k>0$, the image of the incoming differential on the stalk at
+$F$ contains the entire block supported on $F$, by construction.
+Hence the outgoing differential on this stalk kills that block.
+In particular, no component of a differential between identical
+shifted summands is a nonzero scalar. This also holds for $d^0$,
+since $D^1$ has no summand supported on $E$. Each summand in a
+positive position receives a nonzero component, so Lemma~\ref{lem:weight}
+gives $f+2a\leq r-k$ by induction from $D^0=I_E$.
+
+Suppose some summand satisfies $f+2a<r-k$. Among all such summands
+in all positions choose one with $F$ maximal under inclusion.
+In $C_F^k$ this summand becomes a line in degree $a$, killed by
+all points of $\M/F$. We show that it survives in the cohomology
+of the socle complex.
+
+First, the incoming differential on socles has zero projection
+to this line. Any contributing source $I_G\sh b$ must have $G\geq F$
+and weight $\rk G+2b>f+2a$. Its socle after contraction and the
+shift by $-f$ is concentrated in degrees at least
+\[
+                   b+\frac{\rk G-f}{2}>a.
+\]
+Next, the line maps to zero. A target supported on $G\ngeq F$
+disappears on multiplying by $y_F$. For $G=F$ the component is zero
+on the line by the stalk assertion at the start of the proof.
+For $G>F$ every target has weight $r-k-1$ by maximality of $F$.
+This is at least $f+2a$, so Lemma~\ref{lem:weight} rules out a nonzero
+component to any such target.
+
+All shifts are nonnegative, since the stalks of a nonnegatively
+graded module are nonnegatively graded and we only take subspaces
+and quotients in forming the multiplicities. Thus $a<r-f-k$.
+Taking $S$ to consist of all points in Lemma~\ref{lem:vanish} gives
+a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:d}]
+By Lemma~\ref{lem:linear} the summands of $D^1$ have the form $I_F\sh j$
+with $\crk F=2j+1$. Fix any flat $F$ of corank $2j+1$. A summand $I_G\sh b$
+in $D^k$ contributes to the stalk at $F$ only if $G\geq F$,
+and then only in degrees at most
+\[
+                b+\frac{\rk G-f}{2}=\frac{r-k-f}{2},
+\]
+strictly less if $G>F$. Thus in degree $j$ only copies supported
+on $F$ contribute to $D^1(F)$, and $D^2(F)$ contributes nothing.
+Exactness of the stalk complex at this proper flat gives
+\[
+       D^1(F)^j\simeq D^0(F)^j\simeq\overline{I(\M/F)}^{\,j}.
+\]
+Hence the multiplicity is $p_j(\M/F)$. Taking $d=d^0$ completes
+the construction.
+\end{proof}
+
+\begin{thebibliography}{BHM$^+$26}
+
+\bibitem[BHM$^+$]{BHM}
+Tom Braden, June Huh, Jacob~P. Matherne, Nicholas Proudfoot, and Botong Wang,
+\emph{Singular Hodge theory for combinatorial geometries},
+\href{https://arxiv.org/abs/2010.06088v5}{arXiv:2010.06088v5}.
+
+\bibitem[BHM$^+$26]{Parity}
+Tom Braden, June Huh, Jacob~P. Matherne, Nicholas Proudfoot, and Botong Wang,
+\emph{The parity module of a matroid}, 2026,
+\href{https://arxiv.org/abs/2610.20234}{arXiv:2610.20234}.
+
+\bibitem[CL26]{CL}
+Ronnie Cheng and Shurui Liu,
+\emph{Kazhdan--Lusztig polynomials of matroids need not be unimodal},
+2026, \href{https://arxiv.org/abs/2607.24186}{arXiv:2607.24186}.
+
+\bibitem[EPW16]{EPW}
+Ben Elias, Nicholas Proudfoot, and Max Wakefield,
+\emph{The Kazhdan--Lusztig polynomial of a matroid}, Adv. Math.
+\textbf{299} (2016), 36--70.
+
+\end{thebibliography}
+
+\end{document}

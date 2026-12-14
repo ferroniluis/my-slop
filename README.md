@@ -12,6 +12,18 @@ Please, do not slopify the arXiv nor the mathematical journals, thank you.
 
 ## Featured manuscripts (some important results)
 
+### Two inequalities on Kazhdan–Lusztig polynomials of matroids
+
+[PDF](two-inequalities-matroid-kazhdan-lusztig/kl_inequalities.pdf) · [LaTeX](two-inequalities-matroid-kazhdan-lusztig/kl_inequalities.tex) · [Elias–Proudfoot–Wakefield, §2](https://arxiv.org/abs/1412.7408)
+
+The draft proposes a proof that matroid Kazhdan–Lusztig polynomials have no internal zeros. It bounds $P_{M/F}(t)P_{M|F}(t)$ coefficientwise by $P_M(t)$ for every flat $F$ and gives an upper bound on $[t^{i+1}]P_M(t)$ using products of total degree $i$ from flats of odd corank.
+
+### A product inequality for the $p$-Kazhdan–Lusztig polynomials of matroids
+
+[PDF](product-inequality-matroid-p-kazhdan-lusztig/pkl_product.pdf) · [LaTeX](product-inequality-matroid-p-kazhdan-lusztig/pkl_product.tex) · [Braden–Huh–Matherne–Proudfoot–Wang, §1.2](https://arxiv.org/abs/2610.20234)
+
+The draft proposes a proof of the restriction–contraction product inequality for $p$-Kazhdan–Lusztig polynomials in every characteristic. It also gives a coefficientwise lower bound for projective geometries in their defining characteristic.
+
 ### Nonnegativity of the complete $cd$-index
 
 [PDF](nonnegativity-complete-cd-index-bruhat-intervals/cd_index.pdf) · [LaTeX](nonnegativity-complete-cd-index-bruhat-intervals/cd_index.tex) · [Preprint 1, Conjecture 6.13](preprints/01-chow-functions-for-partially-ordered-sets/)
