@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 11
+[All manuscripts](../../README.md) / Paper 11 · [Conjectures and first sources](conjectures.txt)
 
 # Hilbert–Poincaré series of matroid Chow rings and intersection cohomology
 

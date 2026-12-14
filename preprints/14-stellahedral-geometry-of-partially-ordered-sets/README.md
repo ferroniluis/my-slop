@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 14
+[All manuscripts](../../README.md) / Preprint 14 · [Conjectures and first sources](conjectures.txt)
 
 # Stellahedral geometry of partially ordered sets
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M01 · The simplex minimizes the gamma vectors of augmented Chow polynomials
+
+**Proof of Conjecture**
 
 [PDF](simplex_gamma.pdf) · [LaTeX](simplex_gamma.tex)
 

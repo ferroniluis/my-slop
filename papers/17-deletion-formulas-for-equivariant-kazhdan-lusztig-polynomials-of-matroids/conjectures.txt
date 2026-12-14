@@ -1,0 +1,32 @@
+Paper 17  /  Deletion formulas for equivariant Kazhdan–Lusztig polynomials of matroids
+======================================================================================
+Original version  https://arxiv.org/abs/2406.19962v1
+Revision checked  https://arxiv.org/abs/2406.19962v3
+
+Repository drafts (unverified)
+  M04  Counterexample to conjecture
+
+Checked 14 December 2026. Priority refers to the earliest sources located. Open means no
+public resolution was found. See the repository register for conventions.
+
+Question 3.3, first part — Γ-positivity of the equivariant Z-polynomial of U(k,n) for the
+symmetric group on n−k+1 coordinates
+Status: Open in the public record checked
+Repository draft M04 proposes a counterexample. For U(4,6), the trivial multiplicity of Γ₂ for
+the indicated S₃ action is −1. This is a more specific action than in the older counterexample
+below.
+
+Question 3.3, second part — Largest group retaining Γ-positivity
+Status: Open in general
+M04 proposes the maximum for coordinate symmetric groups in rank four. It also distinguishes a
+greatest subgroup under inclusion, which need not exist, from a subgroup of maximum order. The
+latter optimization for arbitrary groups and ranks remains unresolved.
+
+Section 2 and Remark 3.1 — Unrestricted equivariant Γ-positivity
+Status: Disproved
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, arXiv:2212.03190v1,
+Example 4.14.
+https://arxiv.org/abs/2212.03190v1
+The full S₂ action on the two-element Boolean matroid gives a negative trivial multiplicity.
+Example 2.5 in the deletion paper revisits this example. In Question 3.3 the action on that
+matroid is trivial, so the two questions are different.

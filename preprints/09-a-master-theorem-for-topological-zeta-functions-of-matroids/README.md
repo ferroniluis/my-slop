@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 9
+[All manuscripts](../../README.md) / Preprint 9 · [Conjectures and first sources](conjectures.txt)
 
 # A master theorem for topological zeta functions of matroids
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M28 · Detecting cancellations in topological zeta functions of matroids
+
+**Proof of Conjecture**
 
 [PDF](flat_poles.pdf) · [LaTeX](flat_poles.tex)
 

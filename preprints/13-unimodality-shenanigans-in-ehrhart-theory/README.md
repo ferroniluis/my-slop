@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 13
+[All manuscripts](../../README.md) / Preprint 13 · [Conjectures and first sources](conjectures.txt)
 
 # Unimodality shenanigans in Ehrhart theory
 

@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 2
+[All manuscripts](../../README.md) / Paper 2 · [Conjectures and first sources](conjectures.txt)
 
 # On the Ehrhart polynomial of minimal matroids
 

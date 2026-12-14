@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 3
+[All manuscripts](../../README.md) / Preprint 3 · [Conjectures and first sources](conjectures.txt)
 
 # Structural properties of nested set complexes
 
@@ -8,6 +8,8 @@
 
 ### M14 · Joins of flag building sets and a comparison of nested and Chow polynomials
 
+**Proof of Conjecture**
+
 [PDF](Building_sets.pdf) · [LaTeX](Building_sets.tex)
 
 **Question 6.2.** A coefficient comparison between the Chow polynomial and the reduced nested polynomial.
@@ -15,6 +17,8 @@
 Also filed under [Preprint 5](../../preprints/05-matroid-analogues-of-gals-conjecture/).
 
 ### M15 · Colored Stirling permutations and nested sets of type B
+
+**Erratum**
 
 [PDF](Stirling_nested.pdf) · [LaTeX](Stirling_nested.tex)
 

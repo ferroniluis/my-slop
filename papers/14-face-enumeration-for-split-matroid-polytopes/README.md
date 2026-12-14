@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 14
+[All manuscripts](../../README.md) / Paper 14 · [Conjectures and first sources](conjectures.txt)
 
 # Face enumeration for split matroid polytopes
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M22 · Faces of independence polytopes of split matroids
+
+**Proof of Conjecture**
 
 [PDF](split_independence.pdf) · [LaTeX](split_independence.tex)
 

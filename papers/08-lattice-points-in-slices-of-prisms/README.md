@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 8
+[All manuscripts](../../README.md) / Paper 8 · [Conjectures and first sources](conjectures.txt)
 
 # Lattice points in slices of prisms
 
@@ -8,11 +8,15 @@
 
 ### M20 · Flag descents with unequal color bounds and the volumes of prism slices
 
+**Corrigendum**
+
 [PDF](flag_descents.pdf) · [LaTeX](flag_descents.tex)
 
 **Corollaries 1.6 and 6.2.** The bounds (2, 1) give a counterexample. A corrected statistic yields a bijective proof for arbitrary ordered bounds.
 
 ### M32 · Interlacing under coordinate splitting for prism slices at height two
+
+**Partial result**
 
 [PDF](second_slice.pdf) · [LaTeX](second_slice.tex)
 

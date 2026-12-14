@@ -1,0 +1,77 @@
+Paper 14  /  Face enumeration for split matroid polytopes
+=========================================================
+Original version  https://arxiv.org/abs/2310.05487v1
+Revision checked  https://arxiv.org/abs/2310.05487v2
+
+Repository drafts (unverified)
+  M22  Proof of Conjecture
+
+Checked 14 December 2026. Priority refers to the earliest sources located. Open means no
+public resolution was found. See the repository register for conventions.
+
+Remark 2.13 — The cd-index in rank two with three parallel classes
+Status: Answered
+First source found: Tommaso Faustini and Alejandro Vargas, 2025-12-04, arXiv:2512.05250v1,
+Theorem 4.2 and Remark 4.10.
+https://arxiv.org/abs/2512.05250v1
+The connected split recursion covers precisely the missing case in Kim’s rank-two calculation.
+
+Problem 3.1 — Faces of the independence polytope of a connected split matroid
+Status: Open in the public record checked
+Draft M22 proposes a sum over tight flats and a split-matroid specialization in terms of
+cyclic-flat sizes and ranks.
+
+Question 3.2 — Cuts and the data needed to recover an arbitrary matroid f-vector
+Status: Open in general
+M22 proposes an exact test using incidence data for simultaneous cuts. It leaves open how far
+these data can be compressed.
+
+Problem 3.3 — Supporting split hyperplanes of 0/1-polytopes
+Status: Open in the public record checked
+M22 gives a proposed reconstruction from oriented supporting splits and a finite algorithm.
+Its cost can be exponential.
+
+Discussion preceding Question 3.4 — Stanley’s pure O-sequence conjecture
+Status: Open in general
+This concerns the h-vector of the independence complex. A recent public claim covers rank
+five.
+https://hexagonmath.org/pdf/2612.01255v1
+
+Discussion preceding Question 3.4 — Top-heaviness of the Whitney numbers
+Status: Proved
+First source found: Tom Braden, June Huh, Jacob Matherne, Nicholas Proudfoot and Botong Wang,
+2020-10-13, Singular Hodge theory for combinatorial geometries, Theorem 1.1.
+https://arxiv.org/abs/2010.06088
+The theorem compares counts of flats in complementary ranks.
+
+Discussion preceding Question 3.4 — Unimodality of the Whitney numbers
+Status: Disproved
+First source found: Alexander Divoux, Chayim Lowen and Shouda Wang, 2026-07-24, Matroid flat
+counts are not unimodal, Theorem 1.2.
+https://arxiv.org/abs/2607.22515v1
+This concerns the lattice of flats. The face numbers in Question 3.4 are different.
+
+Question 3.4 — Unimodality and log-concavity of matroid base-polytope f-vectors
+Status: Open in general for both assertions
+The computations reported in the paper cover particular families and sizes. The failures for
+flat counts and augmented Bergman complexes do not answer this question.
+
+Problem 3.5 — Can a fixed initial segment determine the entire f-vector?
+Status: Public claim of a negative answer
+First source found: Ali Romman, 2026, FerroniFacePrefix, pull request 30 and claim IIS-C-1733.
+https://github.com/aliromman/math/pull/30
+https://isitsolved.com/claims/1733
+The construction gives connected rank-two examples with the same initial face counts but
+different facet counts for every prescribed prefix length. The Lean proof was not
+independently checked here.
+
+Conjecture 3.6 — Extension complexity of the specified sparse paving family
+Status: Open
+The nonconstructive lower bound of Rothvoß does not identify this particular lexicographically
+selected family. Proposition 3.7 proves exponential growth of its facet count, which alone
+yields only a linear lower bound on extension complexity.
+
+After Conjecture 3.6 — Determine the extremal matroid S_n, in particular S_20
+Status: Open in the public record checked
+The associated constant-weight code has length n, weight floor(n/2) and minimum distance four.
+The question also specifies a tie-breaking rule among maximum codes.

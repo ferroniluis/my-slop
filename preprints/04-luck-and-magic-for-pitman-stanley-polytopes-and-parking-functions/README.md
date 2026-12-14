@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 4
+[All manuscripts](../../README.md) / Preprint 4 · [Conjectures and first sources](conjectures.txt)
 
 # Luck and magic for Pitman–Stanley polytopes and parking functions
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M05 · Reversing lucky sets in two parking protocols
+
+**Proof of Conjecture**
 
 [PDF](Lucky_sets.pdf) · [LaTeX](Lucky_sets.tex)
 

@@ -1,0 +1,81 @@
+Preprint 8  /  Dual Chow polynomials of matroids and posets
+===========================================================
+Original version  https://arxiv.org/abs/2605.28474v1
+
+Repository drafts (unverified)
+  M11  Counterexample to conjecture
+
+Checked 14 December 2026. Priority refers to the earliest sources located. Open means no
+public resolution was found. See the repository register for conventions.
+
+Question 7.1 — A dual Chow module from the projective Leray model
+Status: Open in the public record checked
+Draft M11 gives a dimension obstruction to a literal subquotient of that model. A natural
+construction using additional coefficient spaces remains a separate question.
+
+Question 7.2 — Lefschetz and Hodge–Riemann properties for the dual Chow module
+Status: Open in the public record checked
+M11 proposes a negative answer. For a non-Boolean lattice of rank at least three, its argument
+obstructs even the map from the bottom degree to the top.
+
+Follow-up to Question 7.2 — Augmented dual Chow module
+Status: Open in the public record checked
+M11 proposes an obstruction to the augmented Lefschetz property in non-Boolean rank at least
+two. This leaves the question of a natural module without that property.
+
+Conjecture 7.3 and the next paragraph — Real-rootedness of the dual Chow and dual right
+augmented Chow polynomials
+Status: Disproved in a public proof
+First source found: Cinna Davis, Counterexample to the Caiolo–Ferroni–Hoster conjecture, proof
+dated 2026-11-23, merged into solved-conjectures on 2026-11-24.
+https://itsdavis.com/solved-conjectures/results/caiolo-ferroni-hoster/proof/
+Proof file in the repository on 2026-11-24
+https://github.com/1337isnot1337/solved-conjectures/blob/fcc42ca163b8c292e188e6ac445c37aad3e41da7/results/caiolo-ferroni-hoster/PROOF.md
+https://github.com/1337isnot1337/solved-conjectures/pull/326
+For any prime power q ≥ 17, the rank-five example has a quartic without real roots and a
+quintic whose only real root is −1. The proof page gives the scope of the accompanying Lean
+verification.
+
+Follow-up to Conjecture 7.3 — Interlacing
+Status: Disproved
+First source found: Cinna Davis, 2026-11-23, rank-five counterexample to the two
+real-rootedness claims.
+https://itsdavis.com/solved-conjectures/results/caiolo-ferroni-hoster/proof/
+Proof file in the repository on 2026-11-24
+https://github.com/1337isnot1337/solved-conjectures/blob/fcc42ca163b8c292e188e6ac445c37aad3e41da7/results/caiolo-ferroni-hoster/PROOF.md
+Even requiring that both polynomials be real-rooted does not rescue interlacing. The first
+such example located is silverdolphin863, 2026-12-07, Failure of Interlacing for Dual Chow
+Polynomials of Rank-Four Matroids, M₄₆₁.
+https://doi.org/10.5281/zenodo.24934444
+https://itsdavis.com/solved-conjectures/results/caiolo-ferroni-hoster/ranks/
+For paving matroids all three assertions hold by Liu, Wang and Xiao, 2026-11-30, Theorem 1.2.
+https://arxiv.org/abs/2611.40956v1
+
+Remark 7.4 — Dual real-rootedness for Cohen–Macaulay posets
+Status: Disproved
+First source found: Giovanni Caiolo, Luis Ferroni and Elena Hoster, 2026-05-27,
+arXiv:2605.28474v1, Remark 7.4 and Figure 5.
+https://arxiv.org/abs/2605.28474v1
+The EL-shellable example already appears in the source.
+
+Section 7.2 and end of Section 7.4 — Real-rootedness of ordinary Chow and Bergman
+h-polynomials of matroids
+Status: Disproved
+First source found: Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li, 2026-10-12,
+arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+This addresses the conjectures of Huh–Stevens, Ferroni–Schröter and
+Athanasiadis–Kalampogia-Evangelinou about ordinary or augmented Chow and chain polynomials.
+The dual case above needs a separate argument.
+
+Remark 7.4 — Ordinary real-rootedness for Cohen–Macaulay posets
+Status: Disproved
+First source found: Luis Ferroni, Jacob Matherne and Lorenzo Vecchi, 2026-05-05,
+arXiv:2411.04070v3, Remark 4.26 and Figure 4.
+https://arxiv.org/abs/2411.04070v3
+The distributive lattice there concerns the ordinary Chow polynomial. The example for its dual
+is in Caiolo–Ferroni–Hoster.
+
+Section 7.3 — Why do the inverse KL and dual Chow deletion formulas use different flat sets?
+Status: Open research direction
+No general explanation or alternative proof by the suggested method was located.

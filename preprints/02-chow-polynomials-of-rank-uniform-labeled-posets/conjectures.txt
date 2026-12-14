@@ -1,0 +1,98 @@
+Preprint 2  /  Chow polynomials of rank-uniform labeled posets
+==============================================================
+Original version  https://arxiv.org/abs/2511.13819v1
+Revision checked  https://arxiv.org/abs/2511.13819v2
+
+Repository drafts (unverified)
+  M02  Counterexample to conjecture
+  M09  Proof of Conjecture
+  M10  Counterexample to conjecture
+
+Checked 14 December 2026. Priority refers to the earliest sources located. Open means no
+public resolution was found. See the repository register for conventions.
+
+Conjecture 1.1 and the augmented analogue — Real-rootedness of matroid Chow polynomials
+Status: Disproved in general
+First source found: Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li, 2026-10-12,
+arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+The ordinary and augmented polynomials both admit counterexamples. The positive result for
+UMEL-shellable posets is Theorem 1.2 of the original paper.
+https://arxiv.org/abs/2511.13819v1
+
+Conjecture 1.4 — Real-rootedness of the h-polynomial of the order complex or, equivalently, of
+the chain polynomial
+Status: Disproved in general
+First source found: Bérczi, Coron, Eur and Li, 2026-10-12, arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+Theorem 1.5 of the source proves the Athanasiadis–Kalampogia-Evangelinou conjecture for
+UMEL-shellable posets.
+https://arxiv.org/abs/2511.13819v1
+
+Theorem 1.3(i) (Ferroni–Matherne–Stevens–Vecchi, Conjecture 5.7) — Chow and augmented Chow
+interlacing
+Status: Proved for UMEL-shellable posets. Disproved for arbitrary matroids.
+First source found for the UMEL case: Basile Coron, Luis Ferroni and Shiyue Li, 2025-11-17,
+this paper, Theorem 1.3(i).
+https://arxiv.org/abs/2511.13819v1
+The unrestricted assertion fails by Bérczi, Coron, Eur and Li, 2026-10-12, Corollary D. Real
+interlacing would require the two polynomials to be real-rooted.
+https://arxiv.org/abs/2610.17135v1
+
+Question 7.3 — Preservation of UMEL-shellability under rank selection
+Status: Open in the public record checked
+Repository draft M10 proposes a family of counterexamples after removing rank one. Theorem 1.6
+of the source gives polynomial consequences for rank selection without requiring a new
+labeling.
+
+Question 8.1 — Rank-uniform and monotonic rank-uniform EL-labelings
+Status: Answered negatively in both variants
+First source found: Hadi Al Aithan, 2026-09-23, arXiv:2609.30323v1, Sections 4 and 5.
+https://arxiv.org/abs/2609.30323v1
+The unrestricted rank-uniform labeling requirement fails in rank four. The stronger monotonic
+requirement already fails in rank three.
+
+Question 8.3 — A monotonic rank-uniform labeling from an atom order in a geometric lattice
+Status: Open in the public record checked
+Repository draft M02 proposes an eight-point obstruction for atom orders and a ten-point
+obstruction even for general UMEL-labelings.
+
+Question 8.4 — The rank-three geometric case of Question 8.3
+Status: Answered affirmatively
+First source found: Hadi Al Aithan, 2026-09-23, arXiv:2609.30323v1, Theorem 6.5 and its
+application to rank-three geometric lattices.
+https://arxiv.org/abs/2609.30323v1
+
+Conjecture 8.5 — Interlacing with contraction at an atom
+Status: Disproved in general
+First source found: Bérczi, Coron, Eur and Li, 2026-10-12, arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+Nonreal roots of the ambient polynomial preclude both proposed universal interlacings. Theorem
+1.3(ii)–(iii) in the source proves the UMEL case of Li’s question.
+https://arxiv.org/abs/2511.13819v1
+
+Conjecture 8.6 in v2 — Interlacing with principal truncation
+Status: Disproved in general
+First source found: Bérczi, Coron, Eur and Li, 2026-10-12, arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+Again the ambient polynomials need not be real-rooted. For the precise positive results on
+UMEL-shellable posets with additional hypotheses see v2 of the source, Theorems 1.3 and 5.4.
+https://arxiv.org/abs/2511.13819v2
+
+Conjecture 8.7 (v1 Conjecture 8.6) — Does total nonnegativity imply UMEL-shellability for
+geometric lattices?
+Status: Open in the public record checked
+Repository draft M02 proposes a counterexample from the ten points of an elliptic quadric over
+the field of three elements.
+
+Question 8.8 (v1 Question 8.7) — Total nonnegativity of the dual of a UMEL-shellable lattice
+of flats
+Status: Open in the public record checked
+Repository draft M09 proposes an affirmative answer using a factorization of the dual Whitney
+matrix.
+
+Question 8.9 (v1 Question 8.8) — Dual total nonnegativity and the converse for posets
+Status: Open in the public record checked
+Repository draft M09 proposes a proof of the forward implication and a counterexample to the
+converse. The converse example uses a poset of Al Aithan and additionally checks the
+hypotheses on its dual.

@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 11
+[All manuscripts](../../README.md) / Preprint 11 · [Conjectures and first sources](conjectures.txt)
 
 # Symmetric edge polytopes are not gamma-positive
 

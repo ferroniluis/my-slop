@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 19
+[All manuscripts](../../README.md) / Paper 19 · [Conjectures and first sources](conjectures.txt)
 
 # A convex ear decomposition of the augmented Bergman complex of a matroid
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M27 · The rank threshold for nonunimodal face vectors of uniform augmented Bergman complexes
+
+**Counterexample to conjecture**
 
 [PDF](augmented_faces.pdf) · [LaTeX](augmented_faces.tex)
 

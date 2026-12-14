@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 20
+[All manuscripts](../../README.md) / Paper 20 · [Conjectures and first sources](conjectures.txt)
 
 # Preservation of log-concavity on gamma polynomials
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M36 · The sign transition of a mixed coefficient in the gamma transform
+
+**Partial result**
 
 [PDF](gamma_signs.pdf) · [LaTeX](gamma_signs.tex)
 

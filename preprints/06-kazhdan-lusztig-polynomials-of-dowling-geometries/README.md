@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 6
+[All manuscripts](../../README.md) / Preprint 6 · [Conjectures and first sources](conjectures.txt)
 
 # Kazhdan–Lusztig polynomials of Dowling geometries
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M07 · Triangular cacti and the inverse polynomials of Dowling geometries
+
+**Proof of Conjecture**
 
 [PDF](Dowling_cacti.pdf) · [LaTeX](Dowling_cacti.tex)
 

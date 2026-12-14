@@ -1,0 +1,132 @@
+Preprint 5  /  Matroid analogues of Gal’s conjecture
+====================================================
+Original version  https://arxiv.org/abs/2604.04550v1
+Revision checked  https://arxiv.org/abs/2604.04550v4
+
+Repository drafts (unverified)
+  M12  Partial result
+  M14  Proof of Conjecture
+
+Checked 14 December 2026. Priority refers to the earliest sources located. Open means no
+public resolution was found. See the repository register for conventions.
+
+Conjecture 1.1 — Real-rooted Chow polynomials for maximal building sets
+Status: Disproved
+First source found: Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li, 2026-10-12,
+arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+The counterexamples to log-concavity refute the Huh–Stevens and Ferroni–Schröter conjecture.
+The earlier Boolean example in v3 of this paper uses a nonmaximal building set.
+
+Conjecture 1.2 (Aluffi–Chen–Marcolli) — Real-rootedness for braid matroids with minimal
+building sets
+Status: Proved
+First source found: Gergely Bérczi and Young-Hoon Kiem, 2026-05-27, arXiv:2605.29151v1,
+Theorem 1.1.
+https://arxiv.org/abs/2605.29151v1
+This is the Poincaré polynomial of the moduli space of stable pointed rational curves with the
+usual index shift.
+
+Conjecture 1.3 (Charney–Davis) — Nonnegativity of the Charney–Davis quantity
+Status: Open for general odd-dimensional flag simplicial spheres
+
+Conjecture 1.4 (Gal, Conjecture 2.1.7) — γ-positivity
+Status: Open for general flag simplicial spheres
+
+Conjecture 1.5 (Nevo–Petersen) — Realizing the γ-vector as a face vector
+Status: Open for general flag simplicial spheres
+The stronger requirement of a balanced realizing complex also remains open.
+
+Matroid analogues of Conjectures 1.3–1.5
+Status: Proved under the stated building-set hypotheses
+First source found: Basile Coron, Luis Ferroni and Shiyue Li, 2026-04-06, this paper, v1,
+Theorems 1.6–1.8.
+https://arxiv.org/abs/2604.04550v1
+Complete and flag building sets have γ-positive Chow polynomials. Complete building sets give
+face vectors, with balanced realizations for maximal building sets. These are analogues of the
+sphere conjectures.
+
+Section 9.1 (Dotsenko) — Koszulity for the maximal building set
+Status: Proved
+First source found: Matthew Mastroeni and Jason McCullough, 2021-10-31, Chow rings of matroids
+are Koszul, main theorem.
+https://arxiv.org/abs/2111.00393v1
+
+Conjecture 9.1 in v1–v2 (v3 Conjectures 9.1 and 9.2) — Koszulity for complete or flag building
+sets
+Status: Disproved for both classes
+First source found: Coron, Ferroni and Li, 2026-12-08, this paper, v4, Example 9.4.
+https://arxiv.org/abs/2604.04550v4
+A single building set on U(5,6) is both complete and flag. Its Chow ring is quadratic but
+fails Koszulity over every field. This also answers the existence part of Mastroeni–McCullough
+Question 6.5 affirmatively. Their request for a general combinatorial characterization remains
+open.
+https://arxiv.org/abs/2111.00393v3
+
+Section 9.1 (Mastroeni–McCullough, Question 6.7) — Quadratic Gröbner bases after a linear
+change of coordinates
+Status: Disproved in characteristic different from two
+First source found: Coron, Ferroni and Li, 2026-12-08, this paper, v4, Theorems 1.20 and 9.5.
+https://arxiv.org/abs/2604.04550v4
+The maximal building set on U(5,10) gives a counterexample in every choice of degree-one
+coordinates. The theorem leaves the characteristic-two case open.
+
+Question 9.2 in v1 — γ-positivity for standard graded Koszul Artinian Gorenstein rings
+Status: Disproved before the question was posed
+First source found: Alessio D’Alì and Lorenzo Venturello, 2021-06-09, arXiv:2106.05051v1,
+Example 7.5 and Artinian reduction.
+https://arxiv.org/abs/2106.05051v1
+The octahedron example has h-vector (1,14,24,14,1), hence γ₂ = −2. The revised question adds
+hypotheses.
+
+Question 9.2 in v2 (Question 9.3 in v3) — Extra hypotheses for γ-positivity
+Status: Partial. Sufficiency of the Kähler package alone for the specified Koszul algebras
+remains open.
+For the Chow rings of built matroids, Edward Xiong, Theorem 1.1 and Proposition 3.5, gives the
+implication from Koszulity. Version 4 of this paper, Theorem 1.6, gives a sufficient criterion
+for polarized Lefschetz modules using successive differentials.
+https://arxiv.org/abs/2612.08112v1
+https://arxiv.org/abs/2604.04550v4
+
+Question 9.3 in v1–v2 (Question 9.4 in v3) — Sublattices of flag and complete building sets
+Status: Open in the public record checked
+Repository draft M14 proposes counterexamples to closure under meets in both classes and to
+closure under joins in the complete case. It claims join closure for flag building sets. More
+general questions about the embeddings remain.
+
+Question 9.4 in v1–v2 — Real-rootedness for complete and flag building sets
+Status: Disproved for both classes
+First source found: Coron, Ferroni and Li, 2026-07-10, this paper, v3, Example 9.5 and Theorem
+9.6.
+https://arxiv.org/abs/2604.04550v3
+The Boolean example is both complete and flag. This also refutes Conjecture 6.1 of Structural
+properties of nested set complexes. In v4 these results appear as Example 9.6 and Theorem 9.7.
+
+Discussion after v1 Question 9.4 (Bell–Skandera, Conjecture 4.1 and Question 5.1) — Face
+vectors of real-rooted integer polynomials
+Status: Public proof claim for the ordinary case. Open for balanced complexes.
+First source found: Cinna Davis, 2026-12-12, Bell–Skandera conjecture, written proof.
+https://itsdavis.com/solved-conjectures/results/bell-skandera/proof/
+Proof file in the repository on 2026-12-12
+https://github.com/1337isnot1337/solved-conjectures/blob/c9f447dff4917b018e1f9896022dec2c262e1362/results/bell-skandera/PROOF.md
+The claim concerns polynomials with nonnegative integer coefficients, constant term one and
+only real zeros. It does not impose a balanced coloring.
+
+Question 9.5 in v1–v2 (v3 Question 9.7, v4 Question 9.8) — Is the g-vector of the nested set
+complex a face vector?
+Status: Open in the public record checked
+Repository draft M12 proposes an affirmative answer for flag building sets, including the
+maximal one. The complete case in general remains unresolved. The face-vector statement for
+the Chow polynomial in v4 Corollary 8.7 concerns a different g-vector.
+
+Question 9.6 in v1–v2 (v3 Question 9.8) — Is the Chow γ-vector of a flag built matroid the
+face vector of a flag complex?
+Status: Disproved
+First source found: Machina Mathematica, released by Korea Superintelligence Labs, 2026, Flag
+γ-vectors that are not f-vectors, total nonnegativity for Bose–Burton geometries, and Chow
+polynomials of projective deletions.
+https://ideosphere.ai/papers/matroid-chow
+Coron, Ferroni and Li reproduce the conclusion in v4, Remark 5.6. For a flag building set on
+U(7,8), the vector (1,5,2,1) requires a triangle with only two edges, impossible for any
+simplicial complex.
+https://arxiv.org/abs/2604.04550v4

@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 15
+[All manuscripts](../../README.md) / Paper 15 · [Conjectures and first sources](conjectures.txt)
 
 # Schubert matroids, Delannoy paths, and Speyer’s invariant
 

@@ -1,0 +1,63 @@
+Preprint 4  /  Luck and magic for Pitman–Stanley polytopes and parking functions
+================================================================================
+Original version  https://arxiv.org/abs/2603.19194v1
+Revision checked  https://arxiv.org/abs/2603.19194v2
+
+Repository drafts (unverified)
+  M05  Proof of Conjecture
+
+Checked 14 December 2026. Priority refers to the earliest sources located. Open means no
+public resolution was found. See the repository register for conventions.
+
+Theorems 1.1 and 1.2 — Magic positivity and real-rooted h* for Pitman–Stanley polytopes
+Status: Proved
+First full source found: Nicolas Avila, Luis Ferroni and Alejandro Morales, 2026-03-19, this
+paper, Theorems 1.1 and 1.2.
+https://arxiv.org/abs/2603.19194v1
+The authors also report a condensed proof in their FPSAC 2026 extended abstract. This concerns
+ordinary Pitman–Stanley polytopes.
+
+Conjecture 5.1 in v2 — Reversing lucky positions under the two parking protocols
+Status: Open in the public record checked
+The numbered conjecture appeared in v2 on 2026-04-08. Repository draft M05 proposes a
+bijection for the full set identity (5.1), which would also establish the generating function
+identity (5.2).
+https://arxiv.org/abs/2603.19194v2
+
+Section 5.3 — Magic positivity of all y-generalized permutohedra
+Status: Disproved
+First source found: Avila, Ferroni and Morales, 2026-03-19, this paper, v1, Example 5.3 (v2
+Example 5.5).
+https://arxiv.org/abs/2603.19194v1
+Theorem 1.3 gives a positive result under lower bounds on the dilation parameters.
+
+Section 5.4 — A common positive determinant construction
+Status: Open in the public record checked
+The target is a single family of determinants specializing to both the magic transform for
+Pitman–Stanley polytopes and the order polynomial of a skew shape.
+
+Section 5.5 — Magic positivity of skew and m-generalized Pitman–Stanley polytopes
+Status: Disproved in both families
+First source found: Avila, Ferroni and Morales, 2026-03-19, this paper, v1, Examples 5.5 and
+5.6 (v2 Examples 5.7 and 5.8).
+https://arxiv.org/abs/2603.19194v1
+These examples concern the magic basis. They leave ordinary Ehrhart positivity possible.
+
+Section 5.5 — Ehrhart positivity of skew and m-generalized Pitman–Stanley polytopes
+Status: Proved
+First source found: Katharina Jochemko and Krishna Menon, 2026-04-09, Ehrhart positivity for
+marked order polytopes, Theorem 3.2.
+https://arxiv.org/abs/2604.08394v1
+The result allows both upper and lower boundaries. Taking m = 1 gives the skew family
+considered here.
+
+Section 5.5 — Ehrhart positivity of positroids and integral polypositroids
+Status: Public proof claims
+First source found: Luis Ferroni, contributor, 2026-11-19, Ehrhart positivity for
+polypositroids, Hexagon 2611.00653v1, Theorem 1.1.
+https://hexagonmath.org/pdf/2611.00653v1
+The Hexagon submission describes its proof as AI-generated. Theorem 1.1 of Yao Li and Sihong
+Shao, submitted on 2026-11-26, gives a separate proof. Their v2 records the earlier posting.
+The positroid statement is Conjecture 6.3 in the revised rank-two paper.
+https://arxiv.org/abs/2611.36392v1
+https://arxiv.org/abs/2611.36392v2

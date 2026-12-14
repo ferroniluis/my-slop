@@ -1,0 +1,59 @@
+Paper 25  /  Building sets, Chow rings, and their Hilbert series
+================================================================
+Original version  https://arxiv.org/abs/2504.16776v1
+Revision checked  https://arxiv.org/abs/2504.16776v2
+
+Checked 14 December 2026. Priority refers to the earliest sources located. Open means no
+public resolution was found. See the repository register for conventions.
+
+Question 6.4(i) — Can a Koszul Chow ring have a Hilbert series that fails γ-positivity?
+Status: Answered negatively
+First source found: Edward Xiong, submitted 2026-11-25, Matroid Chow Polynomials and
+Constructible Building Sets, Proposition 3.5 and Theorem 1.1.
+https://arxiv.org/abs/2612.08112v1
+Koszulity implies quadraticity and hence constructibility, which gives γ-positivity. An
+independent proof by Coron, Ferroni and Li appears in the 2026-12-08 revision of Matroid
+analogues of Gal’s conjecture, Theorems 1.19 and 1.9. The original April version did not
+contain this general argument. These dates are arXiv submission dates.
+https://arxiv.org/abs/2604.04550v4
+
+Question 6.4(ii) — Can a Koszul Chow ring have a Hilbert series with nonreal zeros?
+Status: Answered affirmatively
+First source found: Coron, Ferroni and Li, 2026-07-10, Matroid analogues of Gal’s conjecture,
+v3 Example 9.5 (v4 Example 9.6).
+https://arxiv.org/abs/2604.04550v3
+The Boolean example is supersolvable, so its Chow ring is Koszul by Coron’s supersolvability
+theorem. Its γ-polynomial has discriminant −44, ruling out real-rootedness of the Hilbert
+series. The example occurs before the general counterexamples with maximal building set.
+
+Section 6.2 — Real-rootedness for braid matroids with minimal building set
+(Aluffi–Chen–Marcolli)
+Status: Proved
+First source found: Bérczi and Kiem, 2026-05-27, arXiv:2605.29151v1, Theorem 1.1.
+https://arxiv.org/abs/2605.29151v1
+This is the Poincaré polynomial of the moduli space of stable pointed rational curves, with
+the usual index shift.
+
+Introduction and Section 6.2 — Real-rootedness and log-concavity for the maximal building set
+Status: Disproved
+First source found: Bérczi, Coron, Eur and Li, 2026-10-12, arXiv:2610.17135v1, Theorems A–C
+and Corollary D.
+https://arxiv.org/abs/2610.17135v1
+The counterexamples include failures of log-concavity. The earlier Boolean building set above
+is not maximal.
+
+Section 6.1 — Log-concavity for arbitrary building sets and for the minimal building set
+Status: Disproved in the source paper
+First source found: Eur, Ferroni, Matherne, Pagaria and Vecchi, 2025-04-23, Theorem 1.6 and
+Examples 6.1–6.3.
+https://arxiv.org/abs/2504.16776v1
+Example 6.2 treats a minimal building set. The additional Koszul hypothesis of Question 6.4 is
+essential for distinguishing the two questions there.
+
+Introduction — Heron–Rota–Welsh conjecture on characteristic polynomial coefficients
+Status: Proved
+First source found for all matroids: Adiprasito, Huh and Katz, 2015-11-09, Hodge theory for
+combinatorial geometries, Theorem 9.9.
+https://arxiv.org/abs/1511.02888v1
+This log-concavity theorem concerns the absolute coefficients of the characteristic
+polynomial, which are different from those of the Chow polynomial.

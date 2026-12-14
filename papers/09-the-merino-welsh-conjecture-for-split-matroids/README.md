@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 9
+[All manuscripts](../../README.md) / Paper 9 · [Conjectures and first sources](conjectures.txt)
 
 # The Merino–Welsh conjecture for split matroids
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M21 · Tutte convexity for elementary split matroids and its failure for split matroids
+
+**Counterexample to conjecture**
 
 [PDF](split_convexity.pdf) · [LaTeX](split_convexity.tex)
 

@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 5
+[All manuscripts](../../README.md) / Paper 5 · [Conjectures and first sources](conjectures.txt)
 
 # Matroids are not Ehrhart positive
 

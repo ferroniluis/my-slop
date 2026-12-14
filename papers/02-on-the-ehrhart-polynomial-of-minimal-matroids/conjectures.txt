@@ -1,0 +1,55 @@
+Paper 2  /  On the Ehrhart polynomial of minimal matroids
+=========================================================
+Original version  https://arxiv.org/abs/2003.02679v1
+Revision checked  https://arxiv.org/abs/2003.02679v3
+
+Checked 14 December 2026. Priority refers to the earliest sources located. Open means no
+public resolution was found. See the repository register for conventions.
+
+Conjecture 1.1, first assertion — Ehrhart positivity of all matroid base polytopes
+Status: Disproved
+First source found: Luis Ferroni, 2021-05-10, Matroids are not Ehrhart positive, Theorem 2.9
+in v1 (Theorem 5.3 in v3).
+https://arxiv.org/abs/2105.04465v1
+This counterexample also refutes the stronger Castillo–Liu assertion recalled in the
+introduction.
+
+Conjecture 1.1, second assertion — Unimodality of the h*-vector
+Status: Open in general
+For rank two and corank two, Houshan Fu proves the stronger ultra log-concavity in Theorem
+1.2.
+https://arxiv.org/abs/2609.37439v1
+
+Conjecture 1.3 — Real-rootedness of the h*-polynomial
+Status: Disproved
+First source found: Houshan Fu, 2026-09-29, Real-rootedness and ultra log-concavity of
+rank-two matroid Ehrhart h*-polynomials, Theorem 1.1(2)–(3).
+https://arxiv.org/abs/2609.37439v1
+Take a rank-two matroid with parallel classes of sizes 4, 561 and 600. Its dual is graphic and
+has the same h*-polynomial.
+
+Conjectures 1.5 and 3.6 — Coefficientwise lower bound by the minimal matroid
+Status: Disproved
+First source found: Luis Ferroni, 2021-05-10, Matroids are not Ehrhart positive, Theorem 2.9
+in v1.
+https://arxiv.org/abs/2105.04465v1
+The minimal matroid has positive coefficients. The connected example has negative coefficients
+in degrees two and three.
+
+Conjectures 1.5 and 3.6 — Coefficientwise upper bound by the uniform matroid
+Status: Disproved in a public manuscript
+First source found: Luis Ferroni (contributor), 2026-11-19, Ehrhart positivity for
+polypositroids, Appendix A, Theorem A.1.
+https://hexagonmath.org/pdf/2611.00653v1
+A connected, self-dual, real-representable matroid of rank 23 on 46 elements beats the
+hypersimplex in degree four. Both proposed bounds hold in rank two by Ferroni, Jochemko and
+Schröter, Theorem 1.2.
+https://arxiv.org/abs/2106.08183v1
+
+Conjectures 1.1 and 1.3 restricted to minimal matroids
+Status: Proved
+First source found: Luis Ferroni, 2020-03-05, On the Ehrhart polynomial of minimal matroids,
+Theorem 1.6 and Corollary 1.7.
+https://arxiv.org/abs/2003.02679v1
+The explicit formulas yield Ehrhart positivity and a real-rooted, hence unimodal,
+h*-polynomial in this family.

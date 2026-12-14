@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 12
+[All manuscripts](../../README.md) / Paper 12 · [Conjectures and first sources](conjectures.txt)
 
 # Kazhdan–Lusztig polynomials of braid matroids
 

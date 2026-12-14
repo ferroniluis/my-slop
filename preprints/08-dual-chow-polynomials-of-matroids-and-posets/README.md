@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 8
+[All manuscripts](../../README.md) / Preprint 8 · [Conjectures and first sources](conjectures.txt)
 
 # Dual Chow polynomials of matroids and posets
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M11 · A degree-one obstruction to Lefschetz dual Chow modules
+
+**Counterexample to conjecture**
 
 [PDF](Dual_Chow_obstruction.pdf) · [LaTeX](Dual_Chow_obstruction.tex)
 

@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 21
+[All manuscripts](../../README.md) / Paper 21 · [Conjectures and first sources](conjectures.txt)
 
 # The polytope of all matroids
 
@@ -8,11 +8,15 @@
 
 ### M25 · Greedy bases and edges of the polytope of all matroids
 
+**Proof of Conjecture**
+
 [PDF](matroid_edges.pdf) · [LaTeX](matroid_edges.tex)
 
 **Question 7.4 and Problem 7.5.** A cube description for labeled points, a criterion for adjacency and tests for invariant vertices.
 
 ### M26 · Encoding labels by parallel extensions in the polytope of all matroids
+
+**Proof of Conjecture**
 
 [PDF](binary_extensions.pdf) · [LaTeX](binary_extensions.tex)
 

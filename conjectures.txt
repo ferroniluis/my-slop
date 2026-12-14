@@ -1,0 +1,3267 @@
+Questions and conjectures in the papers of Luis Ferroni
+=======================================================
+
+Public sources checked through 14 December 2026
+
+The register covers both open and settled questions. “First source found” identifies the
+earliest accessible argument located for that particular statement. An announcement, an
+independent discovery and a later written proof may have different dates. An arXiv date refers
+to the version's submission date unless a public posting date is specified. Earlier sources
+may exist.
+
+“Open” means that no public resolution was found in the sources checked. “Partial” leaves the
+general question open. A public claim is identified separately where the evidence is
+provisional. The drafts in this repository do not by themselves establish a public resolution.
+The M numbers identify those drafts.
+
+Contents
+Paper 1      Hypersimplices are Ehrhart positive
+Paper 2      On the Ehrhart polynomial of minimal matroids
+Paper 3      Integer point enumeration on independence polytopes and half-open hypersimplices
+Paper 4      Matroid relaxations and Kazhdan–Lusztig non-degeneracy
+Paper 5      Matroids are not Ehrhart positive
+Paper 6      Ehrhart polynomials of rank two matroids
+Paper 7      Stressed hyperplanes and Kazhdan–Lusztig gamma-positivity for matroids
+Paper 8      Lattice points in slices of prisms
+Paper 9      The Merino–Welsh conjecture for split matroids
+Paper 10     Valuative invariants for large classes of matroids
+Paper 11     Hilbert–Poincaré series of matroid Chow rings and intersection cohomology
+Paper 12     Kazhdan–Lusztig polynomials of braid matroids
+Paper 13     Examples and counterexamples in Ehrhart theory
+Paper 14     Face enumeration for split matroid polytopes
+Paper 15     Schubert matroids, Delannoy paths, and Speyer’s invariant
+Paper 16     Tutte polynomials of matroids as universal valuative invariants
+Paper 17     Deletion formulas for equivariant Kazhdan–Lusztig polynomials of matroids
+Paper 18     Preservation of inequalities under Hadamard products
+Paper 19     A convex ear decomposition of the augmented Bergman complex of a matroid
+Paper 20     Preservation of log-concavity on gamma polynomials
+Paper 21     The polytope of all matroids
+Paper 22     Skew shapes, Ehrhart positivity, and beyond
+Paper 23     The Ehrhart polynomial of a matroid specializes to the beta-invariant
+Paper 24     From Eulerian to Bernoulli numbers via Ehrhart polynomials
+Paper 25     Building sets, Chow rings, and their Hilbert series
+Paper 26     Inverse Kazhdan–Lusztig polynomials of matroids under deletion
+Paper 27     Eulerian posets and Z-polynomials
+Paper 28     The Poincaré polynomial of the type B analogue of M̅_{0,n+1}
+Preprint 1   Chow functions for partially ordered sets
+Preprint 2   Chow polynomials of rank-uniform labeled posets
+Preprint 3   Structural properties of nested set complexes
+Preprint 4   Luck and magic for Pitman–Stanley polytopes and parking functions
+Preprint 5   Matroid analogues of Gal’s conjecture
+Preprint 6   Kazhdan–Lusztig polynomials of Dowling geometries
+Preprint 7   Ehrhart positivity for lattice path matroids
+Preprint 8   Dual Chow polynomials of matroids and posets
+Preprint 9   A master theorem for topological zeta functions of matroids
+Preprint 10  There are matroid toric ideals without quadratic Gröbner bases
+Preprint 11  Symmetric edge polytopes are not gamma-positive
+Preprint 12  Almost factorial many facets for 0/1-polytopes
+Preprint 13  Unimodality shenanigans in Ehrhart theory
+Preprint 14  Stellahedral geometry of partially ordered sets
+
+Paper 1  /  Hypersimplices are Ehrhart positive
+===============================================
+Original version  https://arxiv.org/abs/1911.10146v1
+Revision checked  https://arxiv.org/abs/1911.10146v2
+
+Conjecture 1.1 — Ehrhart positivity for uniform matroids
+Status: Proved for every hypersimplex
+First source found: Luis Ferroni, 2019-11-22, arXiv:1911.10146v1, Theorem 1.3 (Theorem 1.2 in
+v2).
+https://arxiv.org/abs/1911.10146v1
+This is the uniform case of the De Loera–Haws–Köppe conjecture.
+
+Stanley, Enumerative Combinatorics I, Chapter 4, Problem 62(e) — Interpret the coefficients
+Status: Answered
+First source found: Luis Ferroni, 2019-11-22, arXiv:1911.10146v1, Theorem 4.2.
+https://arxiv.org/abs/1911.10146v1
+The formula expresses the factorial-scaled coefficients using weighted Lah and Eulerian
+numbers. Version 2 makes the connection with Stanley's question explicit.
+
+Conjecture 1.1 in full — Ehrhart positivity for arbitrary matroids
+Status: Disproved
+First source found: Luis Ferroni, 2021-05-10, Matroids are not Ehrhart positive, Theorem 2.9
+in v1.
+https://arxiv.org/abs/2105.04465v1
+The same rank-nine example disproves the stronger Castillo–Liu conjecture on integral
+generalized permutohedra.
+
+Introduction (v2) — Unimodality and real-rootedness of hypersimplex h*-polynomials
+Status: Open in general
+K. Adiprasito and M. Zhang's work on eventual real-rootedness addresses rank three and each
+fixed rank for sufficiently large ground sets. M32 is an unverified draft on low slices.
+Counterexamples for nonuniform matroids do not resolve either question for hypersimplices.
+https://hal.science/hal-05747878v1
+A public manuscript dated 2026-11-29 claims ranks three through five and their duals. I have
+not independently verified this extension.
+https://airr.science/papers/ARR-2026-74QH2Q65AJ8JKS0W/
+
+Introduction (v2) — Real-rootedness of the h*-polynomial for all matroids
+Status: Disproved
+First source found: Houshan Fu, 2026-09-29, arXiv:2609.37439v1, Theorem 1.1(2)–(3).
+https://arxiv.org/abs/2609.37439v1
+The rank-two counterexamples have nontrivial parallel classes.
+
+Paper 2  /  On the Ehrhart polynomial of minimal matroids
+=========================================================
+Original version  https://arxiv.org/abs/2003.02679v1
+Revision checked  https://arxiv.org/abs/2003.02679v3
+
+Conjecture 1.1, first assertion — Ehrhart positivity of all matroid base polytopes
+Status: Disproved
+First source found: Luis Ferroni, 2021-05-10, Matroids are not Ehrhart positive, Theorem 2.9
+in v1 (Theorem 5.3 in v3).
+https://arxiv.org/abs/2105.04465v1
+This counterexample also refutes the stronger Castillo–Liu assertion recalled in the
+introduction.
+
+Conjecture 1.1, second assertion — Unimodality of the h*-vector
+Status: Open in general
+For rank two and corank two, Houshan Fu proves the stronger ultra log-concavity in Theorem
+1.2.
+https://arxiv.org/abs/2609.37439v1
+
+Conjecture 1.3 — Real-rootedness of the h*-polynomial
+Status: Disproved
+First source found: Houshan Fu, 2026-09-29, Real-rootedness and ultra log-concavity of
+rank-two matroid Ehrhart h*-polynomials, Theorem 1.1(2)–(3).
+https://arxiv.org/abs/2609.37439v1
+Take a rank-two matroid with parallel classes of sizes 4, 561 and 600. Its dual is graphic and
+has the same h*-polynomial.
+
+Conjectures 1.5 and 3.6 — Coefficientwise lower bound by the minimal matroid
+Status: Disproved
+First source found: Luis Ferroni, 2021-05-10, Matroids are not Ehrhart positive, Theorem 2.9
+in v1.
+https://arxiv.org/abs/2105.04465v1
+The minimal matroid has positive coefficients. The connected example has negative coefficients
+in degrees two and three.
+
+Conjectures 1.5 and 3.6 — Coefficientwise upper bound by the uniform matroid
+Status: Disproved in a public manuscript
+First source found: Luis Ferroni (contributor), 2026-11-19, Ehrhart positivity for
+polypositroids, Appendix A, Theorem A.1.
+https://hexagonmath.org/pdf/2611.00653v1
+A connected, self-dual, real-representable matroid of rank 23 on 46 elements beats the
+hypersimplex in degree four. Both proposed bounds hold in rank two by Ferroni, Jochemko and
+Schröter, Theorem 1.2.
+https://arxiv.org/abs/2106.08183v1
+
+Conjectures 1.1 and 1.3 restricted to minimal matroids
+Status: Proved
+First source found: Luis Ferroni, 2020-03-05, On the Ehrhart polynomial of minimal matroids,
+Theorem 1.6 and Corollary 1.7.
+https://arxiv.org/abs/2003.02679v1
+The explicit formulas yield Ehrhart positivity and a real-rooted, hence unimodal,
+h*-polynomial in this family.
+
+Paper 3  /  Integer point enumeration on independence polytopes and half-open hypersimplices
+============================================================================================
+Original version  https://arxiv.org/abs/2012.04711v1
+
+Repository drafts (unverified)
+  M30  Proof of Conjecture
+
+Conjecture 1.1 — Ehrhart positivity for integral generalized permutohedra
+Status: Disproved
+First source found: Luis Ferroni, 2021-05-10, Matroids are not Ehrhart positive, Theorem 2.9
+in v1.
+https://arxiv.org/abs/2105.04465v1
+A matroid base polytope is already a generalized permutohedron. The same example thus
+disproves both the Castillo–Liu and De Loera–Haws–Köppe assertions.
+
+Consequence discussed after Theorem 1.2 — Ehrhart positivity of independence polytopes
+Status: Disproved in general
+First source found: Luis Ferroni Rivetti, 2021, The Ehrhart Theory of Matroid Polytopes,
+Bologna doctoral thesis, Theorem 4.3.7.
+https://amsdottorato.unibo.it/id/eprint/9945/1/FerroniRivetti_Luis_tesi.pdf#page=82
+The thesis gives an independence polytope with a negative coefficient in rank three. A
+counterexample for base polytopes alone would not have answered this question.
+
+Uniform independence polytopes and half-open hypersimplices
+Status: Proved
+First source found: Luis Ferroni, 2020-12-08, arXiv:2012.04711v1, Theorems 3.7 and 3.8.
+https://arxiv.org/abs/2012.04711v1
+The proof uses the disjoint decomposition in (3.2).
+
+Question following (3.2) — Which polytopes admit these disjoint tilings?
+Status: Open in the public record checked
+M30 proposes a classification for dilations of the tiles in (3.1), also allowing translations
+and signed coordinate permutations. It treats arbitrary rotations as a separate problem.
+
+Paper 4  /  Matroid relaxations and Kazhdan–Lusztig non-degeneracy
+==================================================================
+Original version  https://arxiv.org/abs/2104.14531v1
+Revision checked  https://arxiv.org/abs/2104.14531v4
+
+Repository drafts (unverified)
+  M08  Proof of Conjecture
+
+Conjecture 1.1 (Gedeon–Proudfoot–Young) — Real-rooted matroid Kazhdan–Lusztig polynomials
+Status: Disproved
+First source found: Ronnie Cheng and Shurui Liu, 2026-07-27, Kazhdan–Lusztig polynomials of
+matroids need not be unimodal, Corollary 1.3.
+https://arxiv.org/abs/2607.24186v1
+The authors also document the initial Rethlas counterexample in Appendix A. Jens Niklas
+Eberhardt independently found a different example, the extended binary Golay matroid, that
+also refutes real-rootedness of the Z-polynomial.
+https://arxiv.org/abs/2609.20903v1
+
+Conjecture 1.2 (Gedeon–Proudfoot–Young) — Every connected regular matroid is non-degenerate
+Status: Open in general
+The free-basis criterion gives a sufficient condition. Proposition 6.1 and Remark 6.2 in v1
+classify regular matroids with a free basis as cycles with one edge replaced by a parallel
+class.
+https://arxiv.org/abs/2104.14531v1
+
+Question 6.3 — Are projective geometries the only connected simple degenerate matroids?
+Status: Disproved
+First source found: Nicholas Proudfoot's example in Luis Ferroni and Lorenzo Vecchi,
+2021-04-29, Example 6.4 in v1.
+https://arxiv.org/abs/2104.14531v1
+Deleting one point from PG(4,2) gives a rank-five example with polynomial 1 + t. The answer
+was already included at first posting.
+
+Remark 3.8 in v1 — Valuativeness of the inverse Kazhdan–Lusztig polynomial Q
+Status: Proved
+First source found: Federico Ardila and Mario Sanchez, 2021-11-17, Valuations and the Hopf
+Monoid of Generalized Permutahedra, Theorem 8.8 in v3.
+https://arxiv.org/abs/2010.11178v3
+The earlier arXiv versions did not contain the inverse-polynomial theorem.
+
+Remark 3.12 (Remark 3.8 in v1) — Valuativeness of the Z-polynomial
+Status: Proved
+First source found: Luis Ferroni and Benjamin Schröter, 2022-08-09, Valuative invariants for
+large classes of matroids, Theorem 11.6(a) in v1.
+https://arxiv.org/abs/2208.04893v1
+This is Theorem 9.3 in the revised paper. The proof uses the convolution theorem of Ardila and
+Sanchez.
+
+Remark 4.5 — Do almost all labeled matroids have a free basis?
+Status: Open in the public record checked
+M08 proposes an asymptotic comparison of free bases and circuit-hyperplanes. A
+circuit-hyperplane becomes a free basis after relaxation, which changes the matroid. The
+following public result concerns circuit-hyperplanes.
+
+Bansal–Pendavingh–van der Pol, Conjecture 22 — Almost all matroids have a circuit-hyperplane
+Status: Proved
+First source found: Rudi Pendavingh and Jorn van der Pol, 2016-02-15, On the number of bases
+of almost all matroids, Theorem 36 in v1.
+https://arxiv.org/abs/1602.04763v1
+The original conjecture is stated here.
+https://arxiv.org/abs/1206.6270
+
+Introduction and v1 Remark 5.4 — Nonnegativity of P, Q and Z
+Status: Proved
+First source found for all matroids: Tom Braden, June Huh, Jacob Matherne, Nicholas Proudfoot
+and Botong Wang, 2020-10-13, Singular Hodge theory for combinatorial geometries, Theorems 1.2
+and 1.4.
+https://arxiv.org/abs/2010.06088v1
+The assertion for Z also follows by summing shifted P-polynomials. The requested direct
+sparse-paving proof for Q and Z appears in Ferroni–Vecchi v2, Theorem 1.6 (Theorem 1.7 in v4).
+https://arxiv.org/abs/2104.14531v2
+
+Gedeon's coefficient bound — The uniform matroid maximizes P at fixed rank and size
+Status: Open in general
+First source found for sparse paving: Kyungyong Lee, George D. Nasr and Jamie Radcliffe,
+2020-06-18, Theorem 1.1 and the discussion preceding Conjecture 1.1.
+https://arxiv.org/abs/2006.10209v1
+Ferroni–Vecchi v1, Theorem 1.5, includes Q and Z in the sparse paving case.
+Ferroni–Nasr–Vecchi v1, Theorem 1.5, covers all paving matroids.
+https://arxiv.org/abs/2110.08869v1
+
+Section 5 — Do sparse paving matroids predominate?
+Status: Open
+The logarithmic comparison of the two counting sequences is weaker than convergence of their
+ratio to one. M08 concerns a different statistic.
+
+Introduction of v1 — Historical positivity conjecture for Coxeter groups
+Status: Proved
+First source found in general: Ben Elias and Geordie Williamson, 2012-12-04, The Hodge theory
+of Soergel bimodules, Corollary 1.2.
+https://arxiv.org/abs/1212.0791v1
+This is the classical Kazhdan–Lusztig positivity theorem. The matroid case above concerns
+different polynomials.
+
+Paper 5  /  Matroids are not Ehrhart positive
+=============================================
+Original version  https://arxiv.org/abs/2105.04465v1
+Revision checked  https://arxiv.org/abs/2105.04465v3
+
+Conjectures 1.1 and 1.2 — Ehrhart positivity for matroid base polytopes and integral
+generalized permutohedra
+Status: Disproved
+First source found: Luis Ferroni, 2021-05-10, Matroids are not Ehrhart positive, Theorem 2.9
+in v1 (Theorem 5.3 in v3).
+https://arxiv.org/abs/2105.04465v1
+One sparse paving matroid of rank nine on 20 elements disproves both the De Loera–Haws–Köppe
+and Castillo–Liu conjectures. Its negative quadratic and cubic coefficients also refute the
+minimal-matroid lower bound.
+
+Section 7 — Does Ehrhart positivity hold for every rank-two matroid?
+Status: Proved
+First source found: Luis Ferroni, Katharina Jochemko and Benjamin Schröter, 2021-06-15,
+Ehrhart polynomials of rank two matroids, Theorem 1.2.
+https://arxiv.org/abs/2106.08183v1
+The original paper's second version had already dealt with sparse paving matroids in rank two.
+
+Section 8 — Is there an example with fewer than 20 elements?
+Status: Answered affirmatively
+First source found: Luis Ferroni, 2021-05-17, arXiv:2105.04465v2, Theorem 1.6 and the opening
+of Section 8.
+https://arxiv.org/abs/2105.04465v2
+A constant-weight code gives a rank-nine example on 19 elements with 6,726
+circuit-hyperplanes.
+
+Remark 8.3 — Can the sparse paving construction work on 18 elements?
+Status: Open in the public record checked
+The text gives a sufficient condition involving 4,240 nine-subsets of an 18-element set at
+pairwise distance at least four. It does not assert such a code exists. The argument for
+smaller sizes applies to sparse paving matroids.
+
+Remark 8.5 — Real-rootedness of matroid h*-polynomials
+Status: Disproved
+First source found: Houshan Fu, 2026-09-29, Real-rootedness and ultra log-concavity of
+rank-two matroid Ehrhart h*-polynomials, Theorem 1.1(2)–(3).
+https://arxiv.org/abs/2609.37439v1
+The counterexamples do not disprove real-rootedness within the sparse paving class.
+
+Remark 8.5 — Unimodality of matroid h*-vectors
+Status: Open in general
+Fu's Theorem 1.2 proves ultra log-concavity for rank two and corank two.
+https://arxiv.org/abs/2609.37439v1
+
+Remark 2.9 — Do sparse paving matroids predominate?
+Status: Open
+The logarithmic asymptotic does not answer the question about the proportion of matroids that
+are sparse paving.
+
+Paper 6  /  Ehrhart polynomials of rank two matroids
+====================================================
+Original version  https://arxiv.org/abs/2106.08183v1
+Revision checked  https://arxiv.org/abs/2106.08183v3
+
+Repository drafts (unverified)
+  M31  Proof of Conjecture
+
+Theorem 1.2 — Rank-two cases of the Ehrhart positivity and coefficient bounds conjectures
+Status: Proved in rank two
+First source found: Luis Ferroni, Katharina Jochemko and Benjamin Schröter, 2021-06-15,
+Ehrhart polynomials of rank two matroids, Theorem 1.2.
+https://arxiv.org/abs/2106.08183v1
+This settles Ehrhart positivity for rank-two matroids and both coefficient bounds for
+connected rank-two matroids. The all-ranks lower bound fails by Ferroni's Theorem 2.9 in
+arXiv:2105.04465v1. The upper bound fails by Theorem A.1 of the Hexagon manuscript below.
+https://arxiv.org/abs/2105.04465v1
+https://hexagonmath.org/pdf/2611.00653v1
+
+Theorem 1.3 — Real-rootedness for rank-two sparse paving matroids
+Status: Proved for this class
+First source found: Ferroni, Jochemko and Schröter, 2021-11-01, Theorem 1.3 in v2.
+https://arxiv.org/abs/2106.08183v2
+This includes the second hypersimplex.
+
+Section 6.1 — Can the result extend to every rank-two matroid?
+Status: Disproved
+First source found: Houshan Fu, 2026-09-29, Real-rootedness and ultra log-concavity of
+rank-two matroid Ehrhart h*-polynomials, Theorem 1.1(2)–(3).
+https://arxiv.org/abs/2609.37439v1
+The three parallel classes of sizes 4, 561 and 600 give a counterexample. An infinite family
+follows.
+
+Introduction — Unimodality of h*-vectors in rank two
+Status: Proved in rank two and corank two, open in general
+First source found for both cases: Houshan Fu, 2026-09-29, arXiv:2609.37439v1, Theorem 1.2.
+https://arxiv.org/abs/2609.37439v1
+The proof gives ultra log-concavity even for the non-real-rooted examples.
+
+Section 6.1, inequality (15) — Eventual bound at each fixed parallel-class size
+Status: Open in the public record checked
+The examples with growing parallel classes do not settle this fixed-parameter question. M31
+proposes the sufficient bound n ≥ 32(a + 1).
+
+Conjecture 6.3 (introduced in v2) — Ehrhart positivity for positroids
+Status: Public proof claims
+First source found: Luis Ferroni (contributor), 2026-11-19, Ehrhart positivity for
+polypositroids, Theorem 1.1 and Corollary 1.2.
+https://hexagonmath.org/2611.00653v1
+https://hexagonmath.org/pdf/2611.00653v1
+Yao Li and Sihong Shao posted Polypositroids are Ehrhart positive on 2026-11-26, Theorem 1.1.
+Their arXiv comments report obtaining their result on 2026-10-13, before the Hexagon posting.
+The dates above distinguish public availability from the reported discovery date.
+https://arxiv.org/abs/2611.36392v1
+https://arxiv.org/abs/2611.36392v2
+
+Closing question — Does Ehrhart positivity hold for all real-representable matroids?
+Status: Disproved
+First source found: Yao Li and Sihong Shao, 2026-10-02, Series-parallel extensions and Ehrhart
+positivity, Proposition 7.1.
+https://arxiv.org/abs/2610.03122v1
+Their rank-45 transversal matroid has a negative quadratic coefficient. Transversal matroids
+admit representations over the reals by using generic entries on the prescribed support.
+
+Introduction — Heron–Rota–Welsh conjecture
+Status: Proved
+First source found for arbitrary matroids: Karim Adiprasito, June Huh and Eric Katz,
+2015-11-09, Hodge Theory for Combinatorial Geometries, Theorem 9.9(2) in v1.
+https://arxiv.org/abs/1511.02888v1
+The absolute coefficients of the matroid characteristic polynomial are log-concave.
+
+Introduction — Strongest form of Mason's conjecture
+Status: Proved
+First sources found: Two proofs were posted on 2018-11-05.
+Nima Anari, Kuikui Liu, Shayan Oveis Gharan and Cynthia Vinzant, Log-Concave Polynomials III,
+Theorem 1.2.
+https://arxiv.org/abs/1811.01600v1
+Petter Brändén and June Huh, Hodge–Riemann relations for Potts model partition functions,
+Corollary 7.
+https://arxiv.org/abs/1811.01696v1
+These results concern independent-set counts, unlike the h*-vector questions above.
+
+Paper 7  /  Stressed hyperplanes and Kazhdan–Lusztig gamma-positivity for matroids
+==================================================================================
+Original version  https://arxiv.org/abs/2110.08869v1
+Revision checked  https://arxiv.org/abs/2110.08869v2
+
+Repository drafts (unverified)
+  M08  Proof of Conjecture
+  M17  Proof of Conjecture
+  M18  Proof of Conjecture
+  M37  Counterexample to conjecture
+
+Conjectures 1.7 and 5.6 (5.5 in v1) — γ-positivity of the matroid Z-polynomial
+Status: Proved
+First source found: Luis Ferroni, Jacob P. Matherne, Matthew Stevens and Lorenzo Vecchi,
+2022-12-06, Hilbert–Poincaré series of matroid Chow rings and intersection cohomology,
+Theorems 1.8 and 4.7.
+https://arxiv.org/abs/2212.03190v1
+
+Section 5 — Stronger real-rootedness conjecture for Z (Proudfoot–Xu–Young)
+Status: Disproved
+First source found with a proof: Jens Niklas Eberhardt, 2026-09-17, Condensed configurations
+and valuative matroid invariants, Theorem 6.1.
+https://arxiv.org/abs/2609.20903v1
+The extended binary Golay matroid also refutes real-rootedness for P. Luis Ferroni publicly
+reported Eberhardt's example on 2026-07-28 while the paper was in preparation.
+https://mathoverflow.net/a/513674
+
+Introduction and Section 2 — Real-rootedness for P (Gedeon–Proudfoot–Young)
+Status: Disproved
+First source found: Ronnie Cheng and Shurui Liu, 2026-07-27, Kazhdan–Lusztig polynomials of
+matroids need not be unimodal, Corollary 1.3.
+https://arxiv.org/abs/2607.24186v1
+
+Introduction in v1 — Log-concavity of Q (Gao–Xie)
+Status: Disproved
+First source found: Elias Badalov, 2026-09-11, Prescribed Turán sign patterns for inverse
+Kazhdan–Lusztig polynomials of matroids, Proposition 3.3.
+https://arxiv.org/abs/2609.13417v1
+The ordinary, unnormalized inverse polynomial fails log-concavity in a rank-ten binary
+example.
+
+Theorem 1.1 — Nonnegativity of P and Q (Elias–Proudfoot–Wakefield and Gao–Xie)
+Status: Proved
+First source found for arbitrary matroids: Tom Braden, June Huh, Jacob P. Matherne, Nicholas
+Proudfoot and Botong Wang, 2020-10-13, Singular Hodge theory for combinatorial geometries,
+Theorems 1.2 and 1.4.
+https://arxiv.org/abs/2010.06088v1
+
+Introduction — Positive combinatorial models of the coefficients of P, Q and Z
+Status: Open in general
+There are counting rules for special families. For example, Ferroni and Larson’s Theorem 1.1
+treats P and Z for braid matroids.
+https://arxiv.org/abs/2303.02253v1
+
+Theorem 1.5 and discussion after the paving bound — Uniform dominance at fixed rank and size
+Status: Proved for paving matroids, open in general
+First source found for all paving matroids: Luis Ferroni, George D. Nasr and Lorenzo Vecchi,
+2021-10-17, arXiv:2110.08869v1, Theorem 1.5.
+https://arxiv.org/abs/2110.08869v1
+This handles P, Q and Z. For P on sparse paving matroids, Lee, Nasr and Radcliffe had proved
+Gedeon's bound via Theorem 1.1 in 2020.
+https://arxiv.org/abs/2006.10209v1
+
+Conjecture 4.6 (4.4 in v1) — Non-degeneracy of connected regular matroids
+Status: Open in general
+Theorem 1.6 proves non-degeneracy in the presence of a free subset. Proposition 4.8 (4.6 in
+v1) identifies the regular matroids covered by this argument.
+https://arxiv.org/abs/2110.08869v1
+
+After Corollary 4.7 (4.5 in v1) — Do almost all matroids have a free subset?
+Status: Open in the public record checked
+M08 proposes that almost all labeled matroids have a free basis, which would give the
+requested free subset. For circuit-hyperplanes the earlier positive theorem is Pendavingh–van
+der Pol, Theorem 36 in v1. Relaxing a circuit-hyperplane changes the matroid.
+https://arxiv.org/abs/1602.04763v1
+
+Section 2 — Do sparse paving matroids predominate?
+Status: Open
+The proportions of matroids with a free subset and of sparse paving matroids are different
+asymptotic questions.
+
+Before Proposition 5.17 (5.16 in v1) — A positive formula for projective geometries
+Status: Partial
+Proudfoot, Xu and Young, 2017-06-17, Example 4.10 and Proposition 5.5, identify Z with the
+Gaussian-binomial enumerator and prove real-rootedness. The classical Rogers–Szegő recurrence
+gives a positive expansion by iteration. M18 proposes a direct bijection with decorated
+matchings. No earlier explicit answer to the bijective version was located.
+https://arxiv.org/abs/1706.05575v1
+For the recurrence see Johann Cigler, Elementary observations on Rogers–Szegö polynomials,
+equation (1.19).
+https://homepage.univie.ac.at/johann.cigler/preprints/elementary5.pdf
+
+Problem 5.22 (5.21 in v1) — A combinatorial formula for the γ-polynomial of braid matroids
+Status: Open in the public record checked
+Ferroni and Larson, 2023, Theorems 1.1 and 1.2 give counting formulas for P and Z. M17
+proposes a positive formula for γ using increasing forests.
+https://arxiv.org/abs/2303.02253v1
+
+Remark 6.10 — A single Young tableau shape for each uniform Z-coefficient
+Status: Open in the public record checked
+The source supplies a sum over several shapes. M37 proposes an obstruction for a single skew
+shape under the convention of distinct labels drawn from the ground set.
+
+Paper 8  /  Lattice points in slices of prisms
+==============================================
+Original version  https://arxiv.org/abs/2202.11808v1
+Revision checked  https://arxiv.org/abs/2202.11808v2
+
+Repository drafts (unverified)
+  M20  Corrigendum
+  M32  Partial result
+
+Conjecture 4.5 — Unit-circle roots of the weighted partition polynomials
+Status: Public claim, priority uncertain
+First source found: Aurantium-47, 2026-11-04, Ferroni–McGinnis unit-circle conjecture, proof
+candidate for arbitrary positive capacities.
+https://github.com/Aurantium-47/ferroni-mcginnis-unit-circle
+A 2026-09-24 comment by Veronica Phan on MathOverflow links to a possible earlier solution.
+The linked argument was inaccessible, so its scope and priority remain uncertain. The
+repository documents this lead.
+https://mathoverflow.net/questions/449688/partitions-weights-and-polynomials-with-roots-on-the-unit-circle#comment1347048_449688
+https://github.com/Aurantium-47/ferroni-mcginnis-unit-circle/blob/main/docs/SOURCES.md
+The MathOverflow question covers the specialization with all capacities equal to one. The Lean
+proof credited to hkvst on 2026-12-10 concerns this specialization. The site still marked
+correspondence with the original statement as pending when checked.
+https://lefttosolve.com/p/mo-449688
+
+Section 5 — Early’s h*-vector conjectures for equal capacities
+Status: Proved
+First source found: Donghyun Kim, 2018-10-04, A combinatorial formula for the Ehrhart
+h*-vector of the hypersimplex, §2, proof of Conjecture 1.5 including 1.2.
+https://arxiv.org/abs/1810.02255v1
+Kim counts decorated ordered set partitions by winding number. Ferroni and McGinnis extend the
+construction to unequal capacities in this paper, v1 Theorem 1.3.
+
+Conjecture 5.12 — Real-rootedness of prism slices and interlacing under splitting
+Status: Open in general
+The first version states the joint assertion for a capacity that can be split. The revision
+states real-rootedness separately for all nonempty slices. Draft M32 proposes both assertions
+for heights within two units of either endpoint. The general conjecture includes all
+hypersimplices.
+
+After Corollary 6.2 — A direct proof of the flag-descent convolution
+Status: Partial
+First source found: Guo-Niu Han and Matthieu Josuat-Vergès, 2014-05-21, Flag statistics from
+the Ehrhart series of multi-hypersimplices, §5, Proposition 5.2 in arXiv v1 (Proposition 20 in
+print).
+https://arxiv.org/abs/1405.5475v1
+Their bijection applies to equal bounds. No public resolution for arbitrary ordered bounds was
+located. Draft M20 gives (2,1) as a counterexample to the printed formula, proposes a
+corrected statistic and supplies a bijection.
+
+Paper 9  /  The Merino–Welsh conjecture for split matroids
+==========================================================
+Original version  https://arxiv.org/abs/2204.07132v1
+Revision checked  https://arxiv.org/abs/2204.07132v2
+
+Repository drafts (unverified)
+  M21  Counterexample to conjecture
+
+Conjecture 1.1 — Merino–Welsh for connected graphs without loops or bridges
+Status: Open in general
+The matroid counterexamples below do not settle the graph conjecture. The split case includes
+graphs whose cycle matroid is split.
+
+Conjecture 1.2 — Maximum, additive and multiplicative inequalities for matroids
+Status: Disproved in general
+First source found: Csongor Beke, Gergely Kál Csáji, Péter Csikvári and Sára Pituk,
+2023-11-03, The Merino–Welsh conjecture is false for matroids, Theorem 1.1.
+https://arxiv.org/abs/2311.01932
+The same examples contradict all three inequalities.
+
+Conjecture 1.2 restricted to split matroids
+Status: Proved
+First source found: Luis Ferroni and Benjamin Schröter, 2022-04-14, The Merino–Welsh
+conjecture for split matroids, Theorem 1.3.
+https://arxiv.org/abs/2204.07132v1
+The multiplicative inequality implies the additive and maximum versions.
+
+Remark 3.4 — Convexity of the Tutte polynomial on the segment from (2,0) to (0,2)
+Status: Open in the public record checked for split matroids
+Draft M21 proposes a counterexample for disconnected split matroids and a proof for elementary
+split matroids, with the usual loop and coloop exclusions. Luis Gonzalez’s 2026 preprint
+addresses a separate convexity conjecture about simple 2-connected graphs.
+https://aixiv.online/abs/2611.03133
+
+Remark 3.5 — Which split matroids are lattice path matroids?
+Status: Open in the public record checked
+Draft M21 proposes a componentwise criterion in terms of proper nonempty cyclic flats.
+
+Paper 10  /  Valuative invariants for large classes of matroids
+===============================================================
+Original version  https://arxiv.org/abs/2208.04893v1
+Revision checked  https://arxiv.org/abs/2208.04893v4
+
+Repository drafts (unverified)
+  M23  Proof of Conjecture
+  M24  Partial result
+
+V1 Questions 1.1 and 1.2 — Detecting valuations and finding useful subdivisions
+Status: Partial
+First source found for a universal test: Harm Derksen and Alex Fink, 2009, Valuative
+invariants for polymatroids, Theorem 1.4.
+https://arxiv.org/abs/0908.2988
+For the stressed-subset construction, Ferroni and Schröter give the relaxation and subdivision
+formulas in v1 Theorems 1.3–1.6. A general characterization of matroids with no nontrivial
+subdivisions remains open.
+https://arxiv.org/abs/2208.04893v1
+
+Conjecture 4.10 (v1 4.1) — Sparse-paving predominance
+Status: Open
+Pendavingh and van der Pol proved asymptotic equivalence for logarithms of counts. This does
+not imply that the ratio of counts tends to one. The free-basis comparison in M08 also leaves
+this open.
+https://arxiv.org/abs/1411.0935
+
+Conjecture 4.11 — Elementary split predominance after removing sparse paving matroids
+Status: Open
+Both limits, for labeled matroids and for isomorphism classes, remain unresolved. Conjecture
+4.10 alone would not establish these conditional limits.
+
+Problem 4.16 (v1 14.1) — Feasibility of prescribed numbers of stressed subsets
+Status: Open in the public record checked
+Draft M23 proposes an exact finite feasibility test. For the two follow-ups on improving Lemma
+4.15 and bounding maximal profiles, M23 gives inequalities and a fixed-rank asymptotic result.
+Exact extremal profiles in general remain open.
+
+Section 5.3 (v1 §14) — Extending the split formula and relaxation
+Status: Partial
+First source found for the expansion by chains of cyclic flats: Simon Hampe, 2016, The
+intersection ring of matroids, Theorem 3.12.
+https://arxiv.org/abs/1602.07167
+Theorem 5.9 here gives the corresponding formula for valuations of all loopless matroids. A
+general extension of the relaxation operation beyond stressed subsets is a separate open
+problem.
+
+Conjecture 7.9 (v1 7.2) — De Loera–Haws–Köppe Ehrhart positivity
+Status: Disproved
+First source found: Luis Ferroni, 2021-05-10, Matroids are not Ehrhart positive, v1 Theorem
+2.9.
+https://arxiv.org/abs/2105.04465v1
+The counterexample has rank nine on twenty elements.
+
+After Lemma 7.14 (v1 Lemma 7.8) — Ehrhart positivity of cuspidal matroids
+Status: Proved
+First source found: Luis Ferroni, Alejandro Morales and Greta Panova, 2026-05-21, Ehrhart
+positivity for lattice path matroids, Theorem 1.2.
+https://arxiv.org/abs/2605.22673v1
+The theorem covers Schubert matroids, including cuspidal matroids, settling Fan and Li’s
+Conjecture 1.6. Theorem 3.7 gives a polynomial formula via paths.
+
+Section 7.2 — Ehrhart positivity of positroids
+Status: Public proof claims
+First source found: Luis Ferroni (contributor), 2026-11-19, Ehrhart positivity for
+polypositroids, Theorem 1.1 and Corollary 1.2.
+https://hexagonmath.org/pdf/2611.00653v1
+Li and Shao report an earlier discovery date in the comments to their later public posting.
+See paper 6 for details.
+https://arxiv.org/abs/2611.36392
+
+V1 Remark 7.10 — Unimodality and real-rootedness of matroid Ehrhart h*-polynomials
+Status: Open for unimodality, disproved for real-rootedness
+First source found for the counterexample: Houshan Fu, 2026-09-29, arXiv:2609.37439v1, Theorem
+1.1.
+https://arxiv.org/abs/2609.37439v1
+The same paper proves ultra log-concavity in rank or corank two.
+
+Corollary 7.22 — Larson’s question about T_M(x+1,x+1)
+Status: Disproved
+First source found: Luis Ferroni and Benjamin Schröter, 2023-12-03, this paper, v3 Corollary
+7.22.
+https://arxiv.org/abs/2208.04893v3
+The example fails even unimodality. The question was posed in March 2023, after v1 and v2.
+
+V1 Conjecture 9.3 (v4 §8.2) — Mason’s log-concavity and ultra-log-concavity for flats
+Status: Disproved
+First source found: Matt Larson, 2026-07-02, Counterexamples to two conjectures about
+matroids, Example 2.2 and Theorem 2.3.
+https://arxiv.org/abs/2607.02208v1
+The graphic example fails ordinary log-concavity and therefore also its stronger
+normalization.
+
+V1 Conjecture 9.3 (v4 §8.2) — Rota’s unimodality for flats
+Status: Disproved
+First source found: Alexander Divoux, Chayim Lowen and Shouda Wang, 2026-07-24, Matroid flat
+counts are not unimodal, Theorem 1.2.
+https://arxiv.org/abs/2607.22515v1
+A later paper with Matt Larson constructs arbitrarily many peaks.
+https://arxiv.org/abs/2608.07342
+
+V1 Theorem 9.4 — Dowling–Wilson top-heaviness
+Status: Proved
+First source found for all matroids: Tom Braden, June Huh, Jacob Matherne, Nicholas Proudfoot
+and Botong Wang, 2020-10-13, Theorem 1.1.
+https://arxiv.org/abs/2010.06088v1
+
+Conjectures 8.9 and 8.18 (v1 9.9 and 10.19) — Real-rootedness of chain and Chow polynomials
+Status: Disproved
+First source found: Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li, 2026-10-12,
+arXiv:2610.17135v1, Theorem C and Corollary D.
+https://arxiv.org/abs/2610.17135v1
+Both polynomials can fail log-concavity. The example also applies to augmented Chow
+polynomials.
+
+Remark 8.15 — Dotsenko’s Koszulness conjecture
+Status: Proved
+First source found: Matthew Mastroeni and Jason McCullough, 2021-10-31, Chow rings of matroids
+are Koszul, Theorem 1.1.
+https://arxiv.org/abs/2111.00393v1
+
+V1 Conjecture 10.18 — Hameister–Rao–Simpson’s uniform Chow identity
+Status: Proved
+First source found: Luis Ferroni, Jacob Matherne, Matthew Stevens and Lorenzo Vecchi,
+2022-12-06, arXiv:2212.03190v1, Corollary 3.16 and Appendix A.
+https://arxiv.org/abs/2212.03190v1
+The proof gives the binomially inverted formula in v1. The separate extra-coloop variant
+proposed in v1 equation (25) was replaced by the computable recursion in v4 equation (22). No
+separate proof of that exact variant was located.
+
+Sections 8.3–8.4 and 9.4 — Further valuative formulas
+Status: Partial
+M24 proposes formulas for chain counts, Kazhdan–Lusztig and Z-polynomials and tests the order
+and zeta polynomials of the lattice of flats. The conormal ring question and the full list of
+other valuation and evaluation problems in §9.4 remain unresolved here. For topological zeta
+functions see Ferroni and Vecchi, 2026.
+https://arxiv.org/abs/2606.05869v1
+
+Section 9.1 — Gedeon’s uniform dominance conjecture and its variants
+Status: Open in general
+First source found for the full paving class: Ferroni, Nasr and Vecchi, 2021-10-17, Theorem
+1.5, for P, Q and Z.
+https://arxiv.org/abs/2110.08869v1
+Ferroni and Schröter treat the corank-two comparison for Z in v1 Theorem 11.17 (v4 Theorem
+9.10), using a stronger γ comparison. The general coefficient bounds remain open.
+https://arxiv.org/abs/2208.04893v1
+
+V1 §11 — Ferroni–Nasr–Vecchi’s γ-positivity conjecture for Z
+Status: Proved
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, arXiv:2212.03190v1,
+Theorem 4.7.
+https://arxiv.org/abs/2212.03190v1
+
+Section 9.1 — Real-rootedness of P and Z
+Status: Disproved in general
+First source found for P: Ronnie Cheng and Shurui Liu, 2026-07-27, Corollary 1.3.
+https://arxiv.org/abs/2607.24186v1
+First source found for Z: Jens Niklas Eberhardt, 2026-09-17, §6, extended binary Golay
+matroid.
+https://arxiv.org/abs/2609.20903v1
+The special case of arbitrary corank-two matroids beyond the finite verification in Theorem
+9.11 remains open in the sources checked.
+Earlier announcement. Ferroni reported Eberhardt’s counterexample on MathOverflow on
+2026-07-28, before the detailed preprint.
+https://mathoverflow.net/a/513674
+
+Theorem 9.15 — Speyer’s uniqueness conjecture for the g-polynomial
+Status: Proved
+First source found stating uniqueness explicitly: Ferroni and Schröter, 2022-09-08, this
+paper, v2 Theorem 13.8.
+https://arxiv.org/abs/2208.04893v2
+See Theorem 9.15 and Appendix A of v4 for the conditions concerning loops and coloops and the
+spanning argument.
+https://arxiv.org/abs/2208.04893v4
+
+Conjecture 9.20 (v1 13.14) — Nonnegative coefficients of Speyer’s g-polynomial
+Status: Public claim
+First source found: Andrew Berget and Alex Fink, 2024-12-16, §1.4, invoking the original
+Fink–Shaw–Speyer reduction. The deduction has a gap because the corrected reduction needs an
+extra hypothesis.
+https://arxiv.org/abs/2412.11759v1
+https://arxiv.org/abs/2411.19521v2
+Anish Gupta gives a later proposed general proof, 2026-12-12, Theorem A. The sparse paving
+case appears in the source paper, v1 Theorem 13.15. Gao and Xie prove the split case, Theorem
+1.1.
+https://doi.org/10.5281/zenodo.25133033
+https://arxiv.org/abs/2609.35550v1
+
+V1 Conjecture 13.13 (v2 13.14) — Tropical f-vector bounds
+Status: Public claim for hypersimplices, open in the wider formulation checked
+First source found for the hypersimplex claim: Berget and Fink, 2024-12-16, Theorem E, subject
+to the gap above. Gupta’s later Theorem B specifically addresses hypersimplices.
+https://arxiv.org/abs/2412.11759v1
+https://doi.org/10.5281/zenodo.25133033
+The literal v1 conjecture here quantifies over subdivisions of the base polytope of every
+connected matroid. The statement of Gupta’s Theorem B alone does not establish that larger
+scope.
+
+Example 9.30 — Kook–Reiner–Stanton, Question 2 on spectrum polynomials
+Status: Answered negatively
+First source found: Ferroni and Schröter, 2022-08-09, this paper, v1 Example 12.10.
+https://arxiv.org/abs/2208.04893v1
+Two rank-three matroids on nine elements have identical spectrum polynomials and different
+Tutte polynomials.
+
+Paper 11  /  Hilbert–Poincaré series of matroid Chow rings and intersection cohomology
+======================================================================================
+Original version  https://arxiv.org/abs/2212.03190v1
+Revision checked  https://arxiv.org/abs/2212.03190v3
+
+Conjecture 1.6, ordinary and augmented Chow parts, and Conjecture 5.7 — Real roots and
+interlacing
+Status: Disproved
+First source found: Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li, 2026-10-12,
+arXiv:2610.17135v1, Theorem C and Corollary D.
+https://arxiv.org/abs/2610.17135v1
+The examples violate log-concavity for both Chow polynomials. Real interlacing would require
+real-rootedness of both polynomials.
+
+Conjecture 1.6, Z part — Proudfoot–Xu–Young real-rootedness conjecture
+Status: Disproved
+First source found: Jens Niklas Eberhardt, 2026-09-17, Condensed configurations and valuative
+matroid invariants, §6.
+https://arxiv.org/abs/2609.20903v1
+The extended binary Golay matroid has a Z-polynomial with nonreal roots.
+Earlier announcement. Ferroni reported Eberhardt’s counterexample on MathOverflow on
+2026-07-28, before the detailed preprint.
+https://mathoverflow.net/a/513674
+
+Conjecture 1.6, P part — Gedeon–Proudfoot–Young real-rootedness conjecture
+Status: Disproved
+First source found: Ronnie Cheng and Shurui Liu, 2026-07-27, Kazhdan–Lusztig polynomials of
+matroids need not be unimodal, Corollary 1.3.
+https://arxiv.org/abs/2607.24186v1
+The examples are representable over finite fields.
+
+Section 1.3 — Real-rootedness restricted to uniform matroids
+Status: Proved for each of the four polynomials
+First source found for augmented Chow: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, this
+paper, Theorem 5.2.
+https://arxiv.org/abs/2212.03190v1
+First source found for ordinary Chow: Petter Brändén and Lorenzo Vecchi, 2025-01-13, Theorem
+1.1.
+https://arxiv.org/abs/2501.07364v1
+First source found for Z: Matthew H. Y. Xie and Philip B. Zhang, 2026-09-07, Theorem 1.1,
+covering all sparse paving matroids.
+https://arxiv.org/abs/2609.07636v1
+First source found for P: Philip B. Zhang, 2026-10-05, Theorem 1.1, also for sparse paving
+matroids.
+https://arxiv.org/abs/2610.07099v1
+
+Corollary 3.17 (v1 Corollary 3.16) — Hameister–Rao–Simpson, Conjecture 6.2
+Status: Proved
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, this paper, Corollary
+3.16 and Appendix A.
+https://arxiv.org/abs/2212.03190v1
+The formula relates uniform Chow polynomials to h-polynomials of Bergman complexes. Binomial
+inversion gives the equivalent alternating formula.
+
+Conjecture 3.29 (v1 3.33, v2 3.35) — Uniform dominance for P and Z
+Status: Open in general
+The paving case is covered by Ferroni, Nasr and Vecchi, Theorem 1.5. M24 supplies a recurrence
+in another class but does not establish uniform dominance in general.
+https://arxiv.org/abs/2110.08869v1
+
+Section 3.7 — Uniform dominance for ordinary and augmented Chow polynomials
+Status: Proved
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, this paper, v1 Theorems
+1.12 and 3.35 (v3 Theorems 1.11 and 3.31).
+https://arxiv.org/abs/2212.03190v1
+
+Conjecture 3.32 (v1 3.36, v2 3.38) — Rank-preserving injection on chains under weak maps
+Status: Proved
+First source found: Ben Elias, Dane Miyata, Nicholas Proudfoot and Lorenzo Vecchi, 2024-01-12,
+Categorical valuative invariants of polyhedra and matroids, v1 Proposition 8.18 (v4
+Proposition 8.19).
+https://arxiv.org/abs/2401.06869v1
+The result was announced in the 2023 revision of the present paper, which cited work in
+preparation. The proposition proves the equivalent surjectivity statement for fixed rank
+sequences.
+
+Section 4 — Ferroni–Nasr–Vecchi, Conjecture 5.6 on γ-positivity of Z
+Status: Proved
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, this paper, Theorems
+1.8 and 4.7.
+https://arxiv.org/abs/2212.03190v1
+Theorem 3.23 in the same version gives γ-positivity for ordinary and augmented Chow
+polynomials.
+
+Remark 4.9 — Left or right nonsymmetric γ-positivity for P
+Status: Disproved
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, Remark 4.9.
+https://arxiv.org/abs/2212.03190v1
+The peak for U(15,16) is in degree 5, outside the two central degrees.
+
+Remark 4.9 — The observed peak near one third of the rank
+Status: Answered for uniform matroids of rank at least five and corank at least two
+First source found: Matthew H. Y. Xie and Zuo-Ru Zhang, 2026-09-30, Theorem 1.2.
+https://arxiv.org/abs/2609.40084v1
+For these uniform matroids the mode is floor(d/3) or the next integer, where d is the rank.
+The theorem gives the exact choice.
+
+Remark 4.10 (v1 Example 4.14) — Equivariant γ-positivity of Z
+Status: Disproved in general
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, Example 4.14 and
+Proposition 4.16.
+https://arxiv.org/abs/2212.03190v1
+The full symmetric action on U(2,2) already fails. The Boolean case permits only trivial
+actions. A classification of the largest allowed groups for arbitrary matroids remains open.
+See paper 17 and draft M04 for a refinement.
+
+V1 §4.5 — Equivariant deletion formulas
+Status: Proved
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, v1 Theorem 4.17, for
+the stabilizer of the deleted element.
+https://arxiv.org/abs/2212.03190v1
+The equivariant section was subsequently developed separately in paper 17.
+https://arxiv.org/abs/2406.19962
+
+Remarks 5.3 and 5.4 — Haglund–Zhang realizations
+Status: Disproved for the proposed generalizations
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, Remarks 5.3 and 5.4.
+https://arxiv.org/abs/2212.03190v1
+The examples are U(3,4) plus a coloop for augmented Chow and U(5,6) for ordinary Chow. The
+search for a different derangement-polynomial model is a separate question.
+
+Problem 5.5 — Braid Chow and augmented Chow polynomials
+Status: Partial
+First source found for real-rootedness and interlacing: Basile Coron, Luis Ferroni and Shiyue
+Li, 2025-11-17, Theorems 1.2, 1.3 and 1.8.
+https://arxiv.org/abs/2511.13819v1
+For formulas and recursions, Propositions 3.5–3.7 of the original paper specialize to chains
+of set partitions. A direct counterpart of the series-parallel model for P and Z was not
+located.
+https://arxiv.org/abs/2212.03190v1
+
+Section 5.3 — Enumerating Toeplitz minors and explaining them via Hodge–Riemann relations
+Status: Open for the literal finite matrices and proposed interpretations
+The standard real-rootedness criterion uses the infinite Toeplitz matrix. For that matrix the
+counterexamples to Conjecture 1.6 preclude a general unsigned count of all minors. A negative
+minor need not lie in the finite truncation printed here.
+
+Theorem 5.8 — Dotsenko’s Koszulness conjecture for matroid Chow rings
+Status: Proved
+First source found: Matthew Mastroeni and Jason McCullough, 2021-10-31, Chow rings of matroids
+are Koszul, v1 Theorem 1.1.
+https://arxiv.org/abs/2111.00393v1
+
+Remark 5.11 — Is every graded Möbius algebra Koszul?
+Status: Disproved
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, Remark 5.11.
+https://arxiv.org/abs/2212.03190v1
+The reciprocal Hilbert series test fails for U(3,5).
+
+Remark 5.11 — Rota’s unimodality conjecture for numbers of flats
+Status: Disproved
+First source found: Alexander Divoux, Chayim Lowen and Shouda Wang, 2026-07-24, Matroid flat
+counts are not unimodal, Theorem 1.2.
+https://arxiv.org/abs/2607.22515v1
+
+Paper 12  /  Kazhdan–Lusztig polynomials of braid matroids
+==========================================================
+Original version  https://arxiv.org/abs/2303.02253v1
+Revision checked  https://arxiv.org/abs/2303.02253v2
+
+Introduction — Elias–Proudfoot–Wakefield’s leading-coefficient conjecture
+Status: Proved
+First source found: Luis Ferroni and Matt Larson, 2023-03-03, Kazhdan–Lusztig polynomials of
+braid matroids, Theorem 1.1 and Corollary 2.12.
+https://arxiv.org/abs/2303.02253v1
+For the complete graph on 2k vertices, the top coefficient is (2k−3)!! (2k−1)^(k−2). Theorem
+1.1 interprets all coefficients of P and Z, and Theorem 1.2 gives an equivariant refinement.
+
+Before Proposition 2.13 — Explicit count of the connected objects for the other parity
+Status: Answered
+First source found: Alice L. L. Gao, Nicholas Proudfoot, Arthur L. B. Yang and Zhong-Xue
+Zhang, 2023-11-12, The combinatorics behind the leading Kazhdan–Lusztig coefficients of braid
+matroids, Corollary 1.6.
+https://arxiv.org/abs/2311.06929v1
+The connected contribution counts simple series-parallel matroids on 2k elements of rank k+1.
+
+Remark 2.4 — Can the series-parallel generating function be simplified?
+Status: Partial
+First source found: Nicholas Proudfoot, Yuan Xu and Ben Young, 2024-06-06, On the enumeration
+of series-parallel matroids, Theorem 1.6 and Proposition 1.4.
+https://arxiv.org/abs/2406.04502
+They give formulas for individual coefficients in general ranks and sizes. A simpler closed
+form for the entire generating function in (1) remains a separate question.
+
+Introduction — General real-rootedness conjectures recalled for P and Z
+Status: Disproved for arbitrary matroids
+First source found: Ronnie Cheng and Shurui Liu, 2026-07-27, arXiv:2607.24186, Corollary 1.3,
+for P.
+https://arxiv.org/abs/2607.24186
+First source found: Jens Niklas Eberhardt, 2026-09-17, arXiv:2609.20903, §6, for Z.
+https://arxiv.org/abs/2609.20903
+Neither counterexample addresses real-rootedness for braid matroids alone.
+
+Paper 13  /  Examples and counterexamples in Ehrhart theory
+===========================================================
+Original version  https://arxiv.org/abs/2307.10852v1
+Revision checked  https://arxiv.org/abs/2307.10852v4
+
+Repository drafts (unverified)
+  M29  Proof of Conjecture
+
+Conjectures 1.1 and 3.2 — Unimodality of h* for IDP polytopes
+Status: Disproved
+First source found: L. Ferroni, 2026-09-09, Unimodality shenanigans in Ehrhart theory, Theorem
+1.2.
+https://arxiv.org/abs/2609.10513v1
+Theorem 4.1 also supplies smooth examples with regular unimodular flag triangulations. The
+counterexamples disprove the broader unimodality prediction for standard graded Cohen–Macaulay
+domains attributed to Brenti in Section 3.
+
+Conjectures 1.2 and 5.7 — Log-concavity of Ehrhart series for IDP polytopes
+Status: Disproved
+First source found: L. Ferroni, 2026-09-09, arXiv:2609.10513v1, Theorem 1.3.
+https://arxiv.org/abs/2609.10513v1
+The nine-dimensional examples violate log-concavity at the second positive index. This
+concerns the values E(0), E(1), …, distinct from the coefficients of h* in Question 3.9(b).
+
+Introduction — Balletti’s Conjecture 8.7 on three-dimensional h*-vectors
+Status: Partial
+The first two inequalities follow from known lower bounds. I found no general proof or
+disproof of the full proposed region for polytopes with interior lattice points.
+https://arxiv.org/abs/1811.03357
+
+Section 2.1 — Oda’s conjecture and the stronger triangulation questions
+Status: Open
+The IDP property for arbitrary smooth lattice polytopes, the existence of regular unimodular
+triangulations, and the still stronger requirement of regular unimodular flag triangulations
+remain open in the sources checked.
+https://arxiv.org/abs/0812.1418
+
+Conjecture 3.1 — Stanley’s log-concavity conjecture for standard graded Cohen–Macaulay domains
+Status: Disproved
+First source found: G. Niesi and L. Robbiano, 1993, Disproving Hibi’s Conjecture with CoCoA or
+Projective Curves with bad Hilbert Functions, Example 2.3.
+https://doi.org/10.1007/978-1-4612-2752-6_14
+The h-vector (1, 3, 5, 4, 4, 1) has 4² < 5·4. The IDP-polytope version is addressed separately
+in Question 3.9(b).
+
+Question 3.4(a) — Log-concavity of h* under Cartesian products
+Status: Proved
+First source found: Y. Liu and J. Mao, 2026-09-10, Preservation of log-concavity under
+Hadamard products, Theorem 1.2 and Corollary 5.1.
+https://arxiv.org/abs/2609.11589v1
+The statement uses the survey’s convention that log-concavity excludes internal zeros.
+
+Question 3.4(b) — Unimodality of h* under Cartesian products
+Status: Disproved
+First source found: G. Balletti, 2023-09-28, A genetic algorithm to search the space of
+Ehrhart h*-vectors, Theorem 4.4.
+https://arxiv.org/abs/2309.16848v1
+The product has dimension 52. The survey’s earlier Example 3.5 answered the analogous question
+for general polynomial sequences, outside Ehrhart theory.
+
+Question 3.9(a) — A very ample polytope with nonunimodal h*
+Status: Answered affirmatively
+First source found: J. Hofscheier, V. Kurylenko and B. Nill, 2026-08-21, arXiv:2608.21507v1,
+Theorem 1.3.
+https://arxiv.org/abs/2608.21507v1
+Their 58-dimensional example is a Cartesian square and is not IDP. The IDP counterexamples
+followed in September 2026.
+
+Question 3.9(b) — An IDP polytope with non-log-concave h*
+Status: Answered affirmatively
+First source found: J. Hofscheier, V. Kurylenko and B. Nill, 2025-05-24, arXiv:2505.18896v1,
+Theorem 1.2.
+https://arxiv.org/abs/2505.18896v1
+The seven-dimensional example has h* = (1, 2, 3, 4, 5, 3, 2, 1). Theorem 1.3 also gives a 0/1
+example.
+
+Conjecture 3.17 — Quadratic triangulations of integral generalized permutohedra
+Status: Disproved
+First source found: J. A. De Loera, L. Ferroni, S. Morales and J. Rambau, 2026-06-09,
+arXiv:2606.11014v1, Theorem 1.1.
+https://arxiv.org/abs/2606.11014v1
+The Fano matroid base polytope has no regular unimodular flag triangulation. This also answers
+the Herzog–Hibi question about quadratic Gröbner bases.
+
+Discussion after Conjecture 3.17 — White’s conjectures on matroid toric ideals
+Status: Partial
+First source found for failure of symmetric-exchange generation: M. Larson, 2026-07-02,
+arXiv:2607.02208v1, Example 1.4 and Theorem 1.5.
+https://arxiv.org/abs/2607.02208v1
+Generation by arbitrary quadrics, the weakest version singled out in the survey, remains open
+in general. Failure of a quadratic Gröbner basis alone would not answer it.
+
+Section 3.3 — Hibi’s conjecture on unimodality of h* for reflexive polytopes
+Status: Disproved
+First source found: M. Mustaţă and S. Payne, 2005, Ehrhart polynomials and stringy Betti
+numbers.
+https://arxiv.org/abs/math/0504486
+
+Section 3.3 — Hibi–Ohsugi unimodality for Gorenstein IDP polytopes
+Status: Proved
+First source found: K. Adiprasito, S. Papadakis, V. Petrotou and J. K. Steinmeyer, 2022-10-19,
+Beyond positivity in Ehrhart theory, Theorem 1.3.
+https://arxiv.org/abs/2210.10734v1
+The theorem treats the reflexive IDP case. The passage to general Gorenstein IDP polytopes
+uses W. Bruns and T. Römer, h-vectors of Gorenstein polytopes, Corollary 7.
+https://arxiv.org/abs/math/0508392
+
+Conjecture 3.28 in v1 — Existence of a Gorenstein polytope with a quadratic triangulation and
+nonreal h* roots
+Status: Proved
+First source found: H. Ohsugi and A. Tsuchiya, 2018-10-29, arXiv:1810.12258v1, Example 3.6 and
+the proof of Proposition 3.7.
+https://arxiv.org/abs/1810.12258v1
+The example and its flag regular unimodular triangulation predate the survey. Ferroni and
+Higashitani explicitly resolved their v1 conjecture in v2 (2023-07-27), Theorem 3.23, now
+Theorem 3.24.
+https://arxiv.org/abs/2307.10852v2
+
+Conjecture 3.28 in v4 (v1 Conjecture 3.26) — Ehrhart version of Gal’s conjecture
+Status: Open in general
+The prediction is γ-positivity of h* for Gorenstein polytopes admitting regular unimodular
+flag triangulations. Brändén proved the graded order-polytope case. Ferroni’s 2026-10-27
+supplement, Cayley sums of rectangular prisms and Gal’s conjecture, Theorem 1.1, proves the
+Gorenstein Cayley-box case.
+https://arxiv.org/abs/math/0406019
+https://drive.google.com/file/d/1Ivwmq8Upq5bFML6eQTygD7V_g_8PD0g0/view?usp=sharing
+
+Conjecture 4.3 — Prescribed signs of Ehrhart coefficients
+Status: Proved in the corrected formulation
+First source found: F. Liu, S. Tao and G. Xin, 2026-05-22, arXiv:2605.23544v1, Theorem 1.7.
+https://arxiv.org/abs/2605.23544v1
+The Hibi–Higashitani–Tsuchiya–Yoshida problem allows arbitrary negative positions among 1
+through d−2. The survey corrected the required nonnegative positions from {0, 1, d} to {0,
+d−1, d} in v2. The literal v1 statement fails because the second-highest coefficient is half
+the normalized boundary volume.
+https://arxiv.org/abs/2307.10852v2
+
+Theorem 4.5 and Section 6.1 — Ehrhart positivity for matroids and integral generalized
+permutohedra
+Status: Disproved
+First source found: L. Ferroni, 2021-05-10, Matroids are not Ehrhart positive, v1 Theorem 2.9.
+https://arxiv.org/abs/2105.04465v1
+A rank-nine sparse paving matroid on 20 elements disproves both the De Loera–Haws–Köppe and
+Castillo–Liu conjectures.
+
+Remark 4.7 — Bruns’s question on Ehrhart positivity for smooth polytopes
+Status: Disproved
+First source found: F. Castillo, F. Liu, B. Nill and A. Paffenholz, 2017, Smooth polytopes
+with negative Ehrhart coefficients.
+https://arxiv.org/abs/1704.05532
+
+Conjecture 4.8 — Ehrhart positivity for positroids
+Status: Public proof claims
+First source found: L. Ferroni, 2026-11-19, Ehrhart positivity for polypositroids, Hexagon
+2611.00653v1, Theorem 1.1 and Corollary 1.2.
+https://hexagonmath.org/2611.00653v1
+This proves the stronger statement for integral polypositroids. Y. Li and S. Shao posted
+Theorem 1.1 of their paper on 2026-11-26. Their arXiv comments report an earlier discovery
+date of 2026-10-13.
+https://arxiv.org/abs/2611.36392v1
+https://arxiv.org/abs/2611.36392v2
+
+After Conjecture 4.8 — Fan–Li positivity for notched rectangle matroids
+Status: Proved
+First source found: L. Ferroni, A. H. Morales and G. Panova, 2026-05-21, Ehrhart positivity
+for lattice path matroids, Theorem 1.2.
+https://arxiv.org/abs/2605.22673v1
+The result includes all Schubert matroids and hence the cuspidal class.
+
+After Conjecture 4.8 — Hanely et al. on Ehrhart positivity of panhandle matroids
+Status: Proved
+First source found: D. Deligeorgaki, D. McGinnis and A. R. Vindas-Meléndez, 2023-11-02,
+arXiv:2311.01640v1, Theorem 1.2.
+https://arxiv.org/abs/2311.01640v1
+
+Conjecture 4.9(i) — Ehrhart positivity for edge polytopes
+Status: Public counterexample claim
+First source found: C. Davis, 2026-12-08, Disproof of the Ehrhart Positivity Conjecture for
+Edge Polytopes.
+https://itsdavis.com/solved-conjectures/results/ferroni-higashitani-edge-polytope-ehrhart/proof/
+Proof file in the repository on 2026-12-08
+https://github.com/1337isnot1337/solved-conjectures/blob/f5d1bcf037190e072372cb2d34867bb79a90963c/results/ferroni-higashitani-edge-polytope-ehrhart/PROOF.md
+The construction covers disjoint unions of four equal cliques and a connected family.
+
+Conjecture 4.9(ii) — Ehrhart positivity for symmetric edge polytopes
+Status: Public counterexample claim
+First source found: J. Nistal, 2026-12-12, Symmetric edge polytopes need not be Ehrhart
+positive, Theorem 1.
+https://aixiv.online/abs/2612.04104
+The claimed counterexamples have negative linear Ehrhart coefficients even though their
+h*-polynomials are γ-positive.
+
+Section 4.3 — Postnikov’s question on Ehrhart positivity and h*-unimodality
+Status: Answered
+First source found: F. Liu and L. Solus, 2018-04-23, On the Relationship Between Ehrhart
+Unimodality and Ehrhart Positivity.
+https://arxiv.org/abs/1804.08258v1
+All four combinations occur. The survey’s Theorem 4.10 gives a positive implication with the
+additional hypothesis of real-rootedness of the Ehrhart polynomial.
+
+Problem 4.23, item 1 — Magic positivity for partial permutohedra
+Status: Disproved in general, partial classification
+First source found: F. Liu and Z. Zhang, 2026-07-04, arXiv:2607.03854v1, Theorems 1.3 and 1.6.
+https://arxiv.org/abs/2607.03854v1
+For n ≥ m−1 the only exception is P(2,1). The paper also treats n = 1, 2, 3 below that range.
+A full classification for n < m−1 remains open in the sources checked.
+
+Problem 4.23, item 2 — Magic positivity for harmonic polytopes
+Status: Open in general
+S. Schubr, 2026-11-27, reports explicit positive formulas at the lower end and asymptotic
+results at the upper end of the coefficient sequence. These bounds leave the general question
+open.
+https://research.luminaryoddities.org/all-research?edition=1&paper=magic-positivity-fertilitopes-harmonic-polytope-upper-coefficients
+
+Problem 4.23, item 3 — Magic positivity for bipermutahedra
+Status: Open
+No general proof or counterexample located.
+
+Problem 4.23, item 4 — Magic positivity for fertilitopes
+Status: Public counterexample claim
+First source found: S. Schubr, 2026-11-27, Magic positivity of fertilitopes and the upper
+coefficients of the harmonic polytope, edition 1.
+https://research.luminaryoddities.org/all-research?edition=1&paper=magic-positivity-fertilitopes-harmonic-polytope-upper-coefficients
+The reported negative coefficients rule out universal positivity. The same source gives
+sufficient conditions on weights in the tree of simplex supports.
+
+Problem 4.23, item 5 — Magic positivity for generalized parking-function polytopes
+Status: Disproved in general, partial classification
+First source found for the exceptional triangle: F. Liu and Z. Zhang, 2026-07-04,
+arXiv:2607.03854v1, Theorem 1.3, P(2,1).
+https://arxiv.org/abs/2607.03854v1
+The triangle is the ordinary parking-function polytope in dimension two. C. Hill, A. Luo, V.
+Trinh and A. R. Vindas-Meléndez, 2026-07-16, Theorem 7.2, prove that it is the only exception
+in the two-parameter family Xₙ(a,b,…,b).
+https://arxiv.org/abs/2607.15503v1
+For unrestricted vectors in dimension at least three, the earliest public counterexample claim
+found is E. Chan, 2026-11-26, aiXiv:2611.03093, in dimension 14.
+https://aixiv.online/abs/2611.03093
+
+After Problem 4.23 — Classification of magic-positive Y-generalized permutohedra
+Status: Open in general
+N. Avila, L. Ferroni and A. H. Morales, 2026, Theorem 1.3, give a sufficient condition for
+large coefficients. Example 5.3 exhibits failure in general.
+https://arxiv.org/abs/2603.19194v1
+
+Question 5.1 — When is the Ehrhart series log-concave?
+Status: Partial
+The survey proves several sufficient conditions in Proposition 5.3 and Theorem 5.9, with
+arbitrarily many possible failures as dimension grows in Theorem 5.2.
+https://arxiv.org/abs/2307.10852v1
+M29 proposes a finite test in terms of h*, dimension and degree. A structural characterization
+remains open in the public record checked.
+
+Section 5.1 — Implications between h*-unimodality, Ehrhart positivity and log-concavity of the
+Ehrhart series
+Status: Answered
+First source found: L. Ferroni and A. Higashitani, 2023-07-20, arXiv:2307.10852v1, Theorems
+5.4, 5.5 and 5.8.
+https://arxiv.org/abs/2307.10852v1
+Neither h*-unimodality nor Ehrhart positivity suffices for log-concavity of the series.
+Conversely a log-concave series need not have unimodal h*.
+
+Question 5.10 in v1 — Log-concavity of the interior Ehrhart series for all lattice polytopes
+Status: Disproved
+First source found: L. Ferroni and A. Higashitani, 2023-09-29, arXiv:2307.10852v3, Theorem
+5.10 (v4 Theorem 5.11).
+https://arxiv.org/abs/2307.10852v3
+A four-dimensional reflexive polytope has first three interior counts 1, 6, 41. It is not very
+ample.
+
+Question 5.12(a) (v3 Question 5.11(a)) — Failure at the first three interior counts for a very
+ample polytope
+Status: Public affirmative answer
+First source found: C. Davis, 2026-11-24, A counterexample at the first three interior Ehrhart
+values.
+https://github.com/1337isnot1337/solved-conjectures/pull/412
+https://itsdavis.com/solved-conjectures/results/ferroni-higashitani-early-interior-ehrhart/proof/
+Proof file in the repository on 2026-11-24
+https://github.com/1337isnot1337/solved-conjectures/blob/0db9cab29b0181685a2555f0e8f17cb9ac437fb8/results/ferroni-higashitani-early-interior-ehrhart/PROOF.md
+The dimension-170 IDP example satisfies |E(−2)|² < |E(−1)|·|E(−3)|.
+
+Question 5.12(b) (v3 Question 5.11(b)) — Any failure of interior log-concavity for a very
+ample polytope
+Status: Answered affirmatively
+First source found: L. Ferroni, 2026-09-09, arXiv:2609.10513v1, Corollary 6.1.
+https://arxiv.org/abs/2609.10513v1
+The Gorenstein IDP example fails at the sixth interior count. By Proposition 5.10 of the
+survey in v4, this also disproves the proposed log-concavity of the absolute K-polynomial
+coefficients for very ample polytopes.
+
+Section 6.1 and the discussion before Problem 4.23 — Real-rootedness of matroid and
+generalized permutohedron h*-polynomials
+Status: Disproved
+First source found: H. Fu, 2026-09-29, arXiv:2609.37439v1, Theorem 1.1(2).
+https://arxiv.org/abs/2609.37439v1
+The theta graph with path lengths 4, 561 and 600 and the dual rank-two matroid have the same
+non-real-rooted h*. Every matroid base polytope is a generalized permutohedron.
+
+Section 6.1 — Unimodality of matroid h*-polynomials
+Status: Open in general
+The known failure of real-rootedness does not decide the unimodality question of De Loera,
+Haws and Köppe. Neither does a counterexample for general IDP polytopes.
+
+Section 6.1 — Unimodality of h* for alcoved polytopes
+Status: Open in general
+The question of Sinn and Sjöberg remains open in the sources checked. Positivity of Ehrhart
+coefficients for the narrower class of polypositroids would not imply it.
+
+Section 6.1 — Ehrhart positivity for shard polytopes
+Status: Proved
+First source found: L. Ferroni, A. H. Morales and G. Panova, 2025-03-20, Skew shapes, Ehrhart
+positivity, and beyond, Corollaries 1.3 and 5.9.
+https://arxiv.org/abs/2503.16403v1
+The result applies to type A shard polytopes.
+
+Section 6.1 — Real-rootedness of h* for shard polytopes
+Status: Open in the public record checked
+Ferroni, Morales and Panova, Proposition 5.8, identify type A shard polytopes with snake
+matroid polytopes. The general counterexample for series-parallel matroids does not by itself
+settle this subclass.
+https://arxiv.org/abs/2503.16403v1
+
+Section 6.1 — Hypersimplex h*-real-rootedness and unimodality
+Status: Open in general
+K. Adiprasito and M. Zhang, Eventual unimodality of the hypersimplex, prove results in rank
+three and for each fixed rank when the ground set is sufficiently large.
+https://hal.science/hal-05747878v1
+
+Section 6.1 — Neggers–Stanley real-rootedness for order polytopes
+Status: Disproved
+First source found for naturally labeled posets: J. R. Stembridge, Counterexamples to the
+poset conjectures of Neggers, Stanley, and Stembridge, circulated in 2005 and published in
+2007.
+https://doi.org/10.1090/S0002-9947-06-04271-1
+Counterexamples for arbitrary labelings predated this result. The naturally labeled case is
+the one needed for order polytopes.
+
+Section 6.1 — Remaining order-polytope questions
+Status: Open in general
+I found no resolution of h*-unimodality or h*-log-concavity for arbitrary order polytopes. For
+graded posets, γ-positivity gives unimodality, but real-rootedness and log-concavity remain
+open in the sources checked.
+https://arxiv.org/abs/math/0406019
+
+Section 6.1 — Ohsugi–Tsuchiya γ-positivity for symmetric edge polytopes
+Status: Disproved
+First source found: L. Ferroni, 2026-07-02, Symmetric edge polytopes are not gamma-positive,
+Theorem 1.1.
+https://arxiv.org/abs/2607.02424v1
+This concerns h* in the γ-basis, a separate assertion from Conjecture 4.9(ii).
+
+Section 6.1 — Unimodular triangulations of lattice zonotopes
+Status: Public counterexample claim
+First source found: P. Graham, 2026-11-23, A lattice parallelepiped with no unimodular
+triangulation, Hexagon 2611.00855v1.
+https://hexagonmath.org/2611.00855v1
+The proposed four-dimensional parallelepiped is already a lattice zonotope.
+
+Paper 14  /  Face enumeration for split matroid polytopes
+=========================================================
+Original version  https://arxiv.org/abs/2310.05487v1
+Revision checked  https://arxiv.org/abs/2310.05487v2
+
+Repository drafts (unverified)
+  M22  Proof of Conjecture
+
+Remark 2.13 — The cd-index in rank two with three parallel classes
+Status: Answered
+First source found: Tommaso Faustini and Alejandro Vargas, 2025-12-04, arXiv:2512.05250v1,
+Theorem 4.2 and Remark 4.10.
+https://arxiv.org/abs/2512.05250v1
+The connected split recursion covers precisely the missing case in Kim’s rank-two calculation.
+
+Problem 3.1 — Faces of the independence polytope of a connected split matroid
+Status: Open in the public record checked
+Draft M22 proposes a sum over tight flats and a split-matroid specialization in terms of
+cyclic-flat sizes and ranks.
+
+Question 3.2 — Cuts and the data needed to recover an arbitrary matroid f-vector
+Status: Open in general
+M22 proposes an exact test using incidence data for simultaneous cuts. It leaves open how far
+these data can be compressed.
+
+Problem 3.3 — Supporting split hyperplanes of 0/1-polytopes
+Status: Open in the public record checked
+M22 gives a proposed reconstruction from oriented supporting splits and a finite algorithm.
+Its cost can be exponential.
+
+Discussion preceding Question 3.4 — Stanley’s pure O-sequence conjecture
+Status: Open in general
+This concerns the h-vector of the independence complex. A recent public claim covers rank
+five.
+https://hexagonmath.org/pdf/2612.01255v1
+
+Discussion preceding Question 3.4 — Top-heaviness of the Whitney numbers
+Status: Proved
+First source found: Tom Braden, June Huh, Jacob Matherne, Nicholas Proudfoot and Botong Wang,
+2020-10-13, Singular Hodge theory for combinatorial geometries, Theorem 1.1.
+https://arxiv.org/abs/2010.06088
+The theorem compares counts of flats in complementary ranks.
+
+Discussion preceding Question 3.4 — Unimodality of the Whitney numbers
+Status: Disproved
+First source found: Alexander Divoux, Chayim Lowen and Shouda Wang, 2026-07-24, Matroid flat
+counts are not unimodal, Theorem 1.2.
+https://arxiv.org/abs/2607.22515v1
+This concerns the lattice of flats. The face numbers in Question 3.4 are different.
+
+Question 3.4 — Unimodality and log-concavity of matroid base-polytope f-vectors
+Status: Open in general for both assertions
+The computations reported in the paper cover particular families and sizes. The failures for
+flat counts and augmented Bergman complexes do not answer this question.
+
+Problem 3.5 — Can a fixed initial segment determine the entire f-vector?
+Status: Public claim of a negative answer
+First source found: Ali Romman, 2026, FerroniFacePrefix, pull request 30 and claim IIS-C-1733.
+https://github.com/aliromman/math/pull/30
+https://isitsolved.com/claims/1733
+The construction gives connected rank-two examples with the same initial face counts but
+different facet counts for every prescribed prefix length. The Lean proof was not
+independently checked here.
+
+Conjecture 3.6 — Extension complexity of the specified sparse paving family
+Status: Open
+The nonconstructive lower bound of Rothvoß does not identify this particular lexicographically
+selected family. Proposition 3.7 proves exponential growth of its facet count, which alone
+yields only a linear lower bound on extension complexity.
+
+After Conjecture 3.6 — Determine the extremal matroid S_n, in particular S_20
+Status: Open in the public record checked
+The associated constant-weight code has length n, weight floor(n/2) and minimum distance four.
+The question also specifies a tie-breaking rule among maximum codes.
+
+Paper 15  /  Schubert matroids, Delannoy paths, and Speyer’s invariant
+======================================================================
+Original version  https://arxiv.org/abs/2311.01397v1
+
+Conjecture 1.1 — Speyer’s tropical f-vector bounds and simultaneous equality
+Status: Public claim
+First source found: Andrew Berget and Alex Fink, 2024-12-16, The external activity complex of
+a pair of matroids, Theorem E. The original deduction of the full bounds has a gap.
+https://arxiv.org/abs/2412.11759v1
+The deduction used Fink–Shaw–Speyer’s Theorem 1.5. Their revised version adds a hypothesis
+after a sign error. The earlier unconditional claim cannot serve as a proof on that basis.
+https://arxiv.org/abs/2411.19521v2
+Later proposed solution: Anish Gupta, 2026-12-12, Pointed chambers, Speyer’s polynomial and
+the tropical f-vector conjecture, Theorem B. The statement includes the equality criterion.
+This new proof has not been independently checked here.
+https://doi.org/10.5281/zenodo.25133033
+
+Definition 1.2 — Speyer’s uniqueness question for the g-polynomial
+Status: Proved
+First source found stating uniqueness explicitly: Ferroni and Schröter, 2022-09-08,
+arXiv:2208.04893v2, Theorem 13.8.
+https://arxiv.org/abs/2208.04893v2
+See also Theorem 9.15 and Appendix A of v4 for the conditions concerning loops and coloops and
+the spanning argument.
+https://arxiv.org/abs/2208.04893v4
+
+After Definition 1.2 — López de Medrano–Rincón–Shaw, Conjecture 1 on a Chow formula for g
+Status: Proved with a sign correction
+First source found: Andrew Berget, Christopher Eur, Hunter Spink and Dennis Tseng, 2021-03-14,
+Tautological classes of matroids, v1 Theorem 10.11 (later Theorem 10.12).
+https://arxiv.org/abs/2103.08021v1
+The formula for loopless, coloopless matroids includes a global sign determined by the number
+of connected components.
+
+Conjecture 1.3 — Nonnegativity of every coefficient of Speyer’s g-polynomial
+Status: Public claim
+First source found: The same 2024 argument in Berget–Fink, §1.4, claimed this via the now
+restricted Fink–Shaw–Speyer reduction. The omega coefficient alone does not establish the
+assertion.
+https://arxiv.org/abs/2412.11759
+A later proposed general proof is Gupta, 2026-12-12, Theorem A. This is separate from signed
+evaluations at shifted arguments.
+https://doi.org/10.5281/zenodo.25133033
+
+Remark 3.7 — What further information about g is encoded by the Tutte polynomial?
+Status: Open in general
+The source recovers the first nonzero degree and evaluation at −1 via factorization and
+connected components. Its question concerns additional recoverable data.
+
+Conjecture 4.6 — Shifted positivity under series-parallel subdivisions
+Status: Open
+For connected M with an admissible subdivision, the shift is applied to g_M(t)/t. The Schubert
+case is proved in this paper, Corollary 4.4. The Fano example after the corollary shows why
+one cannot simply drop the subdivision hypothesis.
+https://arxiv.org/abs/2311.01397v1
+
+After Conjecture 4.6 — Subdivisions for positroids, transversal matroids and their duals
+Status: Answered for these classes
+First source found: Alex Fink and Felipe Rincón, 2013, Stiefel tropical linear spaces, for the
+construction in the transversal case. Duality gives the cotransversal case.
+https://arxiv.org/abs/1305.6329
+First source found for positroids: David Speyer and Lauren K. Williams, 2020-03-19, The
+positive Dressian equals the positive tropical Grassmannian, Theorem 6.6 on finest regular
+positroidal subdivisions.
+https://arxiv.org/abs/2003.10231
+Ferroni, Morales and Panova explicitly record the consequences for these classes and for
+gammoids in §4.4.
+https://arxiv.org/abs/2605.22673
+
+After Conjecture 4.6 — Characterization and a positroid analogue of admissible paths
+Status: Open in general
+The known classes do not give a characterization. The proposed combinatorial model for
+positroids and the shifted positivity question are stronger than the existence of a
+subdivision.
+
+Paper 16  /  Tutte polynomials of matroids as universal valuative invariants
+============================================================================
+Original version  https://arxiv.org/abs/2403.17696v1
+Revision checked  https://arxiv.org/abs/2403.17696v3
+
+Repository drafts (unverified)
+  M19  Corrigendum
+
+Problem 6.1 — Universality for other valuative invariants
+Status: Open in general
+The requested classification is analogous to Theorem A. The paper singles out the spectrum
+polynomial. Knowing that it is valuative does not classify the minor- and dual-closed families
+on which it is universal.
+
+Problem 6.2 — Classifying maximal families without dual closure
+Status: Open
+Theorem A treats classes closed under both minors and duality. The cases at sizes four and
+five in Section 6.2 explain why dual closure matters.
+
+Question 6.3 (unnumbered in v1) — Finitely many forbidden minors
+Status: Open
+This asks whether each inclusion-maximal minor-closed class on which the Tutte polynomial is
+valuatively universal has a finite list of excluded minors.
+
+Problem 6.4 (v1 Problem 6.3) — Interpret the coefficients of the graphic Schubert expansion
+Status: Open in the public record checked
+The source proves the expansion in Theorem E. Repository draft M19 proposes a signed formula
+using deletion–contraction trees, and also treats the cuspidal and uniform variants.
+
+Theorem D — Integral coordinates in the uniform family with loops and coloops
+Status: Disproved by an earlier example
+First source found: Joseph P. S. Kung, 2015-09-07, Syzygies on Tutte polynomials of freedom
+matroids, v1, relation following Proposition 6.5 and observation immediately after Proposition
+6.7.
+https://arxiv.org/abs/1509.02117v1
+Kung explicitly notes failure of the integral basis property for the join-irreducible family
+of rank two on four elements. His relation forces the coefficient of F(1100) in F(1010) to be
+1/2. This predates Theorem D. M19 spells out the consequence for Theorem D and proposes the
+general lattice quotient.
+
+Problem 6.5 (v1 Problem 6.4, suggested by Kung) — Tutte ranks of simple graphic and simple
+binary matroids
+Status: Open in general
+The formula for all simple matroids in Section 6.4 does not determine the rank for either of
+these more restricted classes.
+
+Section 2 — Derksen’s universality conjecture for the G-invariant
+Status: Proved over the rationals
+First source found: Derksen and Fink, 2009-08-20, Valuative invariants for polymatroids,
+Theorem 1.4.
+https://arxiv.org/abs/0908.2988v1
+The theorem states the spanning assertion for rational-valued invariants. It does not by
+itself give an integral extension of an arbitrary homomorphism defined on a subgroup.
+
+Final remarks — Multiplicative Merino–Welsh inequality for loopless, coloopless matroids
+Status: Proved for split matroids and disproved for unrestricted matroids
+First source found for split matroids: Ferroni and Schröter, 2022-04-14, Theorem 1.3.
+https://arxiv.org/abs/2204.07132v1
+First general counterexamples found: Beke, Csáji, Csikvári and Pituk, 2023-11-03, Theorem 1.1.
+https://arxiv.org/abs/2311.01932v1
+The general matroid counterexamples do not disprove the original graph conjecture.
+
+Paper 17  /  Deletion formulas for equivariant Kazhdan–Lusztig polynomials of matroids
+======================================================================================
+Original version  https://arxiv.org/abs/2406.19962v1
+Revision checked  https://arxiv.org/abs/2406.19962v3
+
+Repository drafts (unverified)
+  M04  Counterexample to conjecture
+
+Question 3.3, first part — Γ-positivity of the equivariant Z-polynomial of U(k,n) for the
+symmetric group on n−k+1 coordinates
+Status: Open in the public record checked
+Repository draft M04 proposes a counterexample. For U(4,6), the trivial multiplicity of Γ₂ for
+the indicated S₃ action is −1. This is a more specific action than in the older counterexample
+below.
+
+Question 3.3, second part — Largest group retaining Γ-positivity
+Status: Open in general
+M04 proposes the maximum for coordinate symmetric groups in rank four. It also distinguishes a
+greatest subgroup under inclusion, which need not exist, from a subgroup of maximum order. The
+latter optimization for arbitrary groups and ranks remains unresolved.
+
+Section 2 and Remark 3.1 — Unrestricted equivariant Γ-positivity
+Status: Disproved
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, arXiv:2212.03190v1,
+Example 4.14.
+https://arxiv.org/abs/2212.03190v1
+The full S₂ action on the two-element Boolean matroid gives a negative trivial multiplicity.
+Example 2.5 in the deletion paper revisits this example. In Question 3.3 the action on that
+matroid is trivial, so the two questions are different.
+
+Paper 18  /  Preservation of inequalities under Hadamard products
+=================================================================
+Original version  https://arxiv.org/abs/2408.12386v1
+Revision checked  https://arxiv.org/abs/2408.12386v2
+
+Conjecture 1.6 — Fischer–Kubitzke’s conjecture on large Hadamard powers
+Status: Disproved
+First source found: P. Brändén, L. Ferroni and K. Jochemko, 2024-08-22, arXiv:2408.12386v1,
+Theorems 1.7 and 5.1.
+https://arxiv.org/abs/2408.12386v1
+The Reeve tetrahedron with h* = 1 + 7x² gives an Ehrhart polynomial p for which W(pⁿ) fails
+log-concavity for every positive integer n. This rules out eventual real-rootedness.
+
+Question 6.1 — Preservation of ordinary log-concavity under Hadamard products
+Status: Proved
+First source found: Y. Liu and J. Mao, 2026-09-10, Preservation of log-concavity under
+Hadamard products, Theorem 1.2.
+https://arxiv.org/abs/2609.11589v1
+For nonnegative, log-concave coefficient sequences with no internal zeros, the property passes
+from W(p) and W(q) to W(pq). Remark 4.2 addresses the no-gap assumption. Corollary 5.1 answers
+Ferroni–Higashitani, Question 3.4(a).
+
+Section 6 — Does the operator in Lemma 3.3 (v1 Lemma 3.2) preserve the denormalized Lorentzian
+property?
+Status: Proved
+First source found: L. Ferroni, G. Panova and L. Venturello, 2025-02-13, Preservation of
+log-concavity on gamma polynomials, Theorem 1.3 and the paragraph following it.
+https://arxiv.org/abs/2502.08948v1
+The bivariate statement is equivalent to passing log-concavity without internal zeros from the
+γ-polynomial to the symmetric polynomial.
+
+Section 3.2 — Real-rootedness and log-concavity of matroid Kazhdan–Lusztig polynomials
+Status: Disproved
+First source found: R. Cheng and S. Liu, 2026-07-27, arXiv:2607.24186v1, Corollary 1.3.
+https://arxiv.org/abs/2607.24186v1
+The examples over finite fields fail even unimodality.
+
+Section 3.2 — Real-rootedness of matroid Z-polynomials
+Status: Disproved
+First source found: J. N. Eberhardt, 2026-09-17, arXiv:2609.20903v1, Theorem 6.1.
+https://arxiv.org/abs/2609.20903v1
+The extended binary Golay matroid has a Z-polynomial with nonreal roots.
+Earlier announcement. Ferroni reported Eberhardt’s counterexample on MathOverflow on
+2026-07-28, before the detailed preprint.
+https://mathoverflow.net/a/513674
+
+Section 3.2 — Log-concavity of matroid Z-polynomials
+Status: Disproved
+First source found: T. Faustini and N. Nepal, 2026-11-27, arXiv:2611.37780v1, Remark 5.3.
+https://arxiv.org/abs/2611.37780v1
+The rank-seven truncation of the direct sum of two copies of the affine Klein matroid M₉₇
+violates log-concavity at degree two.
+
+Paper 19  /  A convex ear decomposition of the augmented Bergman complex of a matroid
+=====================================================================================
+Original version  https://arxiv.org/abs/2410.08812v1
+Revision checked  https://arxiv.org/abs/2410.08812v2
+
+Repository drafts (unverified)
+  M27  Counterexample to conjecture
+
+Conjecture 4.1 (Athanasiadis–Kalampogia-Evangelinou) — Real-rootedness of the ordinary Bergman
+f- and h-polynomials
+Status: Disproved, including the weaker log-concavity and ultra-log-concavity assertions
+First source found: Bérczi, Coron, Eur and Li, 2026-10-12, arXiv:2610.17135v1, Theorems A and
+B and Corollary D.
+https://arxiv.org/abs/2610.17135v1
+The chain polynomial is the f-polynomial of the order complex of the proper part of the
+lattice of flats. The examples also violate log-concavity of its h-polynomial.
+
+Example 4.2 — Log-concavity of both augmented vectors and unimodality of the augmented
+h-vector
+Status: Disproved in the source paper
+First source found: Athanasiadis and Ferroni, 2024-10-11, arXiv:2410.08812v1, Example 4.2.
+https://arxiv.org/abs/2410.08812v1
+The f-vector of U(4,189) fails log-concavity. The h-vector of U(5,83) fails even unimodality.
+
+Example 4.2, final sentence — Must the augmented f-vector be unimodal?
+Status: Open in the public record checked
+M27 proposes counterexamples U(7,n) for n ≥ 27,412 and a sharp rank threshold for uniform
+matroids. The article’s example for the h-vector does not settle this question.
+
+Remark 4.3 — Ratio inequalities for doubly Cohen–Macaulay complexes (Athanasiadis–Tzanaki,
+Question 7.2)
+Status: Disproved
+First source found: Larson and Stapledon, 2025-04-28, Complementary vectors of simplicial
+complexes, v1 Example 4.9.
+https://arxiv.org/abs/2504.20264v1
+Their example has 33/36 > 43/47 and admits a convex ear decomposition.
+
+Remark 4.3 — The same ratios for augmented Bergman complexes
+Status: Open
+The general counterexample does not establish a failure for this family.
+
+Theorem 5.1 — Hameister–Rao–Simpson, Conjecture 6.2, on uniform matroids
+Status: Proved
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, arXiv:2212.03190v1,
+Corollary 3.16 (later Corollary 3.17).
+https://arxiv.org/abs/2212.03190v1
+This relates the Bergman h-polynomial to the Chow polynomials of uniform matroids.
+
+Introduction — Mason’s strongest conjecture on independent sets
+Status: Proved independently
+First sources found: Anari, Liu, Oveis Gharan and Vinzant, 2018-11-05, Section 5, and Brändén
+and Huh, 2018-11-05, Corollary 7.
+https://arxiv.org/abs/1811.01600v1
+https://arxiv.org/abs/1811.01696v1
+These results concern the independence complex. The analogous assertions for Bergman complexes
+are separate.
+
+Paper 20  /  Preservation of log-concavity on gamma polynomials
+===============================================================
+Original version  https://arxiv.org/abs/2502.08948v1
+Revision checked  https://arxiv.org/abs/2502.08948v2
+
+Repository drafts (unverified)
+  M36  Partial result
+
+Introduction — Brändén–Ferroni–Jochemko’s question on the γ-transform
+Status: Proved
+First source found: L. Ferroni, G. Panova and L. Venturello, 2025-02-13, arXiv:2502.08948v1,
+Theorem 1.3.
+https://arxiv.org/abs/2502.08948v1
+A log-concave γ-polynomial without internal zeros yields a symmetric polynomial with the same
+two properties. The question arose in Section 6 of arXiv:2408.12386v1.
+
+After Example 2.3 — Nonnegative decomposition with fixed sum of γ-indices
+Status: Proved
+First source found: L. Ferroni, G. Panova and L. Venturello, 2025-02-13, arXiv:2502.08948v1,
+Lemmas 3.3 and 4.1 and Theorem 4.2.
+https://arxiv.org/abs/2502.08948v1
+Grouping terms by j + k and applying summation by parts gives nonnegative contributions. The
+end terms use the convention that γ vanishes outside its range.
+
+After Remark 3.2 — Signs of individual mixed coefficients
+Status: Partial
+The paper gives an explicit coefficient formula in Lemma 3.1 and a sign pattern for fixed j +
+k in Lemma 3.3.
+https://arxiv.org/abs/2502.08948v1
+M36 gives a proposed sign test as the ambient degree varies. The passage motivating this
+refinement is an observation about the difficulty of the sign problem, with no separately
+numbered conjecture.
+
+Paper 21  /  The polytope of all matroids
+=========================================
+Original version  https://arxiv.org/abs/2502.20157v1
+Revision checked  https://arxiv.org/abs/2502.20157v2
+
+Repository drafts (unverified)
+  M25  Proof of Conjecture
+  M26  Proof of Conjecture
+
+Conjecture 4.10 (v1 Conjecture 4.9) — Closure of extremal matroids under direct sum
+Status: Open in general
+Bonin, 2025-07-19, Section 8, Theorems 8.1 and 8.2 and Corollary 8.3, proves the conjecture
+for sums of uniform matroids and several other restricted families.
+https://arxiv.org/abs/2507.14720v1
+The converse, that every summand of an extremal direct sum is extremal, appears in Ferroni and
+Fink, 2025-02-27, v1 Theorem 4.8.
+https://arxiv.org/abs/2502.20157v1
+
+Remark 5.8 — Hampe’s question about the convex hull of loopless matroid classes
+Status: Partial
+Ferroni and Fink, 2025-02-27, Proposition 5.7 and Remark 5.8, identify the loopless face and a
+join decomposition for the full labeled polytope. The open-ended problem of describing this
+polytope includes the edge questions below.
+https://arxiv.org/abs/2502.20157v1
+
+Remark 5.13 — Do sparse paving matroids predominate?
+Status: Open
+The paper discusses an implication for the number of vertices of the invariant polytope. It
+does not establish that the fraction of sparse paving matroids tends to one.
+
+Section 6 — Does nonnegativity on representable matroids imply nonnegativity everywhere for a
+valuative invariant?
+Status: Answered negatively in the source paper
+First source found: Ferroni and Fink, 2025-02-27, Theorem 6.1.
+https://arxiv.org/abs/2502.20157v1
+Their separating invariant uses rank three on 19 elements. The request for more such tests in
+Remark 6.3 (v1 Remark 6.2) remains open-ended. Draft M26 proposes a family using parallel
+extensions.
+
+Problem 7.1 — Identify classes of extremal matroids
+Status: Partial
+Ferroni and Fink, Sections 4–5, give initial classes. Bonin, 2025-07-19, Sections 3–8,
+supplies further examples, including perfect matroid designs, Bose–Burton geometries and
+certain spikes.
+https://arxiv.org/abs/2502.20157v1
+https://arxiv.org/abs/2507.14720v1
+M26 proposes an additional family using parallel extensions. There is no general
+classification in the sources checked.
+
+Conjecture 7.2 — Cycle matroids of complete graphs are extremal
+Status: Proved
+First source found: Joseph E. Bonin, 2025-07-19, Characterizations of certain matroids by
+maximizing valuative invariants, v1 Theorem 5.3.
+https://arxiv.org/abs/2507.14720v1
+
+Conjecture 7.3(1) — Projective geometries are extremal
+Status: Proved
+First source found: Joseph E. Bonin, 2025-07-19, arXiv:2507.14720v1, Theorem 3.1 on perfect
+matroid designs.
+https://arxiv.org/abs/2507.14720v1
+
+Conjecture 7.3(2) — Dowling geometries are extremal
+Status: Proved
+First source found: Joseph E. Bonin, 2025-07-19, arXiv:2507.14720v1, Theorems 6.3 and 6.4.
+https://arxiv.org/abs/2507.14720v1
+The theorem numbers refer to the first version. The trivial-group case is covered by the
+complete-graph result.
+
+Section 7.2 — Relationships among Tutte extremality, valuative extremality and uniqueness
+Status: Open in general
+Draft M26 proposes matroids simultaneously Tutte-unique and extremal in both polytopes. This
+does not classify the implications among these properties.
+
+Question 7.4 — Adjacency of two labeled matroids or two invariant vertices
+Status: Open in the public record checked
+M25 proposes a connectivity criterion for labeled points and a separate finite test for the
+invariant polytope. Only the latter question requires restricting the input to extremal
+matroids.
+
+Problem 7.5 — Which vertices neighbor the uniform point?
+Status: Open in the public record checked
+M25 proposes a Johnson-graph criterion for labeled neighbors, a finite test for invariant
+neighbors and a description on the elementary split face.
+
+Paper 22  /  Skew shapes, Ehrhart positivity, and beyond
+========================================================
+Original version  https://arxiv.org/abs/2503.16403v1
+Revision checked  https://arxiv.org/abs/2503.16403v3
+
+Repository drafts (unverified)
+  M06  Counterexample to conjecture
+  M33  Proof of Conjecture
+  M34  Partial result
+
+Conjecture 1.5(i) and Conjecture 7.1 — Nonnegative order polynomial coefficients for width-two
+posets
+Status: Open in general
+The source reports computations for two chains of lengths at most five. Repository draft M34
+treats incomparability forests and partitions into two chains with one of size at most two.
+
+Conjecture 1.5(ii) and Conjecture 7.9 (v1 Conjecture 7.6) — Cylindric skew shapes
+Status: Public claim, dependent on the precise boundary convention
+First source found: Cinna Davis, 2026-11-24, proof and counterexamples for the cylindric
+Ehrhart-positivity conjecture, issue 460 and pull request 469.
+https://github.com/1337isnot1337/solved-conjectures/issues/460
+https://itsdavis.com/solved-conjectures/results/fmp-cylindric/proof/
+Proof file in the repository on 2026-11-24
+https://github.com/1337isnot1337/solved-conjectures/blob/2080aceda9c9a925d4269e2142ebe02166853841/results/fmp-cylindric/PROOF.md
+The standard periodic partition-boundary case has a written positivity proof. Under the weaker
+seam inequalities with unpinned entries, a 13-cell example has linear coefficient −1/17160.
+The formal verification covers the negative examples, while the general positive argument has
+not been independently checked here.
+
+Conjecture 1.5(iii) and Conjecture 7.10 (v1 Conjecture 7.7) — Shifted skew shapes
+Status: Open in general
+First source found for shifted straight shapes: Marberg, Morales and Yu, 2026-11-14, Bumpless
+pipe dreams for involutions and shifted plane partitions, Theorem 6.16.
+https://arxiv.org/abs/2611.19371v1
+The result assumes that the inner partition is empty. The July revision of the source article
+had announced this special case in a footnote.
+
+Section 5.1 — Order polynomial positivity for fences and Ehrhart positivity for zig-zags
+Status: Proved in the source paper
+First source found: Ferroni, Morales and Panova, 2025-03-20, Theorem 4.2 and Corollaries
+5.1–5.2.
+https://arxiv.org/abs/2503.16403v1
+This answers the question raised at the 2022 AIM workshop. Theorem 4.2 applies to every
+ordinary skew shape.
+
+Section 5.1 — Morier-Genoud–Ovsienko rank unimodality for fence posets
+Status: Proved
+First source found: Kantarcı Oğuz and Ravichandran, 2021-12-01, Rank Polynomials of Fence
+Posets are Unimodal, Theorem 1.2.
+https://arxiv.org/abs/2112.00518v1
+This concerns the rank polynomial of the lattice of ideals.
+
+Problem 5.3 — A permutation statistic for the normalized zig-zag order polynomial
+Status: Answered
+First source found: Yakob Kahane, 2026-07-13, arXiv:2607.11225v1, Theorem 3.8, proved in
+Section 7.
+https://arxiv.org/abs/2607.11225v1
+The greedy block statistic works for all fences. Huang subsequently gave a record
+interpretation and proved the circular-fence extension in Corollary 4.6.
+https://arxiv.org/abs/2607.22767v1
+
+Problem 5.7 — Ehrhart positivity of series-parallel matroids
+Status: Proved
+First source found: Yao Li and Sihong Shao, 2026-10-02, Series-parallel extensions and Ehrhart
+positivity, Theorem 1.1.
+https://arxiv.org/abs/2610.03122v1
+This direct proof predates the general result for positroids.
+
+Following Problem 5.7 — Ehrhart positivity of all positroids (Ferroni–Jochemko–Schröter)
+Status: Public proof claims
+First source found: Luis Ferroni (contributor), 2026-11-19, Hexagon 2611.00653v1, Ehrhart
+positivity for polypositroids, Theorem 1.1 and Corollary 1.2.
+https://hexagonmath.org/2611.00653v1
+Li and Shao also prove positivity for integral polypositroids in Theorem 1.1, submitted
+2026-11-26. Their reported discovery date precedes the public Hexagon posting.
+https://arxiv.org/abs/2611.36392v1
+
+Conjecture 6.9 (v1 and v2 Conjecture 6.7) — Product expansion with shifts bounded by the width
+Status: Open in the public record checked
+Draft M06 proposes a counterexample using the 3 × 3 square and a sharp bound for straight
+shapes. The broader question at the end of Section 6 about a Schubert-polynomial approach for
+skew shapes is separate.
+
+Question 8.1 — Real-rootedness of the skew-shape h*-polynomial
+Status: Open in general
+The weaker expected log-concavity is also unresolved for this family in the sources checked.
+Failure of real-rootedness of the order polynomial in Section 8.3 is a different assertion.
+
+Problem 8.2 — Geometric proof of skew-shape order polynomial positivity
+Status: Open
+Theorem 4.2 supplies the enumerative proof. The requested geometric proof or half-open
+decomposition remains outstanding.
+
+Section 8.3 — Interpret all order polynomial coefficients for skew shapes
+Status: Open in general
+The source gives a Schubert-polynomial formula for straight shapes. Kahane’s general
+skew-shape interpretation is Conjecture 4.4 of his paper. The fence and circular-fence cases
+have proofs, as recorded under Problem 5.3.
+https://arxiv.org/abs/2607.11225v1
+
+Section 8.3 — Does real-rootedness of the order polynomial extend from hooks to all skew
+shapes?
+Status: Disproved in the source paper
+First source found: Ferroni, Morales and Panova, 2025-04-11, arXiv:2503.16403v2, Section 8.3,
+the straight shape (3,3,2).
+https://arxiv.org/abs/2503.16403v2
+
+Conjecture 8.3 (Dugan–Hegarty–Morales–Raymond) — Stretched skew plane partitions
+Status: Proved
+First source found: Jochemko and Menon, 2026-04-09, Ehrhart positivity for marked order
+polytopes, Theorem 3.2.
+https://arxiv.org/abs/2604.08394v1
+This is the result on generalized Pitman–Stanley polytopes. Conjecture 8.3 appears in the
+second and third versions of the source paper.
+
+Remark 8.4 (Alexandersson–Alhajjar, Conjecture 7) — Ehrhart positivity of skew Gelfand–Tsetlin
+polytopes
+Status: Proved
+First source found: Jochemko and Menon, 2026-04-09, Ehrhart positivity for marked order
+polytopes, Theorem 3.5.
+https://arxiv.org/abs/2604.08394v1
+
+Section 8.5 (v1 Section 8.4) — Kahn–Saks monotonicity of the normalized order polynomial
+Status: Open in general, proved for skew shapes
+First source found for skew shapes: Ferroni, Morales and Panova, 2025-03-20, Theorem 4.2 and
+Section 8.4 of v1.
+https://arxiv.org/abs/2503.16403v1
+The nonnegative coefficients imply that Ω(P,t)/t^|P| decreases weakly for positive t. The full
+conjecture concerns arbitrary finite posets and positive integers t.
+
+Section 8.6 (v1 Section 8.5) — Possible numbers of zeros of order polynomials in (0,1)
+Status: Open in the public record checked
+M33 proposes a construction by disjoint unions of stars that would realize every finite list
+of positive multiplicities in order, and hence any number of distinct roots.
+
+Sections 1 and 5 — Ehrhart positivity of all matroid polytopes and all integral generalized
+permutohedra
+Status: Disproved
+First source found: Ferroni, 2021-05-10, Matroids are not Ehrhart positive, v1 Theorem 2.9.
+https://arxiv.org/abs/2105.04465v1
+The same sparse paving example refutes the broad conjectures of De Loera–Haws–Köppe and
+Castillo–Liu.
+
+Paper 23  /  The Ehrhart polynomial of a matroid specializes to the beta-invariant
+==================================================================================
+Original version  https://arxiv.org/abs/2504.15518v1
+Revision checked  https://arxiv.org/abs/2504.15518v2
+
+Repository drafts (unverified)
+  M35  Partial result
+
+Remark 2.3 — Why does the Ehrhart derivative at −1 of a snake matroid depend only on size and
+rank?
+Status: Formula proved in the source paper. A more conceptual explanation was requested.
+First source found for the matroid formula: Chavez, Dorpalen-Barry, Ferroni, Liu, Rincón and
+Vindas-Meléndez, 2025-04-22, Proposition 2.2.
+https://arxiv.org/abs/2504.15518v1
+The underlying calculation is Ferroni, Morales and Panova, 2025-03-20, Proposition 4.1 on skew
+shapes.
+https://arxiv.org/abs/2503.16403v1
+M35 proposes a direct proof using cuts in a fence. No separate numbered open conjecture
+appears in this paper.
+
+Introduction — Ehrhart positivity for all matroid base polytopes (De Loera–Haws–Köppe)
+Status: Disproved
+First source found: Ferroni, 2021-05-10, Matroids are not Ehrhart positive, v1 Theorem 2.9.
+https://arxiv.org/abs/2105.04465v1
+A sparse paving matroid of rank nine on 20 elements has negative quadratic and cubic
+coefficients.
+
+Remark 2.7 (v1 Remark 2.6) — Speyer’s tropical f-vector conjecture
+Status: Public claim
+First source found for the original claim: Berget and Fink, 2024-12-16, The external activity
+complex of a pair of matroids, Theorem E.
+https://arxiv.org/abs/2412.11759v1
+The proof establishes nonnegativity of the top coefficient of the g-polynomial. Its deduction
+of the full tropical bounds invoked Fink–Shaw–Speyer, Theorem 1.5. After a sign error was
+identified, the latter theorem acquired a restriction in March 2026.
+https://arxiv.org/abs/2411.19521v2
+A later proposed general proof appears in Anish Gupta, 2026-12-12, Pointed chambers, Speyer’s
+polynomial and the tropical f-vector conjecture, Theorem B. It has not been independently
+checked here.
+https://doi.org/10.5281/zenodo.25133033
+
+Paper 24  /  From Eulerian to Bernoulli numbers via Ehrhart polynomials
+=======================================================================
+The American Mathematical Monthly 133 (2026)
+https://doi.org/10.1080/00029890.2026.2697721
+
+This note contains no conjectures.
+
+Paper 25  /  Building sets, Chow rings, and their Hilbert series
+================================================================
+Original version  https://arxiv.org/abs/2504.16776v1
+Revision checked  https://arxiv.org/abs/2504.16776v2
+
+Question 6.4(i) — Can a Koszul Chow ring have a Hilbert series that fails γ-positivity?
+Status: Answered negatively
+First source found: Edward Xiong, submitted 2026-11-25, Matroid Chow Polynomials and
+Constructible Building Sets, Proposition 3.5 and Theorem 1.1.
+https://arxiv.org/abs/2612.08112v1
+Koszulity implies quadraticity and hence constructibility, which gives γ-positivity. An
+independent proof by Coron, Ferroni and Li appears in the 2026-12-08 revision of Matroid
+analogues of Gal’s conjecture, Theorems 1.19 and 1.9. The original April version did not
+contain this general argument. These dates are arXiv submission dates.
+https://arxiv.org/abs/2604.04550v4
+
+Question 6.4(ii) — Can a Koszul Chow ring have a Hilbert series with nonreal zeros?
+Status: Answered affirmatively
+First source found: Coron, Ferroni and Li, 2026-07-10, Matroid analogues of Gal’s conjecture,
+v3 Example 9.5 (v4 Example 9.6).
+https://arxiv.org/abs/2604.04550v3
+The Boolean example is supersolvable, so its Chow ring is Koszul by Coron’s supersolvability
+theorem. Its γ-polynomial has discriminant −44, ruling out real-rootedness of the Hilbert
+series. The example occurs before the general counterexamples with maximal building set.
+
+Section 6.2 — Real-rootedness for braid matroids with minimal building set
+(Aluffi–Chen–Marcolli)
+Status: Proved
+First source found: Bérczi and Kiem, 2026-05-27, arXiv:2605.29151v1, Theorem 1.1.
+https://arxiv.org/abs/2605.29151v1
+This is the Poincaré polynomial of the moduli space of stable pointed rational curves, with
+the usual index shift.
+
+Introduction and Section 6.2 — Real-rootedness and log-concavity for the maximal building set
+Status: Disproved
+First source found: Bérczi, Coron, Eur and Li, 2026-10-12, arXiv:2610.17135v1, Theorems A–C
+and Corollary D.
+https://arxiv.org/abs/2610.17135v1
+The counterexamples include failures of log-concavity. The earlier Boolean building set above
+is not maximal.
+
+Section 6.1 — Log-concavity for arbitrary building sets and for the minimal building set
+Status: Disproved in the source paper
+First source found: Eur, Ferroni, Matherne, Pagaria and Vecchi, 2025-04-23, Theorem 1.6 and
+Examples 6.1–6.3.
+https://arxiv.org/abs/2504.16776v1
+Example 6.2 treats a minimal building set. The additional Koszul hypothesis of Question 6.4 is
+essential for distinguishing the two questions there.
+
+Introduction — Heron–Rota–Welsh conjecture on characteristic polynomial coefficients
+Status: Proved
+First source found for all matroids: Adiprasito, Huh and Katz, 2015-11-09, Hodge theory for
+combinatorial geometries, Theorem 9.9.
+https://arxiv.org/abs/1511.02888v1
+This log-concavity theorem concerns the absolute coefficients of the characteristic
+polynomial, which are different from those of the Chow polynomial.
+
+Paper 26  /  Inverse Kazhdan–Lusztig polynomials of matroids under deletion
+===========================================================================
+Original version  https://arxiv.org/abs/2510.01086v1
+Revision checked  https://arxiv.org/abs/2510.01086v2
+
+Conjecture 1.2(a) — Real-rootedness of the Kazhdan–Lusztig polynomial P
+Status: Disproved
+First source found: Ronnie Cheng and Shurui Liu, 2026-07-27, arXiv:2607.24186v1, Corollary
+1.3.
+https://arxiv.org/abs/2607.24186v1
+The Gedeon–Proudfoot–Young conjecture fails even for representable matroids. The paper
+exhibits failures of unimodality over every finite field and credits Rethlas for the initial
+real-rootedness counterexample.
+
+Conjecture 1.2(b) — Real-rootedness of the Z-polynomial
+Status: Disproved
+First source found: Jens Niklas Eberhardt, 2026-09-17, Condensed configurations and valuative
+matroid invariants, Section 6.
+https://arxiv.org/abs/2609.20903v1
+The extended binary Golay matroid disproves the Proudfoot–Xu–Young conjecture. The later
+failure of log-concavity in Faustini and Nepal, Remark 5.3, is stronger.
+https://arxiv.org/abs/2611.37780
+Earlier announcement. Ferroni reported Eberhardt’s counterexample on MathOverflow on
+2026-07-28, before the detailed preprint.
+https://mathoverflow.net/a/513674
+
+Conjecture 1.2(c) — Log-concavity of the inverse Kazhdan–Lusztig polynomial Q
+Status: Disproved
+First source found: Elias Badalov, 2026-09-11, arXiv:2609.13417v1, Proposition 3.3 and Theorem
+7.1.
+https://arxiv.org/abs/2609.13417v1
+A rank-ten binary matroid on 952 elements violates the second log-concavity inequality for
+ordinary Q, as asked by Gao and Xie. The coefficients in this example are strictly positive.
+
+Conjecture 1.2(d) — Log-concavity of the inverse Z-polynomial Y
+Status: Open in general
+Gao, Ruan and Xie prove the sparse paving case in Theorem 1.6. The later public claim of
+equivariant unimodality does not imply log-concavity.
+https://arxiv.org/abs/2507.01332
+https://zenodo.org/records/23995561
+
+Conjecture 1.3 (Xie–Zhang, Conjecture 1.4) — Real-rootedness after binomial weighting of Q
+Status: Disproved
+First source found: Tom Braden, Luis Ferroni, Jacob Matherne and Nutan Nepal, 2025-10-01, this
+paper, Theorem 5.3.
+https://arxiv.org/abs/2510.01086v1
+The dual of a rank-two matroid with parallel classes of sizes 4, 4, 4, 3, 3, 3 is a
+counterexample. This earlier result left Conjecture 1.2(c) undecided.
+
+Introduction (Gao–Ruan–Xie, Problem 1) — A geometric interpretation of Y
+Status: Open for the geometric problem. An abstract graded representation is available.
+Alice Gao, Yun Li and Matthew Xie, 2026-01-24, Proposition 2.1, realize the coefficients as
+honest representations for arbitrary finite group actions. This gives graded dimensions but
+leaves the geometric interpretation separate.
+https://arxiv.org/abs/2601.17314v1
+
+Introduction (Ferroni–Nasr–Vecchi conjecture) — γ-positivity of Z
+Status: Proved
+First source found: Luis Ferroni, Jacob Matherne, Matthew Stevens and Lorenzo Vecchi,
+2022-12-06, arXiv:2212.03190v1, Theorem 4.7.
+https://arxiv.org/abs/2212.03190v1
+This weaker property survives the failure of real-rootedness in Conjecture 1.2(b).
+
+Paper 27  /  Eulerian posets and Z-polynomials
+==============================================
+Original version  https://arxiv.org/abs/2510.17679v1
+Revision checked  https://arxiv.org/abs/2510.17679v2
+
+Repository drafts (unverified)
+  M03  Proof of Conjecture
+
+Problem 1.1 (Proudfoot) — Interpretation of the Eulerian Z-function
+Status: Answered
+First source found: Luis Ferroni and Roberto Riccardi, 2025-10-20, this paper, Theorems 1.2
+and 3.4.
+https://arxiv.org/abs/2510.17679v1
+The toric h-polynomial of the reverse-inclusion poset of closed intervals gives the
+Z-polynomial. Theorem 1.3 gives the geometric antiprism interpretation for admissible
+polytopes, a version of which the authors attribute to a conjecture of Kalle Karu.
+
+Remark 4.5 — Real-rootedness of the Eulerian Chow polynomial
+Status: Disproved in both proposed generalities
+First source found: Tommaso Faustini, Luis Ferroni and Ludovico Piazza, 2026-09-18,
+arXiv:2609.22078v1, Theorem 7.3 for Gorenstein* posets.
+https://arxiv.org/abs/2609.22078v1
+For the narrower Brenti–Welker question on convex polytopes the first counterexample found is
+Theorem 7.4 of v3, 2026-11-26. Neither counterexample affects the special interval-poset
+result of Remark 4.5.
+https://arxiv.org/abs/2609.22078v3
+
+Section 5.1 — Polytopality of the interval poset
+Status: Disproved for arbitrary polytopes. Open for rational polytopes with rational
+realization required.
+First source found: Michael Gene Dobbins, 2013-06-29, Antiprismless, the four-dimensional
+counterexample to Lindström’s problem.
+https://arxiv.org/abs/1307.0071
+The obstruction to a geometric antiprism in general does not settle the rational question.
+
+Question 5.1 — A compact toric variety for every rational polytope
+Status: Open in the public record checked
+Theorem 1.3 treats admissible polytopes. Repository draft M03 proposes a complete rational fan
+for all rational polytopes and claims the corresponding interval formulas on orbit closures.
+Projectivity is not required in the question.
+
+Section 5.1, footnote 1 — Nonnegativity of the Eulerian Chow polynomial for all Eulerian
+posets
+Status: Disproved
+First source found: Tommaso Faustini, Luis Ferroni and Ludovico Piazza, 2026-09-18,
+arXiv:2609.22078v1, Theorem 7.1 and Example 7.2.
+https://arxiv.org/abs/2609.22078v1
+
+Section 5.5 (Stanley, Conjecture 4.2(d)) — Nonnegativity of the toric g-polynomial of
+Gorenstein* lattices
+Status: Open in general
+This would imply unimodality for the Z-polynomials in Question 5.2.
+
+Question 5.2 — γ-positivity of Z for Gorenstein* lattices
+Status: Open in general
+The counterexample in the source is for a poset that is not a lattice. The theorem on
+Z-polynomials of matroids concerns a different kernel.
+
+Paper 28  /  The Poincaré polynomial of the type B analogue of M̅_{0,n+1}
+=========================================================================
+Original version  https://arxiv.org/abs/2603.01956v1
+Revision checked  https://arxiv.org/abs/2603.01956v3
+
+Repository drafts (unverified)
+  M16  Proof of Conjecture
+
+Section 4.4 (Aluffi–Chen–Marcolli) — Real-rootedness in type A
+Status: Proved
+First source found: Gergely Bérczi and Young-Hoon Kiem, 2026-05-27, arXiv:2605.29151v1,
+Theorems 1.1 and 1.2.
+https://arxiv.org/abs/2605.29151v1
+These theorems establish real-rootedness and strict interlacing for the moduli spaces of
+stable pointed rational curves. They concern the type A motivation for Conjecture 4.13.
+
+Conjecture 4.13 — Real-rootedness of the polynomials B_n in type B
+Status: Public proof claim
+First source found: Cinna Davis, 2026-11-26, Ferroni–Pagaria–Vecchi’s type B real-rootedness
+conjecture, written proof.
+https://itsdavis.com/solved-conjectures/results/ferroni-pagaria-vecchi-type-b/proof/
+Proof file in the repository on 2026-11-26
+https://github.com/1337isnot1337/solved-conjectures/blob/88df95102487e8cfdef99a148fafb5c48e866d03/results/ferroni-pagaria-vecchi-type-b/PROOF.md
+The posted proof claims simple negative zeros and strict interlacing in consecutive ranks. The
+date is that of the initial commit of PROOF.md.
+https://itsdavis.com/solved-conjectures/results/ferroni-pagaria-vecchi-type-b/audit/
+
+Problem 5.3 — A type B Whitney-number analogue of Theorem 5.2
+Status: Open in the public record checked
+Repository draft M16 proposes a finite expression using both arrays of type B Whitney numbers.
+
+Preprint 1  /  Chow functions for partially ordered sets
+========================================================
+Original version  https://arxiv.org/abs/2411.04070v1
+Revision checked  https://arxiv.org/abs/2411.04070v3
+
+Repository drafts (unverified)
+  Complete cd-index of Bruhat intervals
+  M13  Counterexample to conjecture
+
+Conjecture 1.5 and Conjecture 4.26 in v1–v2 — Real-rootedness of the characteristic Chow
+polynomial for Cohen–Macaulay posets
+Status: Disproved
+First source found: Luis Ferroni, Jacob Matherne and Lorenzo Vecchi, 2026-05-05, this paper,
+v3, Remark 4.26 and Figure 4.
+https://arxiv.org/abs/2411.04070v3
+The example is a distributive lattice. It also excludes EL-shellability as a sufficient
+condition.
+
+Conjecture 1.5 in v3 — Real-rootedness for geometric lattices
+Status: Disproved
+First source found: Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li, 2026-10-12,
+arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+The matroid Chow polynomial can fail log-concavity. This addresses the narrower replacement
+for the original Conjecture 1.5.
+
+Remark 3.18 — Weakening the hypotheses of Theorem 3.17(ii)
+Status: Open in the public record checked
+Repository draft M13 proposes an example with nonnegative left and right KLS functions but
+nonunimodal Z. It also gives separate conditions for unimodality of the augmented functions.
+
+Remark 4.15 and Question 4.16 — Right augmented Chow modules
+Status: Open in the intended natural or geometric sense
+The nonnegative coefficients already give a graded vector space, even a module over the ground
+field. A natural action explaining the two numerical decompositions and the suggested Kähler
+package is the substantive question. The non-log-concavity in Faustini and Nepal, Theorem 5.2,
+does not rule out hard Lefschetz.
+https://arxiv.org/abs/2611.37780
+
+Remark 4.29 (v1 Remark 4.31) — Does Cohen–Macaulayness force γ-positivity of F and Z?
+Status: Disproved
+First source found: Ferroni, Matherne and Vecchi, 2024-11-06, this paper, v1, Remark 4.31.
+https://arxiv.org/abs/2411.04070v1
+The rank sizes 1, 4, 8, 1, 1 with all adjacent-level comparabilities give a negative middle
+coefficient in both polynomials.
+
+Section 4.6 — A Chow ring for a general poset
+Status: Partial
+First source found for abstract existence: Adam Schweitzer and Lorenzo Vecchi, 2026-01-02,
+arXiv:2601.00782v1, Theorem 1.1 and Corollary 1.2.
+https://arxiv.org/abs/2601.00782v1
+The first version gives a Gorenstein algebra with strong Lefschetz. Version 2, Corollary 1.2,
+gives the Kähler package. A natural construction extending the matroid Chow ring remains open.
+This concerns the ordinary characteristic Chow polynomial, separately from Question 4.16.
+https://arxiv.org/abs/2601.00782v2
+
+Question 5.5 — Nonnegativity of the Eulerian Chow polynomial
+Status: Disproved
+First source found: Tommaso Faustini, Luis Ferroni and Ludovico Piazza, 2026-09-18,
+arXiv:2609.22078v1, Theorem 7.1 and Example 7.2.
+https://arxiv.org/abs/2609.22078v1
+The Eulerian example has negative coefficients in both the ordinary and right augmented
+polynomials.
+
+Conjecture 1.8 — Real-rootedness for Gorenstein* posets
+Status: Disproved
+First source found: Faustini, Ferroni and Piazza, 2026-09-18, arXiv:2609.22078v1, Theorem 7.3.
+https://arxiv.org/abs/2609.22078v1
+The rank-nine example does not settle the convex-polytope version by itself.
+
+Conjecture 1.8 and Question 5.8 (Brenti–Welker) — Real-rootedness for face posets of convex
+polytopes
+Status: Disproved
+First source found: Faustini, Ferroni and Piazza, 2026-11-26, arXiv:2609.22078v3, Theorem 7.4.
+https://arxiv.org/abs/2609.22078v3
+The convex 140-polytope violates log-concavity. This example was added after the first two
+versions.
+
+Question 5.9 — Interpretation of the augmented Eulerian Chow coefficients
+Status: Answered via toric h-polynomials
+First source found: Faustini, Ferroni and Piazza, 2026-09-18, arXiv:2609.22078v1, Theorem 5.2.
+https://arxiv.org/abs/2609.22078v1
+The right polynomial is the toric h-polynomial of the stellahedral transform. Duality handles
+the left polynomial. Example 7.2 precludes an unsigned enumeration for every Eulerian poset.
+
+Question 5.10 — Realization as the h-vector of a simplicial polytope
+Status: Open in general
+The toric h interpretation for a convex polytope does not supply a simplicial realization. The
+question is separate from the real-rootedness prediction that follows it.
+
+Discussion after Question 5.10 (Brenti, Problem 2.9) — Palindromic real-rooted polynomials as
+simplicial h-vectors
+Status: Proved
+First source found: Peter L. Guo and Mingyang Kang, 2026-09-01, arXiv:2609.00781v1, Theorem
+1.1.
+https://arxiv.org/abs/2609.00781v1
+This proves the realization under the extra real-rootedness condition, which can fail for the
+polynomials in Question 5.10.
+
+Prediction after Question 5.10 — Real-rootedness of the augmented Eulerian Chow polynomials of
+polytopes
+Status: Disproved
+First source found: Faustini, Ferroni and Piazza, 2026-11-26, arXiv:2609.22078v3, Theorem 7.4.
+https://arxiv.org/abs/2609.22078v3
+The right polynomial can fail log-concavity. Passing to the polar gives the left-hand failure.
+
+Conjectures 1.11 and 6.13 — γ-positivity of Coxeter Chow polynomials
+Status: Open in the public record checked
+The featured repository manuscript on the complete cd-index proposes a proof of Billera and
+Brenti’s nonnegativity conjecture and deduces this assertion via Corollary 6.11. Its proof has
+not been independently certified.
+
+Conjectures 1.12 and 6.14 — Real-rootedness of Coxeter Chow polynomials
+Status: Open in general
+The proposed complete cd-index argument would give γ-positivity, which alone does not force
+real roots.
+
+Conjecture 6.15 and Theorem 6.16 — Combinatorial invariance for Bruhat intervals
+Status: Public proof claims
+First source found: OpenAI, Combinatorial invariance of Kazhdan–Lusztig polynomials, Theorem
+1.1. The manuscript is dated 2026-09-24 and the first repository commit containing it is dated
+2026-10-06.
+https://github.com/openai/math/blob/adc7f1241b42e322a6451854ab7e4b4c146bf78a/preprints/Combinatorial-Invariance-of-Kazhdan-Lusztig-Polynomials-September-24-2026/paper.pdf
+Theorem 6.16 transfers the assertion to Coxeter Chow polynomials. A later direct proof for the
+Chow, R and Kazhdan–Lusztig polynomials appears in Yibo Gao, Tao Gui, Shixuan Zeng and Shanwei
+Zhang, 2026-12-07, Corollary 1.5.
+https://arxiv.org/abs/2612.10756v1
+
+Preprint 2  /  Chow polynomials of rank-uniform labeled posets
+==============================================================
+Original version  https://arxiv.org/abs/2511.13819v1
+Revision checked  https://arxiv.org/abs/2511.13819v2
+
+Repository drafts (unverified)
+  M02  Counterexample to conjecture
+  M09  Proof of Conjecture
+  M10  Counterexample to conjecture
+
+Conjecture 1.1 and the augmented analogue — Real-rootedness of matroid Chow polynomials
+Status: Disproved in general
+First source found: Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li, 2026-10-12,
+arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+The ordinary and augmented polynomials both admit counterexamples. The positive result for
+UMEL-shellable posets is Theorem 1.2 of the original paper.
+https://arxiv.org/abs/2511.13819v1
+
+Conjecture 1.4 — Real-rootedness of the h-polynomial of the order complex or, equivalently, of
+the chain polynomial
+Status: Disproved in general
+First source found: Bérczi, Coron, Eur and Li, 2026-10-12, arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+Theorem 1.5 of the source proves the Athanasiadis–Kalampogia-Evangelinou conjecture for
+UMEL-shellable posets.
+https://arxiv.org/abs/2511.13819v1
+
+Theorem 1.3(i) (Ferroni–Matherne–Stevens–Vecchi, Conjecture 5.7) — Chow and augmented Chow
+interlacing
+Status: Proved for UMEL-shellable posets. Disproved for arbitrary matroids.
+First source found for the UMEL case: Basile Coron, Luis Ferroni and Shiyue Li, 2025-11-17,
+this paper, Theorem 1.3(i).
+https://arxiv.org/abs/2511.13819v1
+The unrestricted assertion fails by Bérczi, Coron, Eur and Li, 2026-10-12, Corollary D. Real
+interlacing would require the two polynomials to be real-rooted.
+https://arxiv.org/abs/2610.17135v1
+
+Question 7.3 — Preservation of UMEL-shellability under rank selection
+Status: Open in the public record checked
+Repository draft M10 proposes a family of counterexamples after removing rank one. Theorem 1.6
+of the source gives polynomial consequences for rank selection without requiring a new
+labeling.
+
+Question 8.1 — Rank-uniform and monotonic rank-uniform EL-labelings
+Status: Answered negatively in both variants
+First source found: Hadi Al Aithan, 2026-09-23, arXiv:2609.30323v1, Sections 4 and 5.
+https://arxiv.org/abs/2609.30323v1
+The unrestricted rank-uniform labeling requirement fails in rank four. The stronger monotonic
+requirement already fails in rank three.
+
+Question 8.3 — A monotonic rank-uniform labeling from an atom order in a geometric lattice
+Status: Open in the public record checked
+Repository draft M02 proposes an eight-point obstruction for atom orders and a ten-point
+obstruction even for general UMEL-labelings.
+
+Question 8.4 — The rank-three geometric case of Question 8.3
+Status: Answered affirmatively
+First source found: Hadi Al Aithan, 2026-09-23, arXiv:2609.30323v1, Theorem 6.5 and its
+application to rank-three geometric lattices.
+https://arxiv.org/abs/2609.30323v1
+
+Conjecture 8.5 — Interlacing with contraction at an atom
+Status: Disproved in general
+First source found: Bérczi, Coron, Eur and Li, 2026-10-12, arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+Nonreal roots of the ambient polynomial preclude both proposed universal interlacings. Theorem
+1.3(ii)–(iii) in the source proves the UMEL case of Li’s question.
+https://arxiv.org/abs/2511.13819v1
+
+Conjecture 8.6 in v2 — Interlacing with principal truncation
+Status: Disproved in general
+First source found: Bérczi, Coron, Eur and Li, 2026-10-12, arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+Again the ambient polynomials need not be real-rooted. For the precise positive results on
+UMEL-shellable posets with additional hypotheses see v2 of the source, Theorems 1.3 and 5.4.
+https://arxiv.org/abs/2511.13819v2
+
+Conjecture 8.7 (v1 Conjecture 8.6) — Does total nonnegativity imply UMEL-shellability for
+geometric lattices?
+Status: Open in the public record checked
+Repository draft M02 proposes a counterexample from the ten points of an elliptic quadric over
+the field of three elements.
+
+Question 8.8 (v1 Question 8.7) — Total nonnegativity of the dual of a UMEL-shellable lattice
+of flats
+Status: Open in the public record checked
+Repository draft M09 proposes an affirmative answer using a factorization of the dual Whitney
+matrix.
+
+Question 8.9 (v1 Question 8.8) — Dual total nonnegativity and the converse for posets
+Status: Open in the public record checked
+Repository draft M09 proposes a proof of the forward implication and a counterexample to the
+converse. The converse example uses a poset of Al Aithan and additionally checks the
+hypotheses on its dual.
+
+Preprint 3  /  Structural properties of nested set complexes
+============================================================
+Original version  https://arxiv.org/abs/2601.05188v1
+Revision checked  https://arxiv.org/abs/2601.05188v2
+
+Repository drafts (unverified)
+  M14  Proof of Conjecture
+  M15  Erratum
+
+Remark 3.8 — Comparing two shelling statistics
+Status: Open in the public record checked
+The two counts agree after summing over facets by restriction size. A direct comparison with
+the descent formula of Proposition 3.6 would require more than equality of the h-polynomials.
+
+After Corollary 5.4 — Unimodality of the Stirling descent polynomial
+Status: Proved
+First source found: Miklós Bóna, 2007-08-23, Real Zeros and Normal Distribution for statistics
+on Stirling permutations defined by Gessel and Stanley.
+https://arxiv.org/abs/0708.3223
+The real-rootedness theorem for the descent generating polynomial implies unimodality. Theorem
+5.2 of the present paper identifies the nested set polynomial with the relevant Stirling
+polynomial.
+
+Conjecture 6.1 — Real-rootedness of the h-polynomial of a flag nested set complex
+Status: Disproved
+First source found: Basile Coron, Luis Ferroni and Shiyue Li, 2026-07-10, Matroid analogues of
+Gal’s conjecture, v3, Example 9.5 and Theorem 9.6.
+https://arxiv.org/abs/2604.04550v3
+The Boolean example on seven elements gives a flag nestohedron. The same example is numbered
+9.6 in v4.
+
+Section 6.1 (Athanasiadis–Kalampogia-Evangelinou) — Real-rootedness for the maximal building
+set
+Status: Disproved
+First source found: Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li, 2026-10-12,
+arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+Here the nested set complex is the order complex of the proper part of the lattice. The
+earlier Boolean counterexample used a nonmaximal building set.
+
+Question 6.2 — Comparing nested set and Chow polynomials
+Status: Open in the public record checked for a general comparison
+Repository draft M14 proposes coefficientwise bounds using the rank and the number of atoms.
+
+Problem 6.3 and Corollary 5.4 — Injections between descent classes of Stirling permutations
+Status: Indexing obstruction as printed. Open in the public record checked for the corrected
+injections.
+With ordinary descents, Q(n,0) contains the increasing word and Q(n,n) is empty. Thus the
+first injection as printed cannot exist. Repository draft M15 replaces the upper index n−k by
+n−1−k and proposes both requested maps with that correction.
+
+Question 6.4 — A type B analogue of the Stirling descent interpretation
+Status: Open in the public record checked
+Repository draft M15 proposes a count by colored Stirling permutations for the minimal
+building set of the type B partition lattice.
+
+Expectation after Question 6.4 — Real-rootedness for the type B minimal building set
+Status: Open in general
+The maximal building set result in the cited literature and the general counterexamples to
+Conjecture 6.1 do not settle this particular family.
+
+Question 6.5 in v1 — Universal existence of a PS ear decomposition
+Status: Disproved
+First source found: Coron, Ferroni and Li, 2026-01-16, this paper, v2, paragraph following
+Question 6.5 and Figure 6.
+https://arxiv.org/abs/2601.05188v2
+The order complex for the lattice of flats of the uniform matroid of rank three on four
+elements is a counterexample.
+
+Question 6.5 in v2 — Classification of pairs admitting a PS ear decomposition
+Status: Open in general
+Version 2 replaces the original universal statement with a classification problem.
+
+Problem 6.6 — A nonshellable simplicial complex admitting a convex ear decomposition
+Status: Open in the public record checked
+The requested example need not be a nested set complex. The shellability theorem in this paper
+therefore does not settle the question.
+
+Preprint 4  /  Luck and magic for Pitman–Stanley polytopes and parking functions
+================================================================================
+Original version  https://arxiv.org/abs/2603.19194v1
+Revision checked  https://arxiv.org/abs/2603.19194v2
+
+Repository drafts (unverified)
+  M05  Proof of Conjecture
+
+Theorems 1.1 and 1.2 — Magic positivity and real-rooted h* for Pitman–Stanley polytopes
+Status: Proved
+First full source found: Nicolas Avila, Luis Ferroni and Alejandro Morales, 2026-03-19, this
+paper, Theorems 1.1 and 1.2.
+https://arxiv.org/abs/2603.19194v1
+The authors also report a condensed proof in their FPSAC 2026 extended abstract. This concerns
+ordinary Pitman–Stanley polytopes.
+
+Conjecture 5.1 in v2 — Reversing lucky positions under the two parking protocols
+Status: Open in the public record checked
+The numbered conjecture appeared in v2 on 2026-04-08. Repository draft M05 proposes a
+bijection for the full set identity (5.1), which would also establish the generating function
+identity (5.2).
+https://arxiv.org/abs/2603.19194v2
+
+Section 5.3 — Magic positivity of all y-generalized permutohedra
+Status: Disproved
+First source found: Avila, Ferroni and Morales, 2026-03-19, this paper, v1, Example 5.3 (v2
+Example 5.5).
+https://arxiv.org/abs/2603.19194v1
+Theorem 1.3 gives a positive result under lower bounds on the dilation parameters.
+
+Section 5.4 — A common positive determinant construction
+Status: Open in the public record checked
+The target is a single family of determinants specializing to both the magic transform for
+Pitman–Stanley polytopes and the order polynomial of a skew shape.
+
+Section 5.5 — Magic positivity of skew and m-generalized Pitman–Stanley polytopes
+Status: Disproved in both families
+First source found: Avila, Ferroni and Morales, 2026-03-19, this paper, v1, Examples 5.5 and
+5.6 (v2 Examples 5.7 and 5.8).
+https://arxiv.org/abs/2603.19194v1
+These examples concern the magic basis. They leave ordinary Ehrhart positivity possible.
+
+Section 5.5 — Ehrhart positivity of skew and m-generalized Pitman–Stanley polytopes
+Status: Proved
+First source found: Katharina Jochemko and Krishna Menon, 2026-04-09, Ehrhart positivity for
+marked order polytopes, Theorem 3.2.
+https://arxiv.org/abs/2604.08394v1
+The result allows both upper and lower boundaries. Taking m = 1 gives the skew family
+considered here.
+
+Section 5.5 — Ehrhart positivity of positroids and integral polypositroids
+Status: Public proof claims
+First source found: Luis Ferroni, contributor, 2026-11-19, Ehrhart positivity for
+polypositroids, Hexagon 2611.00653v1, Theorem 1.1.
+https://hexagonmath.org/pdf/2611.00653v1
+The Hexagon submission describes its proof as AI-generated. Theorem 1.1 of Yao Li and Sihong
+Shao, submitted on 2026-11-26, gives a separate proof. Their v2 records the earlier posting.
+The positroid statement is Conjecture 6.3 in the revised rank-two paper.
+https://arxiv.org/abs/2611.36392v1
+https://arxiv.org/abs/2611.36392v2
+
+Preprint 5  /  Matroid analogues of Gal’s conjecture
+====================================================
+Original version  https://arxiv.org/abs/2604.04550v1
+Revision checked  https://arxiv.org/abs/2604.04550v4
+
+Repository drafts (unverified)
+  M12  Partial result
+  M14  Proof of Conjecture
+
+Conjecture 1.1 — Real-rooted Chow polynomials for maximal building sets
+Status: Disproved
+First source found: Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li, 2026-10-12,
+arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+The counterexamples to log-concavity refute the Huh–Stevens and Ferroni–Schröter conjecture.
+The earlier Boolean example in v3 of this paper uses a nonmaximal building set.
+
+Conjecture 1.2 (Aluffi–Chen–Marcolli) — Real-rootedness for braid matroids with minimal
+building sets
+Status: Proved
+First source found: Gergely Bérczi and Young-Hoon Kiem, 2026-05-27, arXiv:2605.29151v1,
+Theorem 1.1.
+https://arxiv.org/abs/2605.29151v1
+This is the Poincaré polynomial of the moduli space of stable pointed rational curves with the
+usual index shift.
+
+Conjecture 1.3 (Charney–Davis) — Nonnegativity of the Charney–Davis quantity
+Status: Open for general odd-dimensional flag simplicial spheres
+
+Conjecture 1.4 (Gal, Conjecture 2.1.7) — γ-positivity
+Status: Open for general flag simplicial spheres
+
+Conjecture 1.5 (Nevo–Petersen) — Realizing the γ-vector as a face vector
+Status: Open for general flag simplicial spheres
+The stronger requirement of a balanced realizing complex also remains open.
+
+Matroid analogues of Conjectures 1.3–1.5
+Status: Proved under the stated building-set hypotheses
+First source found: Basile Coron, Luis Ferroni and Shiyue Li, 2026-04-06, this paper, v1,
+Theorems 1.6–1.8.
+https://arxiv.org/abs/2604.04550v1
+Complete and flag building sets have γ-positive Chow polynomials. Complete building sets give
+face vectors, with balanced realizations for maximal building sets. These are analogues of the
+sphere conjectures.
+
+Section 9.1 (Dotsenko) — Koszulity for the maximal building set
+Status: Proved
+First source found: Matthew Mastroeni and Jason McCullough, 2021-10-31, Chow rings of matroids
+are Koszul, main theorem.
+https://arxiv.org/abs/2111.00393v1
+
+Conjecture 9.1 in v1–v2 (v3 Conjectures 9.1 and 9.2) — Koszulity for complete or flag building
+sets
+Status: Disproved for both classes
+First source found: Coron, Ferroni and Li, 2026-12-08, this paper, v4, Example 9.4.
+https://arxiv.org/abs/2604.04550v4
+A single building set on U(5,6) is both complete and flag. Its Chow ring is quadratic but
+fails Koszulity over every field. This also answers the existence part of Mastroeni–McCullough
+Question 6.5 affirmatively. Their request for a general combinatorial characterization remains
+open.
+https://arxiv.org/abs/2111.00393v3
+
+Section 9.1 (Mastroeni–McCullough, Question 6.7) — Quadratic Gröbner bases after a linear
+change of coordinates
+Status: Disproved in characteristic different from two
+First source found: Coron, Ferroni and Li, 2026-12-08, this paper, v4, Theorems 1.20 and 9.5.
+https://arxiv.org/abs/2604.04550v4
+The maximal building set on U(5,10) gives a counterexample in every choice of degree-one
+coordinates. The theorem leaves the characteristic-two case open.
+
+Question 9.2 in v1 — γ-positivity for standard graded Koszul Artinian Gorenstein rings
+Status: Disproved before the question was posed
+First source found: Alessio D’Alì and Lorenzo Venturello, 2021-06-09, arXiv:2106.05051v1,
+Example 7.5 and Artinian reduction.
+https://arxiv.org/abs/2106.05051v1
+The octahedron example has h-vector (1,14,24,14,1), hence γ₂ = −2. The revised question adds
+hypotheses.
+
+Question 9.2 in v2 (Question 9.3 in v3) — Extra hypotheses for γ-positivity
+Status: Partial. Sufficiency of the Kähler package alone for the specified Koszul algebras
+remains open.
+For the Chow rings of built matroids, Edward Xiong, Theorem 1.1 and Proposition 3.5, gives the
+implication from Koszulity. Version 4 of this paper, Theorem 1.6, gives a sufficient criterion
+for polarized Lefschetz modules using successive differentials.
+https://arxiv.org/abs/2612.08112v1
+https://arxiv.org/abs/2604.04550v4
+
+Question 9.3 in v1–v2 (Question 9.4 in v3) — Sublattices of flag and complete building sets
+Status: Open in the public record checked
+Repository draft M14 proposes counterexamples to closure under meets in both classes and to
+closure under joins in the complete case. It claims join closure for flag building sets. More
+general questions about the embeddings remain.
+
+Question 9.4 in v1–v2 — Real-rootedness for complete and flag building sets
+Status: Disproved for both classes
+First source found: Coron, Ferroni and Li, 2026-07-10, this paper, v3, Example 9.5 and Theorem
+9.6.
+https://arxiv.org/abs/2604.04550v3
+The Boolean example is both complete and flag. This also refutes Conjecture 6.1 of Structural
+properties of nested set complexes. In v4 these results appear as Example 9.6 and Theorem 9.7.
+
+Discussion after v1 Question 9.4 (Bell–Skandera, Conjecture 4.1 and Question 5.1) — Face
+vectors of real-rooted integer polynomials
+Status: Public proof claim for the ordinary case. Open for balanced complexes.
+First source found: Cinna Davis, 2026-12-12, Bell–Skandera conjecture, written proof.
+https://itsdavis.com/solved-conjectures/results/bell-skandera/proof/
+Proof file in the repository on 2026-12-12
+https://github.com/1337isnot1337/solved-conjectures/blob/c9f447dff4917b018e1f9896022dec2c262e1362/results/bell-skandera/PROOF.md
+The claim concerns polynomials with nonnegative integer coefficients, constant term one and
+only real zeros. It does not impose a balanced coloring.
+
+Question 9.5 in v1–v2 (v3 Question 9.7, v4 Question 9.8) — Is the g-vector of the nested set
+complex a face vector?
+Status: Open in the public record checked
+Repository draft M12 proposes an affirmative answer for flag building sets, including the
+maximal one. The complete case in general remains unresolved. The face-vector statement for
+the Chow polynomial in v4 Corollary 8.7 concerns a different g-vector.
+
+Question 9.6 in v1–v2 (v3 Question 9.8) — Is the Chow γ-vector of a flag built matroid the
+face vector of a flag complex?
+Status: Disproved
+First source found: Machina Mathematica, released by Korea Superintelligence Labs, 2026, Flag
+γ-vectors that are not f-vectors, total nonnegativity for Bose–Burton geometries, and Chow
+polynomials of projective deletions.
+https://ideosphere.ai/papers/matroid-chow
+Coron, Ferroni and Li reproduce the conclusion in v4, Remark 5.6. For a flag building set on
+U(7,8), the vector (1,5,2,1) requires a triangle with only two edges, impossible for any
+simplicial complex.
+https://arxiv.org/abs/2604.04550v4
+
+Preprint 6  /  Kazhdan–Lusztig polynomials of Dowling geometries
+================================================================
+Original version  https://arxiv.org/abs/2605.04043v1
+
+Repository drafts (unverified)
+  M07  Proof of Conjecture
+
+Problem 5.1 — A counting rule for the inverse Kazhdan–Lusztig coefficients of Dowling
+geometries
+Status: Open in the public record checked
+Gao, Proudfoot, Yang and Zhang give the leading coefficient in the braid case in Theorem 1.7.
+https://arxiv.org/abs/2311.06929v1
+Draft M07 proposes a counting rule in every degree using colored forests of triangular cacti.
+
+Follow-up to Problem 5.1 — A counting rule for the inverse Z-polynomial
+Status: Open in the public record checked
+M07 proposes a second formula with three block decorations. Both proposed formulas concern
+ordinary coefficients.
+
+Section 5.2 — Real-rootedness of the Kazhdan–Lusztig polynomial of every matroid
+(Gedeon–Proudfoot–Young)
+Status: Disproved
+First source found: Ronnie Cheng and Shurui Liu, 2026-07-27, arXiv:2607.24186v1, Corollary
+1.3.
+https://arxiv.org/abs/2607.24186v1
+The examples obtained by deleting points from projective geometries fail even unimodality.
+
+Section 5.2 — Real-rootedness of the Z-polynomial of every matroid (Proudfoot–Xu–Young)
+Status: Disproved
+First source found: Jens Niklas Eberhardt, 2026-09-17, arXiv:2609.20903v1, Theorem 6.1.
+https://arxiv.org/abs/2609.20903v1
+The witness is the extended binary Golay matroid.
+Earlier announcement. Ferroni reported Eberhardt’s counterexample on MathOverflow on
+2026-07-28, before the detailed preprint.
+https://mathoverflow.net/a/513674
+
+Section 5.2 — Real-rootedness and interlacing in the Dowling family
+Status: Open in general
+Neither of the preceding counterexamples settles this family. Ferroni and Larson, Propositions
+5.2–5.3, verify real-rootedness through rank 15 and the stronger adjacent-rank tests through
+the pair of ranks 14 and 15.
+https://arxiv.org/abs/2605.04043v1
+
+Remark 5.5 — Meaning of the normalized specialization at q = 0
+Status: Open in the public record checked
+M07 proposes an interpretation by unrooted triangular cactus forests. The rank-seven failure
+of real-rootedness is already in the remark.
+
+Section 5.3 — Explicit intersection-cohomology basis and Möbius algebra action
+Status: Open in general
+A permutation character alone does not give the compatible module action. The paper explains
+why the suggested binary embedding already fails the stability test for n at least seven.
+
+Preprint 7  /  Ehrhart positivity for lattice path matroids
+===========================================================
+Original version  https://arxiv.org/abs/2605.22673v1
+Revision checked  https://arxiv.org/abs/2605.22673v2
+
+Conjecture 1.1 — Ehrhart positivity for positroids (Ferroni–Jochemko–Schröter)
+Status: Public proof
+First source found: Luis Ferroni, contributor, 2026-11-19, Hexagon 2611.00653v1, Theorem 1.1
+and Corollary 1.2.
+https://hexagonmath.org/pdf/2611.00653v1
+The theorem proves the stronger prediction in the introduction for integral polypositroids. A
+second proof by Yao Li and Sihong Shao appeared on 2026-11-26, Theorem 1.1.
+https://arxiv.org/abs/2611.36392v1
+
+Fan–Li, Conjecture 1.6 — Ehrhart positivity for Schubert matroids
+Status: Proved
+First source found: Luis Ferroni, Alejandro H. Morales and Greta Panova, 2026-05-21,
+arXiv:2605.22673v1, Theorem 1.2.
+https://arxiv.org/abs/2605.22673v1
+Schubert matroids are a special case of the lattice path matroids in that theorem.
+
+Monical–Tokcan–Yong, Conjecture 5.19 — Ehrhart positivity for Schubitopes
+Status: Disproved
+First source found: Yupeng Li and Avery St. Dizier, 2026-08-01, arXiv:2608.00377v1, Section 3,
+Figure 3.
+https://arxiv.org/abs/2608.00377v1
+The sum of the hypersimplices Δ(7,14) and Δ(3,14) has a negative quadratic coefficient.
+Version 2 of the lattice path paper records this development.
+
+Section 4.1 of v2 — Counting the normalized Ehrhart coefficients of lattice path matroids
+Status: Answered
+First source found: Yakob Kahane, 2026-07-13, arXiv:2607.11225v1, Theorem 3.8 and Proposition
+6.5.
+https://arxiv.org/abs/2607.11225v1
+Kahane sums fence order polynomials over bases and counts the corresponding permutation
+statistics. See also Corollaries 6.5–6.6 in v2.
+https://arxiv.org/abs/2607.11225v2
+
+Section 4.2 (v1 Section 4.1) — Lower and upper Ehrhart bounds within lattice path matroids
+Status: Proved
+First source found: Luis Ferroni, Alejandro H. Morales and Greta Panova, 2026-05-21,
+arXiv:2605.22673v1, Theorem 4.1 and Corollary 4.2.
+https://arxiv.org/abs/2605.22673v1
+For connected lattice path matroids this gives both comparison bounds. The upper bound also
+holds for elementary split matroids.
+
+Section 4.2 — Lower bound by the minimal matroid for arbitrary connected matroids
+Status: Disproved
+First source found: Luis Ferroni, 2021-05-10, arXiv:2105.04465v1, Theorem 2.9.
+https://arxiv.org/abs/2105.04465v1
+The counterexample to the De Loera–Haws–Köppe positivity conjecture also refutes this lower
+bound.
+
+Section 4.2 — Upper bound by the uniform matroid for arbitrary connected matroids
+Status: Disproved in a public manuscript
+First source found: Luis Ferroni, contributor, 2026-11-19, Hexagon 2611.00653v1, Appendix A,
+Theorem A.1.
+https://hexagonmath.org/pdf/2611.00653v1
+The quartic coefficient can exceed that of the corresponding hypersimplex. This updates the
+open status in the lattice path paper.
+
+Introduction and Section 4.4 — Ehrhart positivity for series-parallel matroids
+Status: Proved
+First source found: Yao Li and Sihong Shao, 2026-10-02, arXiv:2610.03122v1, Theorem 1.1.
+https://arxiv.org/abs/2610.03122v1
+
+Conjecture 4.7 — Ehrhart positivity under subdivision into series-parallel matroids
+Status: Disproved
+First source found: Yao Li and Sihong Shao, 2026-10-02, arXiv:2610.03122v1, Proposition 7.1.
+https://arxiv.org/abs/2610.03122v1
+A connected transversal matroid of rank 45 has a negative quadratic coefficient. This also
+refutes the proposed consequence for gammoids.
+
+Remark 3.5 — A Schubert-calculus use of the skew path decomposition
+Status: Open research direction
+The straight-shape correspondence with excited diagrams motivates the question. No general
+application of the skew version was located.
+
+Remark 4.4 — Relating the path expansion of hypersimplex coefficients to existing formulas
+Status: Open in general
+The leading term gives the Eulerian-number identity. The counting formula of Kahane does not
+by itself identify all the earlier models bijectively.
+
+Preprint 8  /  Dual Chow polynomials of matroids and posets
+===========================================================
+Original version  https://arxiv.org/abs/2605.28474v1
+
+Repository drafts (unverified)
+  M11  Counterexample to conjecture
+
+Question 7.1 — A dual Chow module from the projective Leray model
+Status: Open in the public record checked
+Draft M11 gives a dimension obstruction to a literal subquotient of that model. A natural
+construction using additional coefficient spaces remains a separate question.
+
+Question 7.2 — Lefschetz and Hodge–Riemann properties for the dual Chow module
+Status: Open in the public record checked
+M11 proposes a negative answer. For a non-Boolean lattice of rank at least three, its argument
+obstructs even the map from the bottom degree to the top.
+
+Follow-up to Question 7.2 — Augmented dual Chow module
+Status: Open in the public record checked
+M11 proposes an obstruction to the augmented Lefschetz property in non-Boolean rank at least
+two. This leaves the question of a natural module without that property.
+
+Conjecture 7.3 and the next paragraph — Real-rootedness of the dual Chow and dual right
+augmented Chow polynomials
+Status: Disproved in a public proof
+First source found: Cinna Davis, Counterexample to the Caiolo–Ferroni–Hoster conjecture, proof
+dated 2026-11-23, merged into solved-conjectures on 2026-11-24.
+https://itsdavis.com/solved-conjectures/results/caiolo-ferroni-hoster/proof/
+Proof file in the repository on 2026-11-24
+https://github.com/1337isnot1337/solved-conjectures/blob/fcc42ca163b8c292e188e6ac445c37aad3e41da7/results/caiolo-ferroni-hoster/PROOF.md
+https://github.com/1337isnot1337/solved-conjectures/pull/326
+For any prime power q ≥ 17, the rank-five example has a quartic without real roots and a
+quintic whose only real root is −1. The proof page gives the scope of the accompanying Lean
+verification.
+
+Follow-up to Conjecture 7.3 — Interlacing
+Status: Disproved
+First source found: Cinna Davis, 2026-11-23, rank-five counterexample to the two
+real-rootedness claims.
+https://itsdavis.com/solved-conjectures/results/caiolo-ferroni-hoster/proof/
+Proof file in the repository on 2026-11-24
+https://github.com/1337isnot1337/solved-conjectures/blob/fcc42ca163b8c292e188e6ac445c37aad3e41da7/results/caiolo-ferroni-hoster/PROOF.md
+Even requiring that both polynomials be real-rooted does not rescue interlacing. The first
+such example located is silverdolphin863, 2026-12-07, Failure of Interlacing for Dual Chow
+Polynomials of Rank-Four Matroids, M₄₆₁.
+https://doi.org/10.5281/zenodo.24934444
+https://itsdavis.com/solved-conjectures/results/caiolo-ferroni-hoster/ranks/
+For paving matroids all three assertions hold by Liu, Wang and Xiao, 2026-11-30, Theorem 1.2.
+https://arxiv.org/abs/2611.40956v1
+
+Remark 7.4 — Dual real-rootedness for Cohen–Macaulay posets
+Status: Disproved
+First source found: Giovanni Caiolo, Luis Ferroni and Elena Hoster, 2026-05-27,
+arXiv:2605.28474v1, Remark 7.4 and Figure 5.
+https://arxiv.org/abs/2605.28474v1
+The EL-shellable example already appears in the source.
+
+Section 7.2 and end of Section 7.4 — Real-rootedness of ordinary Chow and Bergman
+h-polynomials of matroids
+Status: Disproved
+First source found: Gergely Bérczi, Basile Coron, Christopher Eur and Shiyue Li, 2026-10-12,
+arXiv:2610.17135v1, Corollary D.
+https://arxiv.org/abs/2610.17135v1
+This addresses the conjectures of Huh–Stevens, Ferroni–Schröter and
+Athanasiadis–Kalampogia-Evangelinou about ordinary or augmented Chow and chain polynomials.
+The dual case above needs a separate argument.
+
+Remark 7.4 — Ordinary real-rootedness for Cohen–Macaulay posets
+Status: Disproved
+First source found: Luis Ferroni, Jacob Matherne and Lorenzo Vecchi, 2026-05-05,
+arXiv:2411.04070v3, Remark 4.26 and Figure 4.
+https://arxiv.org/abs/2411.04070v3
+The distributive lattice there concerns the ordinary Chow polynomial. The example for its dual
+is in Caiolo–Ferroni–Hoster.
+
+Section 7.3 — Why do the inverse KL and dual Chow deletion formulas use different flat sets?
+Status: Open research direction
+No general explanation or alternative proof by the suggested method was located.
+
+Preprint 9  /  A master theorem for topological zeta functions of matroids
+==========================================================================
+Original version  https://arxiv.org/abs/2606.05869v1
+
+Repository drafts (unverified)
+  M28  Proof of Conjecture
+
+Van der Veer, Conjectures 1 and 2 — Constant and linear Taylor coefficients
+Status: Proved
+First source found: David Jensen, Max Kutler and Jeremy Usatine, 2019-10-03,
+arXiv:1910.01291v1, Theorem 1.11.
+https://arxiv.org/abs/1910.01291v1
+The values are 1 and −n for a loopless matroid with n elements.
+
+Van der Veer, Conjecture 3 — Quadratic Taylor coefficient for a simple matroid
+Status: Proved
+First source found: Dawit Mengesha, Robert Miranda and Brian Sun, 2026-05-08,
+arXiv:2605.07077v1, Theorems 1.4 and 5.2, specialized to k = 2.
+https://arxiv.org/abs/2605.07077v1
+For a simple matroid with n ≥ 2, the girth in their convention exceeds two. The second
+derivative is n(n+1), giving the coefficient n(n+1)/2. The empty and one-point cases follow
+immediately from 1 and 1/(1+s).
+Ferroni and Vecchi explicitly identify the conjecture and extend the answer to all loopless
+matroids, adding the number of parallel pairs in Section 3.1, Theorem 1.2.
+https://arxiv.org/abs/2606.05869v1
+
+Mengesha–Miranda–Sun, Conjectures 1.5 and 5.4 — Agreement under truncation below degree r
+Status: Proved
+First source found: Luis Ferroni and Lorenzo Vecchi, 2026-06-04, arXiv:2606.05869v1, Theorem
+1.3 and Section 3.2.
+https://arxiv.org/abs/2606.05869v1
+
+Mengesha–Miranda–Sun, Conjectures 1.6 and 5.6 — Order of vanishing and leading term of the
+Möbius transform
+Status: Proved
+First source found: Luis Ferroni and Lorenzo Vecchi, 2026-06-04, arXiv:2606.05869v1, Theorem
+1.4.
+https://arxiv.org/abs/2606.05869v1
+The leading term in degree r is (−1)^r times the number of bases. This stronger result implies
+the preceding truncation statement.
+
+Kutler’s bound conjecture — Coefficient comparison with the uniform matroid
+Status: Proved
+First source found: Luis Ferroni and Lorenzo Vecchi, 2026-06-04, arXiv:2606.05869v1, Theorems
+1.5 and 1.6.
+https://arxiv.org/abs/2606.05869v1
+The bound follows from monotonicity under rank-preserving weak maps after alternating the
+signs.
+
+Remark 4.5 — Which candidate poles survive cancellation in the matrix formula?
+Status: Open in the public record checked
+Draft M28 proposes an exact algorithm for orders of poles and a formula at maximal density.
+Its scope is the rational functions Z and Y.
+
+Remark 4.5 — Weak topological monodromy conjecture for central arrangements
+Status: Proved
+First source found: Nero Budur, Mircea Mustaţă and Zach Teitler, 2009-06-10,
+arXiv:0906.1991v1, Theorem 1.3(a).
+https://arxiv.org/abs/0906.1991v1
+A pole yields a monodromy eigenvalue at some point of the hypersurface. This implication does
+not identify the actual poles.
+
+Remark 4.5 — Combinatorial invariance of monodromy at the origin
+Status: Open in general
+The folklore question concerns a prescribed point. For partial results on line arrangements,
+see the vanishing criteria in Theorems 1.5, 1.6 and 1.8 of Xie, Yu and Zheng,
+arXiv:2609.06416v1.
+https://arxiv.org/abs/2609.06416v1
+
+Preprint 10  /  There are matroid toric ideals without quadratic Gröbner bases
+==============================================================================
+Original version  https://arxiv.org/abs/2606.11014v1
+
+Herzog–Hibi — Does every polymatroid toric ideal admit a quadratic Gröbner basis?
+Status: Answered negatively
+First source found: Jesús A. De Loera, Luis Ferroni, Santiago Morales and Jörg Rambau,
+2026-06-09, arXiv:2606.11014v1, Theorem 1.1 and Corollary 1.2.
+https://arxiv.org/abs/2606.11014v1
+The Fano matroid admits no regular unimodular flag triangulation. Backman, Cheung, Lasoń, Liu
+and Michałek independently posted their proof on 2026-06-11.
+https://arxiv.org/abs/2606.13960v1
+
+Haws, Conjecture 57 — Unimodular triangulations of matroid base polytopes
+Status: Proved
+First source found: Spencer Backman and Gaku Liu, 2023-09-19, arXiv:2309.10229v1, Theorem 3.1.
+https://arxiv.org/abs/2309.10229v1
+Their triangulation is regular. Flagness is an additional condition.
+
+White’s strong conjecture — Generation by symmetric-exchange quadrics
+Status: Disproved
+First source found: Matt Larson, 2026-07-02, arXiv:2607.02208v1, Example 1.4 and Theorem 1.5.
+https://arxiv.org/abs/2607.02208v1
+This is Larson’s Conjecture 1.1(2). The counterexample does not disprove generation by
+arbitrary quadrics.
+
+White’s quadratic-generation conjecture — Generation by arbitrary quadrics
+Status: Open in general
+The Fano matroid separates this property from existence of a quadratic Gröbner basis. Eren
+Ercan gives results for several classes and for Larson’s example in Theorems A and C.
+https://arxiv.org/abs/2612.02473v1
+
+Mayhew–Newman–Welsh–Whittle, Conjecture 1.7 — Fixed sparse paving minors in almost all
+matroids
+Status: Open in general
+The conditional consequence after Corollary 1.2 uses the Fano minor case. The Fano obstruction
+alone does not determine the asymptotic proportion.
+
+Question 6.1 (Herzog–Hibi) — Koszulity of polymatroid base rings
+Status: Open in general
+Failure of a quadratic Gröbner basis does not show failure of Koszulity.
+
+Conjecture 6.2 — Unimodular flag triangulations of polymatroid base polytopes
+Status: Open in general
+Regularity is omitted here. The Fano matroid satisfies this conjecture by the triangulation in
+Appendix A.
+https://arxiv.org/abs/2606.11014v1
+
+Section 6.3 — Real-rootedness of matroid h*-polynomials (Ferroni, Conjecture 1.3)
+Status: Disproved
+First source found: Houshan Fu, 2026-09-29, arXiv:2609.37439v1, Theorem 1.1(2)–(3).
+https://arxiv.org/abs/2609.37439v1
+The rank-two matroid with parallel class sizes 4, 561 and 600 is a counterexample, as is its
+dual.
+
+Section 6.3 — Unimodality of matroid h*-polynomials (De Loera–Haws–Köppe, Conjecture 2b)
+Status: Open in general
+Fu’s rank-two counterexamples to real-rootedness are unimodal. Ferroni’s counterexamples for
+general IDP polytopes do not by themselves yield matroid base polytopes.
+
+Preprint 11  /  Symmetric edge polytopes are not gamma-positive
+===============================================================
+Original version  https://arxiv.org/abs/2607.02424v1
+
+Ohsugi–Tsuchiya, Conjecture 5.11 — γ-positivity of symmetric edge polytopes of graphs
+Status: Disproved
+First source found: Luis Ferroni, 2026-07-02, arXiv:2607.02424v1, Theorem 1.1 and Section 2.
+https://arxiv.org/abs/2607.02424v1
+Five paths of length eight between two terminals give a 36-dimensional polytope with γ₁₆ =
+−9,799,680.
+
+Background — The analogous assertion for symmetric edge polytopes of regular matroids
+Status: Disproved
+First source found: Robert Davis and Akihiro Higashitani, 2024-01-07, arXiv:2401.03383v1,
+Theorem 4.2.
+https://arxiv.org/abs/2401.03383v1
+Hidefumi Ohsugi joined the author list in a later version. These generalized examples leave
+the graph case above to be addressed separately.
+
+Page 2 — Computing h* for parallel paths of arbitrary lengths
+Status: Public claim
+First source found: Lluis Eriksson, 2026-12-05, AIRR ARR-2026-6X2KJZGVMJ8V4T21, Theorem 2.3.
+https://airr.science/papers/ARR-2026-6X2KJZGVMJ8V4T21/versions/v1/
+Ferroni’s Proposition 2.1 gives the equal-length case. The AIRR manuscript proposes a
+binomial-truncation formula for arbitrary tuples. Its proof has not been independently
+certified here.
+An earlier proposal needs a qualification. Johar M. Ashfaque’s 2026-07-03 note reports γ₁ = −6
+for G(8,2).
+https://www.researchgate.net/publication/408437622
+The graph is the ten-cycle. Its polytope has 20 signed edge vectors and the origin as lattice
+points, so h*₁ = 21 − 10 = 11 and γ₁ = 11 − 9 = 2. This calculation excludes that example and
+leaves the optimal dimension undetermined.
+
+Preprint 12  /  Almost factorial many facets for 0/1-polytopes
+==============================================================
+Original version  https://arxiv.org/abs/2608.27247v1
+
+Repository drafts (unverified)
+  Facets of 0/1-polytopes
+
+Introduction — Growth of the maximum number g(n) of facets of an n-dimensional 0/1-polytope
+(Fukuda and Ziegler)
+Status: Answered at the logarithmic scale
+First source found: Federico Castillo and Luis Ferroni, 2026-08-27, arXiv:2608.27247v1,
+Theorems 1.1 and 4.1.
+https://arxiv.org/abs/2608.27247v1
+The explicit lower bound gives log g(n) = n log n − n + O((log n)²), ruling out growth bounded
+by (cn)^(n/2) for fixed c. The finer deficit is a separate question.
+
+Conjecture 5.1 — Does D(n) = log(n!) − log g(n) have a strictly positive limit after division
+by (log n)²?
+Status: Open in the public record checked
+The featured draft “How many facets can a 0/1-polytope have?” proposes a counterexample. Its
+lower bound for g(n), combined with the published upper bound of Fleiner–Kaibel–Rote, would
+force the limit to be zero.
+
+Section 5, final paragraph — Does D(n) grow faster than log n?
+Status: Open in the public record checked
+The same draft would imply D(n) = Θ(log n) and hence a negative answer to the weaker question
+as well. The proposed estimate remains unverified.
+
+Preprint 13  /  Unimodality shenanigans in Ehrhart theory
+=========================================================
+Original version  https://arxiv.org/abs/2609.10513v1
+Revision checked  https://arxiv.org/abs/2609.10513v2
+
+Conjecture 1.1 — Unimodality of h* for IDP polytopes (attributed to Stanley, also Schepers–Van
+Langenhoven, Question 1.1)
+Status: Disproved
+First source found: Luis Ferroni, 2026-09-09, arXiv:2609.10513v1, Theorem 1.2.
+https://arxiv.org/abs/2609.10513v1
+The examples can be smooth and admit regular unimodular flag triangulations. Earlier
+violations of log-concavity alone did not refute unimodality.
+
+Introduction — Hibi’s conjecture on unimodality for reflexive polytopes
+Status: Disproved
+First source found: Mircea Mustaţă and Sam Payne, 2005-04-23, arXiv:math/0504486v1, Example
+1.1.
+https://arxiv.org/abs/math/0504486v1
+The six-dimensional reflexive example lacks IDP, so it leaves Conjecture 1.1 untouched.
+
+Ferroni–Higashitani, Conjecture 1.2 — Log-concavity of the Ehrhart series for IDP polytopes
+Status: Disproved
+First source found: Luis Ferroni, 2026-09-09, arXiv:2609.10513v1, Theorem 1.3.
+https://arxiv.org/abs/2609.10513v1
+The counterexamples concern the infinite sequence of lattice-point counts.
+
+Brenti, Conjecture 5.2 — Log-concavity of the Hilbert numerator for a standard graded
+Gorenstein domain
+Status: Disproved
+First source found: Luis Ferroni, 2026-09-09, arXiv:2609.10513v1, Theorem 1.4 and Section 6.
+https://arxiv.org/abs/2609.10513v1
+The Ehrhart ring of a Gorenstein IDP example has a non-log-concave numerator.
+
+Ferroni–Higashitani, Question 5.12(b) — Can interior counts of a very ample polytope fail
+log-concavity?
+Status: Answered affirmatively
+First source found: Luis Ferroni, 2026-09-09, arXiv:2609.10513v1, Corollary 6.1 and
+Proposition 6.2.
+https://arxiv.org/abs/2609.10513v1
+The Gorenstein example fails at dilations 5, 6 and 7. A smooth example also appears in the
+first version.
+
+After Corollary 6.1 — Failure at the first three interior counts (Ferroni–Higashitani,
+Question 5.12(a))
+Status: Answered affirmatively in a public proof
+First source found: Cinna Davis, 2026-11-24, dimension-170 IDP construction,
+solved-conjectures PR 412.
+https://github.com/1337isnot1337/solved-conjectures/pull/412
+https://itsdavis.com/solved-conjectures/results/ferroni-higashitani-early-interior-ehrhart/
+Proof file in the repository on 2026-11-24
+https://github.com/1337isnot1337/solved-conjectures/blob/0db9cab29b0181685a2555f0e8f17cb9ac437fb8/results/ferroni-higashitani-early-interior-ehrhart/PROOF.md
+This construction gives a strict inequality at dilations 1, 2 and 3. The accompanying page
+specifies the scope of the Lean formalization.
+
+Introduction — Can a Gorenstein Cayley sum of coordinate rectangular prisms violate
+γ-positivity?
+Status: Answered negatively for this family
+First source found: Luis Ferroni, Cayley sums of rectangular prisms and Gal’s conjecture, note
+dated 2026-10-27, Theorem 1.1.
+https://drive.google.com/file/d/1Ivwmq8Upq5bFML6eQTygD7V_g_8PD0g0/view?usp=sharing
+Version 1 announces the result. Version 2, footnote 1, points to this separate proof.
+https://arxiv.org/abs/2609.10513v2
+
+Ferroni–Higashitani, Conjecture 3.28 — Ehrhart analogue of Gal’s conjecture
+Status: Open in general
+The preceding proof treats the Cayley family. The general prediction concerns every Gorenstein
+polytope with a regular unimodular flag triangulation.
+
+Preprint 14  /  Stellahedral geometry of partially ordered sets
+===============================================================
+Original version  https://arxiv.org/abs/2609.22078v1
+Revision checked  https://arxiv.org/abs/2609.22078v3
+
+Repository drafts (unverified)
+  M01  Proof of Conjecture
+
+After Theorem 1.6 — Coefficientwise minimality of the simplex for both augmented Chow
+γ-polynomials
+Status: Open in the public record checked
+The source proves γ-positivity for polytope face posets. Minimization in each dimension is a
+stronger statement. Repository draft M01 proposes a proof for both left and right
+augmentations.
+
+Table 1 of v1 — Log-concavity and real-rootedness of the three Chow polynomials for polytope
+face posets
+Status: Disproved
+First source found: Tommaso Faustini, Luis Ferroni and Ludovico Piazza, 2026-11-26,
+arXiv:2609.22078v3, Theorems 1.7 and 7.4.
+https://arxiv.org/abs/2609.22078v3
+A convex 140-polytope violates log-concavity of the ordinary and right augmented polynomials.
+Duality handles the left augmentation. This also settles the two open augmented log-concavity
+cases for Gorenstein* posets in the original table. Versions 1 and 2 contained the rank-nine
+example for ordinary Chow polynomials, without the polytopal conclusion.
+
+Brenti–Welker, Question 1 — Real-rootedness for barycentric subdivisions of polytope
+boundaries
+Status: Disproved
+First source found: Tommaso Faustini, Luis Ferroni and Ludovico Piazza, 2026-11-26,
+arXiv:2609.22078v3, Theorem 7.4.
+https://arxiv.org/abs/2609.22078v3
+The chain polynomials of the 140-polytope’s face poset and proper part fail log-concavity.
+
+Athanasiadis–Kalampogia-Evangelinou, Question 5.2 — Real-rootedness for lower Eulerian
+Cohen–Macaulay posets
+Status: Disproved
+First source found: Tommaso Faustini, Luis Ferroni and Ludovico Piazza, 2026-09-18,
+arXiv:2609.22078v1, Theorems 1.7 and 7.3.
+https://arxiv.org/abs/2609.22078v1
+The rank-nine Gorenstein* example settles the broader question. It is retained as Remark 7.5
+in v3.
+
+Ferroni’s MathOverflow question — Log-concavity of the h-polynomial of a flag sphere
+Status: Disproved
+First source found: Tommaso Faustini, Luis Ferroni and Ludovico Piazza, 2026-09-18,
+arXiv:2609.22078v1, discussion after Theorem 7.3.
+https://arxiv.org/abs/2609.22078v1
+https://mathoverflow.net/questions/496440/
+The proper order complex in that construction is a flag PL 7-sphere. Version 3 explains why it
+is also polytopal.
+
+Ferroni–Matherne–Vecchi, Question 5.5 — Coefficient nonnegativity on Eulerian posets
+Status: Disproved
+First source found: Tommaso Faustini, Luis Ferroni and Ludovico Piazza, 2026-09-18,
+arXiv:2609.22078v1, Theorem 7.1.
+https://arxiv.org/abs/2609.22078v1
+https://mathoverflow.net/questions/475156/
+The example has negative coefficients in both the ordinary and right augmented Chow
+polynomials.
+
+Ferroni–Matherne–Vecchi, Question 5.9 — An interpretation of the augmented Chow polynomial
+Status: Answered by a toric h-polynomial interpretation
+First source found: Tommaso Faustini, Luis Ferroni and Ludovico Piazza, 2026-09-18,
+arXiv:2609.22078v1, Theorems 1.4 and 5.2.
+https://arxiv.org/abs/2609.22078v1
+The right augmented Chow polynomial is the toric h-polynomial of the stellahedral transform.
+This does not imply nonnegativity for arbitrary Eulerian posets.

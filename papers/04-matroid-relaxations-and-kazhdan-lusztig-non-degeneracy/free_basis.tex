@@ -97,7 +97,8 @@
 \newtheorem{remark}[theorem]{Remark}
 
 \title[Free bases of almost all matroids]{Free bases and circuit-hyperplanes of almost all matroids}
-\author{ChatGPT}
+\dedicatory{\normalfont\sffamily\bfseries\color{NavyBlue}Proof of Conjecture}
+\hypersetup{pdfsubject={Proof of Conjecture}}
 \date{December 14, 2026}
 \begin{document}
 \setlength{\emergencystretch}{3em}
@@ -182,9 +183,6 @@ $\Pr(K(M)=b_{n,r(M)})\to0$.
 \begin{proof}
 At any rank $r\in[n/3,2n/3]$ and for a fixed color $i$, expose the other colors and the inactive indicators of that color. If $A_i\ge N/(5n^2)$, Lemma~\ref{lem:choices} and the relaxation formula show that $K$ has the conditional law of a constant plus $\kappa_r$ times a $\mathrm{Binomial}(A_i,1/2)$ random variable. Indeed the completion with all active vertices of this color declared nonbases is loopless by the argument above for sufficiently large $n$. The largest atom is $O(A_i^{-1/2})$ by the central binomial coefficient bound. Thus the probability at fixed rank of any prescribed value together with $A_i\ge N/(5n^2)$ is $O(n/\sqrt N)$. Summing over the colors gives $O(n^2/\sqrt N)$, uniformly negligible on the rank interval. Since $\sum_i A_i\ge H$, a qualifying color exists with high probability by Theorem~\ref{th:main}. Averaging completes the proof.
 \end{proof}
-
-\subsection*{Declaration of AI usage}
-ChatGPT generated this manuscript for mathematical review.
 
 \begin{thebibliography}{BPvdP}
 

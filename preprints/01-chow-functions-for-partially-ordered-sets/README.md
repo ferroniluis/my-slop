@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 1
+[All manuscripts](../../README.md) / Preprint 1 · [Conjectures and first sources](conjectures.txt)
 
 # Chow functions for partially ordered sets
 
@@ -14,6 +14,8 @@
 ## Manuscript
 
 ### M13 · Unimodality of augmented Chow functions and a central dip in the Z-polynomial
+
+**Counterexample to conjecture**
 
 [PDF](KLS_unimodality.pdf) · [LaTeX](KLS_unimodality.tex)
 

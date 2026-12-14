@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 17
+[All manuscripts](../../README.md) / Paper 17 · [Conjectures and first sources](conjectures.txt)
 
 # Deletion formulas for equivariant Kazhdan–Lusztig polynomials of matroids
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M04 · Equivariant gamma-positivity fails for uniform matroids in rank four
+
+**Counterexample to conjecture**
 
 [PDF](equivariant_rank_four.pdf) · [LaTeX](equivariant_rank_four.tex)
 

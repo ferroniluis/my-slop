@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 4
+[All manuscripts](../../README.md) / Paper 4 · [Conjectures and first sources](conjectures.txt)
 
 # Matroid relaxations and Kazhdan–Lusztig non-degeneracy
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M08 · Free bases and circuit-hyperplanes of almost all matroids
+
+**Proof of Conjecture**
 
 [PDF](free_basis.pdf) · [LaTeX](free_basis.tex)
 

@@ -1,0 +1,59 @@
+Paper 19  /  A convex ear decomposition of the augmented Bergman complex of a matroid
+=====================================================================================
+Original version  https://arxiv.org/abs/2410.08812v1
+Revision checked  https://arxiv.org/abs/2410.08812v2
+
+Repository drafts (unverified)
+  M27  Counterexample to conjecture
+
+Checked 14 December 2026. Priority refers to the earliest sources located. Open means no
+public resolution was found. See the repository register for conventions.
+
+Conjecture 4.1 (Athanasiadis–Kalampogia-Evangelinou) — Real-rootedness of the ordinary Bergman
+f- and h-polynomials
+Status: Disproved, including the weaker log-concavity and ultra-log-concavity assertions
+First source found: Bérczi, Coron, Eur and Li, 2026-10-12, arXiv:2610.17135v1, Theorems A and
+B and Corollary D.
+https://arxiv.org/abs/2610.17135v1
+The chain polynomial is the f-polynomial of the order complex of the proper part of the
+lattice of flats. The examples also violate log-concavity of its h-polynomial.
+
+Example 4.2 — Log-concavity of both augmented vectors and unimodality of the augmented
+h-vector
+Status: Disproved in the source paper
+First source found: Athanasiadis and Ferroni, 2024-10-11, arXiv:2410.08812v1, Example 4.2.
+https://arxiv.org/abs/2410.08812v1
+The f-vector of U(4,189) fails log-concavity. The h-vector of U(5,83) fails even unimodality.
+
+Example 4.2, final sentence — Must the augmented f-vector be unimodal?
+Status: Open in the public record checked
+M27 proposes counterexamples U(7,n) for n ≥ 27,412 and a sharp rank threshold for uniform
+matroids. The article’s example for the h-vector does not settle this question.
+
+Remark 4.3 — Ratio inequalities for doubly Cohen–Macaulay complexes (Athanasiadis–Tzanaki,
+Question 7.2)
+Status: Disproved
+First source found: Larson and Stapledon, 2025-04-28, Complementary vectors of simplicial
+complexes, v1 Example 4.9.
+https://arxiv.org/abs/2504.20264v1
+Their example has 33/36 > 43/47 and admits a convex ear decomposition.
+
+Remark 4.3 — The same ratios for augmented Bergman complexes
+Status: Open
+The general counterexample does not establish a failure for this family.
+
+Theorem 5.1 — Hameister–Rao–Simpson, Conjecture 6.2, on uniform matroids
+Status: Proved
+First source found: Ferroni, Matherne, Stevens and Vecchi, 2022-12-06, arXiv:2212.03190v1,
+Corollary 3.16 (later Corollary 3.17).
+https://arxiv.org/abs/2212.03190v1
+This relates the Bergman h-polynomial to the Chow polynomials of uniform matroids.
+
+Introduction — Mason’s strongest conjecture on independent sets
+Status: Proved independently
+First sources found: Anari, Liu, Oveis Gharan and Vinzant, 2018-11-05, Section 5, and Brändén
+and Huh, 2018-11-05, Corollary 7.
+https://arxiv.org/abs/1811.01600v1
+https://arxiv.org/abs/1811.01696v1
+These results concern the independence complex. The analogous assertions for Bergman complexes
+are separate.

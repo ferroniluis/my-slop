@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 18
+[All manuscripts](../../README.md) / Paper 18 · [Conjectures and first sources](conjectures.txt)
 
 # Preservation of inequalities under Hadamard products
 

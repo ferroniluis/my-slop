@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 7
+[All manuscripts](../../README.md) / Preprint 7 · [Conjectures and first sources](conjectures.txt)
 
 # Ehrhart positivity for lattice path matroids
 

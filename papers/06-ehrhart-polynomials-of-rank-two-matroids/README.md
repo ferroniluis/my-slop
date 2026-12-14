@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 6
+[All manuscripts](../../README.md) / Paper 6 · [Conjectures and first sources](conjectures.txt)
 
 # Ehrhart polynomials of rank two matroids
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M31 · Real zeros of rank-two matroid $h^*$-polynomials with small parallel classes
+
+**Proof of Conjecture**
 
 [PDF](rank_bound.pdf) · [LaTeX](rank_bound.tex)
 

@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 27
+[All manuscripts](../../README.md) / Paper 27 · [Conjectures and first sources](conjectures.txt)
 
 # Eulerian posets and Z-polynomials
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M03 · A complete fan realizing the Z-polynomial of a rational polytope
+
+**Proof of Conjecture**
 
 [PDF](Moreau_intervals.pdf) · [LaTeX](Moreau_intervals.tex)
 

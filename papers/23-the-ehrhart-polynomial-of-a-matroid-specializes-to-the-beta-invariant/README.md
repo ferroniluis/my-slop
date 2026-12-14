@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 23
+[All manuscripts](../../README.md) / Paper 23 · [Conjectures and first sources](conjectures.txt)
 
 # The Ehrhart polynomial of a matroid specializes to the beta-invariant
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M35 · A cut argument for the Ehrhart derivative of a snake matroid
+
+**Partial result**
 
 [PDF](snake_derivative.pdf) · [LaTeX](snake_derivative.tex)
 

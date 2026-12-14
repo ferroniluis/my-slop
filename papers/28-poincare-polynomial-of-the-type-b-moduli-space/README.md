@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 28
+[All manuscripts](../../README.md) / Paper 28 · [Conjectures and first sources](conjectures.txt)
 
 # The Poincaré polynomial of the type B analogue of $\overline{\mathcal M}_{0,n+1}$
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M16 · A Whitney number formula for the Poincaré polynomials of the type B analogues of $\overline{\mathcal M}_{0,n+1}$
+
+**Proof of Conjecture**
 
 [PDF](type_B_Whitney.pdf) · [LaTeX](type_B_Whitney.tex)
 

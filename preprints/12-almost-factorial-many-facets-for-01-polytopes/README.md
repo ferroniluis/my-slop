@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 12
+[All manuscripts](../../README.md) / Preprint 12 · [Conjectures and first sources](conjectures.txt)
 
 # Almost factorial many facets for 0/1-polytopes
 

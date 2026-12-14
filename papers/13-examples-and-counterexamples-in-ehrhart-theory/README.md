@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 13
+[All manuscripts](../../README.md) / Paper 13 · [Conjectures and first sources](conjectures.txt)
 
 # Examples and counterexamples in Ehrhart theory
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M29 · The last possible failure of log-concavity in an Ehrhart series
+
+**Proof of Conjecture**
 
 [PDF](Ehrhart_cutoff.pdf) · [LaTeX](Ehrhart_cutoff.tex)
 

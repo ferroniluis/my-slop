@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 3
+[All manuscripts](../../README.md) / Paper 3 · [Conjectures and first sources](conjectures.txt)
 
 # Integer point enumeration on independence polytopes and half-open hypersimplices
 
@@ -7,6 +7,8 @@
 ## Manuscript
 
 ### M30 · Disjoint tilings by dilated half-open hypersimplices
+
+**Proof of Conjecture**
 
 [PDF](hypersimplex_tilings.pdf) · [LaTeX](hypersimplex_tilings.tex)
 

@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 10
+[All manuscripts](../../README.md) / Paper 10 · [Conjectures and first sources](conjectures.txt)
 
 # Valuative invariants for large classes of matroids
 
@@ -8,11 +8,15 @@
 
 ### M23 · Prescribing the numbers of stressed subsets of elementary split matroids
 
+**Proof of Conjecture**
+
 [PDF](stressed_profiles.pdf) · [LaTeX](stressed_profiles.tex)
 
 **Problem 4.16 (14.1 in v1).** An exact feasibility criterion and fixed-rank asymptotic bounds for prescribed numbers of stressed subsets.
 
 ### M24 · Flat enumerators and Kazhdan–Lusztig polynomials of elementary split matroids
+
+**Partial result**
 
 [PDF](flat_enumerators.pdf) · [LaTeX](flat_enumerators.tex)
 

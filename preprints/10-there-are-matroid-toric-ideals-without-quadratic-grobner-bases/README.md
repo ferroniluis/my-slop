@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Preprint 10
+[All manuscripts](../../README.md) / Preprint 10 · [Conjectures and first sources](conjectures.txt)
 
 # There are matroid toric ideals without quadratic Gröbner bases
 

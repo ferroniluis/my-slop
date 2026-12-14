@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 26
+[All manuscripts](../../README.md) / Paper 26 · [Conjectures and first sources](conjectures.txt)
 
 # Inverse Kazhdan–Lusztig polynomials of matroids under deletion
 

@@ -1,4 +1,4 @@
-[All manuscripts](../../README.md) / Paper 1
+[All manuscripts](../../README.md) / Paper 1 · [Conjectures and first sources](conjectures.txt)
 
 # Hypersimplices are Ehrhart positive
 
