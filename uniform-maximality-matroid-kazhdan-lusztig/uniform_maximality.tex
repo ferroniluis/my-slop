@@ -1,0 +1,686 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[T1]{fontenc}
+\IfFileExists{BOONDOX-r-calo.tfm}{%
+    \usepackage[cal=boondoxo,scr=euler]{mathalfa}%
+}{%
+    \usepackage{lmodern}
+    \usepackage[scr=euler]{mathalfa}%
+}
+\usepackage{microtype}
+\usepackage[backref=page,linktocpage]{hyperref}
+\usepackage{cleveref}
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry}
+\linespread{1.1}
+\setlength{\emergencystretch}{1em}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\M}{\mathsf{M}}
+\newcommand{\N}{\mathsf{N}}
+\newcommand{\LL}{\mathcal{L}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\U}{\mathsf{U}}
+\newcommand{\V}{\mathsf{V}}
+\newcommand{\D}{\mathsf{D}}
+\newcommand{\K}{\mathsf{K}}
+\newcommand{\C}{\mathsf{C}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\de}{\smallsetminus}
+\newcommand{\op}{\mathcal{D}}
+\newcommand{\TT}{\mathcal{T}}
+\newcommand{\SSS}{\mathcal{S}}
+\newcommand{\PP}{\mathbf{P}}
+\newcommand{\ZZ}{\mathbf{Z}}
+\newcommand{\UU}{\mathbf{U}}
+\newcommand{\QQ}{\mathbf{Q}}
+\newcommand{\CC}{\mathbf{C}}
+\newcommand{\qh}{\widehat{Q}}
+\newcommand{\ind}{\mathbf{1}}
+
+\title[Uniform matroids and Kazhdan--Lusztig polynomials]{Uniform matroids maximize Kazhdan--Lusztig polynomials coefficientwise}
+\hypersetup{pdftitle={Uniform matroids maximize Kazhdan-Lusztig polynomials coefficientwise}}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We prove that among matroids of fixed rank and cardinality the uniform
+matroid maximizes every coefficient of the Kazhdan--Lusztig polynomial.
+The same holds for the inverse Kazhdan--Lusztig polynomial and the
+$Z$-polynomial. We give a sharper bound in terms of the broken-circuit
+$h$-vector and determine the maximum when the uniform matroid is
+excluded. We give an elementary deduction from known nonnegativity
+results using a deletion identity in two variables.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+How large can a coefficient of the Kazhdan--Lusztig polynomial of a
+matroid be? Write $P_\M(t)$ for the polynomial of Elias, Proudfoot,
+and Wakefield \cite{EPW}, and let $A\preceq B$ mean that $B-A$ has
+nonnegative coefficients. We prove the uniform bound proposed by Gedeon for $P$ and stated for both $P$
+and $Z$ by Ferroni, Matherne, Stevens, and Vecchi \cite[3.29]{FMSV}.
+Ferroni, Nasr, and Vecchi \cite[Theorem~1.5]{FNV} proved the case
+of paving matroids.
+
+\begin{theorem}\label{thm:main}
+Let $\M$ be a loopless matroid of rank $r$ on $n$ elements. Then
+\[
+    P_\M(t)\preceq P_{\U_{r,n}}(t)
+    \qquad\text{and}\qquad
+    Z_\M(t)\preceq Z_{\U_{r,n}}(t).
+\]
+Moreover, $Q_\M(t)\preceq Q_{\U_{r,n}}(t)$ for the inverse
+Kazhdan--Lusztig polynomial.
+\end{theorem}
+
+In fact, a single nonbasis forces a loss in every positive degree in
+which the Kazhdan--Lusztig polynomial can have a nonzero coefficient.
+Write $\C_s=\U_{s,s+1}$ for the circuit of rank $s$.
+
+\begin{theorem}\label{thm:second}
+If $\M$ in Theorem~\ref{thm:main} is nonuniform, then
+\[
+      P_\M(t)\preceq P_{\U_{r,n}}(t)
+                       -\big(P_{\C_r}(t)-P_{\C_{r-1}}(t)\big).
+\]
+The bound is attained by declaring a single basis of $\U_{r,n}$ to
+be a nonbasis. The coefficient of $t^i$ in the subtracted polynomial
+is positive for every $1\leq i<r/2$.
+\end{theorem}
+
+The term $-tP_{\M/e}(t)$ in the deletion formula of Braden and
+Vysogorets \cite{BV} complicates induction on $n$. We combine
+$P$ on lower intervals with
+$Q$ on upper intervals in a polynomial $R_\M(u,t)$ with constant
+term $P_\M(t)$ in $u$. Its deletion formula takes the form
+\[
+ R_\M=R_{\M\de e}+\op R_{\M/e}-\text{a correction},
+\]
+where $\op$ preserves coefficientwise inequalities and the correction
+vanishes for uniform matroids. A change of variables fixes the middle terms
+in a matrix of palindromic polynomials. Subtracting the transformed
+matrix leaves a particularly simple expression for the correction.
+
+We give two ways to control the sign of the correction. The first
+uses nonnegativity of $P$ and $Q$ on smaller minors, due to Braden,
+Huh, Matherne, Proudfoot, and Wang \cite{BHM}. In
+Section~\ref{sec:ordinary} we give a second argument for $P$.
+It expresses the difference in degree $i$ using only sums and
+products of ordinary Kazhdan--Lusztig coefficients in degrees
+strictly below $i$ and nonnegative integers.
+
+\section{A deletion identity}\label{sec:deletion}
+
+\subsection{Two polynomials in one matrix}
+
+All matroids are finite and loopless.
+For a matroid $\N$, index matrices by its flats in an order refining
+inclusion. For $X\leq Y$ set $d=\rk Y-\rk X$ and let
+\[
+   \PP_\N(X,Y)=P_{(\N|Y)/X}(t),\qquad \UU_\N(X,Y)=t^d.
+\]
+Set both entries to zero for $X\nleq Y$. Recall that $\PP_\N$ has
+diagonal entries $1$, that an entry with $d>0$ has degree $<d/2$,
+and that the entries of $\ZZ_\N=\UU_\N\PP_\N$ satisfy
+\begin{equation}\label{eq:pal}
+    \ZZ_\N(X,Y;t)=t^d\ZZ_\N(X,Y;t^{-1}).
+\end{equation}
+In particular the bottom-to-top entry is the polynomial of
+Proudfoot, Xu, and Young \cite[Proposition~2.3]{PXY},
+\[
+        Z_\N(t)=\sum_{F\in\LL(\N)}t^{\rk F}P_{\N/F}(t).
+\]
+Here $\LL(\N)$ denotes the lattice of flats. These rules characterize
+$\PP_\N$. Indeed, if $\overline B(X,Y)=t^d B(X,Y;t^{-1})$ and
+$\zeta$ is the inclusion matrix, the matrix of characteristic
+polynomials is $\zeta^{-1}\UU_\N$ by M\"obius inversion. The defining
+recursion $\overline{\PP}_\N=\zeta^{-1}\UU_\N\PP_\N$ is therefore
+equivalent to \eqref{eq:pal}. Comparing opposite coefficients
+determines each entry from those of shorter intervals.
+
+With the sign convention of Gao and Xie \cite{GX}, we have
+\[
+   \PP_\N^{-1}(X,Y)=(-1)^d Q_{(\N|Y)/X}(t).
+\]
+The same strict degree bound holds off the diagonal by expanding the
+inverse over strict chains. For a matrix between any two ranked sets
+write
+\[
+         B^*(X,Y)=(-u)^d B(X,Y;t/u^2),
+\]
+where $d$ is the column rank minus the row rank. This operation
+respects products because rank differences add. Put
+\[
+  \QQ_\N=(\PP_\N^*)^{-1},\qquad
+  \qh_\N(u,t)=u^{\rk\N}Q_\N(t/u^2).
+\]
+The entries of $\QQ_\N$ on comparable pairs are the polynomials
+$\qh$ of the corresponding minors. In particular every entry
+strictly above the diagonal is divisible by $u$.
+
+Set $\CC_\N=\PP_\N\QQ_\N$. At $u=-1$ this is the identity matrix.
+For $\rk\N>0$ we can therefore define a polynomial $R_\N$ by
+\begin{equation}\label{eq:R}
+    (1+u)R_\N(u,t)=\sum_{F\in\LL(\N)}P_{\N|F}(t)\,\qh_{\N/F}(u,t).
+\end{equation}
+Every entry of $\CC_\N$ on a strict interval is $(1+u)R$ for
+that interval. Setting $u=0$ in \eqref{eq:R} yields
+\begin{equation}\label{eq:constant}
+                  R_\N(0,t)=P_\N(t).
+\end{equation}
+
+\subsection{The operator}
+
+Define a $\mathbb Z[t]$-linear map $\op$ on $\mathbb Z[t][u]$ by
+\[
+    \op(1)=u,\qquad
+    \op(u^k)=u^{k+1}+u^k+tu^{k-1}\quad(k\geq1).
+\]
+In particular $\op$ preserves coefficientwise inequalities. We will
+also use the expression
+\begin{equation}\label{eq:operator}
+    \op f=(1+u+t/u)f-(1+t/u)f(0,t).
+\end{equation}
+
+Suppose $e$ is a noncoloop of $\M$ and $\{e\}$ is a flat. Write
+$\D=\M\de e$, $\K=\M/e$, and $E'=E\de\{e\}$, where $E$ is the
+ground set of $\M$. Partition the flats of $\K$ into two sets
+\[
+     \TT=\{F\in\LL(\K): e\in\cl_\M(F)\},
+     \qquad \SSS=\LL(\K)\de\TT .
+\]
+Our assumptions imply $\varnothing\in\SSS$ and $E'\in\TT$.
+
+\begin{lemma}\label{lem:deletion}
+With this notation,
+\begin{equation}\label{eq:deletion}
+   R_\M=R_\D+\op R_\K
+        -(1+t/u)\sum_{\substack{F\in\TT\\F\ne E'}}
+                    P_{\K|F}(t)\,\qh_{\K/F}(u,t).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use rows $X\in\LL(\D)$ and columns $Y\in\LL(\M)$, and put
+$d=\rk_\M Y-\rk_\D X$. Consider the matrices
+\[
+    A_{XY}=t^d\ind_{\{X=Y\de\{e\}\}},\qquad
+    J_{XY}=\ind_{\{Y=\cl_\M(X)\}},\qquad
+    B=\PP_\D^{-1}A\PP_\M .
+\]
+Deleting $e$ from a flat of $\M$ gives a flat of $\D$, and taking
+the closure in $\M$ of a flat of $\D$ preserves its rank. Hence
+$\UU_\D A=J\UU_\M$. Both entries are $t^d$ if $X\subseteq Y$ and
+zero otherwise. It follows that
+\[
+                    \ZZ_\D B=J\ZZ_\M.
+\]
+Thus every entry of $B$ satisfies \eqref{eq:pal} with its own rank
+difference $d$, since $B=\ZZ_\D^{-1}J\ZZ_\M$,
+the bar operation respects products, and $J$ is supported in rank
+difference zero.
+
+Let $L$ be the zero-one matrix indicating the entries of $A$ equal
+to $t$. All other nonzero entries of $A$ are $1$ in rank difference
+zero. In the product $\PP_\D^{-1}A\PP_\M$, a term using an
+off-diagonal entry of either outer factor has degree at most $d/2$.
+Indeed, when the middle factor is $t$ the degree is strictly less
+than $1+(d-1)/2$, and degrees are integral. When the middle factor
+is $1$ the degree is strictly less than $d/2$.
+
+Consequently the part above the center is exactly $tL$.
+Palindromicity gives its partner $L$ below the center. All remaining
+terms are central, hence fixed by $*$, since
+$(-u)^{2a}(t/u^2)^a=t^a$. We conclude that
+\begin{equation}\label{eq:cancel}
+           B-B^*=(1+t+u+t/u)L=(1+u)(1+t/u)L.
+\end{equation}
+Using $A\PP_\M=\PP_\D B$ and its starred version gives
+\[
+           A\CC_\M-\CC_\D A^*=\PP_\D(B-B^*)\QQ_\M .
+\]
+
+Take the $(\varnothing,E)$ entry and divide by $1+u$. The first
+row of $A$ has entries $1,t$ at $\varnothing,\{e\}$, and the last
+column of $A^*$ has a single $1$ at $E'$. The nonzero entries of $L$ pair $F$
+with $F\cup\{e\}$ for $F\in\SSS$. Indeed, the rank drops on removing
+$e$ from $F\cup\{e\}$ exactly when $e\notin\cl_\M(F)$.
+For these flats $e$
+is a coloop of $\M|(F\cup\{e\})$, so $\D|F=\K|F$. We obtain
+\[
+       R_\M+tR_\K-R_\D
+            =(1+t/u)\sum_{F\in\SSS}P_{\K|F}\,\qh_{\K/F}.
+\]
+By \eqref{eq:R} the sum on the right is $(1+u)R_\K$ minus the terms
+indexed by $\TT$. The term for $E'$ is $P_\K=R_\K(0,t)$. Separating
+it and using \eqref{eq:operator} gives \eqref{eq:deletion}.
+\end{proof}
+
+\section{The coefficientwise bounds}\label{sec:bounds}
+
+Every term in the sum in \eqref{eq:deletion} involves two minors of
+positive ranks adding up to $r-1$. Both have rank at most $r-2$.
+The nonnegativity theorems for $P$ and $Q$
+\cite[Theorems~1.2 and~1.5]{BHM} give
+\begin{equation}\label{eq:comparison}
+                   R_\M\preceq R_\D+\op R_\K .
+\end{equation}
+Indeed, each $\qh_{\K/F}$ occurring in the sum is divisible by $u$.
+For $\M=\U_{r,n}$ with $n>r\geq2$, every proper flat of $\K$ has
+size at most $r-2$, so $\TT=\{E'\}$. Thus
+\begin{equation}\label{eq:uniform}
+          R_{\U_{r,n}}=R_{\U_{r,n-1}}+\op R_{\U_{r-1,n-1}}.
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Rank zero is immediate. In rank one $R_\M=1$. On a Boolean
+lattice all intervals have $P=Q=1$ by the binomial theorem, so
+\[
+                     R_{\U_{r,r}}=(1+u)^{r-1}.
+\]
+It follows from \eqref{eq:uniform} that $R_{\U_{r,n}}$ has nonnegative
+coefficients and is coefficientwise increasing with $n$.
+
+We show by induction on $n$ that $R_\M\preceq R_{\U_{r,n}}$.
+Suppose $n>r\geq2$. If $\M$ has a parallel pair, deleting one of
+its elements preserves the lattice of flats and hence $R_\M$.
+The assertion follows from induction and the preceding monotonicity.
+Otherwise choose a noncoloop $e$. By \eqref{eq:comparison},
+induction, and \eqref{eq:uniform},
+\[
+   R_\M\preceq R_\D+\op R_\K
+        \preceq R_{\U_{r,n-1}}+\op R_{\U_{r-1,n-1}}
+        =R_{\U_{r,n}}.
+\]
+Taking the constant coefficient in $u$ proves the assertion for $P$.
+
+For $Q$, assign weights $1$ and $2$ to $u$ and $t$, respectively.
+Only $F=\varnothing$ contributes weight $r$ in \eqref{eq:R}, by the
+strict degree bound for $P_{\M|F}$ when $F\ne\varnothing$. Hence
+$R_\M$ has weight at most $r-1$ and
+\[
+            [u^{r-1-2i}t^i]R_\M=[t^i]Q_\M
+                      \qquad(0\leq i<r/2).
+\]
+This gives the assertion for $Q$.
+
+Finally, every rank-$k$ flat $F$ has a basis of size $k$, and these
+bases distinguish the flats. For $k<r$ there are thus at most
+$\binom nk$ such flats. Each $\M/F$ has rank $r-k$ and at most
+$n-k$ elements, so $P_{\M/F}\preceq P_{\U_{r-k,n-k}}$. Summing gives
+\[
+          Z_\M(t)\preceq t^r+
+              \sum_{k=0}^{r-1}\binom nk t^k P_{\U_{r-k,n-k}}(t)
+              = Z_{\U_{r,n}}(t).\qedhere
+\]
+\end{proof}
+
+\subsection{A bound using the broken-circuit \texorpdfstring{$h$}{h}-vector}
+
+The argument gives a finer comparison if we retain the data of the
+deletions that remove a parallel copy. Write
+\[
+ h_\M(x)=(-x)^r\chi_\M(1-1/x)=\sum_{j=0}^{r-1}h_j(\M)x^j
+\]
+for the broken-circuit $h$-polynomial of a positive-rank matroid,
+where $\chi_\M$ denotes the characteristic polynomial. The degree
+bound follows from $\chi_\M(1)=0$. Put
+\[
+       H_\M(u,t)=\sum_{j=0}^{r-1}h_j(\M)\op^j(1+u)^{r-1-j}.
+\]
+
+\begin{proposition}\label{prop:h}
+For $r>0$ we have
+\[
+       R_\M\preceq H_\M\preceq H_{\U_{r,n}}=R_{\U_{r,n}}.
+\]
+\end{proposition}
+
+\begin{proof}
+For the element $e$ in Lemma~\ref{lem:deletion}, the usual
+deletion--contraction recursion for $\chi$ gives
+$h_\M=h_\D+xh_\K$. Therefore $H_\M=H_\D+\op H_\K$.
+Deleting a parallel copy preserves $h_\M$, and in the Boolean
+case $h_\M=1$ and $H_\M=R_\M$. Induction using \eqref{eq:comparison}
+now gives $R_\M\preceq H_\M$, with equality for uniform matroids
+by \eqref{eq:uniform} and the rank-one case. The same induction
+gives $0\preceq h_\M\preceq h_{\U_{r,n}}$, since $h_{\U_{r,n}}$
+is nondecreasing with $n$ by its recursion. The operator $\op$
+preserves nonnegativity, which proves the middle inequality.
+\end{proof}
+
+\begin{example}
+In rank five, taking the constant coefficient in $u$ gives
+\[
+ P_\M(t)\preceq 1+(3h_1+3h_2+2h_3+h_4)t+(h_2+2h_3+2h_4)t^2.
+\]
+For $\U_{5,7}$ the $h$-vector is $(1,2,3,4,5)$, giving
+$P_{\U_{5,7}}(t)=1+28t+21t^2$. Removing a single basis decreases
+$h_4$ by one and leaves the other entries unchanged. Indeed, only
+that five-set changes rank, so the change in $\chi(s)$ is $1-s$.
+The resulting bound is $1+27t+19t^2$, whereas Theorem~\ref{thm:second}
+gives the exact polynomial $1+24t+16t^2$.
+\end{example}
+
+\subsection{Excluding the uniform matroid}
+
+\begin{proof}[Proof of Theorem~\ref{thm:second}]
+We have $n>r\geq2$. Fix an $r$-set $X$ and write $\V_{r,n}$ for
+the matroid whose bases are all $r$-sets except $X$. Basis exchange
+holds since at most one possible exchange gives $X$, and if there
+is only one choice the exchange gives the other basis.
+
+For $n=r+1$ a loopless matroid has a unique circuit. Indeed, relative
+to a basis there is just one element outside it, and every circuit
+must be the fundamental circuit of that element. For a nonuniform
+matroid the circuit has size at most $r$, and all remaining elements
+are coloops. Deleting a coloop preserves $P$ by the direct sum formula
+\cite[Proposition~2.7]{EPW}. Removing one coloop and applying
+Theorem~\ref{thm:main} gives $P_\M\preceq P_{\C_{r-1}}$.
+Equality holds for $\V_{r,r+1}$, whose unique circuit is $X$.
+
+Suppose $n\geq r+2$. We can choose a noncoloop $e$ such that
+$\M\de e$ is still nonuniform. If $\M$ has a coloop, deleting any
+noncoloop preserves that coloop, and $\U_{r,n-1}$ has none.
+Otherwise choose $e$ outside a dependent $r$-set. By
+\eqref{eq:comparison} and the bound on $R$ in the proof of
+Theorem~\ref{thm:main},
+\[
+ P_\M-P_{\M\de e}
+     \preceq [u^0]\op R_{\U_{r-1,n-1}}
+     =P_{\U_{r,n}}-P_{\U_{r,n-1}}.
+\]
+If $e$ has a parallel mate the left side is zero, so the inequality
+still holds. For $\V_{r,n}$ choose $e\notin X$. Deletion gives
+$\V_{r,n-1}$, contraction gives $\U_{r-1,n-1}$, and no proper flat
+of this contraction spans $e$ in $\V_{r,n}$. Hence equality holds at
+every step for $\V_{r,n}$. Induction on $n$ proves the sharp bound.
+
+For strictness write $R_j(\N)=[u^j]R_\N$. Applying \eqref{eq:uniform}
+to $\C_s$ gives, for $s\geq2$,
+\begin{align*}
+ P_{\C_s}&=1+tR_1(\C_{s-1}),\\
+ R_1(\C_s)&=(s-1)+P_{\C_{s-1}}+R_1(\C_{s-1})+tR_2(\C_{s-1}).
+\end{align*}
+Consequently $P_{\C_r}-P_{\C_{r-1}}\succeq tP_{\C_{r-2}}$ for
+$r\geq3$. Starting with $P_{\C_1}=P_{\C_2}=1$, induction gives
+the stated positivity.
+\end{proof}
+
+\section{Using only ordinary coefficients of lower degree}\label{sec:ordinary}
+
+We give an elementary expansion of the difference in
+Proposition~\ref{prop:h} after setting $u=0$. It avoids any
+positivity input for inverse Kazhdan--Lusztig polynomials.
+
+\begin{proposition}\label{prop:ordinary}
+For $i>0$ the difference
+\[
+           [t^i]\big(H_\M(0,t)-P_\M(t)\big)
+\]
+can be written as a sum of products of numbers $[t^a]P_\N(t)$ with
+$a<i$ and $\rk\N\leq r-2$. The matroids $\N$ may include auxiliary
+matroids obtained by adjoining triangles.
+\end{proposition}
+
+For a matroid $\N$ put
+\[
+   b(\N)=
+   \begin{cases}
+       t^{j+1}[t^j]P_\N(t)&\text{if }\rk\N=2j+1,\\
+       0&\text{if }\rk\N\text{ is even}.
+   \end{cases}
+\]
+In rank $2j+1$ we have $[t^j]Q_\N=[t^j]P_\N$. Indeed, in the
+expansion of $\PP_\N^{-1}$ any product from two or more strict
+intervals has degree at most $j-1$. It follows that for $\rk\N>0$,
+\begin{equation}\label{eq:b}
+               [u^0](1+t/u)\qh_\N=b(\N).
+\end{equation}
+
+\subsection{The first row of the deletion matrix}
+
+We need the following form of the inverse deletion formula of
+Braden, Ferroni, Matherne, and Nepal \cite[Theorem~1.4]{BFMN}.
+We include the short derivation from Lemma~\ref{lem:deletion}.
+
+\begin{lemma}\label{lem:inverse}
+In the notation of Section~\ref{sec:deletion},
+\[
+  \qh_\M=\qh_\D+(u+t/u)\qh_\K-
+               \sum_{G\in\TT} b(\K|G)\qh_{\K/G}.
+\]
+\end{lemma}
+
+\begin{proof}
+In the first row of $B=\PP_\D^{-1}A\PP_\M$ the noncentral terms
+give $1+t$ in column $\{e\}$, by \eqref{eq:cancel}.
+The entry at $\varnothing$ is $1$. Consider a column $Y$ of rank
+$2j+2$. A term of degree $j+1$ must use $t$ in $A$ and a diagonal
+entry in at least one outer factor. Otherwise the strict degree
+bounds make its degree smaller than $j+1$.
+
+For such a term a diagonal entry on the left requires $Y=G\cup\{e\}$ and gives
+$b(\K|G)$ from $tP_{\K|G}$. A diagonal entry on the right requires the same form
+with $G\in\SSS$. It gives $-b(\K|G)$ by the odd-rank identity
+above and $\D|G=\K|G$. Thus only the columns with $G\in\TT$
+retain a central term. These terms are fixed by $*$. Taking the
+$(\varnothing,E)$ entry in $\QQ_\D A^*=B^*\QQ_\M$ gives the formula.
+\end{proof}
+
+\subsection{Adjoining triangles}
+
+Fix an element $p$ of a positive-rank loopless matroid $\N$.
+Let $\N_m$ be obtained by adjoining $m$ triangles along $p$,
+starting with $\N_0=\N$. For clarity, one step adds two elements
+$a,e$. For an old set $S$, the rank of $S$ is unchanged, either
+new element alone raises it by one, and
+\[
+      \rk(S\cup\{a,e\})=\rk_{\rm old}(S\cup\{p\})+1.
+\]
+These rules define a matroid by diminishing returns. The marginal
+rank of a new element is one until its mate is present, and then
+it is the marginal rank of $p$. For an old element one computes
+its marginal rank on $S$ or, when both new elements are present,
+on $S\cup\{p\}$.
+
+Write $f_m=\qh_{\N_m}$. In the last triangle of $\N_{m+1}$,
+deleting $e$ leaves $\N_m$ with a coloop and contracting $e$
+makes $a$ parallel to $p$. A coloop multiplies $\qh$ by $u$, since
+$\PP$ and its inverse factor over direct sums. Here $\{e\}$ is a flat, and the rank formula shows that a flat
+of the contraction spans $e$ before contraction exactly when it
+contains $a$ and $p$. Thus the flats in $\TT$ correspond to flats
+of $\N_m$ containing $p$.
+Each such flat consists of a flat $G$ of $\N$ containing $p$ and
+both new elements from each of $j$ chosen triangles. In the contraction
+each remaining pair is a parallel class contributing a rank-one
+direct summand. Consequently Lemma~\ref{lem:inverse} gives
+\begin{equation}\label{eq:f}
+ (2u+t/u)f_m-f_{m+1}
+    =\sum_{j=0}^m\binom mj u^{m-j}
+          \sum_{\substack{G\in\LL(\N)\\p\in G}}
+                     b((\N|G)_j)\qh_{\N/G}.
+\end{equation}
+
+\subsection{A finite difference}
+
+Define
+\[
+    g_m(\N)=(1+t/u)\sum_{j=0}^m\binom mj(-u)^{m-j} f_j .
+\]
+This polynomial depends on $p$ when $m>0$. By \eqref{eq:b},
+\[
+       g_0(\N)=(1+t/u)\qh_\N,\qquad
+       [u^0]g_m(\N)=b(\N_m).
+\]
+The reason for taking this difference is the following identity.
+\begin{lemma}\label{lem:step}
+For every $m\geq0$,
+\[
+   \op g_m(\N)
+      =g_m(\N)+g_{m+1}(\N)
+       +\sum_{\substack{p\in G\\G<E(\N)}}
+          b((\N|G)_m)\,g_0(\N/G),
+\]
+where the sum is over proper flats containing $p$.
+\end{lemma}
+
+\begin{proof}
+In \eqref{eq:f} replace $m$ by $k$, multiply by
+$(1+t/u)\binom mk(-u)^{m-k}$, and sum over $0\leq k\leq m$.
+Binomial inversion leaves only $j=m$ on the right. On the left
+the transform of $f_{k+1}$ is $g_{m+1}+ug_m$ by Pascal's identity.
+Hence
+\[
+      (u+t/u)g_m-g_{m+1}
+        =(1+t/u)\sum_{G\ni p} b((\N|G)_m)\qh_{\N/G}.
+\]
+The term for the top flat is $(1+t/u)b(\N_m)$. Moving this term
+to the left and using \eqref{eq:operator} proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:ordinary}]
+Expand $H_\M-R_\M$ by deletion and contraction, using
+\eqref{eq:deletion} and $H_\M=H_\D+\op H_\K$. Delete parallel
+copies whenever they occur. The difference vanishes at the Boolean
+leaves. Each correction term, after setting $u=0$, takes the form
+\[
+          P_{\K|F}(t)\,[u^0]\op^s g_0(\K/F),
+\]
+where $\K$ is the contraction at the current step, $F$ is a nonempty
+proper flat of $\K$, and $s$ counts contractions earlier on the path.
+
+Apply Lemma~\ref{lem:step} $s$ times, choosing a new distinguished
+element whenever we pass to a contraction. At the end, taking
+$[u^0]$ replaces each remaining $g_m(\N)$ by $b(\N_m)$. Thus each
+product has at least one factor $b$. Since every such factor is
+$t^{j+1}$ times an ordinary coefficient of degree $j$, the coefficient
+of $t^i$ only uses degrees $<i$, including in $P_{\K|F}$.
+
+Both $\K|F$ and $\K/F$ have rank at most $r-s-2$. Each application
+of Lemma~\ref{lem:step} increases the number of adjoined triangles
+by at most one, and each triangle raises the rank by one. The ranks
+of all matroids used are therefore at most $r-2$.
+\end{proof}
+
+The comparison $H_\M\preceq H_{\U_{r,n}}=R_{\U_{r,n}}$ uses only
+the characteristic polynomial recursion and the equality for
+uniform matroids. Thus Proposition~\ref{prop:ordinary} and ordinary
+nonnegativity in lower degrees suffice for the bound on $P$.
+
+\subsection{The first two coefficients of positive degree}
+
+For $i\leq2$ we can supply the needed signs directly. Comparing the
+extreme coefficients in \eqref{eq:pal} gives $[t^0]P_\N=1$.
+For rank $d\geq3$, comparing degrees $1$ and $d-1$ gives
+\[
+           [t]P_\N=\#\{\text{hyperplanes}\}-\#\{\text{points}\},
+\]
+where a point means a rank-one flat. In smaller ranks the linear
+coefficient is zero.
+
+For completeness, consider the matrix with rows indexed by
+hyperplanes $H$, columns indexed by points $p$, and entries
+$\ind_{\{p\nleq H\}}$. Its columns are linearly independent over
+$\mathbb Q$. Indeed, suppose $\sum_{p\nleq H}c_p=0$ for every $H$.
+Then $\sum_{p\nleq F}c_p=0$ for every flat $F$, by descending induction.
+For a flat of corank at least two, sum the equations over its $m$
+covers. Each point outside $F$ lies in exactly one of these covers,
+so the sum is $(m-1)\sum_{p\nleq F}c_p=0$, with $m\geq2$. Subtract
+the equation at each point from the equation at the bottom to get
+$c_p=0$. This proves the required sign and gives a self-contained
+comparison for $P$ through degree two, hence in all degrees for
+$r\leq6$.
+
+\begin{thebibliography}{BHM$^+$}
+
+\bibitem[BFMN]{BFMN}
+Tom Braden, Luis Ferroni, Jacob~P. Matherne, and Nutan Nepal,
+\emph{Inverse Kazhdan--Lusztig polynomials of matroids under deletion},
+\href{https://arxiv.org/abs/2510.01086v2}{arXiv:2510.01086v2}.
+
+\bibitem[BHM$^+$]{BHM}
+Tom Braden, June Huh, Jacob~P. Matherne, Nicholas Proudfoot, and Botong Wang,
+\emph{Singular Hodge theory for combinatorial geometries},
+\href{https://arxiv.org/abs/2010.06088v5}{arXiv:2010.06088v5}.
+
+\bibitem[BV20]{BV}
+Tom Braden and Artem Vysogorets,
+\emph{Kazhdan--Lusztig polynomials of matroids under deletion},
+Electron. J. Combin. \textbf{27} (2020), no.~1, Paper No.~1.17.
+
+\bibitem[EPW16]{EPW}
+Ben Elias, Nicholas Proudfoot, and Max Wakefield,
+\emph{The Kazhdan--Lusztig polynomial of a matroid},
+Adv. Math. \textbf{299} (2016), 36--70.
+
+\bibitem[FMSV24]{FMSV}
+Luis Ferroni, Jacob~P. Matherne, Matthew Stevens, and Lorenzo Vecchi,
+\emph{Hilbert--Poincar\'e series of matroid Chow rings and intersection
+cohomology}, Adv. Math. \textbf{449} (2024), Paper No.~109733.
+
+\bibitem[FNV23]{FNV}
+Luis Ferroni, George~D. Nasr, and Lorenzo Vecchi,
+\emph{Stressed hyperplanes and Kazhdan--Lusztig gamma-positivity for
+matroids}, Int. Math. Res. Not. IMRN (2023), no.~24, 20883--20942.
+
+\bibitem[GX21]{GX}
+Alice L.~L. Gao and Matthew H.~Y. Xie,
+\emph{The inverse Kazhdan--Lusztig polynomial of a matroid},
+J. Combin. Theory Ser.~B \textbf{151} (2021), 375--392.
+
+\bibitem[PXY18]{PXY}
+Nicholas Proudfoot, Yuan Xu, and Ben Young,
+\emph{The $Z$-polynomial of a matroid},
+Electron. J. Combin. \textbf{25} (2018), no.~1, Paper No.~1.26.
+
+\end{thebibliography}
+
+\end{document}

@@ -4,11 +4,19 @@
 
 [arXiv:2212.03190](https://arxiv.org/abs/2212.03190) · [First version](https://arxiv.org/abs/2212.03190v1) · [Version reviewed (v3)](https://arxiv.org/abs/2212.03190v3)
 
-[Questions and progress](#questions-and-progress)
+[Featured manuscript](#featured-manuscript) · [Questions and progress](#questions-and-progress)
+
+## Featured manuscript
+
+**Uniform matroids maximize Kazhdan–Lusztig polynomials coefficientwise**
+
+**Proof of Conjecture** · [PDF](../../uniform-maximality-matroid-kazhdan-lusztig/uniform_maximality.pdf) · [LaTeX](../../uniform-maximality-matroid-kazhdan-lusztig/uniform_maximality.tex)
+
+**Conjecture 3.29.** The draft proposes a proof for both $P$ and $Z$, as well as the analogous bound for $Q$. It gives a sharp bound for $P$ among nonuniform matroids of fixed rank and size.
 
 ## Related work
 
-**Partial result** · [M24 · Flat enumerators](../../papers/10-valuative-invariants-for-large-classes-of-matroids/flat_enumerators.pdf) in [Paper 10](../../papers/10-valuative-invariants-for-large-classes-of-matroids/). The recurrence applies to elementary split matroids. Uniform dominance remains open in general.
+**Partial result** · [M24 · Flat enumerators](../../papers/10-valuative-invariants-for-large-classes-of-matroids/flat_enumerators.pdf) in [Paper 10](../../papers/10-valuative-invariants-for-large-classes-of-matroids/). The recurrence applies to elementary split matroids.
 
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
@@ -22,7 +30,7 @@ Public sources checked on 14 December 2026. [How to read the statuses](../../REA
 
 #### Conjecture 3.29 (v1 3.33, v2 3.35) — Uniform dominance for P and Z
 
-**Open in general.** The paving case is covered by Ferroni, Nasr and Vecchi, Theorem 1.5. [M24](../10-valuative-invariants-for-large-classes-of-matroids/flat_enumerators.pdf) supplies a recurrence in another class but does not establish uniform dominance in general. [arXiv:2110.08869v1](https://arxiv.org/abs/2110.08869v1)
+**Open in the public record checked.** The [featured draft](#featured-manuscript) proposes a proof in general. The paving case is covered by Ferroni, Nasr and Vecchi, Theorem 1.5. [M24](../10-valuative-invariants-for-large-classes-of-matroids/flat_enumerators.pdf) supplies a recurrence in another class but does not establish uniform dominance in general. [arXiv:2110.08869v1](https://arxiv.org/abs/2110.08869v1)
 
 #### Remark 4.9 — The observed peak near one third of the rank
 
