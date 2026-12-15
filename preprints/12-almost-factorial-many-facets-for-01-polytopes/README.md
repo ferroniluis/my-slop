@@ -10,7 +10,7 @@
 
 **How many facets can a 0/1-polytope have?**
 
-**Counterexample to conjecture** · [PDF](../../factorial-deficit/factorial_deficit.pdf) · [LaTeX](../../factorial-deficit/factorial_deficit.tex)
+**Counterexample to conjecture** · [PDF](../../featured%20papers/factorial-deficit/factorial_deficit.pdf) · [LaTeX](../../featured%20papers/factorial-deficit/factorial_deficit.tex)
 
 **Conjecture 5.1.** For the maximum number $g(n)$ of facets, the draft gives $\log(n!)-\log g(n)=\Theta(\log n)$. This would disprove the conjecture of Castillo and Ferroni.
 

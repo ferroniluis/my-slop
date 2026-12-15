@@ -1,4 +1,4 @@
-[All manuscripts](../README.md#featured-manuscripts)
+[All manuscripts](../../README.md#featured-manuscripts)
 
 # Ehrhart positivity for polypositroids
 
@@ -10,8 +10,8 @@ The PDF and LaTeX source are the original files from the Hexagon release.
 
 ## Results
 
-- **Proof of Conjecture** · Theorem 1.1 and Corollary 1.2 address [Paper 6, Conjecture 6.3](../papers/06-ehrhart-polynomials-of-rank-two-matroids/) on Ehrhart positivity for positroids.
-- **Counterexample to conjecture** · Theorem A.1 disproves the coefficientwise upper bound in [Paper 2, Conjecture 1.5](../papers/02-on-the-ehrhart-polynomial-of-minimal-matroids/) for general connected matroids.
+- **Proof of Conjecture** · Theorem 1.1 and Corollary 1.2 address [Paper 6, Conjecture 6.3](../../papers/06-ehrhart-polynomials-of-rank-two-matroids/) on Ehrhart positivity for positroids.
+- **Counterexample to conjecture** · Theorem A.1 disproves the coefficientwise upper bound in [Paper 2, Conjecture 1.5](../../papers/02-on-the-ehrhart-polynomial-of-minimal-matroids/) for general connected matroids.
 
 ## Priority
 

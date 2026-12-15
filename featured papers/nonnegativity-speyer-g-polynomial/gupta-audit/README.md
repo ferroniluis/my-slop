@@ -1,6 +1,6 @@
 # Audit of Gupta’s proof of Speyer positivity
 
-**14 December 2026** · [Back to the featured manuscript](../../README.md#featured-manuscripts) · [Reproduce the checks](#reproduce-the-checks)
+**14 December 2026** · [Back to the featured manuscript](../../../README.md#featured-manuscripts) · [Reproduce the checks](#reproduce-the-checks)
 
 Anish Gupta, [*Pointed chambers, Speyer’s polynomial and the tropical $f$-vector conjecture*](https://aixiv.online/abs/2612.04143), [Zenodo v1.0.0](https://doi.org/10.5281/zenodo.25133033), 12 December 2026. Source links below pin [commit ff86d9d](https://github.com/agupta/speyer-g-positivity/tree/ff86d9d143c4331cc13af0acbfe1a3448f15efbf). The PDF checked against the archive has MD5 `5cda76776fc66d4f1a286540ef164a62`.
 

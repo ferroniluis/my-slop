@@ -10,7 +10,7 @@
 
 **Nonnegativity of the complete $cd$-index**
 
-**Proof of Conjecture** · [PDF](../../nonnegativity-complete-cd-index-bruhat-intervals/cd_index.pdf) · [LaTeX](../../nonnegativity-complete-cd-index-bruhat-intervals/cd_index.tex)
+**Proof of Conjecture** · [PDF](../../featured%20papers/nonnegativity-complete-cd-index-bruhat-intervals/cd_index.pdf) · [LaTeX](../../featured%20papers/nonnegativity-complete-cd-index-bruhat-intervals/cd_index.tex)
 
 **Conjecture 6.13.** The draft proposes a proof of Billera and Brenti’s conjecture and deduces γ-positivity for the $R$-Chow polynomials of Bruhat intervals.
 

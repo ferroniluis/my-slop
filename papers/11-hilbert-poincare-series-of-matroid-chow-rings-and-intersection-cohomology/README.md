@@ -10,7 +10,7 @@
 
 **Uniform matroids maximize Kazhdan–Lusztig polynomials coefficientwise**
 
-**Proof of Conjecture** · [PDF](../../uniform-maximality-matroid-kazhdan-lusztig/uniform_maximality.pdf) · [LaTeX](../../uniform-maximality-matroid-kazhdan-lusztig/uniform_maximality.tex)
+**Proof of Conjecture** · [PDF](../../featured%20papers/uniform-maximality-matroid-kazhdan-lusztig/uniform_maximality.pdf) · [LaTeX](../../featured%20papers/uniform-maximality-matroid-kazhdan-lusztig/uniform_maximality.tex)
 
 **Conjecture 3.29.** The draft proposes a proof for both $P$ and $Z$, as well as the analogous bound for $Q$. It gives a sharp bound for $P$ among nonuniform matroids of fixed rank and size.
 

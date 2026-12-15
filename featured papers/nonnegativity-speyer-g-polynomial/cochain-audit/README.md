@@ -1,6 +1,6 @@
 # Audit of *Nonnegativity of Speyer’s polynomial via weighted simplicial cochains*
 
-**14 December 2026** · [Audited TeX](https://github.com/ferroniluis/my-slop/blob/499fa7e4d2cbacc8fd4d6680d715138cb15602c5/nonnegativity-speyer-g-polynomial/Speyer_cochains.tex#L1-L1637) · [PDF](../Speyer_cochains.pdf) · [Reproduce the checks](#reproduce-the-checks) · [Back to the featured manuscripts](../../README.md#featured-manuscripts)
+**14 December 2026** · [Audited TeX](https://github.com/ferroniluis/my-slop/blob/499fa7e4d2cbacc8fd4d6680d715138cb15602c5/nonnegativity-speyer-g-polynomial/Speyer_cochains.tex#L1-L1637) · [PDF](../Speyer_cochains.pdf) · [Reproduce the checks](#reproduce-the-checks) · [Back to the featured manuscripts](../../../README.md#featured-manuscripts)
 
 This is an AI-generated review of the version at [499fa7e](https://github.com/ferroniluis/my-slop/commit/499fa7e4d2cbacc8fd4d6680d715138cb15602c5). The source and PDF match Git blobs `9f9d76799711057968c5985da87210686b3358ae` and `863e68abe15973e10c98209a3c1100784fe296a4`. The review leaves both files unchanged.
 
