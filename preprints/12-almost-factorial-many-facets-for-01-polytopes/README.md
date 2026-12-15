@@ -10,7 +10,7 @@
 
 **How many facets can a 0/1-polytope have?**
 
-**Counterexample to conjecture** · [PDF](../../featured%20papers/factorial-deficit/factorial_deficit.pdf) · [LaTeX](../../featured%20papers/factorial-deficit/factorial_deficit.tex)
+**Counterexample to conjecture** · [PDF](../../featured%20papers/factorial-deficit/factorial_deficit.pdf) · [LaTeX](../../featured%20papers/factorial-deficit/factorial_deficit.tex) · [Hexagon 2612.02379v1](https://hexagonmath.org/2612.02379v1)
 
 **Conjecture 5.1.** For the maximum number $g(n)$ of facets, the draft gives $\log(n!)-\log g(n)=\Theta(\log n)$. This would disprove the conjecture of Castillo and Ferroni.
 
@@ -18,19 +18,19 @@
 
 ## Questions and progress
 
-Public sources checked on 14 December 2026. [How to read the statuses](../../README.md#reading-the-results)
+Public sources checked on 14 December 2026. Hexagon posting added on 15 December 2026. [How to read the statuses](../../README.md#reading-the-results)
 
-[Open questions and partial results (2)](#open-questions-and-partial-results) · [Resolved questions (1)](#resolved-questions)
+[Public claims (2)](#public-claims) · [Resolved questions (1)](#resolved-questions)
 
-### Open questions and partial results
+### Public claims
 
 #### Conjecture 5.1 — Does D(n) = log(n!) − log g(n) have a strictly positive limit after division by (log n)²?
 
-**Open in the public record checked.** The featured draft “How many facets can a 0/1-polytope have?” proposes a counterexample. Its lower bound for g(n), combined with the published upper bound of Fleiner–Kaibel–Rote, would force the limit to be zero.
+**Public counterexample claim.** Federico Castillo and Luis Ferroni, [*How many facets can a 0/1 polytope have?*](https://hexagonmath.org/2612.02379v1), 15 December 2026. The claimed bounds give $D(n)=\Theta(\log n)$, which would force the limit to be zero.
 
 #### Section 5, final paragraph — Does D(n) grow faster than log n?
 
-**Open in the public record checked.** The same draft would imply D(n) = Θ(log n) and hence a negative answer to the weaker question as well. The proposed estimate remains unverified.
+**Public claim.** The same [Hexagon manuscript](https://hexagonmath.org/2612.02379v1) would also answer this question in the negative. The proposed estimate remains unverified.
 
 ### Resolved questions
 

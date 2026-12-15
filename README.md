@@ -32,7 +32,7 @@ I plan to write-up (some of) the results on these manuscripts in a curated and r
   [PDF](featured%20papers/product-inequality-matroid-p-kazhdan-lusztig/pkl_product.pdf) · [LaTeX](featured%20papers/product-inequality-matroid-p-kazhdan-lusztig/pkl_product.tex) · [Braden–Huh–Matherne–Proudfoot–Wang, §1.2](https://arxiv.org/abs/2610.20234)
 - **Nonnegativity of the complete $cd$-index**  
   [PDF](featured%20papers/nonnegativity-complete-cd-index-bruhat-intervals/cd_index.pdf) · [LaTeX](featured%20papers/nonnegativity-complete-cd-index-bruhat-intervals/cd_index.tex) · [Preprint 1, Conjecture 6.13](preprints/01-chow-functions-for-partially-ordered-sets/)
-- **How many facets can a 0/1-polytope have?**  
+- **How many facets can a 0/1-polytope have?** · Released **December 15, 2026** on [Hexagon](https://hexagonmath.org/2612.02379v1)  
   [PDF](featured%20papers/factorial-deficit/factorial_deficit.pdf) · [LaTeX](featured%20papers/factorial-deficit/factorial_deficit.tex) · [Preprint 12, Conjecture 5.1](preprints/12-almost-factorial-many-facets-for-01-polytopes/) 
 - **Nonnegativity of Speyer’s $g$-polynomial**  
   [PDF](featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.pdf) · [LaTeX](featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.tex) · [Paper 10, Conjecture 9.20](papers/10-valuative-invariants-for-large-classes-of-matroids/) · [Paper 15, Conjecture 1.3](papers/15-schubert-matroids-delannoy-paths-and-speyers-invariant/)
