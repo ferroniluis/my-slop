@@ -1,0 +1,953 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref}
+\usepackage{cleveref}
+\usepackage{enumitem}
+\usepackage[margin=1.65in]{geometry}
+\linespread{1.1}
+\hypersetup{
+    colorlinks=true,
+    linkbordercolor=white,
+    linkcolor=NavyBlue,
+    anchorcolor=black,
+    citecolor=NavyBlue,
+    filecolor=cyan,
+    menucolor=NavyBlue,
+    runcolor=cyan,
+    urlcolor=NavyBlue
+}
+
+\newtheoremstyle{teoremas}%
+{12pt}%
+{13pt}%
+{\itshape}%
+{}%
+{\bfseries}%
+{}%
+{.5em}%
+{}%
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}%
+{12pt}%
+{12pt}%
+{}%
+{}%
+{\bfseries}%
+{}%
+{.5em}%
+{}%
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title[Series-parallel subdivisions]{A combinatorial characterization of matroids admitting series-parallel subdivisions}
+\dedicatory{\normalfont\sffamily\bfseries\color{NavyBlue}Proof of Conjecture}
+\hypersetup{pdfsubject={Proof of Conjecture},
+    pdftitle={A combinatorial characterization of matroids admitting series-parallel subdivisions}}
+\date{December 15, 2026}
+\newtheorem*{question*}{Question}
+\newcommand{\B}{\mathcal B}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bv}[1]{\mathbf 1_{#1}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\A}{\mathcal A}
+\newcommand{\op}{\mathbin{\triangle}}
+\newcommand{\arx}[1]{\mbox{\href{https://arxiv.org/abs/#1}{arXiv:#1}}}
+
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\raggedbottom
+
+\begin{abstract}
+We answer Ferroni's question on which matroid base polytopes admit
+subdivisions into direct sums of series-parallel matroids. For connected
+$M$, form a graph on the connected series-parallel matroids on the same
+ground set whose bases are bases of $M$. Join two vertices when their
+common bases form a matroid or are empty. Cliques of size $\beta(M)$
+correspond bijectively to the desired subdivisions. A second criterion
+reconstructs the subdivision in polynomial time given the basis list and
+one of three choices per octahedron. Both criteria allow nonregular
+subdivisions. The class coincides with the gammoids in rank or corank at
+most three and among ternary matroids. In each fixed rank at least three
+there are arbitrarily large sparse paving excluded minors.
+\end{abstract}
+\maketitle
+
+\section{Two characterizations}
+In his study of Speyer's $g$-polynomial, Ferroni constructed a subdivision
+of the base polytope of a loopless, coloopless Schubert matroid into
+series-parallel pieces \cite[Theorem~3.3]{Fer23}. The interior faces
+of the subdivision are indexed by admissible Delannoy paths. In the
+discussion surrounding Conjecture~4.6, he asks for the following
+characterization \cite[Section~4, p.~15]{Fer23}.
+
+\begin{question*}
+Which matroids admit a subdivision of their base polytope into base
+polytopes of direct sums of series-parallel matroids?
+\end{question*}
+
+Theorems~\ref{th:clique} and~\ref{th:matching} answer this question.
+Theorem~\ref{th:oct} reduces the choices in the second answer to the
+octahedral faces. Corollary~\ref{cor:faces} recovers the interior face
+enumerator, hence $g_M(t)$, from these choices. The shifted positivity
+assertion about $g_M(t-1)/(t-1)$ in \cite[Conjecture~4.6]{Fer23}
+is a separate question.
+
+Write $P(M)=\conv\{\bv B:B\in\B(M)\}$ for the base polytope of a finite
+matroid on $E$. A matroid is \emph{quasi series-parallel} (QSP) if its
+components are series-parallel, allowing singleton loops and coloops. Equivalently
+it avoids $U_{2,4}$ and $M(K_4)$ as minors \cite[Prop.~2.6]{FL}. Let $\Q$
+be the class of matroids for which $P(M)$ has a face-to-face subdivision into
+QSP base polytopes. The trivial subdivision is allowed. All faces of a QSP
+polytope are QSP, since a face matroid is a direct sum of minors.
+The discussion in \cite[\S4.4]{FMP} records the inclusion of gammoids and
+Speyer's example of the V\'amos matroid.
+
+The class is closed under minors, duality and direct sums. Indeed, taking a minor
+amounts to restricting to coordinate faces and forgetting fixed coordinates,
+duality acts by $x\mapsto\one-x$, and direct sum is Cartesian product.
+Consequently all our tests may be applied componentwise. Singletons always pass.
+Unless specified otherwise, take $M$ connected with $n=|E|\ge2$ and rank $r$.
+Write $N\preceq M$ when both matroids are on $E$ and $\B(N)\subseteq\B(M)$.
+Define
+\[
+ \beta(M)=[x^1y^0]T_M(x,y)
+     =(-1)^r\sum_{X\subseteq E}(-1)^{|X|}r_M(X).
+\]
+
+\begin{theorem}[Clique criterion]\label{th:clique}
+Build a graph $G(M)$ whose vertices are the distinct series-parallel
+$N\preceq M$ that are connected. Join $N,N'$ precisely when
+$\B(N)\cap\B(N')$ is empty or satisfies the basis exchange axiom. Then
+\[
+ \boxed{\qquad \omega(G(M))\le\beta(M),\qquad
+ M\in\Q\ \Longleftrightarrow\ \omega(G(M))=\beta(M).\qquad}
+\]
+Cliques of size $\beta(M)$ correspond bijectively to the desired subdivisions.
+\end{theorem}
+
+One can generate the vertices by series and parallel extensions of $U_{1,2}$,
+retaining only basis families contained in $\B(M)$. There is no volume or
+geometric intersection test. The less immediate feature is that the clique
+size certifies coverage. Section~\ref{sec:packing} proves this for arbitrary
+matroid pieces with the sum of their beta invariants in place of clique size.
+
+\subsection*{A criterion using the original bases alone}
+Fix any total order $e_1<\cdots<e_n$. For $B\in\B(M)$ its fundamental graph
+$H_B$ has parts $B,E\setminus B$ and edges $ij$ for which
+$B\op\{i,j\}$ is a basis. Write $\A(M)$ for the bases $B$ such that
+$e_1\in B$ and every $e_t$, $t>1$, has an earlier neighbor in $H_B$.
+By the basis activity expansion of the Tutte polynomial,
+$|\A(M)|=\beta(M)$, independently of the order. Indeed these are precisely
+the bases with a single internally active element and no externally active element.
+
+Record all pairs of sets
+\[
+ (I,S)=(A\cap D,A\op D),\qquad A,D\in\B(M).
+\]
+We call these \emph{fibers}, since they encode $\bv A+\bv D=2\bv I+\bv S$.
+A perfect matching $m$ on $S$ gives a family of corners
+\[
+ C(I,m)=\{I\cup T:T\subseteq S,\ |T\cap p|=1\text{ for every }p\in m\}.
+\]
+In particular $C(I,\varnothing)=\{I\}$. A matching may be used only when
+all its corners are bases. It need not match $A\setminus D$ to $D\setminus A$
+for every representation of the fiber.
+
+\begin{theorem}[Matching criterion]\label{th:matching}
+Choose one usable matching $m_{I,S}$ for every fiber, and abbreviate its
+corners by $C_{I,S}$. For a family of bases apply the following closure rule
+until stable. For each pair $A,D$ currently present, form $(I,S)$ as above.
+If either $A$ or $D$ is missing from $C_{I,S}$, the closure fails.
+Otherwise adjoin all of $C_{I,S}$.
+
+Then $M\in\Q$ if and only if a choice exists for which the following test
+succeeds for each $B\in\A(M)$. Choose an earlier neighbor $p_t$ of each
+$e_t$, $2\le t\le n$, such that the closure of
+\begin{equation}\label{eq:seed}
+ \{B\}\ \cup\ \{B\op\{p_t,e_t\}:2\le t\le n\}
+\end{equation}
+succeeds. The resulting $\beta(M)$ closed families are exactly the maximal
+cells. Any successful matching system determines a unique subdivision and
+vice versa. One fixed total order suffices.
+\end{theorem}
+
+Closure is monotone. If a family is contained in a closed one, every step
+stays inside it. A successful closure therefore gives the least closed family
+containing its input. There is also no search needed over the $p_t$.
+Process $t=2,\ldots,n$ in order, starting at $\{B\}$. Try the earlier
+neighbors until one addition followed by closure succeeds. Keep that result
+and continue. If none succeeds, reject. We prove below why this never needs
+backtracking.
+
+\begin{theorem}[Octahedral choices]\label{th:oct}
+The only matchings that need to be guessed in Theorem~\ref{th:matching}
+are those with $|S|=4$ and all six $I\cup\{a,b\}$, $a,b\in S$, $a\ne b$,
+bases of $M$. Each has three options. Process the other fibers in increasing
+order of $|S|$. For $|S|\le4$ use the unique usable matching whenever there
+is no choice. For $|S|\ge6$ require exactly one usable matching $m$ satisfying
+\begin{equation}\label{eq:recur}
+ m_{I\cup\{a\},S\setminus p}=m\setminus\{p\}
+ \qquad(p\in m,\ a\in p).
+\end{equation}
+Reject if uniqueness or existence fails. Apply the greedy test of
+Theorem~\ref{th:matching}. This is a polynomial-time verifier in $n$ and
+$|\B(M)|$. With $o$ octahedra one obtains a decision algorithm taking at
+most $3^o\operatorname{poly}(n,|\B(M)|)$ time.
+\end{theorem}
+
+For instance, on $U_{2,4}$ choosing $12\mid34$ keeps the square
+$13,14,23,24$. The two remaining vertices are the apices of the two pyramids.
+On $U_{2,5}$ the verifier accepts exactly 15 of the $3^5$ assignments.
+
+\section{When compatible pieces cover the polytope}\label{sec:packing}
+
+\begin{lemma}\label{lem:face}
+If $N$ is QSP and $K\preceq N$, then $P(K)$ is a face of $P(N)$.
+Consequently two QSP base polytopes on $E$ of equal rank meet in a common
+face or are disjoint exactly when their common bases satisfy the graph test
+in Theorem~\ref{th:clique}.
+\end{lemma}
+\begin{proof}
+Induct on $|E|$. Loops and coloops of $N$ persist in $K$ and may be removed.
+A nontrivial series-parallel component has a parallel or series pair. Duality
+lets us assume a parallel pair $p,q$. If one member becomes a loop of $K$,
+delete it in both matroids and apply induction in the corresponding coordinate
+face. Otherwise $p,q$ remain parallel. Take a weight exposing $K\setminus q$
+in $N\setminus q$ and give $q$ the weight of $p$. This exposes exactly $K$.
+
+By Edmonds' matroid intersection theorem in polyhedral form \cite{Sch},
+$P(N)\cap P(N')$ is the convex hull of the common bases. Indeed one takes
+the common maximum-size face of the intersection of independence polytopes,
+or obtains the empty set. If the common bases form a matroid the first assertion
+applies twice. Conversely a nonempty common face is a matroid polytope.
+\end{proof}
+
+\begin{proposition}[Coverage from beta]\label{prop:beta}
+Let $N_1,\ldots,N_s\preceq M$ be connected, with pairwise disjoint relative
+interiors and face-to-face intersections. Then
+\[
+ \sum_{i=1}^s\beta(N_i)\le\beta(M),
+\]
+with equality if and only if their polytopes cover $P(M)$.
+\end{proposition}
+\begin{proof}
+All polytopes have dimension $n-1$. At $B$ the tangent cone translated to
+zero is
+\[
+ K_B=\cone\{\mathbf e_j-\mathbf e_i:ij\in H_B,\ i\in B,\ j\notin B\}
+ \subseteq V=\{v:v(E)=0\}.
+\]
+We use the same notation with a matroid argument when needed. Fix an order
+$\sigma=(a_1,\ldots,a_n)$ with root $a_1\in B$. For $0<\epsilon<1/3$ take
+\[
+ v_{a_t}=\begin{cases}-\epsilon^t&a_t\in B,\\
+                         \epsilon^t&a_t\notin B
+          \end{cases}\quad(t\ge2),\qquad
+ v_{a_1}=-\sum_{t\ge2}v_{a_t}.
+\]
+Every nonempty proper subset sum is nonzero, by considering the side
+omitting the root. Triangulate the cone without new rays. Each maximal
+simplicial cone comes from a spanning tree $T$ of $H_B$, since the root
+vectors of a forest are independent and a cycle yields a dependence.
+No proper simplicial face contains $v$, as a forest with several components
+has sum zero on each component.
+
+For a tree rooted at $a_1$, its cone contains $v$ exactly when every parent
+precedes its children. In fact, for the edge to a child $u$, the sign required
+of the sum over its subtree is the sign of $v_u$. If the order increases down
+the tree, $u$ dominates that sum. Conversely, induct up from the leaves.
+If each child is earliest in its subtree and $u$ is not earliest in its own,
+the earliest vertex is a child, with the opposite sign. This is impossible.
+It follows that
+\begin{equation}\label{eq:test}
+ v\in K_B\ \Longleftrightarrow\ B\in\A_\sigma(M).
+\end{equation}
+For sufficiency choose a tree by choosing earlier neighbors, whether or not
+that tree was used in the triangulation.
+
+For every order the $\A_\sigma(N_i)$ are disjoint subsets of $\A_\sigma(M)$.
+Indeed the same vector cannot lie in the interiors of two of the tangent cones
+at a common basis. This proves the inequality, and proves equality for a cover
+by testing a sufficiently small step from every $B$ in direction $v$.
+
+Suppose equality holds. The activity sets partition $\A_\sigma(M)$ for
+\emph{every} order. We show that these finitely many tests suffice to cover
+the tangent cones. Fix a basis $B$, fix a root $a\in B$, and choose distinct
+real $z_i$ with $z_i>z_j$ for $i\in B$, $j\notin B$. Normalize Lebesgue
+measure on $V$ by the lattice of integer vectors. The integral of
+$\exp(\langle z,x\rangle)$ over a tree cone is
+\begin{equation}\label{eq:laplace}
+ \prod_{ij\in T,\ i\in B}\frac1{z_i-z_j}
+ =(-1)^{r-1}\!
+ \sum_{\substack{\sigma=(a_1,\ldots,a_n),\ a_1=a\\
+                    T\text{ increasing in }\sigma}}
+ \ \prod_{t=1}^{n-1}\frac1{z_{a_t}-z_{a_{t+1}}}.
+\end{equation}
+The integral follows by tree coordinates, whose determinant is one in absolute
+value by leaf removal. To see the identity, first orient every edge from parent
+to child. The product in this orientation is the sum of the displayed path
+products without the sign. Delete a leaf $b$ with parent $p$ and insert it
+anywhere after $p$ in each order of the smaller tree. The ratios for consecutive
+insertion slots telescope, since insertion between $u,w$ contributes
+\[
+ \frac{z_u-z_w}{(z_u-z_b)(z_b-z_w)}
+ =\frac1{z_u-z_b}-\frac1{z_w-z_b}.
+\]
+The final slot contributes $1/(z_{a_{n-1}}-z_b)$ in the smaller order.
+The net factor is $1/(z_p-z_b)$. Reorienting from $B$ to its complement
+reverses the edges entering the $r-1$ nonroot vertices of $B$.
+
+Sum \eqref{eq:laplace} over a triangulation. By the vector test, an order
+starting at $a$ occurs exactly once if $B\in\A_\sigma(M)$ and zero times
+otherwise. The partition of the activity sets now gives
+\[
+ \int_{K_B(M)} e^{\langle z,x\rangle}\,dx
+   =\sum_{i:B\in\B(N_i)}\int_{K_B(N_i)} e^{\langle z,x\rangle}\,dx.
+\]
+The integrand is positive, the subcones have disjoint interiors and their
+union is closed. Hence they cover $K_B(M)$.
+
+Thus a relative neighborhood of every vertex of $P(M)$ is covered. If a gap
+remained, a generic segment from a cell interior to an uncovered interior
+point would exit the union through the relative interior of a cell facet
+lying internally in $P(M)$. At a vertex of this facet the cone cover gives
+a cell on the opposite side containing the facet. Indeed take points approaching
+its relative interior from that side sufficiently close to the vertex, then
+use finiteness and the common-face property. This contradicts the exit.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:clique}]
+A connected series-parallel matroid on at least two elements has $\beta=1$.
+This follows from $U_{1,2}$ by deletion--contraction for a parallel extension
+and duality for a series extension. A clique gives distinct full-dimensional
+polytopes meeting face-to-face by Lemma~\ref{lem:face}. Proposition~\ref{prop:beta}
+proves the assertion in both directions. Conversely, maximal cells of a subdivision
+of a connected matroid are connected by the dimension formula
+$\dim P(N)=n-c(N)$, with $c(N)$ the number of components.
+\end{proof}
+
+\section{Reconstruction from matchings}
+\begin{lemma}\label{lem:closed}
+Every nonempty closed family is the set of bases of a QSP matroid. The
+polytopes of any two such families for the same matching system meet
+face-to-face, allowing the empty intersection.
+\end{lemma}
+\begin{proof}
+For $A,D$ in the family, each is a transversal on $A\op D$. Exchanging
+an element of $A\setminus D$ for its partner is a basis exchange, since
+every corner belongs to the family. Thus it is a matroid. Fixing some
+coordinates to zero or one preserves this rule on the remaining coordinates
+whenever the family stays nonempty. Every minor can be obtained this way,
+by fixing the appropriate coordinate at each deletion or contraction, with
+loops fixed to zero and coloops to one.
+
+If such a minor has $2k$ elements and rank $k$, all bases whose complements
+are also bases belong to a single fiber and hence number at most $2^k$.
+But $U_{2,4}$ has six such bases, and $M(K_4)$ has twelve, the Hamiltonian
+paths. This proves the excluded-minor conditions. Intersections of closed
+families are closed whenever nonempty, so Lemma~\ref{lem:face} applies.
+\end{proof}
+
+\begin{lemma}\label{lem:mid}
+In a QSP subdivision, the unique cell containing
+$u=\bv I+\tfrac12\bv S$ in its relative interior is the cube with vertices
+$C(I,m)$ for a perfect matching $m$ on $S$. With these matchings the basis
+family of every cell is closed.
+\end{lemma}
+\begin{proof}
+The point is in $P(M)$ as a midpoint. In its minimal cell all coordinates
+outside $S$ are fixed. Every remaining component has the half-vector in its
+relative interior. It cannot be a singleton. A parallel pair $p,q$ forces
+$x_p+x_q\le1$, and a series pair forces $x_p+x_q\ge1$. Either inequality
+is tight at the half-vector, hence throughout that cell. The pair is then a
+union of components, because its cardinality in every basis is constant.
+It must form a whole component $U_{1,2}$. Every nonsingleton QSP component
+has such a pair, proving the description.
+
+If $A,D$ belong to a cell, their midpoint belongs to it. Its minimal face at
+the midpoint contains both endpoints and is the same minimal cell just
+described. This proves the closure assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:matching}]
+Given a subdivision, take the matching system of Lemma~\ref{lem:mid}.
+For each $B\in\A(M)$ the partition in Proposition~\ref{prop:beta} gives
+a unique maximal cell in which $B$ has the required activity. Choose earlier
+neighbors there. Closure succeeds inside that cell. The seed contains the
+exchanges of a spanning tree, so its closure is full-dimensional. By
+Lemma~\ref{lem:face} it must be the whole cell.
+
+Conversely, a successful closure of \eqref{eq:seed} gives a connected
+QSP matroid by Lemma~\ref{lem:closed} and the spanning tree. It has $B$
+as its unique basis of the required activity, so different $B$ give different
+cells. The $\beta(M)$ cells form a clique and cover by Theorem~\ref{th:clique}.
+Their actual midpoint matchings are the ones prescribed. To see this,
+take opposite corners of the actual minimal cube at any fiber. They lie
+together in a reconstructed closed cell. The prescribed corners therefore
+also belong to it, and each prescribed corner has its opposite there as
+well. Both must lie in the minimal face at the midpoint. The two cubes
+have the same number of corners, so agree. The previous direction shows
+that one matching system cannot give two subdivisions.
+
+For the greedy procedure, after step $t$ all coordinates outside
+$D_t=\{e_1,\ldots,e_t\}$ still agree with $B$. On $D_t$ a successful
+partial closure has a spanning tree and the same activity basis $B\cap D_t$.
+Any two successful partial closures give polytopes meeting face-to-face,
+by Lemma~\ref{lem:closed}, and both are full-dimensional in the same
+coordinate slice. They must agree, since otherwise the increasing-tree
+vector in \eqref{eq:test} is interior to both cones at that basis.
+This also holds trivially for $t=1$. Thus every successful next choice gives
+the same partial closure, and if a complete choice exists the greedy test
+finds it.
+\end{proof}
+
+\begin{lemma}\label{lem:cube}
+Let a cube $P$ of the form $\conv C(I,m)$ lie in $P(M)$. If all of its square
+faces are cells of a QSP subdivision, then the whole cube is a cell.
+\end{lemma}
+\begin{proof}
+The cases of a point and a segment follow from the fact that matroid
+subdivisions have no new vertices and each segment here is a basis edge.
+The two-dimensional case is the hypothesis. Induct on the dimension $k\ge3$.
+Intersect all subdivision cells with $P$. The intersections induce a
+subdivision of $P$ whose vertices are cube vertices, by matroid intersection
+integrality since $P$ itself is a matroid polytope. All proper faces are
+uncut by induction.
+
+Every new edge would therefore join antipodal vertices, and at most one
+such edge can occur as all such diagonals meet at the center. A two-face
+incident with that edge would have all its other edges parallel to cube
+axes. Those other edges span its plane of directions, and hence the plane
+is a coordinate two-plane in cube coordinates. This is impossible for a
+body diagonal in dimension $k\ge3$. With no new edges the subdivision is
+trivial. Indeed a full-dimensional piece at a vertex must use all $k$ incident
+cube edges, and repeating this at its neighbors gives every vertex. Thus a
+subdivision cell contains $P$, which is a face of it by Lemma~\ref{lem:face}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:oct}]
+In an actual subdivision the minimal cubes of Lemma~\ref{lem:mid} satisfy
+\eqref{eq:recur} by taking their facets. With four singles two different
+usable matchings already require all six bases, whereupon the three
+matchings are all usable. For larger fibers, any competing matching
+satisfying \eqref{eq:recur} would give another cube whose facets are cells.
+By Lemma~\ref{lem:cube} this cube is a cell too. Both have the same point
+in their relative interiors, so they coincide. Conversely, successful
+reconstruction gives the required subdivision by Theorem~\ref{th:matching}.
+
+There are at most $|\B(M)|^2$ fibers. Fix $a\in S$ and try its at most
+$|S|-1$ partners $b$. The rest of the matching is forced by the previously
+processed key $(I\cup\{a\},S\setminus\{a,b\})$. A missing key rejects
+that candidate. Check both choices of endpoint on every pair. If
+$2^{|S|/2}>|\B(M)|$ no matching can be usable. Otherwise corners can be
+listed in polynomial time. Each closure adds at most $|\B(M)|$ bases,
+and each activity basis needs at most $n^2$ trials. This proves the bound.
+\end{proof}
+
+\begin{corollary}\label{cor:faces}
+For a successful matching system, the nonempty closed families ordered
+by inclusion are the nonempty faces of the resulting subdivision. Write
+$N_{\F}$ for the matroid with bases $\F$. For connected $M$ with
+$|E|\ge 2$ one has
+\[
+  g_M(t)=\sum_{\F}t^{c(N_{\F})},
+\]
+where the sum ranges over nonempty closed families such that, for each
+$\varnothing\ne X\subsetneq E$, some $B\in\F$ satisfies
+$|B\cap X|<r_M(X)$.
+\end{corollary}
+\begin{proof}
+Every cell gives a closed family by Lemma~\ref{lem:mid}. Conversely,
+Lemma~\ref{lem:closed} shows that $P(N_{\F})$ meets every maximal cell
+in a common face or in the empty set. These intersections cover
+$P(N_{\F})$, so one of them must be the whole polytope. This proves the
+first assertion. The rank inequalities describe $P(M)$ in $x(E)=r$.
+Connectedness makes every inequality indexed by a nonempty proper subset
+strict somewhere. Hence the stated condition selects precisely the cells
+not contained in the boundary. Their matroids have no loops or coloops.
+Covaluativity of $g$, multiplicativity under direct sums and the value
+$t$ for nontrivial connected series-parallel matroids give the formula
+\cite[Section~2.3 and proof of Theorem~3.4]{Fer23}.
+\end{proof}
+
+\subsection*{Regularity}
+The same data distinguish the regular case. There must exist heights $h_A$
+on the bases such that, in each fiber $(I,S)$, the minimizers of
+$h_A+h_D$ over pairs representing the fiber are precisely the pairs of
+opposite prescribed corners (allowing a repeated corner for $S=\varnothing$).
+For a regular subdivision this follows from a lower supporting affine
+function exposing the minimal cube. Conversely, if $A,D$ belong to a common
+lower cell, the supporting function forces them to minimize and every
+other minimizing pair to lie in that same cell. Thus every lower cell is
+closed and Lemma~\ref{lem:closed} applies. Equalities and strict inequalities
+here give a finite linear feasibility test. No heights are required for
+Theorems~\ref{th:clique}--\ref{th:oct}.
+
+\section{Closure under matroid union}\label{sec:union}
+The following construction gives, in particular, a proof of the known
+gammoid inclusion. It also works when the supplied subdivisions are nonregular.
+
+\begin{proposition}\label{prop:union}
+If $M_1,M_2\in\Q$ are on the same ground set, then $M_1\vee M_2\in\Q$.
+\end{proposition}
+\begin{proof}
+We first assume the two matroids have disjoint bases. Put $P_i=P(M_i)$.
+On $P_1+P_2$ minimize $a\cdot y$ subject to $x+y=z$, $x\in P_1$, $y\in P_2$,
+for fixed generic $a\in\R^E$. This is the lower subdivision of the sum
+of the two lifted polytopes with heights $0$ and $a\cdot y$. Its cells are
+$F_1+F_2$, where a common slope $w$ exposes $F_1$ by maximizing $w\cdot x$
+and $F_2$ by maximizing $(w-a)\cdot y$. The direction spaces $V_i$ of
+these faces have zero intersection, since $a$ would otherwise annihilate
+$V_1\cap V_2$ and there are only finitely many pairs of faces. Consequently
+each cell is affinely the product $F_1\times F_2$. Each $z$ has a unique
+minimizing decomposition, since at a supporting slope all minimizers lie
+in this same product. The inverses on overlapping cells therefore agree.
+Subdivide the products by restricting the two given subdivisions to the
+$F_i$ and taking products. These refinements agree on common faces.
+
+Intersect the result with $z_e\le1$ for every $e$. On a product
+$P(N_1)\times P(N_2)$ the cuts are $x_e+y_e\le1$. This is the maximum-size
+slice, when nonempty, of the intersection of the independence polytopes of
+$N_1\oplus N_2$ on two copies and a partition matroid allowing one copy of
+each element. It is integral by matroid intersection. Its image is therefore
+the convex hull of unions of disjoint bases, hence $P(N_1\vee N_2)$.
+The same argument before subdivision gives $P(M_1\vee M_2)$ as the support.
+
+To see why each nonempty piece is QSP, make a bipartite multigraph on the
+components of $N_1$ and $N_2$, with one edge for each ground element joining
+its two components. A cycle would give a nonzero vector with alternating
+entries $+1,-1$ on its edges and zero elsewhere. It has sum zero on every
+component on each side, so lies in both direction spaces. This is impossible
+by the product property. Thus this multigraph is a forest.
+
+Merge its vertices along forest edges, one at a time. Two pieces to be
+merged share just the one label $e$. Combine their bases subject to using
+$e$ at most once. If $e$ is a loop on one side, simply remove that loop.
+If it is a coloop on one side, delete it on the other. Two coloops are
+impossible since a disjoint choice exists. In either case take the direct
+sum after the indicated removal. Otherwise rename the two copies $e_1,e_2$
+and use successive 2-sums with the triangle $U_{2,3}$ on $e_1,e_2,e$,
+gluing on $e_1$ and $e_2$. The 2-sum basis rule keeps $e$ precisely when one
+of the original bases uses its copy and excludes simultaneous use. This
+preserves the QSP property, since 2-sums of series-parallel networks are
+series-parallel (equivalently, neither 3-connected excluded minor can
+straddle a 2-sum). This proves the disjoint-bases case.
+
+It follows already that a positive-rank member can be truncated by one rank.
+Dualize, take the union with $U_{1,|E|}$ and dualize back. Hence free extension
+also preserves membership, by adjoining a coloop and truncating.
+In general let $d=r(M_1)+r(M_2)-r(M_1\vee M_2)$. Freely extend both matroids
+by the same $d$ fresh labels. A maximum disjoint independent pair can be
+completed to two disjoint bases by partitioning these labels according to
+the two deficits. In the enlarged union the new labels are therefore
+independent. Contracting them gives the original union, since every original
+basis extends in this way and conversely every enlarged basis using all new
+labels restricts to a maximum union. This completes the proof.
+\end{proof}
+
+\begin{corollary}\label{cor:gam}
+All gammoids belong to $\Q$.
+\end{corollary}
+\begin{proof}
+A transversal matroid is a union of matroids of rank at most one, one for
+each presenting set. Every gammoid is a minor of a transversal matroid
+\cite{IP,Ox}. Apply Proposition~\ref{prop:union} and minor closure.
+\end{proof}
+
+\section{Rank three and ternary matroids}
+For a simple rank-three matroid $L$ put
+\[
+  d(L)=|E(L)|-3-\sum_{\ell}\bigl(|\ell|-2\bigr),
+\]
+where $\ell$ runs over its rank-two flats. This is the familiar rank-three
+line count from the theory of strict gammoids \cite{IP,Ox}.
+
+\begin{theorem}\label{th:three}
+For any rank-three matroid $M$, possibly disconnected, with simplification $L$, the following are
+equivalent.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $M\in\Q$.
+\item For every spanning $X\subseteq E(L)$ one has
+\begin{equation}\label{eq:lines}
+   \sum_{\ell\text{ line of }L}\max\{0,|X\cap\ell|-2\}\le |X|-3.
+\end{equation}
+\item $M$ is a gammoid.
+\end{enumerate}
+If $M$ is connected, in every QSP subdivision $d(L)$ counts exactly
+the maximal cells whose simplification is $U_{3,4}$.
+\end{theorem}
+\begin{proof}
+For rank three define the valuation
+\[
+ D=f_{\{1\}}-3+2f_{\{2\}}-f_{\{1,2\}},
+\]
+using the flag $f$-vector of the lattice of flats. Its valuativity follows
+from Ferroni--Schr\"oter \cite[Thm.~8.2]{FS}. It counts points minus three
+plus twice the number of lines minus point-line incidences, so $D(M)=d(L)$.
+For a disconnected loopless rank-three matroid the simplification is
+$U_{1,1}\oplus U_{2,s}$ for $s\ge2$, and $D=0$.
+
+For a connected rank-three matroid, each lower-dimensional interior cell
+of a matroid subdivision is disconnected and loopless. Indeed a loop would
+put it on a coordinate boundary. The alternating valuation formula over
+interior cells thus reduces to a sum over maximal cells. The simplification
+of a connected rank-three series-parallel matroid is either $U_{3,4}$ or
+$M(K_4-e)$. To see this, simplify a representing graph and discard isolated
+vertices. The remaining graph is simple, two-connected, has four vertices
+and is not $K_4$. The two possibilities give $D=1$ and $0$, respectively.
+This proves the counting statement. Apply the nonnegativity conclusion to
+each spanning restriction of $L$, using minor closure and the disconnected
+case. The lines of that restriction are exactly the intersections with
+original lines having at least two retained points. This proves (ii).
+
+Assume (ii). Give a transversal presentation on $E(L)$ with $|\ell|-2$
+copies of every long line $\ell$ and $d(L)$ copies of $E(L)$. It has
+$|E(L)|-3$ sets. After deleting a basis triple $B$, Hall's inequalities
+hold. A subcollection containing a universal set is immediate, and copies
+of a single line retain at least $|\ell|-2$ choices. For distinct lines
+with union $X$, this union spans and \eqref{eq:lines} gives
+\[
+  |X\setminus B|\ \ge\ |X|-3\ \ge\
+       \sum_{\ell\text{ selected}} (|\ell|-2),
+\]
+counting each distinct selected line once in the last sum. Conversely a
+dependent triple lies on a line whose copies cannot all be matched after
+its deletion. Thus the presentation gives exactly $L^*$. Hence $L$ is
+a gammoid. Adding loops and parallel copies preserves gammoids, as can
+also be seen by adding isolated sources or new sources pointing to the
+elements to be copied. Corollary~\ref{cor:gam} completes the proof.
+\end{proof}
+
+\subsection*{Kazhdan--Lusztig interpretation}
+For a loopless rank-three matroid the linear coefficient of its
+Kazhdan--Lusztig polynomial is $f_{\{2\}}-f_{\{1\}}$
+\cite[Prop.~2.12]{EPW}, and the derivative of the characteristic polynomial
+at one gives $\beta=3-2f_{\{1\}}+f_{\{1,2\}}-f_{\{2\}}$. Thus
+\[
+  D(M)=[t]\operatorname{KL}_M(t)-\beta(M).
+\]
+Consequently, a loopless rank-three matroid belongs to $\Q$ if and only if
+\[
+  [t]\operatorname{KL}_{M|X}(t)\ge\beta(M|X)
+  \qquad\text{for every spanning } X\subseteq E.
+\]
+Choosing one representative per point gives all the restrictions needed
+in \eqref{eq:lines}.
+
+\subsection*{Algorithm}
+This is a polynomial-time test in rank three. Construct the proposed
+presentation if $d(L)\ge0$, and check a bipartite matching after deleting
+each basis triple. This avoids enumerating the spanning subsets.
+In ranks at most two every matroid is a gammoid, as one sees from a uniform
+simplification and parallel extensions. Duality gives the same answer for
+corank at most three.
+
+\begin{corollary}\label{cor:tern}
+For ternary matroids, $M\in\Q$ if and only if $M$ is a gammoid, or
+equivalently if $M$ has no $M(K_4)$, $P_7$ or $P_7^*$ minor.
+\end{corollary}
+\begin{proof}
+The matroid $M(K_4)$ has four three-point lines on six points and
+$P_7=\mathrm{AG}(2,3)\setminus\{p,q\}$ has five on seven points.
+Both violate \eqref{eq:lines} by one. Use duality and minor closure, then
+Oxley's ternary gammoid theorem \cite[Thm.~4.1]{Ox87}. The other two
+obstructions there, $U_{2,5}$ and $U_{3,5}$, are not ternary.
+\end{proof}
+
+\section{Excluded minors of unbounded size}
+\begin{proposition}\label{prop:cyclic}
+There is a rank-three excluded minor for $\Q$ on every $n\ge6$.
+For $n\ge8$ take the matroid on $\mathbb Z/n\mathbb Z$ whose only
+dependent triples are
+\[
+ T_i=\{i,i+1,i+3\},\qquad i\ne0,4.
+\]
+\end{proposition}
+\begin{proof}
+For $n=6,7$ use $M(K_4)$ and $P_7$ above. Any point deletion removes
+at least two triples in either configuration. On five points at most two
+triples can occur in a linear triple system, and on four points at most one.
+These counts give \eqref{eq:lines} on all proper spanning restrictions,
+and contractions have rank at most two.
+
+For $n\ge8$ the differences $\pm1,\pm2,\pm3$ are distinct, so the triples
+meet pairwise in at most one point. They define a rank-three sparse paving
+matroid. There are $n-2$ long lines, one too many. Let $S$ be a nonempty
+deleted set with $|S|\le n-4$. We show at least $|S|+1$ retained triples
+meet it. For $|S|=1$ this follows because $T_0,T_4$ are disjoint and every
+point belongs to three translates before their omission. Otherwise
+\[
+ |S\cup(S-1)\cup(S-3)|\ge |S|+3.
+\]
+Indeed if $S$ has $h$ cyclic runs, $S\cup(S-1)$ has size $|S|+h$.
+One run leaves a gap of at least four, so shifting its first two points by
+$-3$ adds two more. For two runs, a gap of at least three gives a new point by
+shifting the first point after that gap. Otherwise both gaps have size two
+and one run has length at least two. Shifting that run's second point gives
+a new point. Three or more runs already suffice. The union counts exactly
+the translates meeting $S$, before omitting two. At most $n-|S|-3$
+retained triples remain on the complement, as required. A spanning triple
+itself has no dependent triple. Now apply Theorem~\ref{th:three}.
+\end{proof}
+
+\begin{theorem}\label{th:unbounded}
+For every fixed $r\ge3$ and every $g$ there is a rank-$r$ sparse paving
+excluded minor for $\Q$ on more than $g$ elements. One can require
+every single contraction to be a gammoid.
+\end{theorem}
+\begin{proof}
+Increase $g$ to at least $r+2$. Set $\delta=1/(r(2^r-1))$.
+For arbitrarily large $n$ there is an $r$-uniform hypergraph $\mathcal H$
+on $n$ vertices with the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item Its incidence graph has no cycles of length at most $2g$.
+\item For any $r$ disjoint sets of size at least $\delta n$ there is a
+hyperedge meeting each of them.
+\end{enumerate}
+To verify existence, choose edges independently with probability $C n^{1-r}$
+for a sufficiently large constant $C=C(r)$. For any fixed tuple in (b)
+the mean number of crossing edges is at least $C\delta^r n$. The Chernoff
+bound for falling below half this mean, followed by a union bound over
+at most $(r+1)^n$ tuples, proves that all counts are linear in $n$ with high
+probability. The expected number of cycles of length $2j$ for $2\le j\le g$
+is at most
+$n^j n^{(r-2)j}(Cn^{1-r})^j=C^j$, by specifying the $j$ distinct vertices
+and the $j$ distinct hyperedges between successive ones. With high probability
+there are at most $\sqrt n$ short cycles. Delete one edge per short cycle.
+
+The hyperedges meet pairwise in at most one vertex by (a). Declare them to be
+the only nonbasis $r$-sets of $M$. This gives a sparse paving matroid, since
+two forbidden sets never meet in $r-1$ elements. Equivalently, of two or
+more candidate single exchanges at most one can be forbidden, and a sole
+candidate is the other basis. The vector $x=(r/n)\one$ belongs to $P(M)$
+by the rank inequalities. Every set of size $r+1$ spans, and the only
+dependent nonspanning sets are the forbidden $r$-sets, of rank $r-1$.
+
+Suppose $x\in P(N)$ for some binary $N\preceq M$. There are at most $2^r-1$
+nonloop parallel classes, and no loops since all coordinates are positive.
+Choose $r$ classes with independent representatives greedily. After $k<r$
+choices the closure of the representatives has size at most $kn/r$ by
+$x\in P(N)$. Some class outside it therefore has size at least
+$n/(r(2^r-1))$. By (b) a forbidden edge is a transversal of the chosen
+classes and hence a basis of $N$, a contradiction. Thus even binary pieces
+cannot cover $x$.
+
+Every restriction of $M$ to at most $g$ points is a gammoid. Indeed, the
+induced hypergraph has an incidence forest. A rank-dropping restriction is
+uniform. For a rank-$r$ restriction on $Y$, any $h\ge2$ of its hyperedges
+have union of size at least $(r-1)h+1\ge r+h$, by counting vertices and
+edges in the incidence forest. Present the dual by one copy of each
+contained hyperedge and enough copies of $Y$ to give $|Y|-r$ sets. There is
+room by this bound, also when there is just one edge since then
+$|Y|\ge r+1$. Hall's theorem after deleting any basis gives the presentation
+as in Theorem~\ref{th:three}. A single contraction $M/e$ also has a
+transversal dual, since its forbidden $(r-1)$-sets are pairwise disjoint.
+Indeed $h\ge2$ of them occupy $(r-1)h\ge (r-1)+h$ points, so the same Hall
+argument applies.
+
+Finally choose an inclusion-minimal restriction outside $\Q$. It has more
+than $g$ elements and rank $r$, and all its contractions are gammoids.
+All its proper restrictions belong to $\Q$ by minimality, and the
+minor operations on disjoint sets commute. This proves the claim.
+\end{proof}
+
+\begin{corollary}
+For every $k$ there exists a matroid outside $\Q$ for which \emph{every}
+minor of rank at most $k$ or corank at most $k$ is a gammoid.
+\end{corollary}
+\begin{proof}
+Use the construction of Theorem~\ref{th:unbounded} with $r>k$ and
+$g\ge r+k$. Every minor using a contraction is a gammoid. A restriction
+of corank at most $k$ has at most $r+k$ elements, and a restriction of rank
+below $r$ has at most $r$ elements. Each is a gammoid by the construction.
+\end{proof}
+
+\section{Free spikes and two regular examples in rank four}\label{sec:examples}
+
+\subsection*{The free spike and V\'amos}
+On $r\ge3$ pairs $P_1,\ldots,P_r$ take the rank-$r$ free spike. Its bases
+are the transversals, together with the sets doubling one pair and missing one
+other pair, with a singleton on every remaining pair. Write $y_i=x(P_i)-1$.
+For each nonempty proper $I\subset[r]$, put $J=[r]\setminus I$. Take the
+cell with all transversals and just the additional bases doubling $i\in I$
+and missing $j\in J$. This is series-parallel. Start with
+$U_{|J|,|J|+1}$ on $J\cup\{p\}$, replace $p$ by a parallel class indexed by
+$I$, then replace each $i\in I$ by a series pair and each $j\in J$ by a
+parallel pair.
+
+These are precisely the $2^r-2$ maximal cells obtained from the heights
+$h(x)=\sum_i\max(y_i,0)$ on basis vectors. Indeed the affine form
+$\sum_{i\in I}y_i$ supports that cell. To prove coverage, at any $x$ in
+the original polytope put $q=\sum_i\max(y_i,0)\le1$ by convexity. Choose
+$I$ containing the positive indices and excluding the negative indices.
+With probability $1-q$ take a transversal. Allocate unconditional probability
+$y_i(-y_j)/q$ to doubling $i$ and missing $j$ for $y_i>0>y_j$, omitting
+this step if $q=0$. When pair $P_k$ is single, choose $e\in P_k$ with
+conditional probability
+\[
+  \frac{x_e-\max(y_k,0)}{1-|y_k|}.
+\]
+This is needed only for a positive denominator. The two probabilities are
+nonnegative and sum to one since $0\le x_e\le1$. The resulting basis has
+expectation $x$.
+
+For $r=4$ the six pair-unions are circuit-hyperplanes. Relax one, say
+$H=P_3\cup P_4$, to obtain V\'amos. Relaxation adds the cap with bases
+$H$ and $H-i+j$ for $i\in H$, $j\notin H$ \cite{Fer}. Its matroid comes
+from $U_{1,5}$ by replacing one element by four in series. The new supporting
+form $2x(H)-5$ agrees with the old heights at $x(H)=3$, is strictly smaller
+at all other old vertices, and gives height $3$ to $H$, strictly larger
+than any old supporting form there. Thus all fourteen old cells remain,
+and the cap gives the fifteenth. This gives a direct realization of the
+example recorded in \cite{FMP}.
+
+\subsection*{Base-orderability}
+The strongly base-orderable matroid $P_7$ \cite[Cor.~4.9]{Ox87} fails
+our rank-three criterion. Conversely, a matroid in $\Q$ can fail even
+base-orderability. Consider the matroid $N$ on $E=\{0,\ldots,7\}$ whose
+bases are all four-element sets $B$ satisfying
+\[
+ |B\cap F|\le k\quad\text{for}\quad
+ (F,k)\in\{(02345,3),(1236,3),(067,2),(1457,3)\},
+\]
+where strings denote sets. For related constructions using symmetric exchanges, see \cite{BS}. For the two bases $0123$ and
+$4567$, the elements $0,1$ can each be symmetrically exchanged only with
+$7$. Hence there is no exchange bijection.
+
+Here is a finite integer certificate of membership in $\Q$. For each row
+$(a,b,c,d,e,k)$ below use the affine form
+$a x_0+b x_1+c(x_2+x_3)+d x_4+e x_5+k$, and take their maximum at each
+basis as its height. The last column counts bases attaining equality for
+the indicated form.
+\begin{center}
+\begin{tabular}{rrrrrrr}
+\toprule
+$a$&$b$&$c$&$d$&$e$&$k$&bases\\
+\midrule
+$-2$&$-2$&$-3$&$-2$&$-2$&7&32\\
+$-2$&$-2$&$-2$&$-2$&$-2$&6&31\\
+$-2$&$-1$&$-3$&$-2$&$-1$&6&33\\
+$-2$&$-1$&$-1$&$-2$&$-1$&4&31\\
+$-2$&0&$-3$&$-1$&0&4&25\\
+$-2$&0&0&$-2$&$-1$&2&25\\
+$-1$&0&$-2$&$-1$&0&3&31\\
+$-1$&0&0&$-1$&0&1&33\\
+0&0&$-1$&0&0&1&31\\
+0&0&0&0&0&0&32\\
+\bottomrule
+\end{tabular}
+\end{center}
+The companion program \texttt{qsp.py} checks basis exchange for the 58
+original bases and for each equality family. For a family $\F$ it computes
+$\sum_{X\subseteq E}(-1)^{|X|}\max_{B\in\F}|X\cap B|$.
+The result is $10$ for $N$ and $1$ for each of the ten distinct equality
+families. The latter are therefore connected series-parallel matroids
+by the beta-one characterization \cite{Ox}. They are full-dimensional
+lower cells and Proposition~\ref{prop:beta} proves coverage. The program
+also reconstructs the same ten cells from the octahedral choices alone.
+
+\subsection*{Reproducibility}
+Run \texttt{python qsp.py} with Python 3.9 or later and assertions enabled.
+Only the standard library is used. It checks $U_{2,5}$, $M(K_4)$, a local
+obstruction for $P_7$, and the two height certificates above. The $P_7$
+check uses the four parallel classes of a contraction. Any full cell of a
+connected rank-two matroid is loopless, so it can merge but cannot split
+those classes. Thus one quartet choice must work for all representatives.
+The code rules out all three using six-element cubes. For an arbitrary
+matroid, pass a JSON file with keys \texttt{n} and \texttt{bases}, numbering
+elements from zero. The exhaustive option is intended for small instances.
+In rank or corank at most three the code uses the transversal presentation
+directly. The general theorems do not depend on these computations.
+
+\subsection*{How the low-rank implementation finds heights}
+On the simplification in rank at most three, use the dual presentation
+above (only universal sets in ranks one or two). Give the presentation edges
+costs $-2^j$ with distinct
+nonnegative integers $j$. For each dual basis take its minimum matching
+cost. These costs can be computed by trying edges in decreasing order of
+$j$, keeping an edge exactly when completion is possible.
+
+For completeness, consider a connected dual matroid on at least two elements.
+A full lower cell comes from minimizing matching cost after subtracting
+element prices. The support of all optimal matchings is a forest. Otherwise
+one could perturb an average optimal matching in both directions around
+an alternating cycle, contradicting the nonzero alternating cost. Here
+we use the integral bipartite matching polytope, with each slot covered
+exactly once and each element covered at most once. No element is covered
+in every optimum, since the cell is full-dimensional. Thus the optimal
+face is defined only by forbidding edges outside its support, by the
+description of that polytope. The cell matroid is transversal and binary.
+Indeed the bipartite adjacency matrix represents it over $\mathbb F_2$
+because a forest admits at most one perfect matching on any fixed vertex
+set. Binary gammoids are QSP \cite[Prop.~2.6]{FL}. Transfer the heights
+by complementation to return to the original rank. Give parallel copies
+identical heights for corresponding bases. In every full cell the prices
+of all copies agree, since otherwise some copy would be a loop. The cells
+are therefore parallel extensions of the simplified ones. The one-point
+simplification is immediate. The implementation then applies the same
+octahedral verifier to these heights.
+
+\begin{thebibliography}{Fer23}
+
+\bibitem[BS]{BS} J.~E. Bonin and T.~J. Savitsky,
+\emph{An infinite family of excluded minors for strong base-orderability},
+Linear Algebra Appl. \textbf{488} (2016), 396--429. \arx{1507.05521}.
+
+\bibitem[EPW]{EPW} B. Elias, N. Proudfoot and M. Wakefield,
+\emph{The Kazhdan--Lusztig polynomial of a matroid},
+Adv. Math. \textbf{299} (2016), 36--70. \arx{1412.7408}.
+
+\bibitem[Fer22]{Fer} L. Ferroni, \emph{On the Ehrhart polynomial of minimal matroids},
+Discrete Comput. Geom. \textbf{68} (2022), 255--273.
+
+\bibitem[Fer23]{Fer23} L. Ferroni,
+\emph{Schubert matroids, Delannoy paths, and Speyer's invariant},
+Combinatorial Theory \textbf{3} (2023), no.~3, Paper~13.
+\href{https://doi.org/10.5070/C63362796}{doi:10.5070/C63362796}.
+\arx{2311.01397}.
+
+\bibitem[FL]{FL} L. Ferroni and M. Larson, \emph{Kazhdan--Lusztig polynomials of
+braid matroids}, Commun. Amer. Math. Soc. \textbf{4} (2024), 64--79.
+\arx{2303.02253}.
+
+\bibitem[FMP]{FMP} L. Ferroni, A.~H. Morales and G. Panova,
+\emph{Ehrhart positivity for lattice path matroids}, \arx{2605.22673}.
+
+\bibitem[FS]{FS} L. Ferroni and B. Schr\"oter, \emph{Valuative invariants for
+large classes of matroids}, J. Lond. Math. Soc. (2024). \arx{2208.04893}.
+
+\bibitem[IP]{IP} A.~W. Ingleton and M.~J. Piff, \emph{Gammoids and transversal
+matroids}, J. Combin. Theory Ser. B \textbf{15} (1973), 51--68.
+
+\bibitem[Ox87]{Ox87} J.~G. Oxley, \href{https://www.math.lsu.edu/~oxley/o_87.pdf}
+{\emph{A characterization of the ternary matroids with no $M(K_4)$-minor}},
+J. Combin. Theory Ser. B \textbf{42} (1987), 212--249.
+
+\bibitem[Ox]{Ox} J. Oxley, \emph{Matroid Theory}, second edition,
+Oxford University Press, 2011.
+
+\bibitem[Sch]{Sch} A. Schrijver, \emph{Combinatorial Optimization.
+Polyhedra and Efficiency}, Springer, 2003.
+
+\end{thebibliography}
+\end{document}

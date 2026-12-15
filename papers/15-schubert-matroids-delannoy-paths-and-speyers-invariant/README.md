@@ -4,7 +4,7 @@
 
 [arXiv:2311.01397](https://arxiv.org/abs/2311.01397) · [First version](https://arxiv.org/abs/2311.01397v1)
 
-[Featured manuscript](#featured-manuscript) · [Questions and progress](#questions-and-progress)
+[Featured manuscript](#featured-manuscript) · [New findings](#new-findings) · [Questions and progress](#questions-and-progress)
 
 ## Featured manuscript
 
@@ -13,6 +13,16 @@
 **Proof of Conjecture** · [PDF](../../featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.pdf) · [LaTeX](../../featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.tex)
 
 **Conjecture 1.3.** The draft proposes a proof of coefficientwise nonnegativity for all matroids. Section 7.1 uses Ferroni’s activity formula to count the coefficients of $(1+g_M(t))/(1+t)$ for Schubert matroids. The Fano example distinguishes this result from the shifted positivity asked for in Conjecture 4.6. See also [Paper 10](../../papers/10-valuative-invariants-for-large-classes-of-matroids/).
+
+## New findings
+
+### M38 · A combinatorial characterization of matroids admitting series-parallel subdivisions
+
+**Proof of Conjecture** · [PDF](qsp_subdivisions.pdf) · [LaTeX](qsp_subdivisions.tex) · [Verification code](qsp.py)
+
+**Characterization question in [§4, p. 15](https://escholarship.org/content/qt4n0207rm/qt4n0207rm.pdf?v=lg#page=16).** The draft answers the question raised immediately before Conjecture 4.6. For connected $M$ on at least two elements, the subdivisions into quasi series-parallel matroids correspond bijectively to cliques of size $\beta(M)$ in a graph defined by basis exchange. The second criterion reconstructs each subdivision from a choice of one of three splits on each octahedral face. Both criteria include nonregular subdivisions. Corollary 3.4 recovers Speyer’s $g$-polynomial from the resulting families of bases.
+
+Run `python qsp.py` with Python 3.9 or later to check the examples, including the 15 maximal cells for the Vámos matroid and the 10 maximal cells for a matroid that is not base-orderable.
 
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
@@ -32,9 +42,9 @@ Public sources checked on 14 December 2026. [How to read the statuses](../../REA
 
 **Open.** For connected M with an admissible subdivision, the shift is applied to $g_M(t)/t$. The Schubert case is proved in this paper, Corollary 4.4. The Fano example after the corollary shows why one cannot simply drop the subdivision hypothesis. [arXiv:2311.01397v1](https://arxiv.org/abs/2311.01397v1)
 
-#### After Conjecture 4.6 — Characterization and a positroid analogue of admissible paths
+#### Around Conjecture 4.6 — Characterization and a positroid analogue of admissible paths
 
-**Open in general.** The known classes do not give a characterization. The proposed combinatorial model for positroids and the shifted positivity question are stronger than the existence of a subdivision.
+**Open in the public sources reviewed.** [M38, Theorems 1.1–1.3](qsp_subdivisions.pdf) proposes two combinatorial characterizations. The positroid analogue of admissible Delannoy paths and the shifted positivity assertion of Conjecture 4.6 remain separate questions.
 
 ### Public claims
 
