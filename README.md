@@ -6,7 +6,7 @@ This repository contains AI-generated papers that address problems arising in my
 
 2) I am being emailed by dozens of people from all over the world claiming priority to the solution of one or another of my conjectures. Sometimes this becomes borderline harassment. I asked an LLM to simply solve all the conjectures in all my papers. Here are the solutions plus some corrigendums.
 
-A personal note: I am extremely unhappy with the state of affairs in current mathematics. I do not think that priority is relevant whatsoever, and as I explained below, I'd happy to withdraw a post if you explain to me that you're working on it in mode "fullhuman" or "LLM+human". The fact that this manuscripts are released will, hopefully, stop an unscrupulous scraper of automatically posting these results on the arXiv. 
+A personal note: I am extremely unhappy with the state of affairs in current mathematics. I do not think that priority is relevant whatsoever, and as I explained below, I'd be happy to withdraw/remove a manuscript from this repository if you explain to me that you're working on it in mode "full-human" or "LLM+human" (if your working mode is "full-LLM", then sorry but I'll ignore you). The fact that this manuscripts are released will, hopefully, help to stop an unscrupulous scraper of automatically posting these results on the arXiv or other repositories. 
 
 ### About these drafts
 
