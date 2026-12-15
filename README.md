@@ -6,7 +6,7 @@ It is not without a lot of sadness and an extremely bitter aftertaste that I mak
 
 2) Motivated by websites such as https://lefttosolve.com, many people from all over the world email me claiming priority to the solution of one or another of my conjectures which appear on that site. Sometimes this becomes borderline harassment. I asked an LLM to simply solve all the conjectures in all my papers. Here are (some of) the solutions plus some corrigendums. The harder conjectures remain open and out of reach for me (and I hope for them too).
 
-A personal note: I am extremely unhappy with the state of affairs in current mathematics. I do not think that priority is relevant whatsoever, and as I explained below, I'd be happy to withdraw/remove a manuscript from this repository if you explain to me that you're working on it in mode "full-human" or "LLM+human" (if your working mode is "full-LLM", then sorry but I'll ignore you). The fact that this manuscripts are released will, hopefully, help to stop an unscrupulous scraper of automatically posting these results on the arXiv or other repositories. 
+A personal note: I am extremely unhappy with the state of affairs in current mathematics. I do not think that priority is relevant whatsoever, and as I explain below, I'd be happy to withdraw/remove a manuscript from this repository if you explain to me that you're working on something related it in "full-human" mode or "LLM+human" mode (if your working mode is "full-LLM", then sorry but I'll ignore you). The fact that these manuscripts are released will, hopefully, help to stop an unscrupulous scraper of automatically posting these results on the arXiv or other repositories. 
 
 ### About these drafts
 
