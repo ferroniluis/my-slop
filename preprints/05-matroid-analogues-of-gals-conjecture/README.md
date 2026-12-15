@@ -4,7 +4,15 @@
 
 [arXiv:2604.04550](https://arxiv.org/abs/2604.04550) · [First version](https://arxiv.org/abs/2604.04550v1) · [Version reviewed (v4)](https://arxiv.org/abs/2604.04550v4)
 
-[New findings](#new-findings) · [Questions and progress](#questions-and-progress)
+[Featured manuscript](#featured-manuscript) · [New findings](#new-findings) · [Questions and progress](#questions-and-progress)
+
+## Featured manuscript
+
+### Real-rooted integer polynomials and balanced face vectors
+
+**Proof of Conjecture** · [PDF](../../featured%20papers/bell-skandera-balanced-complexes/Bell_Skandera.pdf) · [LaTeX](../../featured%20papers/bell-skandera-balanced-complexes/Bell_Skandera.tex) · [Verification](../../featured%20papers/bell-skandera-balanced-complexes/README.md#verification)
+
+The discussion after Question 9.4 in [the first version](https://arxiv.org/abs/2604.04550v1) mentions [Bell and Skandera’s Question 5.1](https://www.lehigh.edu/~mas906/papers/logc.pdf). The draft proposes that every real-rooted polynomial with positive integer coefficients and constant term one is the face polynomial of a balanced simplicial complex. Corollary 1.2 gives the corresponding result for the $\gamma$-vector of a real-rooted palindromic polynomial with nonnegative integer coefficients and constant term one.
 
 ## New findings
 
@@ -62,11 +70,11 @@ Public sources checked on 14 December 2026. [How to read the statuses](../../REA
 
 #### Discussion after v1 Question 9.4 (Bell–Skandera, Conjecture 4.1 and Question 5.1) — Face vectors of real-rooted integer polynomials
 
-**Public proof claim for the ordinary case. Open for balanced complexes.** [First source found](https://itsdavis.com/solved-conjectures/results/bell-skandera/proof/) · Cinna Davis, 2026-12-12, Bell–Skandera conjecture, written proof.
+**Public proof claim for the ordinary case.** [First source found](https://itsdavis.com/solved-conjectures/results/bell-skandera/proof/) · Cinna Davis, 2026-12-12, Bell–Skandera conjecture, written proof.
 
 [Proof file in the repository on 2026-12-12](https://github.com/1337isnot1337/solved-conjectures/blob/c9f447dff4917b018e1f9896022dec2c262e1362/results/bell-skandera/PROOF.md)
 
-The claim concerns polynomials with nonnegative integer coefficients, constant term one and only real zeros. It does not impose a balanced coloring.
+The claim concerns polynomials with nonnegative integer coefficients, constant term one and only real zeros. It does not impose a balanced coloring. The [featured draft](#featured-manuscript) proposes a proof for balanced complexes.
 
 [Back to questions](#questions-and-progress)
 

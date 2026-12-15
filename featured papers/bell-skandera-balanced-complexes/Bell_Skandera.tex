@@ -1,0 +1,1414 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[T1]{fontenc}
+\IfFileExists{BOONDOX-r-calo.tfm}{%
+    \usepackage[cal=boondoxo,scr=euler]{mathalfa}%
+}{%
+    \usepackage{lmodern}
+    \usepackage[scr=euler]{mathalfa}%
+}
+\usepackage{microtype}
+\usepackage[backref=page,linktocpage]{hyperref}
+\usepackage{cleveref}
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry}
+\linespread{1.1}
+\setlength{\emergencystretch}{1em}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\numberwithin{equation}{section}
+\allowdisplaybreaks[2]
+
+\title[Real-rooted polynomials and balanced face vectors]{Real-rooted integer polynomials and balanced face vectors}
+\hypersetup{pdftitle={Real-rooted integer polynomials and balanced face vectors}}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We prove that every real-rooted polynomial with positive integer
+coefficients and constant term one is the face polynomial of a balanced
+simplicial complex. This answers a question of Bell and Skandera.
+We compare the elementary symmetric functions of totally positive
+conjugate algebraic integers with the colored Kruskal--Katona bounds.
+A weighted discriminant inequality controls the loss in rounding.
+Near the Tur\'an bound we compare transfers between conjugates with
+edge deletions at a single vertex. Two finite parts of the proof use
+exact integer arithmetic.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+The face polynomial of a finite simplicial complex $\Delta$ is
+\[
+                  f_\Delta(t)=\sum_{F\in\Delta}t^{|F|}.
+\]
+In particular, its constant term is one. A complex of dimension $d-1$
+is \emph{balanced} if its vertices admit a coloring by $d$ colors
+that is injective on each face. As in Bell and Skandera
+\cite[Question~5.1]{BS}, we do not require purity.
+
+Bell and Skandera \cite[Conjecture~4.1]{BS} conjectured that every
+real-rooted polynomial with positive integer coefficients and constant
+term one is the face polynomial of a simplicial complex. They asked
+whether the complex can always be chosen to be balanced. We give an
+affirmative answer.
+
+\begin{theorem}\label{thm:main}
+Let $f(t)=1+a_1t+\cdots+a_dt^d$ have positive integer coefficients and
+only real zeros. There exists a balanced simplicial complex $\Delta$
+of dimension $d-1$ with $f_\Delta(t)=f(t)$.
+\end{theorem}
+
+One motivation comes from the relation between real-rootedness and
+the face numbers of balanced complexes discussed by Coron, Ferroni,
+and Li \cite[discussion following Question~9.4]{CFL}. Recall that for
+a palindromic polynomial $h(t)$ of degree $m$ its $\gamma$-polynomial
+is defined by the identity
+\[
+       h(t)=(1+t)^m\gamma_h\!\left(\frac{t}{(1+t)^2}\right).
+\]
+
+\begin{corollary}
+Let $h(t)$ be a real-rooted palindromic polynomial with nonnegative
+integer coefficients and $h(0)=1$. Then $\gamma_h(t)$ is the face
+polynomial of a balanced simplicial complex.
+\end{corollary}
+
+\begin{proof}
+The zeros of $h$ are negative. After removing the factors $1+t$,
+pair the remaining roots by inversion. Each pair contributes a factor
+\[
+    (1+ut)(1+u^{-1}t)=(1+t)^2+(u+u^{-1}-2)t
+    \qquad (u>1).
+\]
+Thus $\gamma_h$ is a product of the linear factors
+$1+(u+u^{-1}-2)t$. Its coefficients are integers by triangularity
+of the change of basis defining $\gamma_h$. The result follows from
+\cref{thm:main}.
+\end{proof}
+
+For the ordinary simplicial-complex conjecture, Mu and Welker
+\cite{MW} obtained sufficient conditions. A recent online proof for
+the ordinary case \cite{Davis} uses the Kruskal--Katona theorem,
+trace estimates, and a bound on the shadow of a family of subsets
+of a simplex. We use the latter argument for small coefficient ratios
+in \cref{sec:middle} and include its proof. For the balanced question
+we must control shadows with a prescribed number of colors.
+
+\subsection{First reductions}
+The polynomial $1$ corresponds to $\{\varnothing\}$. Otherwise the
+zeros are strictly negative. Write
+\[
+ f(t)=\prod_{i=1}^d(1+\lambda_i t),\qquad
+ p(X)=X^df(-1/X)=\prod_{i=1}^d(X-\lambda_i).
+\]
+The $\lambda_i$ are positive. Factor the monic polynomial $p$ over
+$\mathbb Z$. Each factor gives a polynomial of the required form, and a
+join on disjoint vertex sets and disjoint color sets multiplies the face
+polynomials. Hence we can suppose $p$ irreducible. A linear factor is
+realized by isolated vertices. In degree two,
+$a_2\le\lfloor a_1^2/4\rfloor$ by the discriminant, and a subgraph of a
+complete bipartite graph suffices.
+
+We may further assume $\min_i\lambda_i<1$. Indeed, put
+$h=\lfloor\min_i\lambda_i\rfloor$. For $d\ge 3$ the translated
+conjugates $\lambda_i-h$ remain positive and have monic irreducible
+integer polynomial $p(X+h)$. Given a realization for them, add $h$
+vertices of each color. Extend each old face by any set of new vertices
+using distinct colors missing from that face. These sets form a complex,
+and its polynomial is
+\[
+ (1+ht)^d\prod_i\left(1+(\lambda_i-h)\frac{t}{1+ht}\right)=f(t).
+\]
+
+\subsection{The numerical criterion}
+Write $T_j^d(n)$ for the number of $j$-cliques of the Tur\'an graph on $n$
+vertices with $d$ parts and abbreviate it to $T_j(n)$ when $d$ is fixed.
+Let $K_{d,k}(m)$ be the maximum possible number of $(k+1)$-element
+faces in a $d$-colorable complex having $m$ faces of size $k$.
+By Frankl, F\"uredi and Kalai \cite{FFK,Frohmader}, it suffices to show
+\begin{equation}\label{eq:goal}
+                 a_{k+1}\le K_{d,k}(a_k)\qquad(1\le k<d).
+\end{equation}
+The same theorem gives a realization by taking the initial segments of
+colored reverse lexicographic order at every rank. In particular we may
+certify different inequalities by different complexes.
+
+Put $n=a_1$, $\mu=n/d$, and $B_j=a_j/\binom dj$. Newton's inequalities
+make the ratios $B_{j+1}/B_j$ nonincreasing, and $B_j\ge a_d^{j/d}\ge1$.
+We use two observations to organize the proof.
+\begin{itemize}
+\item At fixed trace the extremal real vector for the next coefficient
+has all but one coordinate equal. This gives a convex upper bound, useful
+both for interpolation and for finite verification.
+\item Let $N$ be maximal with $T_k(N)\le a_k$. We prove $a_k<T_k(n)$
+for $k\ge2$. If $N=n-1$, a direct comparison with deletions at one vertex
+works for large $T_2(n)-a_2$. If $N\le n-2$, the extra unit of trace and
+a discriminant estimate give separate bounds on the gap between normalized
+coefficients. The exact colored shadow is compared with the larger gap.
+\end{itemize}
+
+\section{Extremal estimates for positive roots}
+
+\subsection{Fixing the trace}
+
+For $0\le u\le\mu$ define
+\[
+ P_j(u;\mu)=\binom dj u^{j-1}(j\mu-(j-1)u).
+\]
+This is $e_j$ on $d-1$ copies of $u$ and one copy of
+$d\mu-(d-1)u$. For $j\ge2$ it is strictly increasing on $[0,\mu]$.
+
+\begin{lemma}\label{lem:one}
+For positive real coordinates of mean $\mu$ and $2\le k<d$, let
+$a_k=P_k(u;\mu)$. Then $a_{k+1}\le P_{k+1}(u;\mu)$. The function
+$F_\mu(P_k(u;\mu))=P_{k+1}(u;\mu)$ is increasing and convex, and
+decreases with $\mu$ for fixed input. In particular, if
+$a_2=P_2(v;\mu)$, then $a_j\le P_j(v;\mu)$ for all $j\ge2$.
+\end{lemma}
+
+\begin{proof}
+Differentiating $\prod_i(X-\lambda_i)$ down to degree $k+1$ and making
+it monic preserves every normalized elementary symmetric function through
+rank $k+1$. Its roots are positive by Rolle's theorem. It therefore
+suffices to prove the extremal inequality in dimension $m=k+1$, since the
+normalized expressions for $P_j$ are independent of dimension.
+
+Fix the sum and $e_{m-1}$ of a nonnegative vector $z$ and maximize its
+product. The maximum exists by compactness, and all coordinates are
+positive since the given vector has positive product. If they are equal
+we are done. Otherwise the two constraints have independent gradients,
+since the difference of the partial derivatives of $e_{m-1}$ in
+coordinates $i,j$ is $(z_j-z_i)e_{m-3}(z_{\widehat{i,j}})$.
+Put $S=\sum_i1/z_i$. Stationarity of the logarithm of the product
+gives constants $A,B$ such that at every coordinate $t$,
+\[
+           g(t)=1/t-A-B(S/t-1/t^2)=0.
+\]
+Here $B$ is the multiplier of $e_{m-1}$ times the product. Thus there
+are exactly two distinct values $l<h$, since the quadratic
+$t^2g(t)$ cannot vanish identically. Comparing coefficients gives
+$1=B(S-1/l-1/h)$ and $A=-B/(lh)<0$. If two coordinates were equal
+to $h$, their difference direction would be tangent to the constraints.
+In that direction the first variations of both $S$ and the product
+vanish. The second derivative of the Lagrangian in that direction is
+therefore $2g'(h)=2(-A)(h-l)/h^2>0$, impossible at a constrained maximum.
+This proves the extremal assertion.
+
+For $0<u<\mu$, differentiation gives
+\[
+ F_\mu'(P_k(u;\mu))=\frac{d-k}{k-1}u,\qquad
+ \left.\frac{\partial F_\mu(m)}{\partial\mu}\right|_{m=P_k(u;\mu)}
+ =-\binom d{k+1}\frac{k+1}{k-1}u^k.
+\]
+Continuity deals with endpoints. The final assertion follows by iteration.
+\end{proof}
+
+\subsection{One unit of excess trace}
+For a fixed $k$ write
+\[
+ B=B_k,\qquad x=B^{1/k},\qquad q=B_{k+1}/B,\qquad
+ \mathcal E=d(x-q).
+\]
+Suppose $d(\mu-x)\ge 1$. For any $w_0>0$ satisfying
+\begin{equation}\label{eq:wtest}
+  G_k(w_0):=\frac{k+w_0}{(1+w_0)^{1/k}}-k\ \ge\ \frac{k}{dx},
+\end{equation}
+we claim that
+\begin{equation}\label{eq:tracegap}
+ \mathcal E\ge \frac{k+1}{k-1}\,\frac{1}{1+2w_0/3}.
+\end{equation}
+Indeed, with $u$ as in Lemma~\ref{lem:one} and $w=k(\mu/u-1)$ we have
+\[
+ d(\mu-x)=\frac{dx}{k}G_k(w),\qquad
+ \mathcal E\ge\frac{dx}{k}
+ \left(k-\frac{k+w/(1+w)}{(1+w)^{1/k}}\right)=:\frac{dx}{k}J_k(w).
+\]
+Both functions increase from zero and
+\[
+ G_k'(w)=\frac{(k-1)w}{k(1+w)^{1+1/k}},\qquad
+ \frac{J_k'(w)}{G_k'(w)}=\frac{k+1}{(k-1)(1+w)}.
+\]
+Take $w_*$ with $G_k(w_*)=k/(dx)$, so $w_*\le w,w_0$.
+Under the density proportional to $G_k'$ on $[0,w_*]$ the mean
+is at most $2w_*/3$, because the density proportional to $w$ has
+that mean and the extra factor is decreasing. Jensen's inequality for
+$1/(1+w)$ bounds $J_k(w_*)/G_k(w_*)$ from below by the right side of
+\eqref{eq:tracegap}. This proves the claim.
+
+\subsection{An arithmetic bound for the normalized coefficient ratios}
+\label{sec:laguerre}
+
+Suppose that $d\ge 2$ and that $\lambda_1,\ldots,\lambda_d$ are the
+conjugates of a totally positive algebraic integer of degree $d$.
+Write $a_j=e_j(\lambda_1,\ldots,\lambda_d)$ and fix $1\le k<d$. Set
+\[
+  B=\frac{a_k}{\binom dk},\qquad
+  q=\frac{a_{k+1}}{\binom d{k+1}B},\qquad
+  r=\frac{k}{dq},\qquad
+  L=\log(B/q^k).
+\]
+We will use the constants
+\[
+ D_d=\left(\frac{d^d}{d!}\right)^2,\qquad
+ H_d=(d-1)\left(\frac{D_d}{\prod_{j=1}^d j^j}\right)^{2/(d(d-1))},
+ \qquad M=\frac{2d-1}{6(d-1)} .
+\]
+Our bound is
+\begin{equation}\label{eq:laguerre-bound}
+ L\ \ge\ \frac{d H_d r^2}{2(1+(1+M)H_d r^2)} .
+\end{equation}
+In particular $H_d>7/5$ for $d\ge 25$.
+
+\subsubsection*{The change of variables}
+Put $z_i=(1+r(\lambda_i-q))^{-1}$. These numbers are positive.
+We first show that
+\begin{equation}\label{eq:laguerre-z}
+  \sum_i z_i\le d,\qquad \prod_i z_i\ge e^{-L}.
+\end{equation}
+For the product bound, Newton's inequalities imply
+$a_j/\binom dj\le Bq^{j-k}$ for all $j$. Therefore
+\[
+ \prod_i z_i^{-1}
+ =\sum_{j=0}^d a_j r^j(1-rq)^{d-j}
+ \le e^L\sum_{j=0}^d\binom dj (rq)^j(1-rq)^{d-j}=e^L .
+\]
+
+For the sum bound, use superscripts on elementary symmetric functions
+to indicate omitted indices, with functions outside their degree range
+set to zero. Write
+\[
+ T=\frac{1-rq}{r}=\frac{(d-k)q}{k},\qquad
+ \theta_i=\frac{\lambda_i e_{k-1}^{i}}{a_k},\qquad
+ W_i=\lambda_i(1-\theta_i)-T\theta_i .
+\]
+We have $\sum_i\theta_i=k$ and
+$\sum_i\lambda_i(1-\theta_i)=(k+1)a_{k+1}/a_k=kT$.
+Thus $\sum_i W_i=0$. Moreover $W_i$ has the sign of
+$e_k^{i}/e_{k-1}^{i}-T$. The ratios $e_k^{i}/e_{k-1}^{i}$ are
+nonincreasing as the $\lambda_i$ increase, since
+\[
+ e_k^i e_{k-1}^j-e_k^j e_{k-1}^i
+ =(\lambda_j-\lambda_i)
+ \big((e_{k-1}^{ij})^2-e_k^{ij} e_{k-2}^{ij}\big)
+\]
+and the term in parentheses is nonnegative by Newton's inequalities.
+Consequently, upon ordering by increasing $\lambda_i$, all positive
+$W_i$ precede all negative $W_i$. Multiplying by the decreasing weights
+$1/(\lambda_i+T)$ gives
+\[
+ 0\le \sum_i \frac{W_i}{\lambda_i+T}
+   =\sum_i\frac{\lambda_i}{\lambda_i+T}-k .
+\]
+Since $T/(\lambda_i+T)=(1-rq)z_i$, this proves the sum bound.
+
+For a real tuple $v$ write $\Delta(v)=\prod_{i<j}(v_i-v_j)^2$.
+Minkowski's discriminant bound for a totally real number field gives
+$\Delta(\lambda)\ge D_d$, as the discriminant of the power basis
+is the field discriminant times a positive integer square. Thus
+\begin{equation}\label{eq:laguerre-disc}
+  \Delta(z)
+  =r^{d(d-1)}\Delta(\lambda)\left(\prod_i z_i\right)^{2(d-1)}
+  \ge D_d r^{d(d-1)}e^{-2(d-1)L}.
+\end{equation}
+
+\subsubsection*{A weighted discriminant maximum}
+For any $a>0$, the maximum over $v_i\ge0$ with $\sum_i v_i\le d$ is
+\begin{equation}\label{eq:laguerre-maximum}
+ \max_v \Delta(v)\prod_i v_i^a
+ =\frac{\prod_{j=1}^d j^j(a+j-1)^{a+j-1}}
+        {(a+d-1)^{d(a+d-1)}} .
+\end{equation}
+Indeed, by compactness, positivity of the maximum and homogeneity,
+a maximizer has distinct positive coordinates summing to $d$.
+The Lagrange multiplier equations for the logarithm are
+\[
+ 2\sum_{j\ne i}\frac{1}{v_i-v_j}+\frac a{v_i}=a+d-1,
+\]
+where the common right side follows by multiplying by $v_i$ and
+summing. Set $x_i=(a+d-1)v_i$. The monic polynomial
+$P_d(X)=\prod_i(X-x_i)$ then satisfies
+\[
+ XP_d''+(a-X)P_d'+dP_d=0 ,
+\]
+since the left side has degree at most $d-1$ and vanishes at all $x_i$.
+
+For completeness, the monic degree-$n$ solution of the same equation
+with $d$ replaced by $n$ is the scaled Laguerre polynomial
+\[
+ P_n(X)=\sum_{j=0}^n(-1)^{n-j}\frac{n!}{j!}
+                     \binom{n+a-1}{n-j}X^j .
+\]
+This follows by comparing coefficients. The same formula gives
+\begin{align*}
+ P_n&=(X-2n-a+2)P_{n-1}-(n-1)(a+n-2)P_{n-2} \qquad(n\ge 2),\\
+ XP_n'&=nP_n+n(n+a-1)P_{n-1}\qquad(n\ge1).
+\end{align*}
+Evaluating the first identity on the roots of $P_{n-1}$ and iterating
+gives
+\[
+ |\operatorname{Res}(P_d,P_{d-1})|
+   =\prod_{j=1}^{d-1}[j(a+j-1)]^j .
+\]
+The product of the $x_i$ is $\prod_{j=1}^d(a+j-1)$. Multiplying
+the second identity at the $x_i$ therefore yields
+\[
+ \Delta(x)=\prod_i |P_d'(x_i)|
+   =\prod_{j=1}^d j^j(a+j-1)^{j-1} .
+\]
+Rescaling gives \eqref{eq:laguerre-maximum}.
+
+\subsubsection*{Choosing the weight}
+Let $R=H_d r^2$ and $u_j=(d-j)/(d-1)$ for $1\le j\le d$.
+Denote by $\mathbb E$ the uniform average over these $d$ values,
+so $\mathbb E u=1/2$ and $\mathbb E u^2=M$.
+Choose any $0<h<1$ and put $a=(d-1)(1/h-1)$.
+Apply \eqref{eq:laguerre-maximum} to $z$ and use
+\eqref{eq:laguerre-z} and \eqref{eq:laguerre-disc}. Taking logarithms
+and using $(a+j-1)/(a+d-1)=1-hu_j$ gives
+\begin{equation}\label{eq:laguerre-free}
+ \frac Ld \ \ge\
+ \frac{\tfrac12\log(R/h)
+       +h^{-1}\mathbb E[-(1-hu)\log(1-hu)]}{1+1/h}.
+\end{equation}
+For $0\le w<1$, expansion of the logarithm gives
+\[
+ -(1-w)\log(1-w)
+ =w-\sum_{j\ge2}\frac{w^j}{j(j-1)}
+ \ge w-\frac{w^2}{2(1-w)} .
+\]
+Taking $h=R/(1+2R)$ in \eqref{eq:laguerre-free} now yields
+\[
+ \frac Ld\ge
+ \frac{R}{2(1+3R)}
+ \left(1+\log(1+2R)-\frac{MR}{1+R}\right)
+ \ge \frac{R(1+(3-M)R)}{2(1+3R)(1+R)} .
+\]
+The last step uses $\log(1+2R)\ge 2R/(1+R)$, which follows by
+differentiation. Since $(3-M)(1+M)\ge3$, this proves
+\eqref{eq:laguerre-bound}.
+
+\subsubsection*{A uniform numerical estimate}
+Concavity of $\log x$ and the trapezoidal rule give
+$\log(d!)\le (d+\tfrac12)\log d-d+1$. By convexity of $x\log x$,
+\[
+ \sum_{j=1}^d j\log j
+ \le \int_{1/2}^{d+1/2} x\log x\,dx
+ \le \tfrac12(d+\tfrac12)^2\log d-\tfrac14 d^2+\tfrac25 ,
+\]
+where the last estimate uses $\log(1+1/(2d))\le1/(2d)$.
+Substitute both bounds in $H_d$ and use
+$\log(d-1)\ge\log d-1/(d-1)$ to get
+\[
+ \log H_d\ge \frac12
+ -\frac{2\log d-7/2}{d-1}
+ -\frac{(9/4)\log d+24/5}{d(d-1)} .
+\]
+Both fractions decrease for real $d\ge25$ by differentiation.
+At $d=25$ the right side exceeds $7/20$ using $\log 25<13/4$.
+Since $\exp(7/20)>7/5$, the claim follows.
+
+\section{Colored shadows and graph constructions}
+\subsection{Bounds for the colored shadow}
+\label{sec:colored-shadow}
+
+For a vector $X$ of length $d$, put $E_j(X)=e_j(X)/\binom dj$, where
+$e_j$ is elementary symmetric. Let $T_j(n)=T_j^d(n)$ be the number of
+$j$-cliques in the complete $d$-partite graph on $n$ vertices whose part
+sizes differ by at most one. For its vector $X$ of part sizes, write
+$t_j(n)=T_j(n)/\binom dj=E_j(X)$.
+
+Let $1\le k<d$ and $m\ge1$ be integers. Write $K_{d,k}(m)$ for the
+largest number of faces of size $k+1$ possible with $m$ faces of size
+$k$ in a $d$-colorable complex. Define
+\[
+ B=\frac{m}{\binom dk},\qquad x=B^{1/k},\qquad
+ q_{d,k}(B)=\frac{K_{d,k}(m)}{\binom d{k+1}B},\qquad
+ E=d\bigl(x-q_{d,k}(B)\bigr).
+\]
+Choose $n$ maximal with $T_k(n)\le m$, and put $s=\lfloor n/d\rfloor$.
+The Frankl--F\"uredi--Kalai theorem gives $K_{d,1}(m)=T_2(m)$ and, for $k\ge2$,
+\begin{equation}\label{eq:shadow-rec}
+ K_{d,k}(m)=T_{k+1}(n)+K_{d-1,k-1}(m-T_k(n)),
+ \qquad K_{d,k}(0)=0.
+\end{equation}
+
+\begin{proposition}\label{prop:shadow}
+For all these parameters,
+\begin{equation}\label{eq:shadow-rough}
+ E\le 1+\frac{4k}{x}.
+\end{equation}
+If $2\le k<d$ and $B\ge1$, equivalently $s\ge1$ for this range of $k$, put
+\[
+ C_k=\frac{k+1}{k}\left(1-\frac1k\right)^{k-1},
+ \quad
+ H_*=\min\left\{
+ \frac{k}{5x}+\frac35,\ 
+ \frac{d}{4(d-1)}
+ \left(\frac{k}{s}-\frac{k-1}{2(s+1)}\right)
+ \right\}.
+\]
+Then
+\begin{align}
+ E&\le H_*+4+\frac dB, \label{eq:shadow-small}\\
+ E&\le H_*+\left(1+\frac1s\right)C_k+
+     \frac{k+1}{s(d-1)}\left(1+\frac{4(k-1)}s\right).
+ \label{eq:shadow-large}
+\end{align}
+When $k=2$ the last parenthesis in \eqref{eq:shadow-large} can be
+replaced by $1/(2s)$.
+For all $k\ge2$ under the same hypotheses we also have
+\begin{equation}\label{eq:shadow-log-bound}
+ \begin{split}
+ E\le H_*&+
+ \frac{k+1}{(k-1)\exp(1)}
+ \left(1+\frac1s\right)\left(1+\frac{k-1}{(d-1)s}\right)\\
+ &+\frac{4(k+1)}{(d-1)s}+\frac{k+1}{B}.
+ \end{split}
+\end{equation}
+Here is a refinement of \eqref{eq:shadow-large}. Define
+\[
+ U=1+\frac{1+k/(4s)}{(d-1)x}.
+\]
+Then
+\begin{equation}\label{eq:shadow-refined}
+ E\le H_*+C_k\min(1+1/s,U^k)
+   +\frac{k+1}{d-1}\min(1/s,U^{k-1}/x)\,J,
+\end{equation}
+where $J=1/(2s)$ for $k=2$ and
+$J=1+\min(2,4/s)(k-1)$ otherwise.
+
+\end{proposition}
+\begin{proof}
+For $k=1$ the part sizes have mean $x$ and variance $V\le1/4$.
+Directly $E=dV/((d-1)x)\le1/(2x)$. Henceforth $k\ge2$.
+
+\subsubsection*{Estimates at complete multipartite graphs}
+For an endpoint $N=n$ or $n+1$ with $s\ge1$, take $X$ to be its
+part sizes. Set $\mu=N/d$, $V=d^{-1}\sum_i(X_i-\mu)^2$,
+$r_j(X)=E_{j+1}(X)/E_j(X)$, and $a=E_k(X)^{1/k}$.
+The endpoint error $d(a-r_k(X))$ is zero for equal parts. Otherwise
+$X$ consists of $s$ and $s+1$ with a fraction $\theta$ of the latter,
+and $V=\theta(1-\theta)$. Let $Y$ be obtained by deleting one of each.
+For $1\le j<d$,
+\begin{equation}\label{eq:shadow-ratio}
+ \mu-r_j(X)=\frac{dV e_{j-1}(Y)}{(d-j)e_j(X)}
+           =\frac{j V}{(d-1)H_j},
+ \qquad H_j=\frac{j(d-j)e_j(X)}{d(d-1)e_{j-1}(Y)} .
+\end{equation}
+Indeed, sample $j$ coordinates with probabilities proportional to
+their product. Then $r_j(X)$ is the expected mean of the unused
+coordinates. The difference in inclusion probabilities of a large and
+a small coordinate is $e_{j-1}(Y)/e_j(X)$, which gives the formula.
+
+Expanding $e_j(X)$ using the deleted pair shows that $H_j$ is the
+weighted average of
+\[
+ r_{j-1}(Y),\qquad \frac{s(s+1)}{r_{j-2}(Y)},\qquad s+\frac12
+\]
+with respective weights $(d-j)(d-j-1)$, $j(j-1)$, $2j(d-j)$.
+Terms of zero weight are omitted. By Newton's inequalities the
+ratios for $Y$ lie between its harmonic and arithmetic means. Thus
+$s\le H_j\le s+1$. As $a$ is the geometric mean of $r_0(X),\ldots,r_{k-1}(X)$,
+the arithmetic mean bound gives
+\begin{equation}\label{eq:shadow-end}
+ d(a-r_k(X))
+ \le\frac{d V}{d-1}
+ \left(\frac{k}{H_k}-\frac1k\sum_{j=1}^{k-1}\frac{j}{H_j}\right).
+\end{equation}
+This proves the second bound defining $H_*$.
+
+For the first bound, put $u=\max(\theta,1-\theta)$ and
+$u'=u+(2u-1)/(d-2)$. The larger of the two fractions of coordinates
+in $Y$ is $u'$. Its harmonic and arithmetic means give
+$s(s+1)/(s+u')\le H_j\le s+u'$. Consequently the right hand side of
+\eqref{eq:shadow-end} is at most
+\[
+ \frac{dV}{d-1}\left(k h(u')+\frac{1}{2(s+u')}\right),
+ \qquad h(v)=\frac{s+v}{s(s+1)}-\frac1{2(s+v)}.
+\]
+For $1/2\le v\le1$, we have $0\le h(v)\le3/4$ and
+$0\le h'(v)\le3/4$. Moreover
+\[
+ (s+u)V h(u)\le u(1-u)(u+u^2/2)<1/5 .
+\]
+Indeed $(s+u)^2/(s(s+1))$ is nonincreasing for $s\ge1$, and the
+last polynomial attains its maximum at $(\sqrt{73}-3)/8$.
+Since $x\le(n+1)/d\le s+u+1/d$, the excess over $k/(5x)$ is at most
+\[
+ \frac{3kV}{4(d-1)}
+ +\frac{3dk V(2u-1)}{4(d-1)(d-2)}
+ +\frac{dV}{3(d-1)}
+ +\frac{k}{5d(s+u)^2}.
+\]
+For $d\ge4$ use $V\le1/4$ and $V(2u-1)\le1/10$ to bound the sum
+by $3/16+3/20+1/9+4/45<3/5$. For $d=3$ we have
+$V(2u-1)=2/27$, giving at most $3/16+1/6+1/8+4/45<3/5$.
+
+\subsubsection*{Interpolation between consecutive graphs}
+Define $I_{d,k}$ by linear interpolation of
+$I_{d,k}(t_k(N))=t_{k+1}(N)$ for $N\ge k$, and put
+$Q_{d,k}(v)=I_{d,k}(v)/v$ on this domain. Write
+\[
+ D=d\bigl(Q_{d,k}(B)-q_{d,k}(B)\bigr).
+\]
+If $s\ge1$, convexity of $v^{1+1/k}$ and the two endpoint bounds
+give $E\le H_*+D$. Indeed at each endpoint $v$ we have
+$v^{1+1/k}\le I_{d,k}(v)+v H_*/d$.
+Also $Q_{d,k}(v)\le v^{1/k}$ at each endpoint by Newton's inequalities.
+
+Suppose $s\ge1$ and $B>t_k(n)$, as $D=0$ at the endpoints. Remove a
+smallest part from the graph on $n$ vertices and denote the remaining
+vector by $L$. In expressions involving $L$, the normalized
+elementary symmetric functions use $d-1$ coordinates. Set
+\[
+ A=t_k(n),\quad Z=E_{k-1}(L),\quad z=Z^{1/(k-1)},
+ \quad B=A+\beta\frac{kZ}{d},\quad w=\frac{\beta k Z}{dB}.
+\]
+Here $0<\beta<1$ since $t_k(n+1)-t_k(n)=kZ/d$.
+The chance of selecting the deleted part in a sample of size $k$
+weighted by the product of the part sizes is $ksZ/(dA)\le k/d$
+because this part is smallest. Thus
+\begin{equation}\label{eq:shadow-weight}
+ Z/B\le Z/A\le1/s,\qquad
+ w\le\frac{\beta k}{ds+\beta k},\qquad s\le z\le s+1 .
+\end{equation}
+Equation \eqref{eq:shadow-rec} and the two interpolation endpoints yield
+\begin{equation}\label{eq:shadow-interp}
+ D=\frac{k+1}{k}dw
+ \left[Q_{d-1,k-1}(Z)-q_{d-1,k-1}(\beta Z)\right].
+\end{equation}
+The first term inside the brackets is $r_{k-1}(L)$, at most $z$.
+Write $z'=\beta^{1/(k-1)}z$ and let $E'$ be the positive part of
+$(d-1)(z'-q_{d-1,k-1}(\beta Z))$. It follows that
+\begin{equation}\label{eq:shadow-child}
+ D\le \left(1+\frac1s\right)C_k+\frac{k+1}{s(d-1)}\,\beta E',
+\end{equation}
+using $(k+1)\max_{0\le v\le1}(v-v^{k/(k-1)})=C_k$.
+
+\subsubsection*{The rough bound and the bound for large parts}
+We prove \eqref{eq:shadow-rough} by induction on $k$.
+First consider $s=0$ or $1$. Write $q_0=t_{k+1}(n)/t_k(n)$.
+By keeping only the first term in \eqref{eq:shadow-rec},
+\[
+ q_{d,k}(B)\ge q_0\,\frac{t_k(n)}{t_k(n+1)}
+             \ge q_0\left(1-\frac{k}{n+1}\right).
+\]
+The ratio of the increment to $t_k(n+1)$ is the probability that a
+uniform $k$-clique on $n+1$ vertices uses a specified vertex in a
+largest part. This is at most $k/(n+1)$ since deleting a larger part
+leaves fewer choices for the other vertices.
+As $q_0\le n/d$ and $x\le(n+1)/d$, we obtain
+$E\le 1+d(n/d-q_0)+k$. For $s=0$ we have $q_0=(n-k)/(d-k)$, so
+$d(n/d-q_0)\le k$. For $s=1$, \eqref{eq:shadow-ratio} gives
+$d(n/d-q_0)\le dk/(4(d-1))\le k$. Thus $E\le1+2k$ and $x\le2$.
+
+For $s\ge1$, when $k=2$, the rank-one bound gives
+$\beta E'\le 1/(2z)\le1/(2s)$ in \eqref{eq:shadow-child}.
+This proves the stated improvement and gives
+$E\le 3/(4s)+(1+1/s)3/4+3/(4s^2)\le1+8/x$ using $x\le s+1$.
+For $k\ge3$ induction gives $\beta E'\le1+4(k-1)/s$.
+This proves \eqref{eq:shadow-large}. To finish the induction it suffices
+to treat $s\ge2$. Then
+\[
+ \frac{x H_*}{k}\le
+ \frac18(1+1/k)^2 (1+1/s)(1+1/(s+1))\le\frac49,
+ \qquad (1+1/s)C_k\le\frac89,
+\]
+where $C_k\le C_3=16/27$ follows from the monotonicity of
+$(1+1/j)^j$. The last term of \eqref{eq:shadow-large}, multiplied by
+$x/k$, is at most
+\[
+ \frac32\frac{k+1}{k^2}(2k-1)\le\frac{10}{3}.
+\]
+Together these give \eqref{eq:shadow-rough}.
+
+\subsubsection*{The refined estimate}
+The proof of \eqref{eq:shadow-rough} also gives $E\le1+2k$
+for all $x$, since $x\ge 2$ if $s\ge2$. Hence $\beta E'\le J$.
+Retaining the factors $zZ/B$ and $Z/B$ in \eqref{eq:shadow-child}
+gives
+\[
+ D\le C_k\,\frac{zZ}{B}
+     +\frac{k+1}{d-1}\frac{Z}{B}\,J.
+\]
+Writing $X$ for the part sizes at $n$, we have
+$x\ge A^{1/k}\ge r_k(X)\ge n/d-k/(4(d-1)s)$ by
+\eqref{eq:shadow-ratio}, and $z\le(n-s)/(d-1)\le n/d+1/(d-1)$.
+Thus $z/x\le U$.
+Combining this estimate with \eqref{eq:shadow-weight} proves
+\eqref{eq:shadow-refined}.
+
+\subsubsection*{The bound for small parts}
+We first bound the variation of $Q_{d,k}$ for arguments at least one.
+On the interior of a segment associated to part sizes $s,s+1$
+with $s\ge1$, the slope of $I_{d,k}$ is $(k+1)r_{k-1}(L)/k$.
+Put $R=r_{k-1}(L)$. In the sample of $k$ parts at the left endpoint,
+conditional on inclusion of the deleted part the expected unused
+mean is $R$. Conditional on its exclusion the expected unused mean
+lies between $R-1/(d-k)$ and $R$. Indeed, among the parts in $L$,
+increasing the sample size from $k-1$ to $k$ increases the expected
+number of large parts selected by a value between zero and one.
+This follows since the inclusion probability of every coordinate
+is nondecreasing with sample size, by log-concavity of the elementary
+symmetric functions of the remaining coordinates. The deleted part is
+small. Its probability of exclusion is
+$(d-k)R/(ks+(d-k)R)$. Therefore
+\[
+ 0\le R-Q_{d,k}(A)\le\frac{R}{ks+(d-k)R}.
+\]
+Thus $Q_{d,k}$ increases toward the slope of $I_{d,k}$, and on this segment
+\begin{equation}\label{eq:shadow-log}
+ 0\le\frac{d Q_{d,k}(v)}{d\log v}
+ =\frac{k+1}{k}R-Q_{d,k}(v)
+ \le\frac{s+1}{k}\left(1+\frac{k}{ds}\right)\le\frac{s+3}{k}.
+\end{equation}
+
+We now prove $D\le4+d/B$ by induction for $k\ge2$, $B\ge1$.
+For $k=2$ the improved estimate in \eqref{eq:shadow-child}
+gives $D\le9/4$. Suppose $k\ge3$ and $\beta>0$.
+All the graphs in the interpolation for $Q_{d-1,k-1}$ from
+$1$ to $Z$ have part sizes at most $s+1$. By \eqref{eq:shadow-log}
+and the induction hypothesis, the bracket in \eqref{eq:shadow-interp}
+is at most
+\[
+ \frac{s+3}{k-1}\log(1/\beta)+\frac4{d-1}+\frac1{\beta Z}.
+\]
+If $\beta Z<1$, the same estimate follows by integrating only from
+$1$ to $Z$ and using $Q_{d-1,k-1}(1)=1$ and
+$q_{d-1,k-1}(\beta Z)\ge0$.
+The last term contributes $(k+1)/B\le d/B$.
+Using \eqref{eq:shadow-weight}, it suffices for the other two terms
+to check
+\[
+ \frac{k+1}{k-1}(s+3)\beta\log(1/\beta)
+ \le 4\left(s-\frac{d+k}{d(d-1)}\beta\right).
+\]
+Here $(k+1)/(k-1)\le2$, $(d+k)/(d(d-1))\le7/12$ and
+$\beta\log(1/\beta)\le(1-7\beta/12)/2$, since the maximum of
+$\beta(\log(1/\beta)+7/24)$ is $\exp(-17/24)<1/2$.
+This proves the claimed bound on $D$ and hence
+\eqref{eq:shadow-small}.
+
+Finally retain the stronger derivative bound in \eqref{eq:shadow-log}.
+For segments below $Z$ the bound increases with the integer part size
+up to $s$, since $(v+1)(1+c/v)$ is increasing for $v\ge1$ and
+$0<c<1$. Thus in the estimate of the bracket in
+\eqref{eq:shadow-interp} we can replace $(s+3)/(k-1)$ by
+\[
+ \frac{s+1}{k-1}\left(1+\frac{k-1}{(d-1)s}\right).
+\]
+This remains valid for $k=2$, as \eqref{eq:shadow-log} also holds
+at rank one and the rank-one interpolation is exact at integral
+counts. Use $w\le\beta k/(ds)$ for the logarithmic and constant
+terms and $\beta\log(1/\beta)\le1/\exp(1)$. Keeping $(k+1)/B$ for
+the last term yields \eqref{eq:shadow-log-bound}. \end{proof}
+
+\subsection{The last interval below the Tur\'an bound}\label{sec:near}
+
+In this subsection the $\lambda_i$ are the distinct positive roots of a
+monic irreducible integer polynomial of degree $d\ge 3$, with
+$\min_i\lambda_i<1$. Write
+\[
+ n=\sum_i\lambda_i,\qquad \mu=n/d,\qquad m=\lfloor\mu\rfloor,
+ \qquad r=n-dm.
+\]
+Let $\alpha$ have $r$ entries $m+1$ and $d-r$ entries $m$, so that
+$T_j(n)=e_j(\alpha)$. For a vector $X$ of length $s$ write
+$E_j(X)=e_j(X)/\binom{s}{j}$. Put
+\[
+       L_j=T_j(n)-a_j,\qquad b=L_2.
+\]
+
+\begin{lemma}\label{lem:near-majorization}
+The vector $\lambda$ majorizes $\alpha$. Moreover,
+\[
+   2b>d,\qquad \mu\le 3+\sqrt{2b-d},\qquad
+   \frac{d\mu}{b}\le 6+1.09\sqrt b .
+\]
+\end{lemma}
+\begin{proof}
+For each integer $u$, irreducibility gives
+$\prod_i|\lambda_i-u|\ge1$, so $\sum_i|\lambda_i-u|\ge d$.
+Also $\mu>1$ by strict arithmetic--geometric mean.
+Sort $\theta_i=\lambda_i-m$ in decreasing order. For $r>0$ it
+suffices to show $\sum_{i\le r}\theta_i\ge r$, by concavity of
+the partial sums and linearity of the target partial sums on either
+side of $r$. The case $r=0$ follows directly from concavity.
+If the displayed condition on the partial sum fails, take
+$\theta_{r+1}\le u\le\theta_r$. Then $0<u<1$ and
+\[
+ \sum_i|\theta_i-u|<r(1-u)+(d-r)u.
+\]
+For $u\le1/2$ this gives $\sum_i|\theta_i|<d$, and for $u\ge1/2$
+it gives $\sum_i|\theta_i-1|<d$. Both are impossible.
+
+Now $y_i=\theta_i(\theta_i-1)\ge-1/4$, $\prod_i|y_i|\ge1$, and
+$\sum_i y_i=2b$ by the formula for $e_2$ in terms of power sums.
+The function $y-1-\log|y|$ is nonnegative on $[-1/4,0)$ and is
+at least $(\sqrt y-1)^2$ for $y>0$. Hence
+\[
+     \sum_{i:y_i>0}(\sqrt{y_i}-1)^2\le2b-d.
+\]
+Equality $2b=d$ would require every $y_i=1$, since the logarithmic
+inequality is strict except at $y=1$. This contradicts $d\ge3$
+and distinctness of the roots.
+If $\mu>2$, an index with $\lambda_i<1$ satisfies
+$\sqrt{y_i}\ge m-1\ge\mu-2$. This gives the bound on $\mu$.
+For the last inequality use $\rho=d/b\le2$ and
+$\max_{0\le\rho\le2}\rho\sqrt{2-\rho}=\sqrt{32/27}<1.09$.
+\end{proof}
+
+We will integrate along a sequence of transfers between two entries.
+To see that such a sequence exists, start at $\lambda$ in decreasing
+order and keep the target $\alpha$ in decreasing order. For the first
+entry below its target, transfer as much as possible from an earlier
+entry above its target without passing either target. The partial sum
+inequalities guarantee such a donor and are preserved, and at least
+one entry reaches its target. The donor stays at least as large as the
+recipient throughout the transfer. Reverse this finite sequence,
+varying each pair continuously, to go from $\alpha$ to $\lambda$.
+If $Y$ is the current vector, then $\gamma=e_2(\alpha)-e_2(Y)$
+increases from $0$ to $b$. Write $Z$ for the vector of the $N=d-2$
+entries outside the current pair. Only the product of the pair
+changes in the expansion of $e_j(Y)$ by the number of entries
+chosen from the pair. Thus
+\begin{equation}\label{eq:near-transfer}
+ L_j=\int_0^b e_{j-2}(Z)\,d\gamma,\qquad
+ \sum_i(Y_i-\mu)^2=2\gamma+\frac{r(d-r)}d\le 2\gamma+d/4 .
+\end{equation}
+
+\begin{lemma}\label{lem:near-scale}
+Suppose $2\le k<d$ and $a_k\ge T_k(n-1)$.
+For $\tau=(k-1)/((d-1)\mu)$ one has
+\[
+       b\tau<3\quad\text{if }b\ge40,\qquad
+       b\tau<1.25\quad\text{if }b\ge196.
+\]
+\end{lemma}
+\begin{proof}
+Set $t=k/(d\mu)$, so $\tau\le t\le2\tau$.
+In a uniformly random $k$-clique of the complete multipartite graph
+with class sizes $\alpha$, a fixed vertex in a largest class has
+the smallest inclusion probability. Indeed, the number of cliques
+through a vertex is $e_{k-1}$ of the remaining class sizes.
+This probability is at most the average $t$, and at most
+$1/\lceil\mu\rceil\le1/2$. Removing that vertex gives
+\begin{equation}\label{eq:near-upper}
+ \log\frac{T_k(n)}{a_k}\le-\log(1-\min(t,1/2)).
+\end{equation}
+
+Let $x$ be the mean of $Z$ and $v$ the mean of the two active
+entries. By Newton's inequalities $E_j(Z)\le xE_{j-1}(Z)$
+whenever the means are defined. Expanding by the active pair gives
+\begin{align*}
+ \frac{E_k(Y)}{E_{k-2}(Z)}
+ &\le \frac{(d-k)(d-k-1)x^2+2k(d-k)xv+k(k-1)v^2}{d(d-1)}\\
+ &\le \left((1-k/d)x+(k/d)v\right)^2\\
+ &=\left(\mu+\frac{k-2}{d-2}(v-\mu)\right)^2
+ \le \mu^2\bigl(1+\tau\sqrt{\gamma+d/8}\bigr)^2 .
+\end{align*}
+In the last step we used \eqref{eq:near-transfer} and
+$(k-2)/(d-2)\le(k-1)/(d-1)$. Now
+$-\frac{\mathrm d}{\mathrm d\gamma}\log e_k(Y)=e_{k-2}(Z)/e_k(Y)$ on each transfer.
+Integration and Jensen's inequality, using $d\le2b$, give
+\begin{equation}\label{eq:near-lower}
+ \log\frac{T_k(n)}{a_k}
+ \ge t\tau\int_0^b\frac{d\gamma}{(1+\tau\sqrt{\gamma+d/8})^2}
+ \ge \frac{bt\tau}{(1+\tau\sqrt{3b/4})^2}.
+\end{equation}
+Here the integrand is convex as the composition of a decreasing
+convex function with a concave function.
+
+Suppose $b\ge40$. Put $z=b\tau$ and $F(z)=z/(1+z\sqrt{3/(4b)})^2$. The last bound is
+$tF(z)$. If $\tau\ge1/2$, it is at least $F(b/2)/2>\log 2$
+by $t\ge\tau$ and monotonicity of $zF(z)$, contradicting
+\eqref{eq:near-upper}. Otherwise $F(z)\le2\log 2$ by
+\eqref{eq:near-upper} and \eqref{eq:near-lower}.
+Since $F$ first increases and then decreases, its minimum on
+$[3,b/2]$ occurs at an endpoint. Both $F(3)>1.50$ and $F(b/2)>1.43$
+hold for $b\ge40$, so $z<3$. If $b\ge196$ we use $[2,b/2]$ instead,
+with $F(2)>1.58$ and $F(b/2)>1.96$, to get $z<2$.
+Now $t<4/b$, so $F(z)\le(1-4/b)^{-1}<1.021$.
+Since $F$ increases on $[0,2]$ and $F(1.25)>1.07$, this proves the claim.
+\end{proof}
+
+\begin{proposition}\label{prop:near}
+Suppose $2\le k<d$, $a_k\ge T_k(n-1)$ and $b\ge196$. There is a
+$d$-partite graph with at most $a_k$ cliques of size $k$ and at
+least $a_{k+1}$ cliques of size $k+1$.
+\end{proposition}
+\begin{proof}
+Keep $N=d-2$, and write
+\[
+ h=k-2,\qquad W=\binom Nh\mu^h,\qquad B=L_k/W,\qquad
+ D=\sqrt{5b}+5.5.
+\]
+We first establish, for $k\ge3$,
+\begin{equation}\label{eq:near-ratios}
+ B\ge .746b,\qquad
+ \frac{k-1}{d-k}\frac{L_{k+1}}{L_k}\ge\mu-\frac D N .
+\end{equation}
+By Lemmas~\ref{lem:near-majorization} and~\ref{lem:near-scale},
+\[
+ \frac{k-1}{d-1}\le\frac{1.25(3+\sqrt{2b})}{b}<.146,
+ \qquad N\ge13,\qquad N\mu\ge \frac{2b}{1.25}\frac{13}{14}.
+\]
+For every complement $Z$ in \eqref{eq:near-transfer} its mean
+$x$ and the sum $S$ of squared deviations from $x$ satisfy
+\[
+       x\ge\mu-\sqrt{5b}/N,\qquad S\le2.5b .
+\]
+Indeed the sum of the two active deviations from $\mu$ is at
+most $\sqrt{2(2b+d/4)}$ by Cauchy--Schwarz.
+
+Let $R_j=E_j(Z)/E_{j-1}(Z)$. For $2\le j\le k-1$ direct expansion
+gives
+\[
+ x-R_j=
+ \frac{\sum_{i<\ell}(Z_i-Z_\ell)^2
+       e_{j-2}(Z\setminus\{i,\ell\})}
+      {N(N-j+1)e_{j-1}(Z)}
+ \le \frac{S(j-1)}{(N-j+1)(N-j+2)R_{j-1}},
+\]
+where the two indices are omitted in the numerator.
+Starting at $R_1=x$, induction gives
+$R_j\ge\mu-D/N\ge .8\mu$ for all $1\le j\le k-1$.
+Indeed $D\le2.63\sqrt b$ and $D/(N\mu)<.127$, while the induction
+hypothesis gives
+\[
+ N(x-R_j)\le\frac{2.5\cdot1.25}{.854^2\cdot .8}<5.5,
+\]
+using $N-j+1\ge d-k\ge.854(d-1)$ and
+$(j-1)/((d-1)\mu)\le1.25/b$.
+Integrating the ratio bound in \eqref{eq:near-transfer} gives the
+second assertion of \eqref{eq:near-ratios}, and
+\[
+ B\ge b\left(1-\frac{D}{N\mu}\right)^h
+ \ge b-1.25\,\frac{14}{13}D\ge .746 b .
+\]
+
+Start with the complete multipartite graph with class sizes $\alpha$
+and choose a vertex in a largest class. Delete its incident edges
+one at a time, always removing a neighbor from a largest remaining
+class in its neighborhood. The neighborhood thus stays complete
+multipartite with $d-1$ class sizes as equal as possible.
+At step $j$ the sizes $Z_j$ of the $N$ classes other than the two
+containing the endpoints have mean at most
+$\mu-(j-1)/(d-1)$. Indeed the initial neighborhood has average
+class size at most $\mu$, and each deletion removes one neighbor.
+The loss in $k$-cliques is $w_j=e_h(Z_j)\le W$, and the loss in
+$(k+1)$-cliques, multiplied by $(k-1)/(d-k)$, is at most
+$w_j(\mu-(j-1)/(d-1))$ by Newton's inequalities.
+
+Stop as soon as $\sum_j w_j\ge L_k$. This is possible since the
+final number of $k$-cliques after all incident edges are removed
+is $T_k(n-1)$. We have $\sum_j w_j\le L_k+W$ and
+\[
+ \sum_j(j-1)w_j\ge L_k(B-1)/2.
+\]
+For the latter bound, place mass $L_k=BW$ in the earliest positions
+first, with capacity $W$ at each position. The resulting weighted
+sum is $W(\binom{\lfloor B\rfloor}{2}+
+\lfloor B\rfloor(B-\lfloor B\rfloor))\ge WB(B-1)/2$.
+Consequently the normalized loss in $(k+1)$-cliques divided by
+$L_k$ is at most
+\[
+    \mu+\frac{\mu}{B}-\frac{B-1}{2(d-1)}
+    \le\mu-\frac D N .
+\]
+The last comparison follows from
+\[
+ \frac{N(B-1)}{2(d-1)}\ge .343b,\qquad
+ D+\frac{N\mu}{B}\le 2.63\sqrt b+
+ \frac{6+1.09\sqrt b}{.746}<4.67\sqrt b<.343b .
+\]
+By \eqref{eq:near-ratios} this proves the desired clique counts.
+
+For $k=2$ each deletion costs exactly one edge, so $B=b$ and
+there is no overshoot. From \eqref{eq:near-transfer}, the normalized
+ratio $L_3/((d-2)L_2)$ is at least $\mu-\sqrt{5b}/N$ by the
+bound on the mean of $Z$. The corresponding ratio for the
+deletions is at most $\mu-(b-1)/(2(d-1))$, which suffices since
+$N(b-1)/(2(d-1))\ge(b-1)/4>\sqrt{5b}$.
+\end{proof}
+
+\subsection{The remaining part of the last interval}\label{sec:small}
+
+\begin{proposition}\label{prop:small}
+Under the hypotheses and notation of \cref{sec:near}, suppose
+$2\le k<d$, $a_k\ge T_k(n-1)$ and $b<196$. Then
+$a_{k+1}\le K_{d,k}(a_k)$.
+\end{proposition}
+\begin{proof}
+We give a finite verification using only $d,n,k$ as loop indices.
+We use Smyth's trace theorem \cite[p.~2]{Smyth}, which gives
+$n\ge5d/3$ for $d\ge3$ and $n\ge7d/4$ for $d\ge4$.
+Set $v=\min(r,d-r)$ and $u=m(m-1)$. We first derive three lower bounds
+on $b$ to control the length of the interval.
+\begin{align*}
+ 2b&>d,\\
+ 2b&>d-1+u-\min(u/3,7) && (u\ge6),\\
+ 2b+v&\ge7d/4 && (d\ge7\ \text{or}\ d\ge4,\ v>0).
+\end{align*}
+The first is Lemma~\ref{lem:near-majorization}. For the second,
+retain the summand $y_i-1-\log|y_i|$ in that proof for an index
+with $\lambda_i<1$. Then $y_i>u$, giving $2b>d-1+u-\log u$.
+This excludes $m\ge21$ since then $u\ge420$. For $6\le u<420$
+use $\log u\le\min(u/3,7)$.
+For the third bound choose an integer $j$ nearest to $\mu$.
+Then $\sum_i(\lambda_i-j)^2=2b+v$. The degree of $(\lambda_1-j)^2$
+is $d$ or $d/2$, and the second case forces $n=dj$ by pairing
+the conjugates about $j$. Thus the degree is at least four in the
+indicated range. Apply Smyth's bound, counting each conjugate
+twice when the degree is $d/2$.
+
+Let $b_0$ be the least integer satisfying the applicable bounds.
+It suffices to check
+\[
+ 3\le d\le391,\qquad 5d/3\le n<21d,\qquad b_0<196,\qquad 2\le k<d .
+\]
+When $b_0\ge40$ restrict further to $k-1\le 3(d-1)\mu/b_0$
+by Lemma~\ref{lem:near-scale}.
+For $0\le y\le\mu$ put
+\[
+ P_i(y)=\binom di y^{i-1}(i\mu-(i-1)y),\qquad
+ F(P_k(y))=P_{k+1}(y).
+\]
+The extremal bounds at fixed trace give $a_{k+1}\le F(a_k)$ and
+$a_k\le U=P_k(Y)$, where
+\[
+ Y=\mu-\frac{1}{2^{24}d}
+ \left\lfloor 2^{24}\sqrt{\frac{r(d-r)+2db_0}{d-1}}\right\rfloor .
+\]
+Indeed $\sum_i(\lambda_i-\mu)^2=2b+r(d-r)/d$, and rounding
+the square root down only increases the bound. Values $Y\le0$
+are impossible. Write $L=T_k(n-1)$, $Q=T_{k+1}(n-1)$ and
+$S_i(z)=T_i^{d-1}(z)$. Discard the cases $U<L$ and
+$F(U)<Q+1$ by monotonicity and integrality.
+
+A short test handles most other triples. Look for an integer
+$h\ge k-1$ with
+\[
+ S_{k-1}(h+1)\le U-L,\qquad F(U)< Q+S_k(h)+1,
+\]
+\[
+ w=\frac{h-1-\lfloor(h-1)/(d-1)\rfloor}{d-2}\le\mu,\qquad P_k(w)\le L.
+\]
+To see why this suffices, put $x=a_k$ and take $z$ maximal with
+$S_{k-1}(z)\le x-L$. Since $L\le x<T_k(n)$ by
+\eqref{eq:near-transfer}, the colored recursion gives
+$K_{d,k}(x)\ge Q+S_k(z)$. If $z\ge h$ this suffices. Otherwise put
+$c=(d-k)w/(k-1)$. Then
+\begin{align*}
+ S_k(h)-S_k(z)&\le c\big(S_{k-1}(h)-S_{k-1}(z)\big)\\
+ &\le c\big(S_{k-1}(h+1)-S_{k-1}(z+1)\big)\\
+ &\le c(U-x)\le F(U)-F(x).
+\end{align*}
+Indeed, for each step from $j$ to $j+1$, $z\le j<h$, the new
+vertex has a Tur\'an graph on $j-\lfloor j/(d-1)\rfloor$ vertices
+in its link. Its $d-2$ classes have mean at most $w$, so the first
+inequality follows from Newton's inequalities. The increments of
+$S_{k-1}$ are nondecreasing. The last step uses
+$F'(P_k(y))=(d-k)y/(k-1)$ and $P_k(w)\le L$.
+Thus $F(x)<K_{d,k}(x)+1$ as required.
+
+The accompanying script \texttt{near.py} takes $h$ to be the floor of
+$(d-1)((U-L)/\binom{d-1}{k-1})^{1/(k-1)}$ minus one.
+If the test fails, it bisects $[0,\mu]$. On each interval $[l,t]$
+it intersects $[P_k(l),P_k(t)]$ with $[L,U]\cap\mathbb Z$.
+It discards the interval if the intersection is empty or its least
+element $x_0$ satisfies $P_{k+1}(t)<K_{d,k}(x_0)+1$.
+Otherwise it treats both halves recursively. All tests are by integer
+arithmetic. The numbers of triples settled by $U<L$, by $F(U)<Q+1$,
+by the link test and by bisection, in order, were
+\[
+  9\,059\,892,\qquad 484\,436,\qquad 4\,392\,515,\qquad 3\,272.
+\]
+\end{proof}
+
+\section{Intervals below the last one}\label{sec:middle}
+
+Keep $n=a_1$, $2\le k<d$, $B=B_k$, $x=B^{1/k}$, $q=B_{k+1}/B$
+and $\mathcal E=d(x-q)$. Let $N$ be maximal with $T_k(N)\le a_k$.
+Throughout this section suppose $N\le n-2$. In particular
+\[
+  1\le x\le(N+1)/d\le\mu-1/d,\qquad
+  s=\lfloor N/d\rfloor=\lfloor x\rfloor .
+\]
+Here we used Maclaurin's inequalities and $T_k(ds)=\binom dk s^k$.
+It suffices to show
+\[
+ E=d\left(x-\frac{K_{d,k}(a_k)}{\binom d{k+1} B}\right)\le\mathcal E.
+\]
+The notation of \cref{sec:colored-shadow} applies with $m=a_k$
+and with $N$ in place of its local variable $n$. We first give uniform
+estimates when $d\ge100$ and then explain the finite comparisons.
+
+\subsection{High degree}
+
+\subsubsection*{Small ratios}
+We record the fractional simplex argument of \cite[inequality (4)]{Davis}.
+If $2\le k\le d-2$ and $0\le a\le\binom d{k+1}$, one can take
+$a$ sets of size $k+1$ on $d$ vertices for which the fraction of $k$-sets
+in their lower shadow exceeds $a/\binom d{k+1}$ by at most $1/3$.
+
+Here are the details. For $k=d-2$ the difference is
+$a(d-a)/(d(d-1))\le1/3$. Otherwise, if the sets fit on $d-1$
+vertices, use induction there. Write $u,v$ for the fractions of sets
+and shadow on those vertices. The new difference is
+$[v+(d-k-1)(v-u)]/d\le1/3$.
+If they do not fit, take all the sets on $d-1$ vertices and use the last
+vertex with a family of $k$-sets of fraction $u$ and shadow fraction
+$v$ on the first $d-1$ vertices. The new difference is
+$[1-u+k(v-u)]/d$, at most $1/3$ by induction for $k\ge3$.
+When $k=2$, on $m=d-1$ vertices take the edges on the least possible
+number $h$ of vertices. Then
+\[
+ v-u\le\frac{h}{m}-\frac{\binom{h-1}2+1}{\binom m2}
+ \le\frac{(m+2)^2-16}{4m(m-1)}\le\frac12.
+\]
+This suffices for $d\ge6$. For $d=5$ the middle bound is $5/12$
+and $u\ge1/6$, as required.
+
+By Smyth's theorem, $B_1,B_{d-1}\ge7/4$.
+For the second bound use the conjugates $a_d/\lambda_i$, which
+are algebraic integers as products of the other roots, and have
+degree $d$. Log-concavity then gives $B_j\ge7/4$ for $1\le j<d$.
+If $q\le21/25$ and $k\le d-2$, then
+$B-B_{k+1}=B_{k+1}(1/q-1)\ge1/3$.
+Use $\lfloor B_{k+1}\rfloor$ disjoint full simplices on $d$ vertices
+and the preceding construction on fresh vertices for the remainder.
+Each piece is $d$-colorable, and the total shadow has size at most $a_k$.
+When $k=d-1$, $B_{k+1}$ is an integer and the full simplices suffice for
+$q\le1$. This proves \eqref{eq:goal} for the small ratios.
+
+\subsubsection*{The discriminant comparison}
+We may take $q\ge21/25$. Put $t=k/d$, $r=t/q$,
+$g(r)=.7r^2/(1+2r^2)$. \Cref{sec:laguerre} gives
+\begin{equation}\label{eq:g}
+ \frac{\log B}{d}\ge t\log q+g(r),\qquad
+ \frac{x}{q}\ge\exp(g(r)/t).
+\end{equation}
+We also have
+\begin{equation}\label{eq:five}
+ \frac{\log B}{d}\ge t\log q+\log\frac{\sqrt5}{1+q}.
+\end{equation}
+Indeed, by concavity of the geometric mean and its homogeneity,
+\[
+ f(1)^{2/d}
+ =\left(\prod_i\big((\lambda_i-1)^2+4\lambda_i\big)\right)^{1/d}
+ \ge \left(\prod_i(\lambda_i-1)^2\right)^{1/d}+4a_d^{1/d}\ge5 .
+\]
+Here $p(1)$ is a nonzero integer. Now sum $B_j\le Bq^{j-k}$ with
+weights $\binom dj$.
+
+Suppose $1/5\le r\le25/21$. We claim $\log B/d>.045$.
+For $q\ge1.1$, the right side of \eqref{eq:g} is at least
+$.22\log(1.1)+g(.2)>.045$. For $1\le q\le1.1$, use
+\eqref{eq:five}. For $.84\le q\le1$ and $t\le.6$, we get
+\[
+  .6\log q+\log\frac{\sqrt5}{1+q}
+  \ge .6\log(.84)+\log\frac{\sqrt5}{1.84}>.09
+\]
+by monotonicity. Finally, for $.84\le q\le1$ and $t\ge.6$,
+use $q\log q\ge-.15$ in \eqref{eq:g} and observe that
+$g(r)-.15r>.05$ on $[.6,25/21]$ by concavity and the endpoint values.
+
+Put $Z(r)=1+g(r)+g(r)^2/2$. By \eqref{eq:g} and $t\le1$,
+\[
+ \frac{\mathcal E-k/(5x)}d
+ \ge \frac{Z(r)-1}{r}-\frac{r}{5Z(r)}>.06
+ \quad (.2\le r\le25/21).
+\]
+For a reproducible rational check of the last inequality, take
+$i=200,\ldots,1190$, $a=i/1000$, $b=(i+1)/1000$. On $[a,b]$ the
+expression is at least $(Z(a)-1)/b-b/(5Z(a))$, whose minimum in this
+list exceeds $.0609$ as checked in \texttt{middle.py}. Since $4.6/d+1/B\le .046+\exp(-4.5)<.06$,
+\eqref{eq:shadow-small} proves the assertion.
+
+\subsubsection*{The range $r<1/5$}
+In this case
+\begin{equation}\label{eq:large-gap}
+ x\ge6/5,\qquad \mathcal E\ge .648\, k/x .
+\end{equation}
+For the first assertion it suffices to treat $q\le6/5$. Then
+$t<.24$, and \eqref{eq:five} gives
+$x\ge q(\sqrt5/(1+q))^{1/.24}\ge 6/5$ since the middle expression
+decreases for $.84\le q\le1.2$. For the second,
+$\mathcal E\ge dqg(r)/t=.7k/(q(1+2r^2))$ by \eqref{eq:g}.
+
+First take $k\ge100$. Write $Y=k/x$.
+If $Y\ge9$, use \eqref{eq:shadow-log-bound} with
+$(k+1)/((d-1)s)\le .42$, $(k-1)/((d-1)s)\le.4$ and
+$(k+1)/B\le101/(1.2)^{100}<.001$.
+The ratio bounds here follow from $k/d=rq<.2x<.2(s+1)$.
+Thus $E\le .2Y+.6+2.75<.648Y$.
+If $4\le Y<9$, then $s\ge11$, and \eqref{eq:shadow-log-bound}
+gives $E\le .2Y+.6+.83<.648Y$ using
+$(k+1)/((d-1)s)\le(100/99)/11$.
+
+If $Y<4$, put $V=k/s$. Then $s\ge25$, $V<4.16$ and
+$Y\ge25V/26$. From \eqref{eq:shadow-large},
+\[
+ E\le .39+.32 V.
+\]
+Indeed the second estimate defining $H_*$ gives $H_*\le.134V$,
+$C_k\le C_{100}<.374$, and the last term is at most
+$1.01(1+4\cdot4.16)V/99$. This suffices if $V\ge1.4$.
+For $V<1.4$ take $w_0=1/4$ in \eqref{eq:wtest}. The derivative
+formula gives
+$G_k(1/4)\ge .99/(32\cdot1.25^2)>.014>k/(dx)$.
+Now \eqref{eq:tracegap} gives $\mathcal E\ge6/7>.39+.32\cdot1.4$.
+
+\subsection{The finite comparisons}\label{sec:finite}
+
+We describe the rational tests in \texttt{middle.py}. All stopping
+conditions use integer or rational arithmetic. The numerical estimates
+in this section are used only on the indicated ranges.
+
+\subsubsection*{Uniform interval tests}
+Let $d_0$ be a lower bound on $d$, and $X$ a positive lower bound on
+$x$. Define $A(d_0,k,X)$ to be the right side of \eqref{eq:tracegap}
+with the smallest positive multiple of $.01$ satisfying
+\eqref{eq:wtest} at $d_0,X$. The comparison can be raised to the $k$th
+power. We have $\mathcal E\ge A(d_0,k,X)$ since \eqref{eq:wtest}
+continues to hold at larger $d,x$.
+
+To bound $E$ from above on $s\le x<s+1$, take the minimum of
+\eqref{eq:shadow-log-bound} and \eqref{eq:shadow-refined}, replacing
+$1/\exp(1)$ by $.368$, $d$ by $d_0$, and $x$ by $X$ in all decreasing
+factors. The following two variants specify the function \texttt{upper}.
+\begin{itemize}
+\item For $X=s$, omit $U^k$ and $U^{k-1}/x$ as well.
+This bound, denoted $R(d_0,k,s)$, still holds for every larger
+integer $s$ because the displayed expressions decrease with $s$.
+\item For $[X,X']\subseteq[s,s+1]$ keep the $U$ terms and in the
+second expression for $H_*$ replace $1/4$ by
+$1/4-\max(0,X-s-1/2-1/d_0)^2$. Indeed the fraction of larger parts
+at both endpoints is at least $X-s-1/d_0$ since $x\le(N+1)/d$.
+This bounds the endpoint variances in \eqref{eq:shadow-end}.
+\end{itemize}
+
+For $d\ge100$, $2\le k\le99$ and $r<1/5$, set $d_0=100$.
+For each $k$ try $s=1,\ldots,8k$ in increasing order.
+Stop for this $k$ once $R\le A(d_0,k,s)$, which covers the entire tail.
+Otherwise discard the interval if $R\le .648 k/(s+1)$.
+Divide remaining intervals into fortieths, ignoring the region below
+$6/5$. On each $[X,X']$ the refined bound is at most
+$\max(A(d_0,k,X),.648 k/X')$. The calculation stops for all $98$ ranks,
+discards $1\,688$ whole intervals and checks $3\,264$ subintervals.
+This completes the high-degree proof.
+
+\subsubsection*{Degrees $3$ through $99$}
+Now $d_0=d$. Use the same stopping rule $R\le A(d,k,s)$ for
+$s=1,\ldots,8k$. To dispose of other intervals we use a lower
+bound on $L/k$ from \eqref{eq:laguerre-bound}. For $y\ge x$ put
+\[
+ R_0=H\left(\frac{k}{dy}\right)^2,\qquad
+ G(y)=\frac{d R_0}{2k(1+(1+M)R_0)},
+\]
+where $H=1.4$ for $d\ge25$ and otherwise $H$ is the greatest
+multiple of $.01$ not exceeding $H_d$. The inequality $H\le H_d$
+is checked by raising to power $d(d-1)/2$. Since $q\le x$,
+$L/k\ge G(y)$, whence $q\le y\exp(-G(y))$ and
+$\mathcal E\ge dxG(y)/(1+G(y))$. Discard the interval if
+\[
+ \min\left(R(d,k,s),\frac{k}{5s}+4.6+\frac{d}{s^k}\right)
+ \le \frac{ds G(s+1)}{1+G(s+1)}.
+\]
+
+For each remaining $s$, take $N=ds,\ldots,ds+d-1$ and set
+$l=T_k(N)$, $u=T_k(N+1)$ and $b=T_{k+1}(N)$. We must prove that for
+every integer $m=a_k$ in $[l,u)$ the upper bound on $a_{k+1}$ is
+strictly below $1+K_{d,k}(m)$. We use two affine upper bounds.
+\begin{enumerate}
+\item Round $(u/\binom dk)^{1/k}$ up to a multiple $y$ of $2^{-24}$.
+Then $a_{k+1}\le m\,y(d-k)/((k+1)\sum_{j=0}^4G(y)^j/j!)$.
+\item Use $F_{\mu_0}$ from Lemma~\ref{lem:one} at
+$\mu_0=\max(N+2,\lceil 7d/4\rceil)/d$ for $d\ge4$ and
+$\mu_0=\max(N+2,5)/d$ for $d=3$. This is a lower bound on
+$\mu$ by Smyth and $N\le n-2$.
+Use the chord on $[l,u]$, with both endpoint heights rounded up
+by evaluating $P_{k+1}$ after rounding the inverse argument of $P_k$
+up to a multiple of $1/(2^{24}d)$. Convexity makes this an upper
+bound throughout the interval.
+\end{enumerate}
+
+For either affine bound write its value at $l+v$ as $(z+av)/b'$
+with $a\ge0$, $b'>0$. By the colored recursion it suffices to check
+\[
+ z+\max_{v\ge0}\{av-b'K_{d-1,k-1}(v)\}< b'(b+1).
+\]
+A sufficient test replaces this maximum by the sum
+\begin{equation}\label{eq:support}
+ \sum_{j=1}^{k-1}\max_{h\ge j}\{aT_j^{D}(h)-b'T_{j+1}^{D}(h)\},
+ \qquad D=d-k+j .
+\end{equation}
+Indeed expand the colored recursion and maximize its terms independently.
+A zero remainder also satisfies this bound, since $h=j$ gives $a\ge0$.
+For each summand the forward difference at $h$ is
+$aT_{j-1}^{D-1}(v)-b'T_j^{D-1}(v)$, with $v=h-\lfloor h/D\rfloor$.
+The quotient $T_j^{D-1}(v)/T_{j-1}^{D-1}(v)$ is nondecreasing wherever
+defined. Increasing one part gives this assertion by log-concavity on
+the remaining parts. The quotient tends to infinity, so one can find the
+maximum by looking for the sign change. This explains \texttt{support}.
+
+If neither bound suffices, bisect the integer interval. For each half
+use the two upper bounds at its rightmost integer, recomputing $y$
+there, and compare the smaller with $1+K_{d,k}$ at the leftmost
+integer. Continue until the strict comparison holds.
+The counts from the verification are
+\[
+\begin{array}{lr}
+\text{Rank pairs with a certified infinite tail}&4\,753\\
+\text{Additional whole part-size intervals discarded}&57\,847\\
+\text{Intervals in $N$ settled by the first affine bound}&487\,902\\
+\text{Intervals in $N$ settled by the second affine bound}&52\,196\\
+\text{Intervals in $N$ requiring subdivision}&38 .
+\end{array}
+\]
+Every subdivision terminates with the desired strict inequality.
+This completes the proof of \eqref{eq:goal} below the last interval.
+
+\section{Proof of the main theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Use the reductions of Section~1. In degree $d\ge3$ the transfer
+identity \eqref{eq:near-transfer} has strictly positive integrand and
+$b>0$, so $a_j<T_j(n)$ for every $2\le j\le d$.
+This proves \eqref{eq:goal} for $k=1$.
+For every $2\le k<d$, either $a_k\ge T_k(n-1)$, in which case
+Propositions~\ref{prop:near} and~\ref{prop:small} apply, or $a_k<T_k(n-1)$,
+in which case \cref{sec:middle} applies.
+In the graph construction, extra $k$-faces can always be added on
+fresh vertices to reach $a_k$ exactly. We have therefore proved all
+the colored shadow inequalities. The Frankl--F\"uredi--Kalai theorem
+gives the claimed complex. Undo the translation and take joins to
+recover the original polynomial.
+\end{proof}
+
+\subsection{Verification files}
+The scripts use only Python's standard library. Put both in one
+directory and run \texttt{python3 near.py} and \texttt{python3 middle.py}
+with Python 3.10 or later and assertions enabled. Both allow an
+optional first and last degree, inclusive. The high-degree table is run
+by \texttt{middle.py} when the first degree is 3. For the numerical
+checks, floating-point guesses locate integer search intervals and are
+corrected by exact comparisons. The proof uses no enumeration of
+algebraic integers. The finite computations certify inequalities over
+the entire specified ranges.
+
+\subsection{Constructing the complex}
+Once the inequalities hold, one can construct the complex directly
+from the coefficients of the original polynomial. Color vertex $i$
+by $i-1$ modulo $d$. For each $k$ take the first $a_k$ subsets of
+$[a_1]$ of cardinality $k$ whose colors are distinct, in colexicographic
+order. In this order the later of two sets contains the largest element
+of their symmetric difference. The colored shadow theorem guarantees
+that these families fit together.
+
+For example, consider $1+5t+6t^2+t^3$. Its associated monic polynomial
+$X^3-5X^2+6X-1$ changes sign between $0$ and $1$, between $1$ and
+$2$, and between $2$ and $4$. The color classes are
+$\{1,4\}$, $\{2,5\}$ and $\{3\}$. Besides the empty face and five
+singletons, we obtain the six edges
+\[
+ \{1,2\},\ \{1,3\},\ \{2,3\},\ \{2,4\},\ \{3,4\},\ \{1,5\}
+\]
+and the unique triangle $\{1,2,3\}$. The optional program
+\texttt{realize.py} implements this construction and checks closure
+under taking subsets. It is intended for small examples since it lists
+every face. Run \texttt{python3 realize.py 1 5 6 1} to reproduce this one.
+
+\begin{thebibliography}{9}
+
+\bibitem{BS}
+J. Bell and M. Skandera,
+\href{https://www.lehigh.edu/~mas906/papers/logc.pdf}{\emph{Multicomplexes and polynomials with real zeros}},
+Discrete Math. \textbf{307} (2007), 668--682.
+
+\bibitem{CFL}
+B. Coron, L. Ferroni, and S. Li,
+\emph{Matroid analogues of Gal's conjecture},
+\href{https://arxiv.org/abs/2604.04550v1}{arXiv:2604.04550v1}, 2026.
+
+\bibitem{Davis}
+C. Davis and OpenAI Codex (curators),
+\href{https://itsdavis.com/solved-conjectures/results/bell-skandera/proof/}{\emph{Real-rooted integer polynomials as face polynomials}},
+online proof and
+\href{https://itsdavis.com/solved-conjectures/results/bell-skandera/checks/}{source record},
+accessed 15 December 2026. See in particular the fractional simplex
+estimate and the attribution of the ordinary case in the source record.
+
+\bibitem{FFK}
+P. Frankl, Z. F\"uredi and G. Kalai,
+\emph{Shadows of colored complexes},
+Math. Scand. \textbf{63} (1988), 169--178.
+
+\bibitem{Frohmader}
+A. Frohmader,
+\href{https://pi.math.cornell.edu/~froh/flagcomp.pdf}{\emph{Face vectors of flag complexes}},
+Israel J. Math. \textbf{164} (2008), 153--164. See Theorem~3.7.
+
+\bibitem{MW}
+L. Mu and V. Welker,
+\emph{On a question about real-rooted polynomials and
+$f$-polynomials of simplicial complexes},
+Adv. in Appl. Math. \textbf{175} (2026),
+\href{https://doi.org/10.1016/j.aam.2026.103041}{103041}.
+
+\bibitem{Smyth}
+C. J. Smyth,
+\href{https://doi.org/10.5802/aif.975}{\emph{Totally positive algebraic integers of small trace}},
+Ann. Inst. Fourier \textbf{34} (1984), no.~3, 1--28.
+
+\end{thebibliography}
+\end{document}
