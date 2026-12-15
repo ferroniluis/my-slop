@@ -1,12 +1,18 @@
 # my-slop
 
-This repository contains AI-generated papers that address problems arising in my own research. I make no claim that the results or proofs in these papers are fully correct.
+This repository contains AI-generated papers that address problems arising in my own research. I make no claim that the results or proofs in these papers are fully correct. Some of the papers below have leveraged some of my own input, but most of them are fully automated. Why this repository came to exist? Because of two reasons: 
+
+1) It happened at least 10 times over the last month that I get an LLM to solve a problem I care about, sometimes by providing some input and in the meantime while I am trying to fully digest and write-up the proof, I see the very same proof appearing on the arXiv with no AI-attribution. If you want to see an example, see my Hexagon post here https://hexagonmath.org/2611.00653v1 (November 19) and this arXiv posting https://arxiv.org/pdf/2611.36392v1 (November 26).
+
+2) I am being emailed by dozens of people from all over the world claiming priority to the solution of one or another of my conjectures. Sometimes this becomes borderline harassment. I asked an LLM to simply solve all the conjectures in all my papers. Here are the solutions plus some corrigendums. 
 
 ### About these drafts
 
 If you post any of these manuscripts (or a modified version of them) to the arXiv without acknowledging very heavy AI-use, be ready to receive an email from me kindly requesting for you to do so. If you claim that you carried out human work on one of these problems, feel free to contact me and I'll be extremely happy to update (or even remove) the slop below and put a link to your work whenever it is released.
 
 Please, do not slopify the arXiv nor the mathematical journals, thank you.
+
+
 
 **[Papers](#papers)** · **[Preprints](#preprints)** · [Reading the results](#reading-the-results) · [Research page](https://sites.google.com/view/ferroniluis/home/research)
 
@@ -23,9 +29,9 @@ Please, do not slopify the arXiv nor the mathematical journals, thank you.
 - **Nonnegativity of the complete $cd$-index**  
   [PDF](featured%20papers/nonnegativity-complete-cd-index-bruhat-intervals/cd_index.pdf) · [LaTeX](featured%20papers/nonnegativity-complete-cd-index-bruhat-intervals/cd_index.tex) · [Preprint 1, Conjecture 6.13](preprints/01-chow-functions-for-partially-ordered-sets/)
 - **How many facets can a 0/1-polytope have?**  
-  [PDF](featured%20papers/factorial-deficit/factorial_deficit.pdf) · [LaTeX](featured%20papers/factorial-deficit/factorial_deficit.tex) · [Preprint 12, Conjecture 5.1](preprints/12-almost-factorial-many-facets-for-01-polytopes/)
+  [PDF](featured%20papers/factorial-deficit/factorial_deficit.pdf) · [LaTeX](featured%20papers/factorial-deficit/factorial_deficit.tex) · [Preprint 12, Conjecture 5.1](preprints/12-almost-factorial-many-facets-for-01-polytopes/) 
 - **Nonnegativity of Speyer’s $g$-polynomial**  
-  [PDF](featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.pdf) · [LaTeX](featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.tex) · [Paper 10, Conjecture 9.20](papers/10-valuative-invariants-for-large-classes-of-matroids/) · [Paper 15, Conjecture 1.3](papers/15-schubert-matroids-delannoy-paths-and-speyers-invariant/) 
+  [PDF](featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.pdf) · [LaTeX](featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.tex) · [Paper 10, Conjecture 9.20](papers/10-valuative-invariants-for-large-classes-of-matroids/) · [Paper 15, Conjecture 1.3](papers/15-schubert-matroids-delannoy-paths-and-speyers-invariant/)
 
 ## Reading the results
 
