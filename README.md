@@ -25,7 +25,7 @@ Please, do not slopify the arXiv nor the mathematical journals, thank you.
 - **How many facets can a 0/1-polytope have?**  
   [PDF](featured%20papers/factorial-deficit/factorial_deficit.pdf) · [LaTeX](featured%20papers/factorial-deficit/factorial_deficit.tex) · [Preprint 12, Conjecture 5.1](preprints/12-almost-factorial-many-facets-for-01-polytopes/)
 - **Nonnegativity of Speyer’s $g$-polynomial**  
-  [PDF](featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.pdf) · [LaTeX](featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.tex) · [Paper 10, Conjecture 9.20](papers/10-valuative-invariants-for-large-classes-of-matroids/) · [Paper 15, Conjecture 1.3](papers/15-schubert-matroids-delannoy-paths-and-speyers-invariant/) · [Audit, 14 December 2026](featured%20papers/nonnegativity-speyer-g-polynomial/cochain-audit/)
+  [PDF](featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.pdf) · [LaTeX](featured%20papers/nonnegativity-speyer-g-polynomial/Speyer_cochains.tex) · [Paper 10, Conjecture 9.20](papers/10-valuative-invariants-for-large-classes-of-matroids/) · [Paper 15, Conjecture 1.3](papers/15-schubert-matroids-delannoy-paths-and-speyers-invariant/) 
 
 ## Reading the results
 
