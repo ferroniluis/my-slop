@@ -4,6 +4,18 @@
 
 [arXiv:2606.11014](https://arxiv.org/abs/2606.11014) · [First version](https://arxiv.org/abs/2606.11014v1)
 
+[Questions and progress](#questions-and-progress)
+
+## Featured manuscript
+
+**Binary spikes without flag unimodular triangulations**
+
+**Counterexample to conjecture** · [PDF](../../featured%20papers/binary-spikes-without-flag-unimodular-triangulations/spike_triangulations.pdf) · [LaTeX](../../featured%20papers/binary-spikes-without-flag-unimodular-triangulations/spike_triangulations.tex) · [Verification](../../featured%20papers/binary-spikes-without-flag-unimodular-triangulations/README.md#verification)
+
+**Conjecture 6.2.** The draft shows that tipless binary spikes of sufficiently large rank have no flag unimodular triangulation, even when regularity is dropped. It combines Ramsey’s theorem with a computer-assisted obstruction on four legs.
+
+*Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
+
 ## Questions and progress
 
 Public sources checked on 14 December 2026. [How to read the statuses](../../README.md#reading-the-results)
@@ -26,7 +38,7 @@ Public sources checked on 14 December 2026. [How to read the statuses](../../REA
 
 #### Conjecture 6.2 — Unimodular flag triangulations of polymatroid base polytopes
 
-**Open in general.** Regularity is omitted here. The Fano matroid satisfies this conjecture by the triangulation in Appendix A. [arXiv:2606.11014v1](https://arxiv.org/abs/2606.11014v1)
+**Open in the public record checked.** The [featured draft](#featured-manuscript) proposes a counterexample among binary matroids. The Fano matroid itself satisfies the conjecture by the triangulation in Appendix A. [arXiv:2606.11014v1](https://arxiv.org/abs/2606.11014v1)
 
 #### Section 6.3 — Unimodality of matroid h\*-polynomials (De Loera–Haws–Köppe, Conjecture 2b)
 

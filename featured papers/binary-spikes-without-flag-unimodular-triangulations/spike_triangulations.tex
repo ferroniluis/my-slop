@@ -1,0 +1,402 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[T1]{fontenc}
+\IfFileExists{BOONDOX-r-calo.tfm}{%
+    \usepackage[cal=boondoxo,scr=euler]{mathalfa}%
+}{%
+    \usepackage{lmodern}
+    \usepackage[scr=euler]{mathalfa}%
+}
+\usepackage{microtype}
+\usepackage[backref=page,linktocpage]{hyperref}
+\usepackage{cleveref}
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry}
+\linespread{1.1}
+\setlength{\emergencystretch}{1em}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb F}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\PP}{\mathsf{P}}
+\newcommand{\B}{\mathcal B}
+\newcommand{\Smat}{\mathsf S}
+\newcommand{\M}{\mathsf M}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\calT}{\mathcal T}
+
+\title[Binary spikes and flag triangulations]{Binary spikes without flag unimodular triangulations}
+\hypersetup{pdftitle={Binary spikes without flag unimodular triangulations}}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+We show that the base polytope of a tipless binary spike of sufficiently
+large rank admits no flag unimodular triangulation. This disproves a
+conjecture of De Loera, Ferroni, Morales, and Rambau, already for binary
+matroids. We use Ramsey's theorem to reduce the problem to a compatibility
+condition on four faces of the base polytope of the rank-four spike.
+The proof of the incompatibility is computer-assisted. The accompanying programs
+produce and independently verify a resolution certificate for the
+finite calculation.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Backman and Liu \cite{BL} proved that every matroid base polytope
+admits a regular unimodular triangulation. Can one choose such a
+triangulation to be flag? De Loera, Ferroni, Morales, and Rambau
+\cite{DFMR} and, independently, Backman, Cheung, Laso\'n, Liu, and
+Micha{\l}ek \cite{BCLLM} gave a negative answer by considering the
+Fano matroid. Yet the same Fano polytope admits many flag unimodular
+triangulations once one drops regularity \cite[Proposition~5.1]{DFMR}.
+
+De Loera, Ferroni, Morales, and Rambau \cite[Conjecture~6.2]{DFMR}
+conjectured that every polymatroid base polytope admits a unimodular
+flag triangulation. We give counterexamples among matroids representable
+over the two-element field.
+
+For $r\geq 3$, let $\Smat_r$ be the tipless binary spike represented
+over $\F_2$ by the $2r$ columns
+\[
+    x_i=e_i,\qquad y_i=\one+e_i,\qquad 1\leq i\leq r.
+\]
+Here $\one$ is the all-ones vector in $\F_2^r$. We call the pair
+$\{x_i,y_i\}$ the $i$th \emph{leg}. We write $\PP(\M)$ for
+the convex hull of the incidence vectors of the bases of a matroid $\M$.
+Denote by $R_q^{(3)}(4)$ the smallest $n$ such that every coloring of
+the triples of $[n]$ with $q$ colors has a monochromatic four-set.
+
+\begin{theorem}\label{thm:main}
+Let $q=6\cdot 2^{30}$. For every $r\geq R_q^{(3)}(4)$, the base
+polytope $\PP(\Smat_r)$ admits no flag unimodular triangulation.
+In particular, one may take
+\[
+             r=q^{(q^{3q+2}+2)^2}.
+\]
+\end{theorem}
+
+A single rank-four calculation suffices to treat the whole family.
+Every triple of legs determines a copy of $\PP(\Smat_3)$ as a face.
+The order of the legs gives a canonical way to compare these copies.
+In a sufficiently large spike, Ramsey's theorem forces four legs for
+which the four induced triangulations on triples agree. We prove that
+this agreement is impossible by studying lattice points in the second
+and third dilates of $\PP(\Smat_4)$.
+
+For these spikes, the obstruction to a \emph{regular} flag unimodular
+triangulation also follows directly from
+\cite[Theorem~1.1]{DFMR}. For $r\geq4$, contract $x_4,\ldots,x_r$
+and delete $y_5,\ldots,y_r$. The remaining columns are precisely the
+seven nonzero vectors of $\F_2^3$. The toric ideals of spikes are
+generated by symmetric exchange quadrics
+\cite[Theorem~6.1]{Ercan}. Whether the base rings of our examples are
+Koszul remains a separate question.
+
+\section{Carriers and ordered faces}\label{sec:faces}
+
+Recall that a simplicial complex is \emph{flag} if every clique in its
+graph is a face. A lattice triangulation is \emph{unimodular} if each
+maximal simplex has normalized volume one in the affine lattice of the
+polytope. Every lattice point of a polytope with a unimodular
+triangulation occurs as a vertex. In the case of matroid base
+polytopes, all lattice points are already vertices of the polytope,
+since each is a zero-one vector.
+
+We use the carrier condition of \cite[Section~4]{DFMR}. We recall
+the argument to specify which part of the condition is needed.
+
+\begin{lemma}\label{lem:carriers}
+Let $\calT$ be a flag unimodular triangulation of a lattice polytope
+$P$. For every positive integer $t$ and every lattice point $u\in tP$,
+there is exactly one multiset of $t$ vertices of $\calT$ with sum $u$
+whose support is a clique in the graph of $\calT$.
+\end{lemma}
+
+\begin{proof}
+The point $u/t$ belongs to the relative interior of a unique simplex
+$\sigma$ of $\calT$. Choose a maximal simplex containing $\sigma$.
+The edge vectors at any one of its vertices form a lattice basis.
+Consequently, multiplying the barycentric coordinates of $u/t$ by
+$t$ gives nonnegative integers. They sum to $t$ and are positive
+precisely on the vertices of $\sigma$. These integers give the desired
+multiplicities. Conversely, the support of any such multiset spans a
+simplex by flagness, and its positive multiplicities place $u/t$ in
+the relative interior of that simplex. The uniqueness of $\sigma$ and
+of its barycentric coordinates gives the claim.
+\end{proof}
+
+For $I\subseteq [r]$, let $Q_I$ be the face of $\PP(\Smat_r)$ defined by
+\[
+     z_{x_j}=1,\qquad z_{y_j}=0\qquad (j\notin I).
+\]
+These equalities fix the choices on all legs outside $I$. If $|I|\geq3$,
+forgetting the fixed coordinates gives an affine lattice isomorphism
+\[
+                   Q_I\simeq \PP(\Smat_{|I|}).
+\]
+Indeed, contracting the indicated $x_j$ amounts to quotienting by the
+span of the corresponding unit vectors. Deleting their mates leaves the
+displayed representation of the smaller spike. We label its legs by
+the increasing bijection $I\to[|I|]$ and preserve the names $x$ and $y$
+within each leg. For $I\subseteq J$, these identifications agree with
+first passing to $Q_J$ and then taking the face indexed by $I$.
+
+A triangulation restricts to the induced subcomplex on the vertices
+of a polytope face, so flagness passes to this restriction.
+Unimodularity passes to it as well, since each face of a unimodular
+simplex is unimodular in its own affine lattice.
+
+\begin{lemma}\label{lem:count}
+There are at most $6\cdot 2^{30}$ labeled graphs of flag unimodular
+triangulations of $\PP(\Smat_3)$.
+\end{lemma}
+
+\begin{proof}
+The six columns of $\Smat_3$ are the unit vectors and all three sums
+of two distinct unit vectors. They form a reduced binary incidence
+matrix of $K_4$, so the bases are the $16$ spanning trees of $K_4$.
+For a tree $B$ write $a_B$ for its incidence vector. Group the
+$\binom{16}{2}=120$ unordered pairs of distinct trees $B,C$ by the
+sum $a_B+a_C$. We claim that the fiber sizes are distributed as follows.
+\[
+\begin{array}{c|rrr}
+\text{Size of the fiber}&1&2&6\\ \hline
+\text{Number of fibers}&54&30&1
+\end{array}
+\]
+
+If $B,C$ share two edges, their sum determines the unordered pair.
+If they are disjoint, they partition the six edges into complementary
+paths. There are twelve spanning paths, and they give one fiber of
+size six.
+
+If $B,C$ have one common edge $e$, there is also a unique edge $f$
+belonging to neither tree. Contract $e$ and delete $f$. When $e$ and
+$f$ are opposite the four remaining edges have parallel classes of
+sizes $2,2$, and when they are adjacent the sizes are $2,1,1$. In
+either case there are exactly two partitions into two bases, since
+among the three pairings of four edges exactly one pairs parallel
+edges. This gives $6\cdot5$ fibers of size two. The remaining
+$120-60-6=54$ pairs give singleton fibers.
+
+By \cref{lem:carriers} with $t=2$, the triangulation chooses one edge
+in each fiber. A repeated vertex cannot occur in a fiber of distinct
+pairs, since $a_B+a_C$ has a coordinate equal to one. The product of
+the fiber sizes gives the bound.
+\end{proof}
+
+\section{The four-leg obstruction}\label{sec:obstruction}
+
+\begin{lemma}\label{lem:four}
+In a flag unimodular triangulation of $\PP(\Smat_4)$, the restrictions
+to the four faces $Q_I$ with $|I|=3$ cannot all have the same graph
+under the ordered identifications with $\PP(\Smat_3)$.
+\end{lemma}
+
+\begin{proof}[Proof of \Cref{thm:main} assuming \Cref{lem:four}]
+Suppose that $\PP(\Smat_r)$ has a flag unimodular triangulation. Color
+each three-element subset $I$ of $[r]$ by the labeled graph of the
+restriction to $Q_I$. By \cref{lem:count} we use at most $q$ colors.
+If $r\geq R_q^{(3)}(4)$, there is a four-element subset $J$ whose
+triples all have the same color. The induced triangulation on $Q_J$
+contradicts \cref{lem:four}.
+
+For completeness, put $m=q^{3q+2}$ and $N=q^{(m+2)^2}$. Starting with
+$N$ vertices, choose $v_1,\ldots,v_{m+1}$ successively. After choosing
+$v_j$, partition the remaining vertices $w$ by the vector of colors of
+the triples $\{v_i,v_j,w\}$ for $i<j$. Retain a largest class. There
+are at most $q^{j-1}$ classes. The bound
+$N\geq(m+1)q^{\binom{m+1}{2}}$ suffices for all choices, since each
+step removes one vertex and then divides the remaining size by at
+most $q^{j-1}$, rounding up.
+
+For $i<j\leq m$ give the pair $\{i,j\}$ the common color of the
+triples $\{v_i,v_j,v_k\}$ with $k>j$. In this graph repeatedly choose
+one vertex and retain a largest monochromatic neighborhood among
+the remaining vertices. The bound $m\geq 1+q+\cdots+q^{3q+1}$
+allows $3q+1$ choices with a vertex left over. Each chosen vertex
+has a single color on all edges to later choices. Four choices have
+the same such color, and the original triples on these four vertices
+are monochromatic. This proves the explicit bound.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{lem:four}]
+We argue by contradiction. Suppose that the four graphs agree.
+We translate the necessary conditions of \cref{lem:carriers} into
+a finite Boolean formula and verify its inconsistency by resolution.
+
+\smallskip
+\noindent\textbf{Edge variables.}
+Let $\B$ denote the bases of $\Smat_4$. There are $56$ bases. Indeed,
+a transversal of the legs is a basis exactly when it contains an even
+number of the $y_i$, as its determinant over $\F_2$ is one plus the
+number of these elements. A doubled leg spans $\one$ and therefore
+allows us to recover the unit vector of every represented leg. Hence
+a set doubling one leg and missing one other is a basis. Two doubled
+legs give a dependence. The count is $8+4\cdot3\cdot4=56$.
+
+Introduce a Boolean variable $e_{BC}$ for each unordered pair of
+distinct bases. Its value records whether the two vertices are joined
+by an edge. For each of the $120$ unordered pairs of distinct bases
+of $\Smat_3$, identify the four variables corresponding to its images
+in the four ordered faces. These identifications express our assumption
+that the four restrictions agree.
+
+\smallskip
+\noindent\textbf{Quadratic and cubic fibers.}
+Write $a_B$ for the incidence vector of $B$. For each sum $u=a_B+a_C$
+of distinct basis vectors, require exactly one of the variables in its
+fiber to be true. In particular every singleton fiber forces its
+variable to be true.
+
+Next group multisets of three bases by their sum $u$. Retain those
+fibers for which at most six coordinates of $u$ belong to $\{1,2\}$.
+On all other coordinates the three bases agree, so the retained
+fibers lie in coordinate faces. For a multiset $T$ in a retained fiber,
+write
+\[
+        c_T=\bigwedge_{\{B,C\}\in\binom{\supp T}{2}} e_{BC}.
+\]
+An empty conjunction is true. Require exactly one $c_T$ in each
+retained fiber to be true. By \cref{lem:carriers} all these
+conditions hold in the assumed triangulation. Discarding the other
+cubic fibers merely weakens the conditions.
+
+\smallskip
+\noindent\textbf{Translation into clauses.}
+For a conjunction of two or more distinct unforced variables, use
+an auxiliary variable $c$ together with the clauses
+\[
+   \neg c\vee e \quad\text{for each factor }e,\qquad
+   c\vee\bigvee_e\neg e.
+\]
+Impose exactly one true entry in a list $b_1,\ldots,b_s$ by the
+disjunction of all entries and the clauses
+$\neg b_i\vee\neg b_j$ for $i<j$. This rule applies to positions in
+the list, even if two entries coincide after identification. After
+substitution of forced values and removal of duplicate clauses the
+formula consists of $86{,}524$ clauses.
+
+\smallskip
+\noindent\textbf{Certificate.}
+We split into cases at two midpoints. On $Q_{\{1,2\}}$ the projected
+columns are $e_1,e_2,e_2,e_1$. Its four vertices form a quadrilateral,
+so there are two pairs with midpoint at its center. On
+$Q_{\{1,2,3\}}$ the six complementary pairs of spanning paths have
+the same midpoint. The disjunctions of these two and six choices
+occur among the clauses of the formula. Thus the resulting twelve
+cases are exhaustive.
+
+In each case we derive the empty clause by resolution.
+Every step of binary resolution takes two clauses with a unique
+complementary pair of literals, deletes that pair and takes the union
+of the remaining literals. A chain starts with one earlier clause and
+resolves successively against a list of earlier clauses. The checker
+reconstructs every clause from these references. The twelve verified contradictions
+exhaust the possibilities for the two midpoints. Hence the four
+restrictions cannot agree.
+\end{proof}
+
+\begin{remark}
+The obstruction in \cref{lem:four} concerns the four restrictions
+simultaneously. It leaves open whether $\PP(\Smat_4)$ itself admits a
+flag unimodular triangulation.
+\end{remark}
+
+\subsection*{Reproducing the calculation}
+The accompanying programs use Python~3 with its standard library
+and a C++17 compiler. From the directory containing the source, run
+\begin{center}
+    \texttt{python3 reproduce.py}
+\end{center}
+The program \texttt{spike\_cnf.py} constructs the Boolean formula from the
+binary representation and the four embeddings. For each of the twelve
+cases, \texttt{derive.cpp} produces a trace consisting solely of references
+to premises. The program \texttt{check\_certificate.py} regenerates the
+formula, verifies that the two disjunctions used for the case split are
+among its clauses, and invokes \texttt{resolution.py} to reconstruct the
+derivations. The verification depends only on the regenerated clauses
+and the resolution rule. In particular, the search heuristic plays no
+role in the validity of the proof.
+
+The traces are written to \texttt{proof/}. Once they have been generated,
+the verification can be repeated independently by running
+\begin{center}
+    \texttt{python3 check\_certificate.py}
+\end{center}
+The README describes the trace format and gives the command for exporting
+the formula in DIMACS format.
+
+\begin{thebibliography}{9}
+
+\bibitem{BCLLM}
+S. Backman, N. Cheung, M. Laso\'n, G. Liu, and M. Micha{\l}ek,
+\emph{The Gr\"obner version of White's conjecture is false},
+\href{https://arxiv.org/abs/2606.13960}{arXiv:2606.13960}, 2026.
+
+\bibitem{BL}
+S. Backman and G. Liu,
+\emph{A regular unimodular triangulation of the matroid base polytope},
+\href{https://arxiv.org/abs/2309.10229}{arXiv:2309.10229}, 2023.
+
+\bibitem{DFMR}
+J. A. De Loera, L. Ferroni, S. Morales, and J. Rambau,
+\emph{There are matroid toric ideals without quadratic Gr\"obner bases},
+\href{https://arxiv.org/abs/2606.11014}{arXiv:2606.11014}, 2026.
+
+\bibitem{Ercan}
+E. Ercan,
+\emph{White's conjecture, exchange defects and sharp Gr\"obner bounds
+for matroids},
+\href{https://arxiv.org/abs/2612.02473}{arXiv:2612.02473}, 2026.
+
+\end{thebibliography}
+
+\end{document}
