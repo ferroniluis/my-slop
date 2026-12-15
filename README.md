@@ -20,6 +20,8 @@ Please, do not slopify the arXiv nor the mathematical journals, thank you.
 
 ## Featured manuscripts
 
+I plan to write-up (some of) the results on these manuscripts in a curated and readable way. If you are interested in joining me in these efforts, feel free to reach out. 
+
 - **[Ehrhart positivity for polypositroids](featured%20papers/ehrhart-positivity-for-polypositroids/)** · Released **November 19, 2026** on [Hexagon](https://hexagonmath.org/2611.00653v1)  
   [PDF](featured%20papers/ehrhart-positivity-for-polypositroids/ehr_polypositroids.pdf) · [LaTeX](featured%20papers/ehrhart-positivity-for-polypositroids/ehr_polypositroids.tex) · [Priority note](featured%20papers/ehrhart-positivity-for-polypositroids/README.md#priority)
 - **Uniform matroids maximize Kazhdan–Lusztig polynomials coefficientwise**  
