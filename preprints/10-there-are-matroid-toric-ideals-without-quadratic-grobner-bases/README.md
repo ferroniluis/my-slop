@@ -8,7 +8,7 @@
 
 ## Featured manuscript
 
-**Binary spikes without flag unimodular triangulations**
+**Matroid polytopes without flag unimodular triangulations**
 
 **Counterexample to conjecture** · [PDF](../../featured%20papers/binary-spikes-without-flag-unimodular-triangulations/spike_triangulations.pdf) · [LaTeX](../../featured%20papers/binary-spikes-without-flag-unimodular-triangulations/spike_triangulations.tex) · [Verification](../../featured%20papers/binary-spikes-without-flag-unimodular-triangulations/README.md#verification)
 

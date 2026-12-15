@@ -1,6 +1,6 @@
 [All manuscripts](../../README.md) / [Preprint 10](../../preprints/10-there-are-matroid-toric-ideals-without-quadratic-grobner-bases/)
 
-# Binary spikes without flag unimodular triangulations
+# Matroid polytopes without flag unimodular triangulations
 
 **Counterexample to conjecture** · [PDF](spike_triangulations.pdf) · [LaTeX](spike_triangulations.tex)
 
