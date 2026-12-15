@@ -1,7 +1,7 @@
 """Check the signed bounded-cell formula against equivariant K-localization.
 
 Run python3 cochain-audit/check_euler.py with Python 3.10+ and no -O flag.
-Only the standard library and the neighbouring gupta-audit module are needed.
+The script uses the standard library and matroid_helpers.py in this directory.
 
 For each labelled matroid with neither loops nor coloops on 2 to 6 elements,
 and for U(3,7) and the Fano plane, compare the two polynomials
@@ -17,11 +17,8 @@ from functools import lru_cache, reduce
 from itertools import combinations
 from math import prod
 from operator import and_, xor
-from pathlib import Path
-import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "gupta-audit"))
-from check_gupta_minors import connected, localization_table, matroids
+from matroid_helpers import connected, localization_table, matroids
 
 
 def cases(n):

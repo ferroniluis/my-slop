@@ -96,13 +96,13 @@ Li and Shao report an earlier discovery date in the comments to their later publ
 
 **Public claim.** *First source found* · Andrew Berget and Alex Fink, 2024-12-16, §1.4, invoking the original Fink–Shaw–Speyer reduction. The deduction has a gap because the corrected reduction needs an extra hypothesis. [arXiv:2412.11759v1](https://arxiv.org/abs/2412.11759v1) · [arXiv:2411.19521v2](https://arxiv.org/abs/2411.19521v2)
 
-Anish Gupta gives a later proposed general proof, 2026-12-12, Theorem A. The sparse paving case appears in the source paper, v1 Theorem 13.15. Gao and Xie prove the split case, Theorem 1.1. [Zenodo record 25133033](https://doi.org/10.5281/zenodo.25133033) · [arXiv:2609.35550v1](https://arxiv.org/abs/2609.35550v1)
+The sparse paving case appears in the source paper, v1 Theorem 13.15. Gao and Xie prove the split case, Theorem 1.1. [arXiv:2609.35550v1](https://arxiv.org/abs/2609.35550v1)
 
 #### V1 Conjecture 13.13 (v2 13.14) — Tropical f-vector bounds
 
-**Public claim for hypersimplices, open in the wider formulation checked.** *First source found for the hypersimplex claim* · Berget and Fink, 2024-12-16, Theorem E, subject to the gap in the original Fink–Shaw–Speyer reduction. Gupta’s later Theorem B specifically addresses hypersimplices. [arXiv:2412.11759v1](https://arxiv.org/abs/2412.11759v1) · [Zenodo record 25133033](https://doi.org/10.5281/zenodo.25133033)
+**Public claim for hypersimplices, open in the wider formulation checked.** *First source found for the hypersimplex claim* · Berget and Fink, 2024-12-16, Theorem E, subject to the gap in the original Fink–Shaw–Speyer reduction. [arXiv:2412.11759v1](https://arxiv.org/abs/2412.11759v1)
 
-The literal v1 conjecture here quantifies over subdivisions of the base polytope of every connected matroid. The statement of Gupta’s Theorem B alone does not establish that larger scope.
+The v1 conjecture concerns subdivisions of the base polytope of every connected matroid. Hypersimplices cover only the uniform case.
 
 [Back to questions](#questions-and-progress)
 

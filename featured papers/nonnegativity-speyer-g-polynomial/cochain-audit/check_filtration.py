@@ -1,20 +1,17 @@
 """Direct exact cellular test of D_k, including the relative homology.
 
 Run using Python 3.10+ without -O. No third-party libraries are used.
-The adjacent audit supplies the labelled matroids and the external numerical
-benchmark. The construction of D and its boundary matrices below uses only
+The local matroid_helpers module supplies the labelled matroids and the
+numerical benchmark. The construction of D and its boundary matrices below uses only
 the rank function and w. It never uses the dimension or purity of T_k.
 """
 import argparse
 from collections import defaultdict
 from itertools import combinations
 from math import gcd
-from pathlib import Path
 from random import Random
-import sys
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'gupta-audit'))
-from check_gupta_minors import connected, matroids, paving_g, uniform_g
+from matroid_helpers import connected, matroids, paving_g, uniform_g
 
 
 def clipped_fan(M, radius):

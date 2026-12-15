@@ -40,8 +40,6 @@ The underlying calculation is Ferroni, Morales and Panova, 2025-03-20, Propositi
 
 The proof establishes nonnegativity of the top coefficient of the g-polynomial. Its deduction of the full tropical bounds invoked Fink–Shaw–Speyer, Theorem 1.5. After a sign error was identified, the latter theorem acquired a restriction in March 2026. [arXiv:2411.19521v2](https://arxiv.org/abs/2411.19521v2)
 
-A later proposed general proof appears in Anish Gupta, 2026-12-12, Pointed chambers, Speyer’s polynomial and the tropical f-vector conjecture, Theorem B. It has not been independently checked here. [Zenodo record 25133033](https://doi.org/10.5281/zenodo.25133033)
-
 ### Resolved questions
 
 #### Introduction — Ehrhart positivity for all matroid base polytopes (De Loera–Haws–Köppe)

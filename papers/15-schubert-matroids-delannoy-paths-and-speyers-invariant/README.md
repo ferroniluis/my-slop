@@ -44,13 +44,11 @@ Public sources checked on 14 December 2026. [How to read the statuses](../../REA
 
 The deduction used Fink–Shaw–Speyer’s Theorem 1.5. Their revised version adds a hypothesis after a sign error. The earlier unconditional claim cannot serve as a proof on that basis. [arXiv:2411.19521v2](https://arxiv.org/abs/2411.19521v2)
 
-Later proposed solution: Anish Gupta, 2026-12-12, Pointed chambers, Speyer’s polynomial and the tropical f-vector conjecture, Theorem B. The statement includes the equality criterion. This new proof has not been independently checked here. [Zenodo record 25133033](https://doi.org/10.5281/zenodo.25133033)
-
 #### Conjecture 1.3 — Nonnegativity of every coefficient of Speyer’s g-polynomial
 
 **Public claim.** [First source found](https://arxiv.org/abs/2412.11759) · The same 2024 argument in Berget–Fink, §1.4, claimed this via the now restricted Fink–Shaw–Speyer reduction. The omega coefficient alone does not establish the assertion.
 
-A later proposed general proof is Gupta, 2026-12-12, Theorem A. This is separate from signed evaluations at shifted arguments. [Zenodo record 25133033](https://doi.org/10.5281/zenodo.25133033)
+Conjecture 1.3 concerns the coefficients of $g_M(t)$. Conjecture 4.6 concerns a shifted polynomial.
 
 ### Resolved questions
 
