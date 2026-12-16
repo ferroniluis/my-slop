@@ -15,4 +15,4 @@ The PDF and LaTeX source are the original files from the Hexagon release.
 
 ## Priority
 
-I dispute that the [October 13 discovery date reported by Yao Li and Sihong Shao](https://arxiv.org/abs/2611.36392v2) establishes priority for [*Polypositroids are Ehrhart positive*](https://arxiv.org/abs/2611.36392v1), since [their revised paper confirms](https://arxiv.org/pdf/2611.36392v2#page=1) that this proof appeared on Hexagon on November 19, 2026, a week before their November 26 arXiv submission.
+The first proof is not (https://arxiv.org/abs/2611.36392v1), since [their revised paper confirms](https://arxiv.org/pdf/2611.36392v2) that this proof appeared on Hexagon on November 19, 2026, a week before their November 26 arXiv submission.
