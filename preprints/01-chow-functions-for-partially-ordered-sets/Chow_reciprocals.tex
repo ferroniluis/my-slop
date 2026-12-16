@@ -1,0 +1,279 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref}
+\usepackage{cleveref}
+\usepackage{enumitem}
+\usepackage[margin=1.65in]{geometry}
+\linespread{1.1}
+\hypersetup{
+    colorlinks=true,
+    linkbordercolor=white,
+    linkcolor=NavyBlue,
+    anchorcolor=black,
+    citecolor=NavyBlue,
+    filecolor=cyan,
+    menucolor=NavyBlue,
+    runcolor=cyan,
+    urlcolor=NavyBlue
+}
+
+\newtheoremstyle{teoremas}%
+{12pt}%
+{13pt}%
+{\itshape}%
+{}%
+{\bfseries}%
+{}%
+{.5em}%
+{}%
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}%
+{12pt}%
+{12pt}%
+{}%
+{}%
+{\bfseries}%
+{}%
+{.5em}%
+{}%
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title{Words and reciprocals of Chow polynomials}
+\dedicatory{\normalfont\sffamily\bfseries\color{NavyBlue}Proof of Conjecture}
+\hypersetup{pdfsubject={Proof of Conjecture},
+    pdftitle={Words and reciprocals of Chow polynomials}}
+\date{December 16, 2026}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\W}{\mathscr W}
+\newcommand{\R}{\mathscr R}
+\newcommand{\wh}{\widehat}
+\DeclareMathOperator{\Tor}{Tor}
+
+\begin{document}
+\begin{abstract}
+Let $H_P(x)$ be the Chow polynomial of a finite graded bounded poset $P$.
+We interpret the coefficient of $x^k$ in $1/H_P(-x)$ as the number of
+words of length $k$ on the elements of rank at least two satisfying a
+parity condition on their runs. If $N$ is the size of this alphabet,
+we show that $(1-x)^N/H_P(-x)$ counts a subclass of the same words.
+For lattices of flats, the first interpretation gives a formula for the
+Betti numbers of the residue field over the matroid Chow ring.
+\end{abstract}
+\maketitle
+
+\section{The reciprocal series}
+
+Let $P$ be a finite graded bounded poset with minimum $\wh 0$, maximum
+$\wh 1$ and rank function $\rho$ normalized by $\rho(\wh 0)=0$. We write $H_P(x)$ for its $\chi$-Chow polynomial in the
+sense of Ferroni, Matherne and Vecchi~\cite{FMV}.
+When $P$ is the lattice of flats of a simple matroid $M$, this polynomial
+is the Hilbert series of the Chow ring $R$ of $M$ over $\Q$
+\cite[Theorem~4.9]{FMV}. By the Koszulness theorem of Mastroeni and
+McCullough \cite[Theorem~1.1 and (2.1)]{MM},
+\[
+ \frac{1}{H_P(-x)}
+ =\sum_{k\geq 0}\dim_{\Q}\Tor_k^R(\Q,\Q)\,x^k.
+\]
+Does this reciprocal still have nonnegative coefficients for an
+arbitrary $P$? We answer this question by counting words on the alphabet
+$A=\{p\in P:\rho(p)\geq 2\}$. By the chain formula \eqref{eq:chain},
+its size is $N=|A|=[x]H_P(x)$.
+
+\begin{theorem}\label{thm:main}
+For every finite graded bounded poset $P$ we have
+\[
+ \frac{(1-x)^N}{H_P(-x)}\in\Z_{\geq 0}[\![x]\!].
+\]
+In particular, if $N\geq 1$, then for all $k\geq 0$ we have
+\[
+ [x^k]\frac{1}{H_P(-x)}\geq\binom{N+k-1}{k}.
+\]
+For each fixed $k\geq 2$, equality holds if and only if $A$ is a chain.
+\end{theorem}
+
+\section{Admissible words}
+
+For each $p\in A$,
+choose a lower cover $q_p\lessdot p$ in $P$. For distinct $p,s\in A$, set
+\begin{equation}\label{eq:m}
+ m(p,s)=
+ \begin{cases}
+ 0 & \text{if }s\nless p,\\
+ 1 & \text{if }s\leq q_p,\\
+ \rho(p)-\rho(s)-1 & \text{if }s<p\text{ and }s\nleq q_p.
+ \end{cases}
+\end{equation}
+
+\begin{definition}
+Write a word on $A$ as a product of its maximal constant runs
+$w=p_1^{a_1}\cdots p_t^{a_t}$. We say that $w$ is \emph{admissible} if
+\[
+ \min\{a_{i+1},m(p_i,p_{i+1})\}\quad\text{is even for }1\leq i<t.
+\]
+We denote the set of admissible words, including the empty word, by $\W$.
+\end{definition}
+
+\begin{theorem}\label{thm:words}
+For every choice of the lower covers we have
+\[
+ \frac{1}{H_P(-x)}=\sum_{w\in\W}x^{|w|}.
+\]
+\end{theorem}
+
+The first run has arbitrary length. For distinct $p,s\in A$, a run of
+$p$ may be followed by a run of $s$ of any length if $s\nless p$.
+If $s\leq q_p$ this transition is forbidden. When $s<p$ and $s\nleq q_p$,
+a rank difference of three allows every length except one, whereas a
+rank difference of four allows only length two.
+
+For example, if $P$ has rank three with coatoms $a_1,\ldots,a_d$ and
+$q_{\wh 1}=a_1$, admissibility amounts to avoiding the consecutive pair
+$\wh 1 a_1$. Thus the number of admissible words of length $k$ is
+$[x^k](1-(d+1)x+x^2)^{-1}$.
+
+\section{From chains to runs}
+
+Write $[d]_t=\sum_{j=0}^{d-1}t^j$. By \cite[Theorem~4.1]{FMV} we have
+\begin{equation}\label{eq:chain}
+ H_P(x)=
+ \sum_{\wh 0=p_0<p_1<\cdots<p_k\leq\wh 1}
+ \prod_{i=1}^k x[\rho(p_i)-\rho(p_{i-1})-1]_x,
+\end{equation}
+with the empty product equal to one. Write $[d]=[d]_{-x}$ and $F=H_P(-x)$.
+For $p\in A$, let $-xB_p$ be the contribution to $F$ of the chains ending
+at $p$. Since $[0]=0$, grouping by the penultimate element gives
+\begin{equation}\label{eq:rec}
+ F=1-x\sum_{p\in A}B_p,\qquad
+ B_p=[\rho(p)-1]-x\sum_{s<p}[\rho(p)-\rho(s)-1]B_s,
+\end{equation}
+where all sums over $s$ are restricted to $A$.
+
+\begin{lemma}\label{lem:cover}
+For each $p\in A$ we have
+\[
+ B_p=1-x\sum_{s\neq p}[m(p,s)]B_s.
+\]
+\end{lemma}
+\begin{proof}
+For $\rho(p)=2$ both sides equal one. Otherwise, write $r=\rho(p)$
+and $q=q_p$. Since $\rho(q)=r-1$, the coefficient of $B_q$ in the
+recurrence for $B_p$ is zero. Using $[d+1]=1-x[d]$ and then
+\eqref{eq:rec} for $q$ yields
+\begin{align*}
+ & [r-1]-x\sum_{s<q}[r-\rho(s)-1]B_s\\
+ &\qquad=1-x\sum_{s<q}B_s
+   -x\biggl([r-2]-x\sum_{s<q}[r-\rho(s)-2]B_s\biggr)\\
+ &\qquad=1-x\sum_{s\leq q}B_s.
+\end{align*}
+The remaining terms are unchanged, as required by \eqref{eq:m}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:words}]
+Set $U_p=(1-x)B_p/F$. Subtract the expression for $F$ in
+\eqref{eq:rec} from the formula for $B_p$ in Lemma~\ref{lem:cover}.
+Moving $xB_p$ to the left and dividing by $F$ gives
+\begin{equation}\label{eq:tails}
+ U_p=1+\sum_{s\neq p}\frac{x(1-[m(p,s)])}{1-x}\,U_s.
+\end{equation}
+For every $m\geq 0$ we have
+\begin{equation}\label{eq:parity}
+ \frac{x(1-[m])}{1-x}
+ =\sum_{\substack{\ell\geq 1\\ \min\{\ell,m\}\text{ even}}}x^\ell.
+\end{equation}
+Indeed, for $\ell\geq 1$ the coefficient on the left is
+$1-\sum_{j=0}^{\min\{\ell,m\}-1}(-1)^j$.
+
+Consider the possible continuations after a completed run of $p$.
+We may stop or append a run $s^\ell$ with $s\neq p$ and
+$\min\{\ell,m(p,s)\}$ even, and then continue after $s$.
+By \eqref{eq:parity} the generating functions of these continuations
+satisfy \eqref{eq:tails}. The system determines them uniquely by
+induction on degree, since every transition has zero constant term.
+Thus $U_p$ counts precisely these continuations. Allowing an arbitrary
+first run, we obtain
+\[
+ \sum_{w\in\W}x^{|w|}
+ =1+\frac{x}{1-x}\sum_{p\in A}U_p
+ =1+\frac{x}{F}\sum_{p\in A}B_p
+ =\frac{1}{F}.\qedhere
+\]
+\end{proof}
+
+\section{Reduced words}
+
+Fix a linear extension of $A$ and identify its letters with
+$1,\ldots,N$ in that order. Cut an admissible word immediately before
+each strict left-to-right maximum, including its first letter.
+Each block begins with its largest letter and these initial letters
+increase strictly from block to block. Call the word \emph{reduced}
+if each block ends with a letter strictly smaller than its first.
+Let $\R$ be the set of reduced admissible words.
+
+\begin{theorem}\label{thm:reduced}
+For every choice of the lower covers and the linear extension,
+\[
+ \frac{(1-x)^N}{H_P(-x)}=\sum_{w\in\R}x^{|w|}.
+\]
+\end{theorem}
+\begin{proof}
+From the block beginning with $i$, remove all trailing copies of $i$
+and record their number $b_i$. If the block is constant, it disappears.
+Put $b_i=0$ if there is no such block. Each surviving block retains
+its initial letter, and each new boundary between blocks is an ascent.
+By \eqref{eq:m} an ascent imposes no condition on the next run.
+Hence the resulting word is admissible and reduced.
+
+Conversely, given a reduced word and $(b_1,\ldots,b_N)\in\Z_{\geq 0}^N$,
+append $i^{b_i}$ to the block beginning with $i$, inserting a new block
+$i^{b_i}$ in order if the block is absent and $b_i>0$.
+Every new transition between distinct letters is an ascent. The two
+operations are inverse, and the original length is the reduced length
+plus $\sum_i b_i$. The assertion follows from Theorem~\ref{thm:words}.
+\end{proof}
+
+For example, in the rank-three case of Section~2 with $d=2$, label
+$a_1,a_2,\wh 1$ by $1,2,3$ respectively. The forbidden pair is $31$.
+The word $11\mid2122\mid3233$ reduces to $21\mid32$ with
+$(b_1,b_2,b_3)=(2,2,2)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Theorem~\ref{thm:reduced} gives the first assertion. The empty reduced word
+contributes $(1-x)^{-N}$ to $1/H_P(-x)$, giving the bound. If $A$ is a chain, every
+strict descent from $p$ ends at some $s\leq q_p$, so the admissible words
+are exactly the weakly increasing words. Otherwise take two incomparable
+letters ordered $i>j$ in the linear extension. Then $ij$ is a reduced admissible
+word. Its contribution $x^2(1-x)^{-N}$ is positive in every degree $k\geq 2$.
+\end{proof}
+
+\begin{thebibliography}{FMV24}
+
+\bibitem[FMV24]{FMV}
+L.~Ferroni, J.~P.~Matherne and L.~Vecchi,
+\emph{Chow functions for partially ordered sets},
+\href{https://arxiv.org/abs/2411.04070v3}{arXiv:2411.04070v3}.
+
+\bibitem[MM23]{MM}
+M.~Mastroeni and J.~McCullough,
+\emph{Chow rings of matroids are Koszul},
+\href{https://doi.org/10.1007/s00208-022-02506-5}{Math. Ann. \textbf{387} (2023), 1819--1851}.
+
+\end{thebibliography}
+\end{document}

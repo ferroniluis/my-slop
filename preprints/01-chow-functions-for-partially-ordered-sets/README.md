@@ -22,6 +22,12 @@
 
 **Remark 3.18.** The draft gives a Z-polynomial with a central dip despite nonnegative Kazhdan–Lusztig–Stanley functions. It also gives a sufficient condition for unimodality of augmented Chow functions.
 
+### M39 · Words and reciprocals of Chow polynomials
+
+**Proof of Conjecture** · [PDF](Chow_reciprocals.pdf) · [LaTeX](Chow_reciprocals.tex)
+
+**Reciprocal positivity.** For a finite graded bounded poset $P$, the draft interprets the coefficients of $1/H_P(-x)$ as counts of words on the $N$ elements of rank at least two. A bijection shows that $(1-x)^N/H_P(-x)$ counts reduced words. The proof starts from the chain formula in Theorem 4.1 of the preprint.
+
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
 ## Questions and progress
