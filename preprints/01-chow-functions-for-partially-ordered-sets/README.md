@@ -34,6 +34,12 @@
 
 **Face vectors.** The draft uses Theorem 4.25 of the preprint to realize the $\gamma$-vector of the Chow polynomial of every Cohen–Macaulay poset as an $f$-vector. The complex is balanced when the last possible $\gamma$-coefficient is nonzero. A rank-seven example shows that a nonnegative flag $h$-vector alone does not suffice. Section 4 gives $R$-labelled counterexamples with strictly positive flag $h$-vectors in every rank at least 23.
 
+### M41 · Koszul duality and the reciprocal of a Chow polynomial
+
+**Partial result** · [PDF](Chow_Koszul.pdf) · [LaTeX](Chow_Koszul.tex)
+
+**Section 4.6.** The draft constructs an algebra with Hilbert series $1/H_P(-t)$ for every finite graded bounded poset and characterizes its Koszulness by the homology of rank selections. For upper semimodular lattices it gives a Koszul filtration and standard words for the Chow dual. These words agree with the counts in [M39](Chow_reciprocals.pdf) even after fixing the first letter.
+
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
 ## Questions and progress
@@ -57,6 +63,8 @@ Public sources checked on 14 December 2026. [How to read the statuses](../../REA
 **Partial.** *First source found for abstract existence* · Adam Schweitzer and Lorenzo Vecchi, 2026-01-02, [arXiv:2601.00782v1](https://arxiv.org/abs/2601.00782v1), Theorem 1.1 and Corollary 1.2.
 
 The first version gives a Gorenstein algebra with strong Lefschetz. Version 2, Corollary 1.2, gives the Kähler package. A natural construction extending the matroid Chow ring remains open. This concerns the ordinary characteristic Chow polynomial, separately from Question 4.16. [arXiv:2601.00782v2](https://arxiv.org/abs/2601.00782v2)
+
+Repository draft [M41](Chow_Koszul.pdf) gives commutative Koszul realizations of $H_P(t)$ for Cohen–Macaulay posets and for all posets of rank five. Its separate construction for upper semimodular lattices recovers the matroid Chow ring on geometric lattices. The unrestricted extension remains open.
 
 #### Question 5.10 — Realization as the h-vector of a simplicial polytope
 

@@ -1,0 +1,746 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref}
+\usepackage{cleveref}
+\usepackage{enumitem}
+\usepackage[margin=1.65in]{geometry}
+\linespread{1.1}
+\hypersetup{
+    colorlinks=true,
+    linkbordercolor=white,
+    linkcolor=NavyBlue,
+    anchorcolor=black,
+    citecolor=NavyBlue,
+    filecolor=cyan,
+    menucolor=NavyBlue,
+    runcolor=cyan,
+    urlcolor=NavyBlue
+}
+
+\newtheoremstyle{teoremas}%
+{12pt}%
+{13pt}%
+{\itshape}%
+{}%
+{\bfseries}%
+{}%
+{.5em}%
+{}%
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}%
+{12pt}%
+{12pt}%
+{}%
+{}%
+{\bfseries}%
+{}%
+{.5em}%
+{}%
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title[Koszul duality and Chow polynomials]{Koszul duality and the reciprocal of a Chow polynomial}
+\dedicatory{\normalfont\sffamily\bfseries\color{NavyBlue}Partial result}
+\hypersetup{pdfsubject={Partial result},
+    pdftitle={Koszul duality and the reciprocal of a Chow polynomial}}
+\emergencystretch=1em
+\date{December 16, 2026}
+\newcommand{\kk}{\mathbb Q}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\C}{\mathcal C}
+\newcommand{\g}{\mathfrak g}
+\newcommand{\HH}{\mathbf H}
+\newcommand{\wh}{\widehat}
+\newcommand{\dd}{\mathrm d}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hilb}{Hilb}
+\DeclareMathOperator{\Sym}{Sym}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\ann}{ann}
+\begin{document}
+\begin{abstract}
+For every finite graded bounded poset $P$ we construct a graded Lie superalgebra
+whose enveloping algebra has Hilbert series $1/H_P(-t)$. Its minimal
+generators and relations are governed by the homology of rank selections.
+It is Koszul exactly when every selection of ranks in $\{2,\ldots,r-1\}$
+with no consecutive pair is Cohen--Macaulay. In that case the quadratic dual
+is a commutative strong Lefschetz algebra with Hilbert series $H_P(t)$.
+We also give a Koszul filtration for the usual Chow presentation on
+semimodular lattices and a quadratic word model for unions of chains.
+\end{abstract}
+\maketitle
+
+\section{The reciprocal algebra}
+
+Work over $\kk$. Let $P$ be finite, graded and bounded of rank $r\ge 1$, put $d=r-1$, and write
+$A=P_{\ge 2}$, $N=|A|$. In rank zero set $\B(P)=\kk$.
+We use the characteristic Chow polynomial of Ferroni, Matherne and
+Vecchi \cite{FMV}. Let $C_j$ be the permutation space of decorated chains
+\[
+ \wh0=p_0<p_1<\cdots<p_k\le\wh1,\qquad
+ 1\le a_i<\rho(p_i)-\rho(p_{i-1}),\qquad \sum_i a_i=j.
+\]
+Write $\HH_P(t)=\sum_j[C_j]t^j$ in the representation ring of
+$G=\Aut P$. Its dimension is $H_P(t)$ by \cite[Theorem 4.1]{FMV}.
+In particular $C_1=\kk A$.
+
+The run formula in \cite{Words} counts $1/H_P(-t)$ by words on $A$.
+Choose $q_p\lessdot p$ for each letter $p$. A run $s^a$ following
+a $p$-run is unrestricted if $s\nless p$, forbidden if $s\le q_p$,
+and otherwise allowed if $\min(a,\rho(p)-\rho(s)-1)$ is even.
+In two rank-five chains sharing only their endpoints, take $s$ of
+rank two opposite $q_{\wh1}$. Then $\wh1ss$ is allowed but $\wh1s$
+is forbidden. Thus these words cannot themselves be standard words.
+We interpret both reciprocal series in \cite{Words} algebraically.
+
+Call $S\subseteq\{2,\ldots,d\}$ sparse if it has no consecutive members.
+Let $\Delta_S$ be the order complex on the ranks in $S$, with
+$\widetilde H_{-1}(\Delta_\varnothing)=\kk$. Write
+$D(S)=\bigcup_{i\in S}\{i-1,i\}$. A pair $(S,J)$ is compatible when
+$S$ is sparse and $J\subseteq [d]\setminus D(S)$.
+
+\begin{theorem}\label{main}
+There is a connected, locally finite enveloping algebra
+$\B(P)=U(\g(P))$, natural under poset isomorphisms, with
+\[
+ \Hilb_G(\B(P),t)=\HH_P(-t)^{-1}.
+\]
+In internal weight $j$ there is a $G$-equivariant isomorphism
+\begin{equation}\label{tor}
+ \Tor^{\B(P)}_n(\kk,\kk)_j
+ \cong\!\!\!\!
+ \bigoplus_{\substack{(S,J)\ \mathrm{compatible}\\|S|+|J|=j}}
+ \widetilde H_{n-|J|-1}(\Delta_S;\kk).
+\end{equation}
+Thus $\B(P)$ is Koszul if and only if every $\Delta_S$ for sparse
+$S$ is Cohen--Macaulay. This holds in particular if $P$ is
+Cohen--Macaulay.
+\end{theorem}
+
+For instance, the space of indecomposables of weight $j>1$ is the sum of the spaces $\widetilde H_0(\Delta_S)$ with $|S|=j$. The algebra
+is generated in weight one if and only if every two nonconsecutive
+ranks in $\{2,\ldots,d\}$ induce a connected comparability graph.
+Indeed the graphs on any larger sparse selection are unions of these
+graphs with overlapping vertex sets.
+
+\subsection{Construction}
+Use one color for each internal rank $2,\ldots,d$ and one additional
+color for each $j\in[d]$, written $z_j$. Compatibility is pairwise,
+so the compatible sets are the cliques of a graph.
+For a clique $Q=(S,J)$ form the commutative ring
+\[
+ R_Q=\kk[\Delta_S]\otimes\kk[z_j:j\in J]/(z_j^2:j\in J).
+\]
+Its defining ideal is quadratic monomial. The associative quadratic dual
+$R_Q^!$ is $U(L_Q)$, where $L_Q$ is generated in degree one by odd
+$X_p$ for $\rho(p)\in S$ and odd $Z_j$ for $j\in J$. Impose
+\[
+ [X_p,X_q]=0\quad(p\le q),\qquad
+ [X_p,Z_j]=0,\qquad [Z_j,Z_l]=0\quad(j\ne l).
+\]
+Here the bracket on odd elements is the anticommutator. There is no
+relation on $[Z_j,Z_j]$. With $E_S$ abelian on odd $e_i$, $i\in S$, set
+\[
+ K_Q=\ker\big(L_Q\longrightarrow E_S,\quad
+ X_p\longmapsto e_{\rho(p)},\quad Z_j\longmapsto0\big).
+\]
+Take $\g(P)$ to be the colimit of the $K_Q$ over all cliques under
+inclusion. Equivalently take their free product and identify the
+copies from common subcliques. Dropping colors by sending their
+generators to zero gives compatible retractions. The grading is
+positive. Parity is weight modulo two, and each weight space is finite dimensional.
+
+\subsection{Calculation on a clique}
+PBW makes $U(L_Q)$ free as a left $U(K_Q)$-module, with quotient by
+the right ideal $U(K_Q)_+U(L_Q)$ equal to $\bigwedge E_S$. Restrict
+the Koszul resolution of $\kk$ over $R_Q^!$ and tensor with $\kk$
+over $U(K_Q)$. In homological degree $n$ and weight $j$ we obtain
+\[
+ \bigwedge^{j-n} E_S\otimes (R_Q)_n^*.
+\]
+The dual differential is the Koszul differential for
+$\theta_i=\sum_{\rho(p)=i}x_p$ on $R_Q$. Indeed multiplication
+by $X_p$ becomes exterior multiplication by $e_{\rho(p)}$, and $Z_j$
+acts by zero. This is the restriction argument of
+\cite[Section 4]{Vyl} with colors. The colorful Hochster formula
+\cite[Theorem 3.3]{AR} now gives \eqref{tor} for all subcliques of $Q$.
+Explicitly, in a squarefree set of rank colors $T$, a basis is indexed
+by chains of ranks $F\subseteq T$, with exterior factor on $T\setminus F$.
+Up to the orientation signs this is the augmented simplicial cochain
+complex of $\Delta_T$. Each squarefree $z$-monomial contributes its
+degree to both indices. Repeated rank colors give contractible strands,
+since multiplication by $\theta_i$ is bijective between consecutive
+positive powers of color $i$.
+
+\subsection{Gluing}
+For a collection of colors $W$ let $B_W$ be the same construction
+on the induced graph, including all its cliques. If $a,b\in W$ are
+incompatible, delete $a$, $b$, or both, and call the resulting algebras
+$B_1,B_2,B_0$, respectively. Enveloping algebras preserve colimits, so
+\[
+ B=B_W=B_1*_{B_0}B_2 .
+\]
+All inclusions split by color deletion, also at the Lie level. By PBW,
+$B$ is free over each $B_i$ on either side. There is an exact sequence
+of left $B$-modules
+\begin{equation}\label{mv}
+ 0\to B\otimes_{B_0}\kk\longrightarrow
+ (B\otimes_{B_1}\kk)\oplus (B\otimes_{B_2}\kk)
+ \longrightarrow\kk\to0,
+\end{equation}
+with opposite signs in the first map and sum of augmentations in the
+second. To see this, put $M_i=\ker(B_i\to B_0)$. The amalgam is the
+direct sum of $B_0$ and all nonempty alternating tensors of $M_1,M_2$
+over $B_0$. This follows directly by concatenation and multiplication
+of adjacent factors from the same ideal, which gives the universal
+property. After tensoring on the right over $B_0$ with $\kk$, passage
+to $B\otimes_{B_i}\kk$ deletes precisely the words ending in $M_i$.
+This proves \eqref{mv}, including its assertion on the empty word.
+
+Apply $\Tor^B(\kk,-)$ and use freeness. The maps out of
+$\Tor^{B_0}(\kk,\kk)$ are split injections in each component, by
+the retractions. Hence $\Tor^B$ is the sum of the two Tor spaces
+with their common subspace identified. All maps preserve color multidegrees. On support inside an induced
+subgraph the normalized bar complex is exactly that of its subalgebra,
+since all color degrees are nonnegative and deletion acts there as
+the identity. Induction proves \eqref{tor},
+since no compatible support contains both $a$ and $b$.
+
+\subsection{Euler characteristic and diagonality}
+Let $f_T$ be the class of the permutation representation on chains with rank set $T$. Put
+$\beta_S=\sum_{T\subseteq S}(-1)^{|S|-|T|}f_T$.
+The equivariant version of \cite[Theorem 4.25]{FMV} reads
+\begin{equation}\label{gamma}
+ \HH_P(t)=\sum_{S\ \mathrm{sparse}}\beta_S\,t^{|S|}(1+t)^{d-2|S|}.
+\end{equation}
+Indeed a decorated chain corresponds to a subset of $[d]$ by replacing
+$p_i^{a_i}$ with the run of $a_i$ positions ending at $\rho(p_i)-1$.
+Label each run end by its element of $P$, omitting the forced top.
+For a given binary string the internal labels are counted by $f_T$,
+where $T$ records the occurrences of $10$ at positions $i-1,i$.
+Expanding $f_T=\sum_{S\subseteq T}\beta_S$ proves \eqref{gamma}.
+
+The alternating Tor series in \eqref{tor} is therefore $\HH_P(-t)$.
+The Euler identity for the bar resolution gives the claimed reciprocal.
+Diagonality means exactly that every sparse selection has reduced
+homology concentrated in its top dimension. For a fixed sparse $S$
+this condition on all $T\subseteq S$ says, by \cite[Theorem 3.3]{AR},
+that the Stanley--Reisner ring of $\Delta_S$ is free over its rank
+parameters. Equivalently it is Cohen--Macaulay. Rank selection preserves
+Cohen--Macaulayness, proving the last assertion of \Cref{main}.
+\hfill$\square$
+
+\begin{corollary}\label{reduced}
+For every $g\in G$, let $\HH_P(g,t)$ count the decorated chains fixed
+by $g$. Then
+\[
+ g\longmapsto
+ \frac{\det(1-tg\mid \kk A)}{\HH_P(g,-t)}
+\]
+is the series of characters of actual rational $G$-modules.
+\end{corollary}
+\begin{proof}
+Put $V=\kk A$. By PBW, $\g_1=V$ up to isomorphism and
+$[\g_2]=[\Sym^2 V]-[C_2]$, by comparing coefficients of degree two.
+Multiplying the exterior factor for $\g_1$ by the determinant gives
+$\det(1-t^2g^2\mid V)$. Hence the symmetric algebra factor for
+$\g_2$ is replaced by the one for
+$\g_2-\psi^2 V=\bigwedge^2 V-C_2$, where
+$\psi^2 V=\Sym^2 V-\bigwedge^2 V$ has character $g\mapsto\mathrm{tr}(g^2|V)$.
+This difference is effective. Send a two-element chain to the wedge
+of its elements in increasing order and a square $p^2$ to
+$\sum_{q\lessdot p}q\wedge p$. These images have disjoint nonempty
+supports. All higher PBW factors are unchanged.
+\end{proof}
+
+At the identity this gives the reduced series $(1-t)^N/H_P(-t)$
+of \cite{Words}. Permutation bases would be too much to expect.
+For the swap of the two chains in rank five the full reciprocal
+character is $(1+t)/(1+t^5)$, with coefficient $-1$ in degree five.
+
+\section{Two commutative algebras}
+
+\begin{theorem}\label{primal}
+Suppose $\Delta_S$ is Cohen--Macaulay for each sparse $S$.
+Then $\A(P)=\B(P)^!$ is a commutative Koszul algebra with Hilbert
+series $H_P(t)$. It is generated by $z_1,\ldots,z_d$ and $x_p$ for
+$2\le\rho(p)\le d$, with the relations
+\begin{align*}
+ z_j^2&=0,\qquad \theta_i=0,\\
+ x_p x_q&=0 &&\text{if $p,q$ are incomparable or their ranks differ by one},\\
+ x_p z_j&=0 &&\text{if $j\in\{\rho(p)-1,\rho(p)\}$}.
+\end{align*}
+The element $z_1+\cdots+z_d$ is strong Lefschetz.
+\end{theorem}
+\begin{proof}
+On a clique $Q$, the Tor calculation shows that $U(K_Q)$ is Koszul,
+hence quadratic. Its generators form the kernel in degree one of the
+map to $E_S$. Since $U(K_Q)$ embeds in $R_Q^!$, its quadratic relations
+are obtained by intersecting those of $R_Q^!$ with the tensor square of
+this kernel. Dualizing gives $R_Q/(\theta_i:i\in S)$. The colimit
+identifies the generators of each color and takes the union of the
+relations on cliques. In the quadratic dual this kills all products of
+incompatible colors, giving exactly the displayed presentation.
+Koszul duality and \Cref{main} give the Hilbert series.
+
+In each rank color a nonzero monomial uses at most one variable, since
+$x_p^2=x_p\theta_{\rho(p)}=0$. Group monomials by their exact rank
+support $S$. The summand is a vector space in degree $|S|$, tensored with
+the square-zero-variable ring on $[d]\setminus D(S)$. Indeed all relations
+are homogeneous in the separate colors and no further relations involve
+the surviving $z_j$. On this summand the indicated operator is the
+usual Lefschetz operator on a product of $d-2|S|$ projective lines.
+All summands have center $d/2$.
+\end{proof}
+
+This construction retains the full graded $G$-character of the decorated
+chains. It can change the multiplication even on geometric lattices.
+In rank three with several coatoms, their differences give a nonzero
+degree-one socle. The matroid Chow ring has Poincar\'e duality.
+The general existence of a K\"ahler algebra with the required dimensions
+was proved by Schweitzer and Vecchi \cite{SV}.
+
+\subsection{The example and a commutative model in rank five}
+For two chains of rank five with only common endpoints,
+\[
+ H_P(t)=(1+t)^4+3t(1+t)^2-t^2.
+\]
+In \eqref{tor}, $\Delta_{\{2,4\}}$ consists of two disjoint edges.
+It contributes one generator to $\Tor_1$ in internal degree two.
+The presentation of \Cref{primal} would miss the subtraction of $t^2$.
+The following different multiplication handles this and every rank-five
+poset. We use a Koszul filtration, i.e., a family of ideals generated by
+linear forms, including zero and the maximal graded ideal, such that for
+each nonzero member $I$ there is a member $J$ with $I=J+(u)$,
+$u\notin J$ linear, and $J:u$ also in the family. The quotients have
+linear resolutions by the Tor sequences for
+\begin{equation}\label{colon}
+ 0\longrightarrow R/(J:u)(-1)\xrightarrow{u}R/J\longrightarrow R/I
+ \longrightarrow0
+\end{equation}
+and induction on the homological degree, then on $\dim I_1$.
+
+\begin{proposition}\label{five}
+In rank five there is a commutative Koszul algebra, natural under
+isomorphisms, with degree one isomorphic to $\kk A$ and Hilbert series $H_P$.
+\end{proposition}
+\begin{proof}
+Let $\Gamma$ be the bipartite comparability graph of ranks two and four.
+Write $c$ for its number of components, $b$ for its cycle rank, and
+$C$ for the augmentation subspace of the permutation space of its components.
+Each rank-three element belongs to a unique component, since its lower
+and upper neighbors form a complete bipartite graph. Each component
+meets all three ranks. In ranks two, three and four let $X,Y,Z$
+respectively be the subspaces of functions summing to zero on each
+component. In each rank the remaining summand is $\kk\oplus C$.
+
+Start with $F=\kk[a,l,m,n]/(a^2,l^2,m^2,n^2)$.
+Adjoin $X,Y,V,W$, with $V,W$ copies of $C$, as degree-one generators
+with all mutual products zero, including squares. The first three
+spaces freely generate modules over the variables $a,l$ only, and $W$
+is killed by all four variables. Call this ring $B$.
+
+Finally adjoin $Z,U$, with $U=C$, generating an ideal of square zero.
+Over $F$ these generate free modules over $F/(a,l)$ and $F/(n,m-a)$
+respectively. The only allowed products with $X,Y,V,W$ are the following.
+\begin{itemize}[leftmargin=1.5em]
+\item $X\otimes Z$ maps by orthogonal projection in the coordinate basis onto the $b$-dimensional
+space of matrices supported on edges of $\Gamma$ with zero row and column
+sums. This space lies in $X\otimes Z$. All four core variables kill it.
+\item $U\otimes V$ maps onto a space of dimension $c-1$. For $c\ge3$
+use pointwise multiplication followed by projection to $C$, which is
+onto by multiplying $e_i-e_j$ and $e_i-e_k$ for distinct indices.
+For $c=2$ keep the whole tensor product and for $c=1$ use zero.
+This image generates a free module over $\kk[l]/(l^2)$.
+\end{itemize}
+These instructions impose just the kernels of the indicated maps in
+degree two. The stated actions on the images follow by taking the sum
+of the annihilators of the two factors in $F$. Thus by counting monomials
+with zero, one or two new factors, the Hilbert series is
+\[
+ (1+t)^4+(N-4)t(1+t)^2+(b-c+1)t^2=H_P(t).
+\]
+Here each copy in $W$ loses $2t^2+t^3$ relative to $t(1+t)^2$,
+and the $UV$ products restore $t^2+t^3$ per copy. The equality follows
+from \eqref{gamma}, since $\beta_{\{2,4\}}=b-c+1$.
+
+For Koszulness, $B$ has a filtration by ideals generated by subsets
+of the four core variables and arbitrary subspaces of the individual
+extra spaces. In adapted bases these are variable ideals in a quadratic
+monomial ring. Include also
+\[
+ (n,m\pm a,X,Y,W,V'),\qquad V'\subseteq V.
+\]
+Deleting $m\pm a$ gives the opposite sign in the colon, as one checks
+in the square-zero-variable ring on $a,l,m$ and on its modules on
+$a,l$. Pull this family back modulo $(Z,U)$, and include ideals
+generated by $Z'\oplus U'$ for arbitrary subspaces of $Z,U$.
+On adding one generator in $Z$ the colon modulo $(Z,U)$ is
+$(a,l,Y,V,W,X')$ for a subspace $X'$ determined by the projection.
+For a generator in $U$ it is $(n,m-a,X,Y,W,V')$. Indeed one takes
+the inverse image of the products of the previous subspace in the
+corresponding bilinear map, with the same condition on the $l$-multiple
+in the second case. These are precisely ideals in the given family.
+\end{proof}
+
+\section{Standard words for the actual Chow dual}
+
+Here we use the order of the lattice itself to retain the matroid
+multiplication. Suppose $P$ is an upper semimodular lattice. Put
+$g_t=\sum_{v\ge t}x_v$, with variables indexed by $A$, and set $x_{\wh0}=1$.
+Consider the commutative quotient $R(P)$ by
+\begin{equation}\label{fy}
+ x_s x_t\quad(s\parallel t),\qquad
+ x_s g_t^{\rho(t)-\rho(s)}
+ \quad(s<t,\ s,t\in A\cup\{\wh0\}).
+\end{equation}
+This is the atom-free Chow ring on geometric lattices \cite[Corollary 4.4]{MM}.
+
+Fix a linear extension of $P$. Within each rank put $h$ before $k$
+if the first element in the symmetric difference of their principal
+ideals belongs to $\downarrow h$. Write $h(p,f)$ for the first lower
+cover of $p$ above or equal to $f$, and $h(p)$ for its first lower cover.
+
+\begin{theorem}\label{geometric}
+For every finite upper semimodular lattice, $R(P)$ is Koszul with
+Hilbert series $H_P(t)$. In the tensor algebra on the dual letters
+$Y_p$, order letters by increasing rank, with earlier elements larger
+within a rank. The degree-lexicographic initial ideal of the defining
+ideal of $R(P)^!$ is generated by the words below, written using indices alone.
+\begin{align*}
+ pp&\quad(\rho(p)\ge3),\\
+ pf&\quad(f<p,\ \rho(p)-\rho(f)\ge2),\\
+ p\,h(p,f)\,f&\quad(f<p,\ \rho(p)-\rho(f)=2),\\
+ p\,h(p)\,h(p)&\quad(\rho(p)=3).
+\end{align*}
+All letters belong to $A$. The avoiding words have series $1/H_P(-t)$
+and are equinumerous with the admissible words of \cite{Words} in each
+length, even after fixing the first letter.
+\end{theorem}
+
+For Boolean lattices, prioritizing the singleton sets in decreasing
+order makes the middle letter in the third line $F\cup\{j\}$ when
+$p=F\cup\{i,j\}$, $i<j$, and $f=F$. For $i<j<k$ the last pattern becomes
+$\{i,j,k\}\{j,k\}\{j,k\}$. This proves the standard-monomial
+assertion of \cite[Conjecture 6.8]{REU}, with the containment condition
+in the second line understood.
+
+\begin{proof}
+\emph{The basis.}
+For $r\le1$ the result is immediate. On $A$ the function $X\mapsto\rho(\bigvee X)$, with empty join $\wh0$,
+is a polymatroid rank function by submodularity of lattice rank. Its flats
+are the principal ideals in $A$ together with the empty set. For the
+maximal building set its Chow relations are \eqref{fy}. Indeed nested
+sets are chains, and for a nonempty chain below $t$ only the largest
+member is needed in the power relation. By \cite[Corollary 2.8 and
+Section 4]{PP} the decorated chain monomials form a basis, also in
+each lower interval. In particular $R(P)$ has the claimed series and
+the Poincar\'e duality and Lefschetz properties of \cite{PP}.
+
+\emph{Coatom order.}
+For $h\lessdot p$ let $S_h$ be the lower covers of $h$ lying below some
+earlier lower cover of $p$. These form an initial segment, and every
+common lower bound of $h$ and an earlier $k\lessdot p$ lies below a
+member of $S_h$. Indeed let $e$ be the first difference between the
+ideals of $k$ and $h$. Then $e\le k$, $e\nleq h$, and every strict
+predecessor of $e$ lies below $k\wedge h$. Choose $f\lessdot h$ above
+or equal to $k\wedge h$. Since $f\wedge e\lessdot e$, semimodularity shows $f\vee e$ covers $f$,
+so is a coatom of $[\,\wh0,p\,]$. It precedes $h$ since $f$ contains
+every element of $\downarrow h$ preceding $e$ in the linear extension.
+If $f$ already lies below an earlier $k$, then $f=k\wedge h$.
+Every earlier $f'\lessdot h$ also contains all those elements preceding
+$e$, by the first-difference rule. The same join argument works for
+$f'$, proving initiality.
+
+\emph{Filtration.}
+We adapt the filtration of Mastroeni and McCullough \cite[Sections 3--4]{MM}.
+Use all ideals generated by upsets of $A$, and also
+\[
+ I(p,D)=(x_u:u\nleq p)+(x_h:h\in D),
+\]
+where $p\in A$ and $D$ is an initial segment of the coatoms of
+$[\,\wh0,p\,]$ that belong to $A$. Denote the maximal ideal by
+$\mathfrak m$. Let $V_p=I(p,\text{all coatoms})$ for $\rho(p)\ge3$
+and $V_p=\mathfrak m$ for $\rho(p)=2$.
+
+Modulo $I(p,\varnothing)$ one obtains the lower interval ring, by
+projecting \eqref{fy}. There $x_hx_p=0$ for $h\lessdot p$ in $A$.
+For a basis monomial $m$ strictly below $h$ let $s$ be its largest
+index, taking $s=\wh0$ for $m=1$. Put $u=\rho(h)-\rho(s)$.
+On the basis monomials supported weakly below $h$, multiplication gives
+\[
+ x_h(m x_h^j)=
+ \begin{cases}
+  m x_h^{j+1}&j+1<u,\\
+  -m x_p^u&j+1=u.
+ \end{cases}
+\]
+This follows from $x_s(x_h+x_p)^u=0$. All other basis monomials
+are killed. These nonzero outputs are distinct up to sign.
+
+In the interval ring, $\ann(x_p)$ is generated by its coatoms for
+$\rho(p)\ge3$. Indeed multiplication by $x_p$ kills exactly the
+basis monomials with maximal allowed $p$-exponent, including exponent
+zero above a coatom. For exponent zero divisibility is immediate.
+Otherwise choose a coatom above the lower support and apply the displayed rule. At rank two the annihilator
+is the maximal ideal. Hence deleting a minimal $p$ from an upset gives
+colon $V_p$, since all elements strictly above $p$ were retained
+and incomparable elements kill $x_p$.
+
+Next delete the last $h$ from nonempty $D$, leaving $J$. Then
+\begin{equation}\label{col2}
+ J:x_h=
+ \begin{cases}
+ I(h,S_h)&\rho(h)\ge3,\\
+ I(h,\varnothing)&\rho(h)=2,\ h=h(p),\\
+ \mathfrak m&\rho(h)=2,\ h\ne h(p).
+ \end{cases}
+\end{equation}
+Indeed, in the interval of $p$ the only overlap between the image
+of $x_h$ and earlier coatom images consists of outputs $-m x_p^u$
+with $s$ also below an earlier coatom. For $\rho(h)\ge3$ choose
+$f\in S_h$ above $s$ by the coatom property. The input $m x_h^{u-1}$
+belongs to $(x_f)$ in the interval of $h$, by the same multiplication
+rule at $f$ if $s<f$, or by divisibility if $s=f$. This calculation lifts modulo $(x_v:v\nleq h)$, already in $J:x_h$. Conversely if
+$f\in S_h$ lies below an earlier $k$, then
+$x_fx_h=-x_fx_p=x_fx_k$. For rank-two $h$ all overlaps are decided
+by $x_h^2=-x_p^2$. This proves \eqref{col2}, hence Koszulness.
+
+\emph{The word count.}
+For each ideal $I$ in the filtration let $T_I$ be the Poincar\'e series
+of $R/I$ over $R=R(P)$. Linearity splits the Tor sequence of
+\eqref{colon} by internal degree, giving $T_I=T_J+tT_{J:u}$.
+Delete the members of $D$ from last to first, then delete the remaining
+upset by successive minimal elements. Thus $T_I$ counts paths starting
+at $I$, with a choice to stop or to read any of its generating letters
+and pass to the corresponding colon at the moment of deletion.
+
+Starting at $\mathfrak m$, an unrestricted move to $p$ gives $V_p$.
+From there a letter outside $\downarrow p$ resets to its own $V$-state.
+For $\rho(p)\ge3$ the only other moves are to coatoms $h$.
+By \eqref{col2} a subsequent letter $f\lessdot h$ in $A$ is allowed
+exactly when $h$ is not the first coatom above $f$. If $h$ has rank
+two, only its repetition after the first coatom is excluded.
+This description remains valid from an initial segment since all
+earlier coatoms are still present at deletion. Thus the four listed
+patterns are exactly the forbidden factors, and the avoidance series is
+$T_{\mathfrak m}=1/H_P(-t)$.
+
+\emph{Refinement by first letter.}
+Define $t B_p(t)$ to be the contribution to $H_P(t)$ of decorated
+chains ending at $p$. Then $\Hilb(R/V_p,t)=B_p(t)$.
+Indeed in the interval ring the sum of the coatom ideals is exactly
+$\ann(x_p)$, and multiplication by $x_p$ has as image the span of
+the basis monomials ending at $p$. For rank two, $R/V_p=\kk$ directly. Linearity now gives
+\[
+ tT_{V_p}(t)=t\,B_p(-t)/H_P(-t).
+\]
+This is also the series in \cite[Section 3]{Words} for words starting
+at $p$. There the continuation after a completed $p$-run has series
+$(1-t)B_p(-t)/H_P(-t)$ and the run contributes $t/(1-t)$.
+
+\emph{Leading words.}
+It remains to show that the forbidden factors really are leading words.
+Write $\{a,b\}=ab+ba$. The relations dual to the degree-two basis
+monomials $x_p^2$ and $x_fx_p$ respectively are
+\begin{align}
+ Y_p^2-\sum_{\substack{a\le p\\\rho(a)=2}}Y_a^2&=0,\label{dualsq}\\
+ \{Y_p,Y_f\}-\sum_{f\lessdot k<p}\{Y_k,Y_f\}
+   +\sum_{\rho(a)=2}\lambda_a Y_a^2&=0.\label{dualpair}
+\end{align}
+Indeed $x_fx_k=-\sum_{v>k}x_fx_v$ for a cover and rank-two
+squares reduce by $g_a^2=0$. In fact $\lambda_a=2(\#\{k:f\lessdot k<p\}-1)$ if $a\le f$
+and zero otherwise, by expanding $-g_a^2+x_a^2$ and reducing covers. The leading words are $pp$ and $pf$.
+
+For a gap of two, subtract the two reductions of $ppf$ using
+\eqref{dualsq} and \eqref{dualpair}. The largest terms beginning
+with $p$ have the form $pkf$, once each, for $f\lessdot k\lessdot p$.
+All other terms beginning with $p$ have a second letter of smaller
+rank. Thus $p\,h(p,f)\,f$ leads. The two reductions of $ppp$ in
+rank three likewise give leading word $p\,h(p)\,h(p)$. These leading
+words suffice since the avoiding words already have the dimensions
+of $R^!$ in every degree.
+\end{proof}
+
+\section{How far can the relations persist?}
+
+Here is an exact test for the presentation \eqref{fy}. It also explains
+why deleting the atoms before imposing the power relations is useful.
+
+\begin{proposition}\label{test}
+Suppose $L=\{\wh0\}\cup A$ is a lattice in the induced order. The
+quotient \eqref{fy} has Hilbert series $H_P$ if and only if the
+original weight $\rho$ is submodular on $L$.
+\end{proposition}
+\begin{proof}
+Submodularity suffices by the polymatroid argument in \Cref{geometric}.
+Conversely, the decorated monomials always span, by straightening
+\eqref{fy} in lexicographic order with lower variables larger. If
+submodularity fails there are a cover $s\lessdot t$ in $L$ and
+$u\ge s$ such that $v=t\vee u$ satisfies
+\[
+ \rho(v)-\rho(u)>\rho(t)-\rho(s).
+\]
+Indeed the reverse weak inequalities telescope along a saturated chain
+from a meet to either operand, joining its members with the other operand.
+Necessarily $t\parallel u$.
+
+If $s=\wh0$, then $\rho(t)=2$ and $0=x_ug_t^2=x_ug_v^2$ has standard
+leading monomial $x_ux_v^2$. If $s>\wh0$ and $\rho(u)-\rho(s)\ge2$,
+then $0=x_sx_ug_t=x_sx_ug_v$ has standard leading monomial
+$x_sx_ux_v$. Either gives a dependency. Otherwise $t,u$ both cover
+$s>\wh0$ and $\rho(v)\ge\rho(s)+3$. The two cover relations give
+\[
+ 0=x_sx_tx_u=x_s\Big(\sum_{a>t}x_a\Big)\Big(\sum_{b>u}x_b\Big).
+\]
+The standard monomial $x_sx_v^2$ occurs once. Every equal pair
+$a=b$ is above or equal to $v$ and gives a standard monomial.
+For distinct comparable indices the only possible further reduction
+is a cover relation, which retains the smaller index and strictly
+increases the larger. Thus it cannot produce $x_sx_v^2$.
+This is again a dependency.
+\end{proof}
+
+\begin{proposition}\label{obst}
+Let $R$ be a commutative quadratic Artinian algebra over $\kk$ whose
+degree-one basis is partitioned into $X,Y,Z$, with $XY=0$. If
+$|Z|=c$, then
+\[
+ ((X)\cap(Y))_j=0\qquad (j>c+2).
+\]
+Consequently, a quadratic Poincar\'e duality algebra with Hilbert series
+$H_P$ and generators indexed by $A$, killing incomparable products,
+requires every vertex cut of the comparability graph on $A$ to have
+size at least $r-3$.
+\end{proposition}
+\begin{proof}
+Apart from $XY$ the relations have the form
+$q_i(Z)+F_i(X,Z)+G_i(Y,Z)$, with $F_i\in(X)$ and $G_i\in(Y)$.
+An element of the intersection is represented by $f(X,Z)\in(X)$.
+Reducing modulo $Y$ gives a polynomial identity
+$f=\sum_i a_i(X,Z)(q_i+F_i)$. Thus $b_i=a_i(0,Z)$ form a syzygy
+on the $q_i$, and in $R$ we have $f=-\sum_i b_iG_i$. Conversely any
+syzygy maps into the intersection since $-\sum_i b_iG_i=\sum_i b_iF_i$.
+This map kills
+Koszul syzygies since $q_iG_j=-G_iG_j$. Hence the intersection is a
+graded quotient of $H_1(q;\kk[Z])$, with exterior generators in
+degree two. Since $\kk[Z]/(q)$ is Artinian, $c$ generic linear
+combinations form a regular sequence. Change basis and take Koszul
+homology first on that sequence. The remaining complex is over a
+quadratic complete intersection of socle degree $c$, so its first
+term vanishes above $c+2$. For the consequence, any two nonzero
+ideals in a Poincar\'e duality algebra contain the top degree.
+\end{proof}
+
+For the rank-five pair of chains take $Z=\{x_{\wh1}\}$. In degree four the branch
+ideals have zero intersection, and their sum is the whole degree since
+the quotient is quadratic Artinian on one generator. Even without
+duality, a branch swap would force an even dimension instead of one.
+Thus Proposition~\ref{five} necessarily changes the incomparable products.
+More concretely, \eqref{fy} itself imposes $x_s x_{\wh1}^2=0$ by
+multiplying the square relation on the opposite rank-two element by
+$x_s$. This loses a decorated chain monomial.
+
+\begin{proposition}\label{dag}
+Suppose for $2\le i\le j-2$ the number $c_{ij}$ of rank-$j$ elements
+above any rank-$i$ element depends only on $i,j$. Then $H_P(t)$ is
+the Hilbert series of a quadratic monomial associative algebra with
+one letter per element of $A$.
+\end{proposition}
+\begin{proof}
+Number each level $P_j$ arbitrarily from $1$ to $w_j$, and put
+$c_{1j}=w_j$. For $j\ge3$ choose a nondecreasing map
+$q_j:[w_j]\to[w_{j-1}]$ such that
+\[
+ q_j^{-1}([c_{i,j-1}])=[c_{ij}]\qquad(1\le i\le j-3).
+\]
+The two lists of lengths are weakly decreasing in $i$, by nesting
+along a saturated chain. Equality on the left persists on the right,
+since identical sets of successors have identical upper shadows.
+For $i=1$ use the entire level as successor set. Thus the maps exist
+by matching the consecutive blocks between the prescribed cuts.
+
+Allow an adjacent-rank pair $u v$ ending at rank $j$ exactly when
+$u=q_j(v)$ in the numberings. For a gap $j-i\ge2$ allow $u v$ exactly
+when $v\le c_{ij}$ in its numbering. Kill every other pair.
+The nonzero words have increasing ranks. A first run of consecutive
+ranks ending at $j$ has $w_j$ choices, since its last vertex determines
+all preceding ones. If the preceding run ends at $i$, the new run ending
+at $j$ has exactly $c_{ij}$ choices, by iterating the inverse-image
+rule. Thus words on each rank subset count precisely the chains of its
+run ends. The binary encoding in the proof of \Cref{main}, shifted by
+one rank, proves the assertion. Quadratic monomial algebras are Koszul,
+and the dual allows the complementary pairs.
+\end{proof}
+
+For $b$ chains sharing only their endpoints one may take every $q_j$
+to preserve the branch until the last step and assign the top to branch
+one. After a gap, enter branch one. The series is
+$b(1+t)^d-(b-1)(1+t+\cdots+t^d)$, since the only decorated chains
+counted in every branch have no internal label. This solution uses
+auxiliary numberings and only the upper rank counts. It makes no claim
+to recover the Chow multiplication.
+
+The question left open here is whether all $P$ admit a natural
+Koszul algebra with Hilbert series $H_P(t)$ extending the geometric
+case. Formula \eqref{tor} locates the obstruction for the particular
+reciprocal algebra constructed here. Proposition~\ref{obst} places
+a separate restriction on any commutative extension retaining the
+incomparability relations.
+
+\begin{thebibliography}{DHKLT}
+\raggedright
+
+\bibitem[AR]{AR} A.~Adams and V.~Reiner,
+\emph{A colorful Hochster formula and universal parameters for face rings},
+\href{https://arxiv.org/abs/2007.13021}{arXiv:2007.13021}.
+
+\bibitem[DHKLT]{REU} E.~Delargy, R.~Harris, J.~Kang, B.~Lu and
+R.~C.~Telekicherla Kandalam,
+\href{https://www-users.cse.umn.edu/~reiner/REU/REU2023notes/1_Koszulity_and_Boolean_matroids.pdf}{\emph{Investigating $S_n$-equivariant Koszul algebras from the Boolean lattice}},
+University of Minnesota REU, 2023.
+
+\bibitem[FMV]{FMV} L.~Ferroni, J.~P.~Matherne and L.~Vecchi,
+\emph{Chow functions for partially ordered sets},
+\href{https://arxiv.org/abs/2411.04070v3}{arXiv:2411.04070v3}.
+
+\bibitem[MM]{MM} M.~Mastroeni and J.~McCullough,
+\emph{Chow rings of matroids are Koszul},
+\href{https://arxiv.org/abs/2111.00393}{arXiv:2111.00393}.
+
+\bibitem[PP]{PP} R.~Pagaria and G.~M.~Pezzoli,
+\emph{Hodge theory for polymatroids},
+\href{https://arxiv.org/abs/2105.04214}{arXiv:2105.04214}.
+
+\bibitem[SV]{SV} A.~Schweitzer and L.~Vecchi,
+\emph{Existence of K\"ahler algebras with Chow polynomials as Hilbert series},
+\href{https://arxiv.org/abs/2601.00782}{arXiv:2601.00782}.
+
+\bibitem[Vyl]{Vyl} F.~Vylegzhanin,
+\emph{Pontryagin algebras and the LS-category of moment-angle complexes
+in the flag case}, \href{https://arxiv.org/abs/2203.08791}{arXiv:2203.08791}.
+
+\bibitem[W]{Words}
+\href{https://github.com/ferroniluis/my-slop/blob/main/preprints/01-chow-functions-for-partially-ordered-sets/Chow_reciprocals.tex}{\emph{Words and reciprocals of Chow polynomials}},
+repository manuscript, December 16, 2026.
+
+\end{thebibliography}
+\end{document}
