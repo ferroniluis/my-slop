@@ -28,6 +28,12 @@
 
 **Reciprocal positivity.** For a finite graded bounded poset $P$, the draft interprets the coefficients of $1/H_P(-x)$ as counts of words on the $N$ elements of rank at least two. A bijection shows that $(1-x)^N/H_P(-x)$ counts reduced words. The proof starts from the chain formula in Theorem 4.1 of the preprint.
 
+### M40 · Face vectors and Chow polynomials of posets
+
+**Proof of Conjecture** · [PDF](Chow_gamma.pdf) · [LaTeX](Chow_gamma.tex)
+
+**Face vectors.** The draft uses Theorem 4.25 of the preprint to realize the $\gamma$-vector of the Chow polynomial of every Cohen–Macaulay poset as an $f$-vector. The complex is balanced when the last possible $\gamma$-coefficient is nonzero. A rank-seven example shows that a nonnegative flag $h$-vector alone does not suffice. Section 4 gives $R$-labelled counterexamples with strictly positive flag $h$-vectors in every rank at least 23.
+
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
 ## Questions and progress

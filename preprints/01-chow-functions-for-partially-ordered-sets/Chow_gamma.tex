@@ -1,0 +1,459 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath,amsthm,amssymb,mathtools,booktabs}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref}
+\usepackage{cleveref}
+\usepackage{enumitem}
+\usepackage[margin=1.65in]{geometry}
+\linespread{1.1}
+\hypersetup{
+    colorlinks=true,
+    linkbordercolor=white,
+    linkcolor=NavyBlue,
+    anchorcolor=black,
+    citecolor=NavyBlue,
+    filecolor=cyan,
+    menucolor=NavyBlue,
+    runcolor=cyan,
+    urlcolor=NavyBlue
+}
+
+\newtheoremstyle{teoremas}%
+{12pt}%
+{13pt}%
+{\itshape}%
+{}%
+{\bfseries}%
+{}%
+{.5em}%
+{}%
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}%
+{12pt}%
+{12pt}%
+{}%
+{}%
+{\bfseries}%
+{}%
+{.5em}%
+{}%
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+
+\title[Face vectors and Chow polynomials]{Face vectors and Chow polynomials of posets}
+\dedicatory{\normalfont\sffamily\bfseries\color{NavyBlue}Proof of Conjecture}
+\hypersetup{pdfsubject={Proof of Conjecture},
+    pdftitle={Face vectors and Chow polynomials of posets}}
+\date{December 16, 2026}
+\newcommand{\wh}{\widehat}
+\newcommand{\kk}{\Bbbk}
+\newcommand{\good}{\mathscr G}
+\newcommand{\G}{\gamma}
+\newcommand{\runs}{\mathscr I}
+\newcommand{\ttt}{\mathbf t}
+
+\begin{document}
+\begin{abstract}
+We prove that the $\gamma$-vector of the Chow polynomial of a
+Cohen--Macaulay poset is the $f$-vector of a simplicial complex.
+For a poset of rank $r$ the complex admits a proper coloring with
+$\lfloor(r-1)/2\rfloor$ colors, so it is balanced whenever the last
+possible $\gamma$-coefficient is nonzero. We give a rank-seven
+counterexample under the weaker assumption of a nonnegative flag
+$h$-vector. We also construct $R$-labelled posets with strictly positive
+flag $h$-vectors whose $\gamma$-vectors violate the Kruskal--Katona
+inequalities.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $P$ be a finite graded bounded poset of rank $r\ge1$, with rank
+function $\rho$, minimum $\wh0$ and maximum $\wh1$. Write $H_P(x)$ for
+its $\chi$-Chow polynomial in the sense of Ferroni, Matherne and
+Vecchi~\cite{FMV}. Our convention is fixed by their chain formula
+\cite[Theorem~4.1]{FMV}
+\[
+ H_P(x)=
+ \sum_{\wh0=p_0<p_1<\cdots<p_k\le\wh1}
+ \prod_{j=1}^k\bigl(x+x^2+\cdots+x^{\rho(p_j)-\rho(p_{j-1})-1}\bigr),
+\]
+where a jump of rank one contributes zero and the empty product is
+one. The polynomial is palindromic of degree $r-1$. Put
+$m=\lfloor(r-1)/2\rfloor$ and define
+\[
+ H_P(x)=\sum_{j=0}^m\G_j x^j(1+x)^{r-1-2j},
+ \qquad
+ \G_P(t)=\sum_{j=0}^m\G_j t^j.
+\]
+
+Ferroni, Matherne and Vecchi proved that $\G_j\ge0$ for every
+Cohen--Macaulay poset~\cite[Theorem~4.20]{FMV}. For geometric lattices,
+Coron, Ferroni and Li constructed a balanced simplicial complex with
+face polynomial $\G_P(t)$~\cite[Theorems~6.13 and~6.15]{CFL}.
+We give a construction for arbitrary Cohen--Macaulay posets.
+
+For a simplicial complex $K$ we put $f_K(t)=\sum_{F\in K}t^{|F|}$,
+including the empty face. A coloring is \emph{proper} if the vertices
+of each face have distinct colors. We call $K$ \emph{balanced} if it
+admits a proper coloring with $\dim K+1$ colors.
+
+\begin{theorem}\label{main}
+Let $P$ be Cohen--Macaulay over a field. There exists a simplicial
+complex $K$ with a proper $m$-coloring such that
+\[
+ f_K(t)=\G_P(t).
+\]
+In particular, if $\G_m\ne0$, then $K$ is balanced.
+\end{theorem}
+
+For the one-element poset, $H_P(x)=\G_P(t)=1$ and one takes
+$K=\{\varnothing\}$.
+The construction in positive rank combines the flag $h$-vector formula for $\G_P$
+with the theorem of Bj\"orner, Frankl and Stanley~\cite{BFS}. The key
+observation is that the rank sets indexing this formula are closed
+under taking subsets. Moreover, consecutive ranks can share a color.
+
+Section~\ref{sec:nonnegative} shows that nonnegativity of the flag
+$h$-vector alone does not suffice, already in the smallest possible
+rank. In Section~\ref{sec:labelled} we show that even an $R$-labelling
+and a nonzero $\G_m$ together do not guarantee a realization.
+
+\section{The complex for a Cohen--Macaulay poset}
+
+Write $[n]=\{1,\ldots,n\}$. For $S\subseteq[r-1]$ let $\alpha_P(S)$
+count chains in $P\setminus\{\wh0,\wh1\}$ with rank set $S$, and put
+\[
+ \beta_P(S)=\sum_{T\subseteq S}(-1)^{|S|-|T|}\alpha_P(T).
+\]
+In particular $\alpha_P(\varnothing)=\beta_P(\varnothing)=1$. Call a set $S\subseteq[r-1]$ \emph{admissible} if $1\notin S$ and
+$S$ contains no consecutive integers. Write $\good_r$ for the family
+of admissible sets. For every $P$ as above,
+\begin{equation}\label{flag}
+ \G_P(t)=\sum_{S\in\good_r}\beta_P(S)t^{|S|}
+\end{equation}
+by \cite[Theorem~4.25]{FMV}.
+
+We recall the special case of the Bj\"orner--Frankl--Stanley theorem
+that we need. We include the algebraic construction to specify the
+vertices and faces of our complex.
+
+\begin{lemma}\label{bfs}
+If $P$ is Cohen--Macaulay, there exists a simplicial complex $L$ with a
+proper coloring by $[r-1]$ such that exactly $\beta_P(S)$ faces have
+color set $S$, for every $S\subseteq[r-1]$.
+\end{lemma}
+
+\begin{proof}
+Let $\Delta$ be the order complex of the proper part of $P$ and take
+a field $\kk$ over which $\Delta$ is Cohen--Macaulay. Give the
+Stanley--Reisner ring $\kk[\Delta]$ the multigrading
+$\deg x_p=\mathbf e_{\rho(p)}$. For $1\le i<r$ put
+$\theta_i=\sum_{\rho(p)=i}x_p$ and set
+\[
+ A=\kk[\Delta]/(\theta_1,\ldots,\theta_{r-1}).
+\]
+Distinct elements of the same rank are incomparable. Thus for
+$\rho(p)=i$ we have $x_p^2=x_p\theta_i=0$ in $A$. In particular $A$
+is finite dimensional. Since $\dim\kk[\Delta]=r-1$, the rank sums
+form a system of parameters, hence a regular sequence.
+
+Writing $\ttt^S=\prod_{i\in S}t_i$, we obtain
+\begin{align*}
+ \operatorname{Hilb}(A,\ttt)
+ &=\prod_{i=1}^{r-1}(1-t_i)\operatorname{Hilb}(\kk[\Delta],\ttt)\\
+ &=\sum_{T\subseteq[r-1]}\alpha_P(T)\ttt^T
+                    \prod_{i\in[r-1]\setminus T}(1-t_i)\\
+ &=\sum_{S\subseteq[r-1]}\beta_P(S)\ttt^S.
+\end{align*}
+The second equality groups monomials by their supporting chain.
+
+Fix any monomial order on the polynomial ring presenting $A$.
+The standard monomials form a multihomogeneous basis closed under
+divisibility. They are squarefree and use at most one variable of
+each rank. Their supports therefore form the desired complex $L$,
+with each variable colored by its rank.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Let $c(F)$ denote the color set of a face of $L$. Set
+\[
+ K=\{F\in L:c(F)\in\good_r\}.
+\]
+This is a subcomplex since $\good_r$ is closed under taking subsets.
+Lemma~\ref{bfs} and \eqref{flag} give $f_K(t)=\G_P(t)$.
+
+No vertex of color one remains. Recolor every remaining vertex of
+color $i$ by $\lfloor i/2\rfloor$. The old colors $2j$ and $2j+1$
+cannot occur together in a face of $K$, so the new coloring is proper
+and takes values in $[m]$. If $\G_m\ne0$, some face has $m$ vertices,
+and the coloring is balanced.
+\end{proof}
+
+\begin{corollary}
+If $P$ is Cohen--Macaulay and $\mu_P(\wh0,\wh1)\ne0$, the complex in
+Theorem~\ref{main} is balanced.
+\end{corollary}
+\begin{proof}
+We have $\beta_P([r-1])=(-1)^r\mu_P(\wh0,\wh1)$ by the alternating
+chain formula for the M\"obius function. Hence $L$ has a face using
+all ranks. Its subface on the even ranks belongs to $K$ and has size $m$.
+\end{proof}
+
+\begin{question}
+If $P$ is Cohen--Macaulay and $\G_m=0$, can one always realize
+$\G_P(t)$ by a complex with a proper $\deg\G_P$-coloring?
+\end{question}
+
+\section{Nonnegative flag \texorpdfstring{$h$}{h}-vectors}\label{sec:nonnegative}
+
+Given bounded graded posets $A$ and $B$ of the same rank $r\ge2$,
+write $A\boxplus B$ for the poset obtained by identifying their minima
+and their maxima and keeping their proper parts incomparable.
+Let $C_r$ be the chain of rank $r$. For $S\ne\varnothing$ we have
+$\alpha_{C_r\boxplus B}(S)=1+\alpha_B(S)$. The empty chain is counted
+only once, so inclusion-exclusion gives
+\begin{equation}\label{sum}
+ \beta_{C_r\boxplus B}(S)=\beta_B(S)-(-1)^{|S|}
+ \qquad(S\ne\varnothing).
+\end{equation}
+
+\begin{example}\label{seven}
+Let $T_r$ be the butterfly poset with two elements at each proper rank
+and all possible comparisons between distinct ranks. Ehrenborg and
+Readdy~\cite[Section~4]{ER} considered $T_r\boxplus T_r$. We replace
+one copy by a chain. Since $\alpha_{T_r}(S)=2^{|S|}$, we have
+$\beta_{T_r}(S)=1$ for every $S$. Thus the flag $h$-numbers of
+$C_r\boxplus T_r$ on nonempty sets are zero in even cardinality and
+two in odd cardinality.
+
+For $r=7$ the five admissible singletons are $\{2\},\ldots,\{6\}$ and
+the only admissible triple is $\{2,4,6\}$. Therefore
+\[
+ \G_{C_7\boxplus T_7}(t)=1+10t+2t^3.
+\]
+A simplicial complex with two triangles must have edges.
+\end{example}
+
+\begin{remark}
+Rank seven is minimal. If $r\le6$, then $m\le2$. Put
+$n_i=|\rho^{-1}(i)|-1$. For any two distinct proper ranks,
+$\beta_P(\{i,j\})\le n_i n_j$ by counting comparable pairs.
+Consequently
+\[
+ \G_2\le\sum_{2\le i<j<r} n_i n_j
+ \le\binom{\G_1}{2},
+ \qquad \G_1=\sum_{i=2}^{r-1} n_i,
+\]
+where missing coefficients are zero. If the flag $h$-vector is
+nonnegative, any simple graph with $\G_1$ vertices and $\G_2$ edges,
+viewed as a simplicial complex of dimension at most one, suffices.
+\end{remark}
+
+\section{\texorpdfstring{$R$}{R}-labelled posets}\label{sec:labelled}
+
+An $R$-labelling assigns labels to the covers so that in every interval
+there is exactly one rising saturated chain. We use integer labels with
+their usual order. Consecutive labels in our construction are always
+distinct, so strict and weak increase give the same rising chains.
+
+\begin{theorem}\label{R}
+For each $r\ge23$ there is an $R$-labelled poset $Q_r$ of rank $r$
+whose flag $h$-vector is strictly positive and whose $\G$-polynomial
+is
+\begin{equation}\label{four}
+ \G_{Q_r}(t)=1+\sum_{k=1}^m
+ \bigl(3^k-(-1)^k\bigr)\binom{r-1-k}{k}t^k.
+\end{equation}
+In particular $\G_m>0$, yet $\G_{Q_r}(t)$ is not the face polynomial
+of any simplicial complex.
+\end{theorem}
+
+We construct $Q_r=C_r\boxplus B_r$. The chain $C_r$ will supply the
+unique rising chain from $\wh0$ to $\wh1$. Thus the labelling on $B_r$
+must have a unique rising chain in every proper interval and none in
+the whole interval.
+
+At each proper rank of $B_r$ place one copy of each pair in
+$\{0,1\}^2$. Write $L(v)$ and $R(v)$ for the first and second
+coordinates of $v$. Between consecutive proper ranks put a cover
+$u\lessdot v$ precisely when
+\[
+ L(u)=L(v)\quad\text{or}\quad R(u)=R(v).
+\]
+Adjoin the bounds and take the transitive closure. Any two elements
+$u,v$ at proper ranks differing by at least two, with $u$ at the lower
+rank, satisfy $u<v$. Indeed, place the pair $(L(u),R(v))$ at every
+intermediate rank.
+
+\begin{lemma}\label{labels}
+The poset $Q_r$ admits an $R$-labelling.
+\end{lemma}
+\begin{proof}
+A cover ending at rank $i$ receives one of the three labels
+\[
+ \text{low }=-i,\qquad
+ \text{middle }=i,\qquad
+ \text{high }=2r+1-i.
+\]
+Use middle labels on $C_r$. On $B_r$ use the following table, where
+a pair is diagonal if its coordinates agree.
+\begin{center}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Cover & Low & Middle & High\\
+\midrule
+$\wh0\lessdot v$ & --- & $v$ diagonal & $v$ off diagonal\\
+$u\lessdot v$ internal & only $L$ agrees & both agree & only $R$ agrees\\
+$u\lessdot\wh1$ & $u$ diagonal & $u$ off diagonal & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Two consecutive labels rise precisely when the first is not high and
+the second is not low. Thus at an internal step $u\lessdot v\lessdot w$
+with all three elements in the proper part of $B_r$, a rise means
+\[
+ L(u)=L(v),\qquad R(v)=R(w).
+\]
+Intervals of length at most one are immediate. For $x,y$ in the
+proper part of $B_r$, a rising chain in $[x,y]$ is forced to use $(L(x),R(y))$ at each intermediate rank.
+These choices do give a rising chain.
+
+In $[\wh0,y]$ of length at least two with $y$ proper, the first pair
+must be diagonal. Propagating the second coordinate
+backwards and the first forwards forces $(R(y),R(y))$ at every
+intermediate rank. Similarly, in $[x,\wh1]$ of length at least two with $x$ proper, the
+last pair must be off diagonal, forcing $(L(x),1-L(x))$ throughout the intermediate
+ranks. These choices again work. Finally, a rising chain through
+$B_r$ from $\wh0$ to $\wh1$ would have to use a constant pair that
+is both diagonal and off diagonal. Only $C_r$ gives a rising chain
+in the whole interval.
+\end{proof}
+
+\begin{lemma}\label{runs}
+Let $\runs(S)$ be the set of maximal runs of consecutive integers in
+$S$. For every nonempty $S\subseteq[r-1]$,
+\[
+ \beta_{Q_r}(S)=\prod_{I\in\runs(S)}(2|I|+1)-(-1)^{|S|}.
+\]
+\end{lemma}
+\begin{proof}
+Comparisons across a gap of at least two ranks are complete in $B_r$.
+Thus $\alpha_{B_r}(T)$ factors over the runs of $S$ for every
+$T\subseteq S$, and inclusion-exclusion gives the same factorization
+for $\beta_{B_r}(S)$.
+
+For a run of length $j$ compute the signed sum defining its flag
+$h$-number from left to right. Let $a_j,b_j$ be the contributions in
+which the last rank is omitted or chosen, respectively. Starting at
+$(a_0,b_0)=(1,0)$ we have
+\[
+ a_{j+1}=-a_j-b_j,\qquad b_{j+1}=4a_j+3b_j.
+\]
+Omitting a rank changes the sign. Choosing it gives four choices
+after an omission and three after a chosen rank. Induction gives
+$(a_j,b_j)=(1-2j,4j)$, so the sum is $2j+1$.
+Now apply \eqref{sum}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{R}]
+Lemmas~\ref{labels} and~\ref{runs} give the labelling and strict positivity. For a
+nonempty $S\in\good_r$ each run is a singleton. There are
+$\binom{r-1-k}{k}$ sets of size $k$ in $\good_r$, as seen by
+sending $s_1<\cdots<s_k$ to $s_1-1,\ldots,s_k-k$.
+Formula~\eqref{flag} now gives \eqref{four}.
+
+A realizing complex would have
+\[
+ e=8\binom{r-3}{2}\quad\text{edges and}\quad
+ t=28\binom{r-4}{3}\quad\text{triangles}.
+\]
+By the Kruskal--Katona theorem~\cite{Kru,Kat}, if
+$e=\binom{a}{2}+b$ with $0\le b<a$, then
+$t\le\binom{a}{3}+\binom{b}{2}$. The first three cases violate this
+bound.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$r$ & $e$ & $a$ & $b$ & Upper bound & $t$\\
+\midrule
+23 & 1520 & 55 & 35 & 26830 & 27132\\
+24 & 1680 & 58 & 27 & 31207 & 31920\\
+25 & 1848 & 61 & 18 & 36143 & 37240\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For all larger ranks a coarser estimate suffices. If $A$ is the
+adjacency matrix of the one-skeleton, then
+\[
+ 6t\le\operatorname{tr}(A^3)
+ \le\bigl(\operatorname{tr}(A^2)\bigr)^{3/2}=(2e)^{3/2}.
+\]
+Indeed every triangular face gives six closed walks of length three,
+and $\sum_i\lambda_i^3\le\sum_i|\lambda_i|^3\le(\sum_i\lambda_i^2)^{3/2}$
+for the eigenvalues $\lambda_i$ of $A$.
+But
+\[
+ \frac{6t}{(2e)^{3/2}}
+ =\frac{28}{8^{3/2}}\,
+   \frac{r-5}{r-3}\,
+   \sqrt{\frac{r-6}{r-3}\,\frac{r-6}{r-4}}
+\]
+is increasing for $r\ge26$ and already exceeds one at $r=26$,
+where $(e,t)=(2024,43120)$.
+\end{proof}
+
+\begin{thebibliography}{BFS87}
+
+\bibitem[BFS87]{BFS}
+A.~Bj\"orner, P.~Frankl and R.~Stanley,
+\emph{The number of faces of balanced Cohen--Macaulay complexes and a
+generalized Macaulay theorem},
+\href{https://math.mit.edu/~rstan/pubs/pubfiles/68.pdf}{Combinatorica
+\textbf{7} (1987), 23--34}.
+
+\bibitem[CFL26]{CFL}
+B.~Coron, L.~Ferroni and S.~Li,
+\emph{Matroid analogues of Gal's conjecture},
+\href{https://arxiv.org/abs/2604.04550v4}{arXiv:2604.04550v4}.
+
+\bibitem[ER11]{ER}
+R.~Ehrenborg and M.~Readdy,
+\emph{On the non-existence of an $R$-labeling},
+\href{https://arxiv.org/abs/1009.4510}{Order \textbf{28} (2011), 437--442}.
+
+\bibitem[FMV24]{FMV}
+L.~Ferroni, J.~P.~Matherne and L.~Vecchi,
+\emph{Chow functions for partially ordered sets},
+\href{https://arxiv.org/abs/2411.04070v3}{arXiv:2411.04070v3}.
+
+\bibitem[Kat68]{Kat}
+G.~O.~H.~Katona, \emph{A theorem of finite sets},
+in \emph{Theory of Graphs} (Proc. Colloq., Tihany, 1966),
+Akad\'emiai Kiad\'o, Budapest, 1968, 187--207.
+
+\bibitem[Kru63]{Kru}
+J.~B.~Kruskal, \emph{The number of simplices in a complex},
+in \emph{Mathematical Optimization Techniques},
+University of California Press, Berkeley, 1963, 251--278.
+
+\end{thebibliography}
+\end{document}
+
