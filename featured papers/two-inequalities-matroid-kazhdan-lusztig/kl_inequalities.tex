@@ -71,8 +71,8 @@
 \newcommand{\QQ}{\mathbb{Q}}
 
 
-\title[Two inequalities on Kazhdan--Lusztig polynomials]{Two inequalities on Kazhdan--Lusztig polynomials of matroids}
-\hypersetup{pdftitle={Two inequalities on Kazhdan-Lusztig polynomials of matroids}}
+\title[Three inequalities on Kazhdan--Lusztig polynomials]{Three inequalities on Kazhdan--Lusztig polynomials of matroids}
+\hypersetup{pdftitle={Three inequalities on Kazhdan-Lusztig polynomials of matroids}}
 \date{}
 
 \begin{document}
@@ -82,8 +82,10 @@ We prove that the Kazhdan--Lusztig polynomial of a matroid dominates,
 coefficientwise, the product of the Kazhdan--Lusztig polynomials of
 the restriction to a flat and the contraction by that flat.
 We also bound each coefficient of positive degree by a sum of products
-of coefficients of total degree one less. Together the two inequalities
-show that the Kazhdan--Lusztig polynomial of a matroid has no internal zeros.
+of coefficients of total degree one less. These two inequalities
+imply that the polynomial has no internal zeros. Finally, writing
+$p_i$ for its coefficient of degree $i$, we prove that for $i\geq1$
+one has $p_{i+1}\leq p_i\sum_{j=1}^i\binom{p_1+1-j}{j}$.
 \end{abstract}
 
 \maketitle
@@ -126,30 +128,69 @@ For every $i\geq 0$ we have
 where $\crk F=r-\rk F$.
 \end{theorem}
 
+The Whitney number of the second kind $W_i(\M)$ counts the flats
+of rank $i$ in $\M$. Set $W_i(\M)=0$ for $i<0$ or $i>r$.
+
 \begin{corollary}\label{cor:support}
-Let $s_i$ be the number of flats of odd corank at most $2i+1$.
-Then $p_{i+1}(\M)\leq s_i\,p_i(\M)$ for all $i\geq0$. In particular,
-the support of $P_\M(t)$ is $\{0,1,\ldots,\deg P_\M\}$.
+For every $i\geq0$ we have
+\[
+   p_{i+1}(\M)\leq
+   \left(\sum_{j=0}^i W_{r-2j-1}(\M)\right)p_i(\M).
+\]
+In particular, the support of $P_\M(t)$ is $\{0,1,\ldots,\deg P_\M\}$.
 \end{corollary}
 
 \begin{proof}
 By nonnegativity \cite[Theorem~1.2]{BHM} and Theorem~\ref{thm:product},
-each of the $s_i$ summands in Theorem~\ref{thm:upper} satisfies
+each summand in Theorem~\ref{thm:upper} satisfies
 \[
  p_j(\M/F)\,p_{i-j}(\M|F)
  \leq [t^i]\big(P_{\M/F}(t)P_{\M|F}(t)\big)\leq p_i(\M).
 \]
-Thus a zero forces the next coefficient to vanish. The constant
-coefficient is one \cite[Proposition~2.11]{EPW}.
+There are $W_{r-2j-1}(\M)$ terms for each $j$. The assertion on
+the support follows since $p_0(\M)=1$ \cite[Proposition~2.11]{EPW}.
 \end{proof}
 
-Our proofs use elementary linear algebra, starting from the
-intersection cohomology modules of Braden, Huh, Matherne, Proudfoot,
-and Wang \cite{BHM}. We list the properties we use in Section~\ref{sec:modules}.
-We obtain both inequalities by extending linear maps one flat
-at a time. For the first we extend a quotient map and
-a section. For the second we construct a family of maps to
-separate all vectors except those in top degree.
+The sum of Whitney numbers in Corollary~\ref{cor:support} can be
+arbitrarily large even when $P_\M(t)$ is fixed, as one sees by
+adjoining coloops. Our third inequality uses only the linear
+coefficient
+\[
+           a=a(\M)=p_1(\M)=W_{r-1}(\M)-W_1(\M).
+\]
+We prove the last equality in Section~\ref{sec:points}.
+
+\begin{theorem}\label{thm:consecutive}
+For every $i\geq1$ we have
+\[
+   p_{i+1}(\M)\leq
+      \left(\sum_{j=1}^i\binom{a+1-j}{j}\right)p_i(\M),
+\]
+where the summand is zero if $a+1-j<j$.
+\end{theorem}
+
+For instance, $p_2(\M)\leq a^2$ and
+$p_3(\M)\leq\bigl(1+\binom a2\bigr)p_2(\M)$.
+The factor in parentheses in Theorem~\ref{thm:consecutive} counts
+the nonempty subsets of $\{1,\ldots,a\}$ of size at most $i$
+with no two consecutive elements. For a subset of size $j$,
+subtracting $0,1,\ldots,j-1$ from its elements in increasing order
+gives a bijection with the $j$-subsets of $\{1,\ldots,a+1-j\}$.
+
+Our proofs use the intersection cohomology modules of Braden, Huh,
+Matherne, Proudfoot, and Wang \cite{BHM}. We list the properties we
+use in Section~\ref{sec:modules}. We prove the first two inequalities
+by extending linear maps one flat at a time. For the first we extend
+a quotient map and a section. For the second we construct a family
+of maps that separate all vectors except those in top degree.
+
+For the third inequality we combine these maps with their adjoints.
+This gives an injection from a space of dimension $p_{i+1}(\M)$
+into a sum of copies of a space of dimension $p_i(\M)$. The binomial
+coefficients arise as dimensions of symmetric powers. The key to
+the choice of the underlying spaces is that a matroid of rank
+$2j+1$ with $p_j>0$ has at least $2j-1$ more hyperplanes than
+points, for $j\geq1$. We prove this fact in Section~\ref{sec:small}.
 
 \section{The modules and their stalks}\label{sec:modules}
 
@@ -171,7 +212,7 @@ We write $\mm_\N=H^{>0}(\N)$. For a graded module $V$ put
  \Soc V=\{v\in V:\mm_\N v=0\},\qquad
  (V\sh a)^b=V^{b-a}.
 \]
-Module maps preserve degree. On $y_XV$ the point
+Module maps preserve degree unless specified otherwise. On $y_XV$ the point
 operators act through the contraction $\N/X$. A point of $\N/X$
 acts by any representative of the corresponding cover of $X$,
 since these representatives have the same product with $y_X$.
@@ -311,6 +352,11 @@ of degree $\deg u$ of a common point for $T(u)$. This respects
 all point operators, including those in $J$, which act by zero.
 Repeating for the other basis vectors completes the step.
 \end{proof}
+
+The same proof lets us start with a module map on $W_U$ for any
+upper set $U$ in $[\varnothing,F]$, provided it sends $y_LW$ into
+$y_LV$ for every $L\in U$. Simply process the remaining flats in
+decreasing order of rank.
 
 \begin{corollary}\label{cor:lift}
 Suppose $W$ satisfies \eqref{eq:intersection} over $H(\M)$.
@@ -568,7 +614,7 @@ a contradiction.
 By Lemma~\ref{lem:linear} the summands of $D^1$ have the form $I_F\sh j$
 with $\crk F=2j+1$. Fix any flat $F$ of corank $2j+1$. A summand $I_G\sh b$
 in $D^k$ contributes to the stalk at $F$ only if $G\geq F$,
-and then only in degrees at most
+and in this case its contribution is confined to degrees at most
 \[
                 b+\frac{\rk G-f}{2}=\frac{r-k-f}{2},
 \]
@@ -580,6 +626,607 @@ Exactness of the stalk complex at this proper flat gives
 \]
 Hence the multiplicity is $p_j(\M/F)$. Taking $d=d^0$ completes
 the construction.
+\end{proof}
+
+\section{Points and hyperplanes}\label{sec:points}
+
+For a matroid $\N$ of rank $n$ put
+\[
+ S_i(\N)=(\Soc I(\N))^{n-i},\qquad V(\N)=S_1(\N).
+\]
+Thus $\dim S_i(\N)=p_i(\N)$. We work with points throughout, so
+we may simplify any loopless matroid. Fix a generator $1$ in degree
+zero of $I(\N)$ and write $y_X$ also for $y_X1$. This spans the
+lowest degree of $y_X I(\N)$ by \eqref{eq:contract}.
+
+For $n>0$ the vectors $y_H$ indexed by hyperplanes form a basis in
+degree $n-1$. Indeed, in the decomposition into the spaces $C_X$
+of Section~\ref{sec:lift}, a flat of corank $d\geq2$ contributes
+nothing in this degree since $d-1\geq d/2$. Thus the point
+operators identify $V(\N)$ with the kernel of the nonincidence
+matrix $C(\N)=(\mathbf 1_{p\nleq H})_{p,H}$ on hyperplane coordinates.
+
+This matrix has full row rank. Assign weights $w_p$ to the points
+and put $w(X)=\sum_{p\nleq X}w_p$. If $X$ has corank at least two and
+is covered by $d_X$ flats, then
+\begin{equation}\label{eq:exterior}
+           (d_X-1)w(X)=\sum_{Y\gtrdot X}w(Y),
+\end{equation}
+since each point outside $X$ belongs to just one cover. Thus
+vanishing on all hyperplanes implies vanishing on all flats,
+and $w_p=w(\varnothing)-w(p)=0$. This proves
+\[
+          \dim V(\N)=a(\N)=W_{n-1}(\N)-W_1(\N),
+\]
+also valid in rank zero. For any flat $X$, extension by zero
+identifies $V(\N/X)$ with the subspace of $V(\N)$ supported on
+hyperplanes containing $X$. On these columns the rows of $C(\N)$
+are zero or repetitions of rows of $C(\N/X)$.
+
+Call a hyperplane $H$ \emph{active} if its coordinate is nonzero
+on some vector of $V(\N)$. An inactive hyperplane meets every line.
+Indeed, its coordinate vector belongs to the row space of $C(\N)$.
+Choose point weights with $w(J)=\mathbf 1_{J=H}$ on hyperplanes.
+By \eqref{eq:exterior}, $w(X)>0$ for $X\leq H$ and $w(X)=0$
+otherwise. Every point outside $H$ has weight $w(\varnothing)>0$,
+whereas a line disjoint from $H$ would have this same total weight.
+In particular, intersecting a flat with an inactive hyperplane
+lowers its rank by at most one. More generally, if $H$ meets every
+line and $p$ is a point of $X$ outside $H$, then $p$ and $X\cap H$
+span $X$, as one sees by joining $p$ to the other points of $X$.
+
+\begin{lemma}\label{lem:columns}
+In rank $d\geq2$ let $\mathcal H$ be a set of hyperplanes with
+empty intersection. If any fewer than $d$ members meet, the nonincidence
+columns indexed by $\mathcal H$ are independent.
+\end{lemma}
+
+\begin{proof}
+Any $s\leq d$ members intersect in rank at least $d-s$. Otherwise
+we could lower the rank to zero with fewer than $d-s$ further
+members. In rank two the full matrix is the all-ones matrix minus
+the identity, hence invertible. For $d\geq3$ fix $H\in\mathcal H$.
+The distinct traces of the other members on $H$ are hyperplanes
+of $H$ by the rank bound and satisfy the hypotheses in rank $d-1$.
+Restrict a column relation to the points of $H$. By induction the
+coefficients in each group with the same trace sum to zero. Thus
+the coefficient at $H$ equals the sum of all coefficients. This
+holds for every $H$, forcing all coefficients to vanish.
+\end{proof}
+
+\begin{lemma}\label{lem:drop}
+If $\N$ is connected and $a(\N)>0$, then every point $p$ is missed
+by an active hyperplane. In particular $a(\N/p)<a(\N)$.
+\end{lemma}
+
+\begin{proof}
+We claim that if every hyperplane avoiding $p$ meets every line,
+then in the component of $p$ every hyperplane meets every line.
+Induct on rank, the claim being clear in ranks at most two.
+We may pass to the component of $p$, since its hyperplanes
+extend by adjoining the other components.
+
+\bigskip
+Suppose $\N$ is connected and fix a hyperplane $H$ avoiding $p$.
+Let $T$ consist of the points $x$ of $H$ such that the line
+$p\vee x$ contains a third point $u$. If $D$ is a hyperplane of
+$\N|H$ avoiding $x$, then $D\vee u$ has trace $D$ on $H$ and
+avoids $p$, since otherwise it contains $x$. Thus $D$ meets
+every line of $H$. By induction, in each component of $\N|H$
+meeting $T$ every hyperplane meets every line. Every point
+outside $H$ is spanned by $p$ and $T$ since $H$ meets every
+line through $p$. If a component $C$ of $\N|H$ missed $T$,
+its complement in $\N$ would be spanned by $H\setminus C$ and $p$,
+and hence have rank $n-\rk C$. This contradicts connectedness.
+Thus in $\N|H$ every hyperplane meets every line, since a hyperplane
+contains all but one of the components in full.
+
+If a hyperplane $J$ through $p$ missed a line $L$, extend $L$ to a
+hyperplane $H$ avoiding $p$. As $H$ meets every line, $J\cap H$
+has rank $n-2$. It is a hyperplane of $\N|H$ disjoint from $L$,
+contrary to what we just proved. This proves the claim.
+
+\bigskip
+If all hyperplanes avoiding $p$ were inactive, the claim would
+apply. Then every hyperplane would lower rank by at most one upon
+intersection. The family of all hyperplanes has empty intersection,
+so Lemma~\ref{lem:columns} would give $V(\N)=0$. Thus some active
+hyperplane misses $p$ and $V(\N/p)$ is a proper subspace of $V(\N)$.
+\end{proof}
+
+\subsection{Intersections of active hyperplanes}
+
+Suppose $\N$ has rank $2j+1$ with $j\geq1$ and $p_j(\N)>0$.
+Then $\N$ is connected, since for a direct sum of two positive
+ranks the degree bound and multiplicativity give degree at most
+$j-1$. Also $a(\N)>0$ by Corollary~\ref{cor:support}. Thus the
+active hyperplanes have empty intersection by Lemma~\ref{lem:drop}.
+We will use the following quantitative fact, proved in
+Section~\ref{sec:small}.
+
+\begin{proposition}\label{prop:many}
+If $\N$ has rank $2j+1$ with $j\geq1$ and $p_j(\N)>0$, then
+$\dim V(\N)\geq2j-1$.
+\end{proposition}
+
+Put $U(\N)=\overline{I(\N)}^{\,j}$. For a flat $K$ let $U(\N,K)$
+be the image in $U(\N)$ of the vectors of $I^j(\N)$ killed by all
+$y_p$ with $p\leq K$.
+
+\begin{lemma}\label{lem:span}
+For $\N$ as above, the spaces $U(\N,K)$ span $U(\N)$ as $K$ ranges
+over intersections of $j$ active hyperplanes, allowing repetitions.
+\end{lemma}
+
+\begin{proof}
+By self-adjointness, the annihilator of $U(\N,K)$ in
+$U(\N)^*=S_j(\N)$ is $S_j(\N)\cap\sum_{p\leq K}y_p I(\N)$.
+By Section~\ref{sec:lift} the sum consists of the spaces $C_Y$
+indexed by flats meeting $K$. Thus for each nonzero $s\in S_j(\N)$
+we seek a component of $s$ at a flat $Y$ disjoint from some such $K$.
+
+If $s$ has a nonzero component at a flat $Y$ of rank at most $j$,
+intersect $Y$ successively
+with active hyperplanes, lowering rank until the intersection is
+empty. This is possible since no point lies in all active
+hyperplanes. Otherwise, since $s$ has degree $j+1$, we have
+$s=\sum_{\rk Y=j+1}c_Y y_Y$. Choose a flat $Z$ of rank $j+2$
+containing some $Y$ with $c_Y\ne0$. For every point $p$ of $Z$,
+the coefficient of $y_Z$ in $y_p s=0$ gives
+\[
+                  \sum_{Y<Z,\ p\nleq Y}c_Y=0.
+\]
+The hyperplanes of $\N|Z$ with nonzero coefficients therefore have
+dependent nonincidence columns. Let $D$ be their intersection and
+$h=\rk D$. Contracting $D$ only removes zero and repeated rows.
+There are at least two such hyperplanes, so $j+2-h\geq2$.
+Lemma~\ref{lem:columns} in this rank gives a subfamily of at most
+$j+1-h$ members with intersection $D$.
+
+Take one member as $Y$. Extend each of the others to a hyperplane
+of $\N$ with the prescribed trace on $Z$ by adjoining a basis
+modulo $Z$ and taking the closure. Intersecting $Y$ with these
+hyperplanes leaves $D$, which we can cut down to the empty flat
+with at most $h$ more hyperplanes. We have used at most $j$ in all.
+If $b$ of them are inactive, omit them. The intersection with
+$Y$ now has rank at most $b$, since we could have used the
+inactive hyperplanes last and each lowers rank by at most one.
+We can finish with at most $b$ active hyperplanes, and repeat
+hyperplanes if necessary.
+\end{proof}
+
+\section{The third inequality}\label{sec:operators}
+
+Write $I=I_E$. For a flat $F$ of corank $2j+1$ put
+$U_F=\overline{I(\M/F)}^{\,j}$. Write the corresponding component
+of $d$ as a map $\delta_F\colon I\to U_F\otimes I_F$ of degree
+$-j$, viewing $U_F$ as ungraded. By the last isomorphism in the
+proof of Proposition~\ref{prop:d} we may identify the multiplicity
+space so that on $y_F I$ this is the quotient to $U_F$ tensored
+with the top vector $y_F$ of $I_F$.
+For $F\leq K$ write $U_{F,K}=U(\M/F,K/F)$, using the definition
+above also for $j=0$. In particular $U_{F,F}=U_F$.
+
+We will combine the $\delta_F$ and their adjoints using hyperplanes
+for coranks one and three, and $j$-tuples of hyperplanes for
+corank $2j+1\geq5$.
+
+\subsection{Operators of degree one}
+
+Let $\delta_F^*\colon U_F^*\otimes I_F\to I$ be the adjoint
+under the degree pairings, of degree $j+1$. For any linear map
+$L\colon U_F\to U_F^*$ set
+\[
+             A_F(L)=\delta_F^*(L\otimes 1)\delta_F.
+\]
+This is an $H(\M)$-linear operator of degree one. In particular,
+it sends $S_{i+1}(\M)$ into $S_i(\M)$.
+
+\begin{lemma}\label{lem:operators}
+Every $H(\M)$-linear operator of degree one on $I$ has a unique
+expression as a sum $\sum_{\crk F\ \mathrm{odd}} A_F(L_F)$.
+\end{lemma}
+
+\begin{proof}
+First, $\delta_F^*$ identifies $U_F^*\otimes\QQ y_F$ with
+$S_j(\M)\cap y_F I$. Its image lies there by module linearity
+and degree. Pairing this image against $x\in I^j$ evaluates the
+functional on the class of $y_F x$ in $U_F$, up to the nonzero
+scalar pairing $1$ with $y_F$ in $I_F$. Indeed, move $y_F$ across
+the pairing and use the normalization of $\delta_F$. These classes
+fill $U_F$, and by \eqref{eq:contract} and \eqref{eq:socle}
+the two spaces have the same dimension.
+
+Now choose a maximal $F$ on whose $y_F I$ the given operator
+is nonzero. After lowering degrees by $f=\rk F$, its restriction
+factors through a nonzero map of degree one
+\[
+       \overline{I(\M/F)}\longrightarrow \Soc I(\M/F),
+\]
+since all higher flats are killed. The degree bounds force
+$\crk F=2j+1$ and source degree $j$. By the first paragraph there
+is a unique $L_F$ for which $A_F(L_F)$ agrees with the operator
+on $y_F I$. This term kills $y_G I$ unless $G\leq F$.
+Subtract it and continue in decreasing order of rank. The same
+argument applied to a maximal nonzero term proves uniqueness.
+\end{proof}
+
+The next lemma lets us recover information about an individual
+$\delta_F$ from a sum of operators supported on flats below $K$.
+
+\begin{lemma}\label{lem:test}
+Suppose $\sum_{G\leq K} A_G(L_G)z=0$, where the sum runs over
+flats of odd corank in $\M$. Then for every such $F\leq K$ we have
+\[
+      \big\langle (L_F\otimes 1)\delta_F z,u\otimes x\big\rangle=0
+           \qquad(u\in U_{F,K},\ x\in I_F).
+\]
+\end{lemma}
+
+\begin{proof}
+Choose a representative of $u$ in $I^j(\M/F)$ killed by the
+points of $K/F$. Prescribe the corresponding vector of $y_F I$
+as the value on $y_F$ of a map
+$R\colon I_F\sh j\to I$ over $H(\M|K)$. This vector is killed
+by every point of $K$. Thus we have a module map on the part
+indexed by the upper set
+$\{G\leq K:G\nleq F\}\cup\{F\}$, since $y_G I_F=0$ for $G\nleq F$.
+By the observation following Lemma~\ref{lem:extension} it extends
+to the whole module.
+
+For $G\leq K$ of corank $2k+1$, every component of $\delta_G R$
+is a graded map from $I_F\sh j$ to $I_G\sh k$ over $H(\M|K)$.
+Both have weight $r-1$. Lemma~\ref{lem:weight} applied in $\M|K$
+therefore gives $\delta_G R=0$ for $G\ne F$ and
+$\delta_F R(x)=u\otimes x$ by the prescribed value on $y_F$.
+Pair the assumed relation with $R(x)$ to obtain the assertion.
+\end{proof}
+
+\subsection{The hyperplane coordinates}
+
+\begin{lemma}\label{lem:rows}
+There are operators
+\[
+         B_H=\sum_{\substack{F\leq H\\\crk F\ \mathrm{odd}}}
+                    A_F(L_{F,H})
+         \qquad\text{such that}\qquad
+         \sum_{H\ngeq p}B_H=y_p
+\]
+for every point $p$, where $H$ ranges over the hyperplanes.
+They can be chosen so that $B_H z=0$ for every $H$ implies
+$\delta_F z=0$ for all $F$ of corank one or three.
+\end{lemma}
+
+\begin{proof}
+Expand $y_p$ by Lemma~\ref{lem:operators} and write $L'_{F,p}$
+for the matrix at $F$. It vanishes when $p\leq F$ and depends
+only on $F\vee p$ otherwise. Indeed, this holds for $y_p$ on
+$y_F I$, and by descending induction it holds for every term
+already subtracted that can affect $y_F I$. Such a term has
+index $G>F$, so $G\vee p$ is determined by $F\vee p$.
+
+For each $F$ solve
+\[
+          \sum_{\substack{H\geq F\\H\ngeq p}}L_{F,H}=L'_{F,p}.
+\]
+This is possible entry by entry because $C(\M/F)$ has full row
+rank. It gives the required point equations. We arrange in addition
+that for $\crk F=1,3$ we have
+\begin{equation}\label{eq:spanrows}
+         \sum_{H\geq F} L_{F,H}^{\mathsf T} U_{F,H}=U_F^*.
+\end{equation}
+In corank one $L_{F,F}$ is a nonzero scalar, since $y_p y_F=y_E$
+for $p\nleq F$. In corank three assume $U_F\ne0$. Take
+$v\in V(\M/F)$ nonzero on every active coordinate, possible over
+$\QQ$ by avoiding finitely many proper subspaces. Choose an
+isomorphism $T\colon U_F\to U_F^*$. Replacing $L_{F,H}$ by
+\[
+                        L_{F,H}+\lambda v(H/F)T
+\]
+preserves all point equations. By Lemma~\ref{lem:span} with $j=1$,
+the $U_{F,H}$ for active $H/F$ span $U_F$. Hence on
+$\bigoplus_{H\geq F} U_{F,H}$ the coefficient of $\lambda$ in
+the map given by the transposed matrices is surjective. A maximal
+minor with nonzero leading coefficient gives \eqref{eq:spanrows}
+for all but finitely many $\lambda$. The choices for different
+$F$ are independent.
+
+If all $B_H z$ vanish, Lemma~\ref{lem:test} with $K=H$ shows
+that $\delta_F z$ pairs to zero against
+$L_{F,H}^{\mathsf T} U_{F,H}\otimes I_F$ for every $H\geq F$.
+Now use \eqref{eq:spanrows}.
+\end{proof}
+
+\subsection{Symmetric powers}
+
+\begin{proof}[Proof of Theorem~\ref{thm:consecutive}]
+Put $V=V(\M)$ and $S_i=S_i(\M)$. The map
+$z\mapsto (B_H z)_H$ sends $S_{i+1}$ into $V\otimes S_i$,
+since the point equations in Lemma~\ref{lem:rows} give zero on
+the socle. This accounts for $j=1$ in the desired bound.
+
+Set $V_1=V$. For $2\leq j\leq i$ choose a generic subspace
+$V_j\subseteq V$ of codimension $\min\{a,2j-2\}$. For every
+$F$ of corank $2j+1$ with $U_F\ne0$, view $V(\M/F)$ as a
+subspace of $V$ by extension by zero. By Proposition~\ref{prop:many}
+its dimension is at least $2j-1$. Thus we can choose
+\[
+                 v_F\in V_j\cap V(\M/F)
+\]
+nonzero in every coordinate active in $\M/F$. Indeed, on each
+$V(\M/F)$ we may require the $2j-2$ defining linear forms of
+$V_j$ to be independent together with any one active coordinate.
+These finitely many nonempty Zariski open conditions on the
+forms can be met simultaneously over $\QQ$. Then choose $v_F$
+outside the corresponding coordinate hyperplanes in the intersection.
+Fix an isomorphism $T_F\colon U_F\to U_F^*$.
+
+For $2\leq j\leq i$ define
+\[
+      B_j z=\sum_{\crk F=2j+1} v_F^{\otimes j}\otimes A_F(T_F)z
+                 \ \in\ \operatorname{Sym}^j V_j\otimes S_i,
+\]
+omitting terms with $U_F=0$ and viewing symmetric powers as
+symmetric tensors. We claim that the combined map
+\[
+ \begin{aligned}
+    S_{i+1}&\longrightarrow
+        \left(\bigoplus_{j=1}^i\operatorname{Sym}^j V_j\right)
+                    \otimes S_i,\\
+    z&\longmapsto \big((B_H z)_H,(B_j z)_{2\leq j\leq i}\big)
+ \end{aligned}
+\]
+is injective. For a vector in its kernel we already have
+$\delta_F z=0$ in coranks one and three. Fix $F$ as above with
+$2\leq j\leq i$. Take hyperplanes $H_1,\ldots,H_j$ containing
+$F$ and active in $\M/F$, and put $K=H_1\cap\cdots\cap H_j$.
+In the $(H_1,\ldots,H_j)$ coordinate of $B_j z=0$ only indices
+$G\leq K$ occur, since $v_G$ is supported on hyperplanes containing
+$G$. The coefficient of $A_F(T_F)z$ is
+$\prod_{\ell=1}^j v_F(H_\ell)\ne0$. Cancelling this factor after
+applying Lemma~\ref{lem:test} gives
+\[
+       \big\langle (T_F\otimes 1)\delta_F z,u\otimes x\big\rangle=0
+       \qquad(u\in U_{F,K},\ x\in I_F).
+\]
+By Lemma~\ref{lem:span} the spaces $U_{F,K}$ span $U_F$.
+Hence $\delta_F z=0$. For $j>i$ this vanishing follows by degree
+as in the proof of Theorem~\ref{thm:upper}. Thus $dz=0$ and
+Proposition~\ref{prop:d} gives $z=0$.
+
+Finally $\dim V_j=\max\{a+2-2j,0\}$, so
+$\dim\operatorname{Sym}^j V_j=\binom{a+1-j}{j}$ with our
+convention. Taking dimensions proves the theorem.
+\end{proof}
+
+\section{A lower bound for the linear coefficient}\label{sec:small}
+
+It remains to prove Proposition~\ref{prop:many}. We first show that
+in a connected matroid with sufficiently small linear coefficient,
+the number of hyperplanes through a flat is determined by its corank.
+We then use these counts to compute the coefficients by M\"obius
+inversion. In this section $\N$ is simple of rank $n$, and we put
+$a=a(\N)$ and $a_X=a(\N/X)$. Contractions are simplified throughout.
+
+\begin{lemma}\label{lem:connected}
+If $\N$ is connected, $n\geq4$ and $a\leq n-3$, then $\N/p$
+is connected at every point $p$.
+\end{lemma}
+
+\begin{proof}
+Suppose that, before simplification, $\N/p$ is a direct sum on
+nonempty sets $S,T$. Let $\mathsf A,\mathsf B$ be the restrictions
+of $\N$ to $S\cup\{p\}$ and $T\cup\{p\}$, of ranks $s,t$.
+Then $s,t\geq2$ and $s+t=n+1$. Both restrictions are connected,
+since a component of either missing $p$ would split off from $\N$
+by rank additivity.
+
+We use the fact that $\mathsf A$ has at least $s$ hyperplanes
+avoiding $p$. Equivalently, its dual has at least $s$ circuits
+through $p$, where $s$ is the nullity of the whole dual. The
+dual is connected. Start with a circuit through $p$ and let $D$
+be its support. While $D$
+is proper, choose a circuit meeting both $D$ and its complement
+with minimal nonempty part outside $D$. This part is a circuit
+after contracting $D$. Indeed it becomes dependent, and a proper
+dependent subset after contraction would give a crossing circuit
+with smaller exterior part, since the subset was independent
+before contraction. Adjoining the new part increases nullity by
+one and keeps the restriction connected. Thus there is a new
+circuit through $p$ and a newly adjoined element at every step.
+
+Write $x+1,y+1$ for the numbers of hyperplanes avoiding $p$ in
+$\mathsf A,\mathsf B$, respectively. In $\N$ their number is
+$(x+1)(y+1)$. Indeed a pair of such hyperplanes has union of rank
+$n-1$ already in $\N/p$ and at most $n-1$ in $\N$, so its closure
+avoids $p$ and has the prescribed traces. Conversely the traces
+of a hyperplane avoiding $p$ have ranks at most $s-1,t-1$ and
+must attain both bounds. Hyperplanes through $p$ are counted
+additively in the direct sum. Subtracting the point counts gives
+\[
+ a=a(\mathsf A)+a(\mathsf B)+xy
+      \geq(s-1)(t-1)\geq n-2,
+\]
+a contradiction.
+\end{proof}
+
+For an integer $q\geq2$ write $[d]_q=1+q+\cdots+q^{d-1}$, with
+$[0]_q=0$. For a flat $X$ we denote its number of points by $|X|$.
+
+\begin{lemma}\label{lem:counts}
+Suppose $\N$ is connected, $n\geq3$ and $a\leq n-3$.
+There is an integer $q\geq2$ such that for every proper flat $X$
+\[
+       W_{n-\rk X-1}(\N/X)=[n-\rk X]_q,\qquad
+       q^{\rk X}a_X\leq a.
+\]
+Every line has at most $q+1$ points and every hyperplane has at
+least $[n-1]_q-a$ points.
+\end{lemma}
+
+\begin{proof}
+In rank three $a=0$, so every two lines meet by
+Section~\ref{sec:points}. Given two distinct lines there is a point
+outside their union. Otherwise, if either has just two points,
+the point off the other line is a coloop. If both have at least
+three points, choose two points on each away from their intersection.
+Joining the two pairs across the lines gives disjoint lines, again
+impossible. The lines through an exterior point are in bijection
+with the points of either line. Thus all lines have the same size
+$q+1$, and every point lies on $q+1$ lines. Here $q\geq2$ by
+connectedness. Counting points on the lines through a point gives
+$[3]_q$ points and hence as many lines, as required.
+
+Suppose $n\geq4$. By Lemmas~\ref{lem:connected} and~\ref{lem:drop},
+each point contraction is connected with $a_p\leq n-4$, using
+$V(\N/p)\subseteq V(\N)$ if $a=0$. Apply induction. The parameters
+$q$ agree, since the number of hyperplanes through two points,
+computed in either contraction, is $[n-2]_q$. Omit the subscript
+$q$ and put
+\[
+      D=[n],\quad t=[n-1],\quad u=[n-2],\quad
+      m=W_1(\N),\quad \Delta=D-m.
+\]
+Each point $p$ lies on $t$ hyperplanes and $t-a_p$ lines, and
+each pair lies on $u$ hyperplanes. Contracting a point outside
+a flat preserves its distinct points. This bounds line sizes
+by $q+1$ and hyperplane sizes by $t$. Counting the remaining
+points on the lines through $p$ gives
+\begin{equation}\label{eq:deficit}
+     \sum_{L\ni p,\ L\text{ a line}}(q+1-|L|)
+                      =\Delta-q a_p\geq0.
+\end{equation}
+Set $b_H=t-|H|$ for each hyperplane $H$. For $p\in H$ let $\ell$
+be the number of lines of $H$ through $p$. The induction hypothesis
+applied to $H/p$ in $\N/p$ gives $\ell\geq u-a_p$. Hence
+\[
+  0\leq b_H=q(u-\ell)+
+     \sum_{\substack{p\in L\subseteq H\\ L\text{ a line}}}(q+1-|L|)
+       \leq q a_p+\Delta-q a_p=\Delta.
+\]
+
+Counting incidences with points and ordered pairs of distinct
+points, using $W_{n-1}(\N)=m+a$ and $t(t-1)=(D-1)u$, gives
+\[
+       \sum_H b_H=at,\qquad
+       \sum_H b_H^2=at^2-m\Delta u.
+\]
+We have $t>a^2$ and $m\geq1+t-a_p>a^2$, since
+$t\geq2^{n-1}-1$ and $a_p\leq n-4$. As $b_H^2\geq b_H$,
+the two identities imply $m(\Delta-a)\leq a(\Delta-1)$.
+If $\Delta\geq a+1$ this gives $m\leq a^2$, a contradiction.
+If $\Delta<a$, then $\Delta m\leq\Delta(D-1)$ gives
+\[
+ t^2\leq (a-\Delta)t^2+\Delta t
+       \leq\sum_H b_H^2\leq \Delta at<t^2,
+\]
+also impossible. Thus $\Delta=a$. This proves $W_{n-1}(\N)=D$,
+$b_H\leq a$ and $q a_p\leq a$ by \eqref{eq:deficit}.
+The assertions for all nonempty proper flats now follow by
+induction in a point contraction.
+\end{proof}
+
+\subsection{Counting traces of hyperplanes}
+
+Fix a matroid as in Lemma~\ref{lem:counts} and its parameter $q$.
+We work in $\mathsf R=\N/X$ of rank $m$ for an arbitrary flat $X$,
+possibly empty. Every flat of rank $d$ in $\mathsf R$ has at most
+$[d]_q$ points. Indeed every line in every contraction has at most
+$q+1$ points by the proof of Lemma~\ref{lem:counts}, so contraction
+of a point and induction on $d$ give the bound $1+q[d-1]_q$.
+
+\begin{lemma}\label{lem:trace}
+For a flat $T$ of rank $d\geq1$ and a hyperplane $H$ of
+$\mathsf R$ not containing $T$ we have $|T\setminus H|\leq q^{d-1}$.
+\end{lemma}
+
+\begin{proof}
+First suppose $T\cap H=\varnothing$. Each line of $T$ has at
+most $q$ points. Indeed, extend a basis of the line to a basis of
+$\mathsf R$ using points of $H$, and contract the added points.
+The line retains all its points in rank two and $H$ supplies
+one further point. For $d\geq2$, counting along lines of $T$
+through one point now gives
+$|T|\leq1+(q-1)[d-1]_q=q^{d-1}$. The case $d=1$ is immediate.
+
+In general contract $T\cap H$, of rank $h$. The images of $T$
+and $H$ are disjoint, and each point of the simplified contraction
+has at most $q^h$ preimages outside $T\cap H$, by successive
+point contractions and the line bound. Thus
+$|T\setminus H|\leq q^h q^{d-h-1}=q^{d-1}$.
+\end{proof}
+
+For $0\leq i\leq d$ let
+$\genfrac{[}{]}{0pt}{}{d}{i}_q=\prod_{k=0}^{i-1}\frac{[d-k]_q}{[i-k]_q}$
+be the Gaussian coefficient, taken to be zero otherwise.
+For a rank-$d$ flat $T$ of $\mathsf R$ define
+\[
+  D_i(T)=\sum_{Y\leq T}\mu(\varnothing,Y)
+                \genfrac{[}{]}{0pt}{}{d-\rk Y}{i-\rk Y}_q,
+\]
+where $\mu$ is the M\"obius function of $\LL(\mathsf R)$.
+We write $D_i(\mathsf R)$ when $T$ is the whole ground set.
+
+\begin{lemma}\label{lem:gauss}
+If $1\leq i\leq d$ and $[d]_q-|T|<[i]_q$, then $D_i(T)=0$.
+\end{lemma}
+
+\begin{proof}
+Induct on $d$ for fixed $i$. For $d=i$ use
+$\sum_{Y\leq T}\mu(\varnothing,Y)=0$. Suppose $d>i$.
+For $Y\leq T$ of rank $y$ the number of hyperplanes of $\mathsf R$
+containing $Y$ but not $T$ is
+\[
+            [m-y]_q-[m-d]_q=q^{m-d}[d-y]_q.
+\]
+Counting pairs $(H,Y)$ with $H\ngeq T$ and $Y\leq T\cap H$
+in two ways and using the product formula gives
+\begin{equation}\label{eq:trace-sum}
+ \sum_{H\ngeq T}\ \sum_{Y\leq T\cap H}
+       \mu(\varnothing,Y)\genfrac{[}{]}{0pt}{}{d-1-\rk Y}{i-\rk Y}_q
+       =q^{m-d}[d-i]_q D_i(T).
+\end{equation}
+By Lemma~\ref{lem:trace} we have
+\[
+            |T\cap H|\geq |T|-q^{d-1}>[d-1]_q-[i]_q.
+\]
+If $d=i+1$, each trace is nonempty and every Gaussian coefficient
+on the left of \eqref{eq:trace-sum} is one. Hence each inner
+sum vanishes by M\"obius inversion. If $d\geq i+2$, then
+$[d-1]_q-[i]_q\geq[d-2]_q$. Each trace therefore has rank $d-1$,
+and the inner sum is $D_i(T\cap H)$, zero by induction.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:many}]
+As observed in Section~\ref{sec:points}, $\N$ is connected.
+Suppose $n=2j+1$ and $a\leq n-3$, so Lemma~\ref{lem:counts}
+applies. For each proper flat $X$ of rank $x$, put $m=n-x$.
+The number of points of $\N/X$ is $[m]_q-a_X$. For
+$1\leq i\leq m$ with $2i\geq m$ we have
+\[
+       q^x[i]_q\geq x+[i]_q\geq x+2i-1\geq n-1>a\geq q^x a_X.
+\]
+Thus Lemma~\ref{lem:gauss} gives $D_i(\N/X)=0$ in these degrees.
+
+For every flat $X$ we also have
+\begin{equation}\label{eq:gauss-pal}
+        \sum_{Y\geq X} D_{i-\rk Y+x}(\N/Y)
+                    =\genfrac{[}{]}{0pt}{}{n-x}{i}_q.
+\end{equation}
+Indeed, upon expanding, the multiplier of the term indexed by
+$Z\geq X$ is $\sum_{X\leq Y\leq Z}\mu(Y,Z)=\mathbf 1_{X=Z}$.
+The right side is symmetric in $i$ and $n-x-i$. Consequently the
+polynomials with coefficients $D_i(\N/X)$ satisfy the same degree
+bound and palindromicity of the flat sum as the Kazhdan--Lusztig
+polynomials, by \eqref{eq:hilbert} and the degree pairing.
+These properties determine the polynomials uniquely. Both are one
+in rank zero, and once the proper contractions are known, the
+difference in rank $m>0$ is symmetric about $m/2$ and supported
+strictly below $m/2$. Hence $p_i(\N/X)=D_i(\N/X)$ for all $X$.
+
+Finally $a\leq 2j-2<[j]_q$. Taking $T$ to be the whole ground
+set of $\N$ in Lemma~\ref{lem:gauss} gives $p_j(\N)=0$, contrary
+to the hypothesis.
 \end{proof}
 
 \begin{thebibliography}{BHM$^+$26}
