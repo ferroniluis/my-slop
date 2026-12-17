@@ -14,7 +14,7 @@ Public sources checked on 14 December 2026. [How to read the statuses](../../REA
 
 #### Ferroni–Higashitani, Conjecture 3.28 — Ehrhart analogue of Gal’s conjecture
 
-**Open in general.** Ferroni’s supplementary note treats the Cayley family. The general prediction concerns every Gorenstein polytope with a regular unimodular flag triangulation.
+**Reduction to Gal’s conjecture.** [M42, Theorem 1.1](../../papers/13-examples-and-counterexamples-in-ehrhart-theory/Ehrhart_Gal.pdf) deduces γ-positivity from Gal’s conjecture for flag spheres, even without regularity. Ferroni’s supplementary note treats the Cayley family.
 
 ### Resolved questions
 
