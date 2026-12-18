@@ -14,12 +14,6 @@
 
 **Question 5.1.** The draft gives a finite test for log-concavity of the Ehrhart series and a sharp asymptotic bound on the last index where the inequality can fail.
 
-### M42 · From Gal’s conjecture to its Ehrhart analogue
-
-**Proof of Conjecture** (conditional on Gal’s conjecture) · [PDF](Ehrhart_Gal.pdf) · [LaTeX](Ehrhart_Gal.tex)
-
-**Conjecture 3.28.** Theorem 2.1 expresses the $h^*$-polynomial of a Gorenstein lattice polytope as a sum of shifted $h$-polynomials of interior links in any unimodular triangulation. For flag triangulations, Gal’s conjecture for spheres gives $\gamma$-positivity even without regularity. In the regular case, the polytopal version suffices.
-
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
 ## Questions and progress
@@ -46,7 +40,7 @@ Generation by arbitrary quadrics, the weakest version singled out in the survey,
 
 #### Conjecture 3.28 in v4 (v1 Conjecture 3.26) — Ehrhart version of Gal’s conjecture
 
-**Reduction to Gal’s conjecture.** [M42, Theorem 1.1](Ehrhart_Gal.pdf) gives the implication for every unimodular flag triangulation of a Gorenstein polytope. [Corollary 2.2](Ehrhart_Gal.pdf) proves γ-positivity unconditionally in degree at most five. Brändén proved the graded order-polytope case. Ferroni’s 2026-10-27 supplement, Cayley sums of rectangular prisms and Gal’s conjecture, Theorem 1.1, proves the Gorenstein Cayley-box case. [arXiv:math/0406019](https://arxiv.org/abs/math/0406019) · [Supplementary note](https://drive.google.com/file/d/1Ivwmq8Upq5bFML6eQTygD7V_g_8PD0g0/view?usp=sharing)
+**Open in general.** The prediction is γ-positivity of h\* for Gorenstein polytopes admitting regular unimodular flag triangulations. Brändén proved the graded order-polytope case. Ferroni’s 2026-10-27 supplement, Cayley sums of rectangular prisms and Gal’s conjecture, Theorem 1.1, proves the Gorenstein Cayley-box case. [arXiv:math/0406019](https://arxiv.org/abs/math/0406019) · [Supplementary note](https://drive.google.com/file/d/1Ivwmq8Upq5bFML6eQTygD7V_g_8PD0g0/view?usp=sharing)
 
 #### Problem 4.23, item 1 — Magic positivity for partial permutohedra
 
