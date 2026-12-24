@@ -17,17 +17,26 @@
 \date{}
 \begin{document}
 \begin{abstract}
-We determine the least uniform multiplier in the strict normalized
-log-concavity inequalities that forces a positive integer sequence
-starting with one to be the face vector of a balanced simplicial complex.
-The multiplier is $3249/3100$. With weak inequalities, precisely four
-exceptional vectors occur. The proof uses a finite verification in integer
-arithmetic. We also determine the asymptotically sharp additive correction
-to Maclaurin's inequality at each fixed rank.
+Newton's inequalities alone do not force the coefficients of an
+integer polynomial to count the faces of a balanced simplicial complex.
+For positive coefficients and constant term one, we prove that the
+least uniform multiplier in the strict normalized inequalities is
+$3249/3100$. Exactly four exceptions occur at equality. The proof
+compares the normalized coefficients with the Frankl--F\"uredi--Kalai
+bounds and includes a finite verification in integer arithmetic.
+At each fixed rank we also determine the asymptotically sharp additive
+correction to Maclaurin's inequality.
 \end{abstract}
 \maketitle
 
 \section{Two questions about Newton's inequalities}
+
+The companion manuscript \cite{Bell} proves that the coefficients of
+a real-rooted polynomial with positive integer coefficients and constant
+term one count the faces of a balanced simplicial complex. How much
+of the information about the roots can one discard? Newton's inequalities
+are a natural first test, since they compare just three consecutive
+coefficients at a time.
 
 Let $a=(1,a_1,\ldots,a_d)$ have positive integer entries and write
 \[
@@ -59,20 +68,23 @@ In particular $c$ is the least constant for which $R_j>c$ at every
 rank suffices in every degree.
 \end{theorem}
 
-The theorem concerns the optimal \emph{uniform multiplier}. Its
-hypothesis and real-rootedness are incomparable. The polynomial
-$(1+t)^d$ has $R_j=1$, whereas $1+4t+5t^2+t^3$ has ratios
-$16/15$ and $25/12$ and discriminant $-23$. Section~\ref{local}
-asks how much room is needed at a single rank when its face count
-is large.
+The hypothesis of Theorem~\ref{main} and real-rootedness are
+incomparable. The polynomial $(1+t)^d$ has $R_j=1$, whereas
+$1+4t+5t^2+t^3$ has ratios $16/15$ and $25/12$ and discriminant $-23$.
+The proof of Theorem~\ref{main} uses only the coefficient inequalities
+and the colored shadow theorem.
 
-The failure can be arbitrarily large. For an integer $s\ge4$ take
+A second question concerns the loss at a single rank. Even for cubics,
+strict ultra log-concavity can allow arbitrarily many excess triangles.
+For an integer $s\ge4$ take
 \[
  (1,3s+1,3s^2+s,s^3+\lceil s^2/3\rceil-1).
 \]
 Here $R_1=(3s+1)/(3s)>1$ and $R_2=(s^3+s^2/3)/a_3>1$.
 The maximum possible $a_3$ is $s^3+\lfloor s^2/4\rfloor$ by
 \eqref{rec} below, leaving a discrepancy of $s^2/12+O(1)$.
+Theorem~\ref{asymptotic} quantifies the largest such loss in the
+ratio of successive normalized coefficients at any fixed rank.
 
 \section{The colored shadow and a uniform estimate}
 
@@ -123,7 +135,7 @@ is at most their arithmetic mean. This gives the lower bound
 \]
 \end{proof}
 
-\section{Proof of Theorem~\ref{main}}
+\section{Proof of the uniform bound}
 
 \subsection*{Reduction to bounded parameters}
 Suppose $R_i\ge c$ at every rank. The sequence $D_i=c^{\binom i2}B_i$
@@ -315,9 +327,8 @@ $P_3(4)=352$, while $P_3(159/40)<351$ and $P_4(159/40)>381$.
 
 \subsection*{Real-rooted completions}
 Each inequality in \eqref{ffk} involves only two successive
-coefficients. Thus the theorem of the companion manuscript
-\emph{Real-rooted integer polynomials and balanced face vectors} has
-the following immediate consequence. It suffices that for each
+coefficients. Thus the theorem of \cite{Bell} has the following
+immediate consequence. It suffices that for each
 $1\le k<d$ there be a real-rooted polynomial $g_k$ of degree $d$, with
 positive integer coefficients and constant term one, satisfying
 \[
@@ -328,6 +339,23 @@ comparisons are required to be equalities, this condition is strictly
 weaker than real-rootedness. For $(1,4,5,1)$ the two pairs are supplied
 by $(1+t)^2(1+2t)$ and $(1+t)(1+4t+t^2)$, respectively.
 
+\subsection*{Ordinary log-concavity and the flag condition}
+For the ordinary ratios $Q_j=a_j^2/(a_{j-1}a_{j+1})$ one has
+\[
+ R_j=Q_j\frac{j(d-j)}{(j+1)(d-j+1)}\ge Q_j\frac{d-1}{2d}.
+\]
+Thus a lower bound on the $Q_j$ has different consequences in different
+degrees. The companion paper \cite{LC} uses Theorem~\ref{main} to reduce
+the balanced problem to degrees two and three. The sharp multiplier is
+$4$ over all degrees and $135/44$ over degrees at least three.
+
+For flag complexes every triangle in the graph must be a face.
+This introduces an obstruction in the other direction. For example,
+$(1,12,33,1)$ satisfies the hypothesis of Theorem~\ref{main}, but
+a graph on twelve vertices with exactly one triangle has at most
+$32$ edges. This example determines the sharp strict multiplier
+$48/11$ for ordinary log-concavity in the flag problem \cite{LC}.
+
 \begin{thebibliography}{9}
 \bibitem{FFK} P. Frankl, Z. F\"uredi and G. Kalai,
 \emph{Shadows of colored complexes}, Math. Scand. \textbf{63} (1988),
@@ -336,5 +364,11 @@ by $(1+t)^2(1+2t)$ and $(1+t)(1+4t+t^2)$, respectively.
 \href{https://pi.math.cornell.edu/~froh/flagcomp.pdf}{\emph{Face vectors
 of flag complexes}}, Israel J. Math. \textbf{164} (2008), 153--164.
 See Theorem~3.7.
+\bibitem{Bell}
+\emph{Real-rooted integer polynomials and balanced face vectors},
+companion manuscript.
+\bibitem{LC}
+\href{https://github.com/ferroniluis/my-slop/blob/main/preprints/05-matroid-analogues-of-gals-conjecture/LC_balanced_flag.pdf}{\emph{Sharp log-concavity constants for balanced and flag face vectors}},
+companion manuscript.
 \end{thebibliography}
 \end{document}
