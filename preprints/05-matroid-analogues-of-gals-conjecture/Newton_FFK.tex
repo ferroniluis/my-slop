@@ -1,0 +1,340 @@
+\documentclass[11pt,letterpaper]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.35in,top=1.22in,bottom=1.24in]{geometry}
+\usepackage{microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
+\hypersetup{pdftitle={A sharp strengthening of Newton's inequalities for balanced face vectors}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\K}{K_{d,k}}
+\newcommand{\B}{\binom}
+\newcommand{\cc}{\frac{3249}{3100}}
+\setlength{\emergencystretch}{1em}
+\linespread{1.055}
+\title[Newton's inequalities and balanced face vectors]{A sharp strengthening of Newton's inequalities\\ for balanced face vectors}
+\date{}
+\begin{document}
+\begin{abstract}
+We determine the least uniform multiplier in the strict normalized
+log-concavity inequalities that forces a positive integer sequence
+starting with one to be the face vector of a balanced simplicial complex.
+The multiplier is $3249/3100$. With weak inequalities, precisely four
+exceptional vectors occur. The proof uses a finite verification in integer
+arithmetic. We also determine the asymptotically sharp additive correction
+to Maclaurin's inequality at each fixed rank.
+\end{abstract}
+\maketitle
+
+\section{Two questions about Newton's inequalities}
+
+Let $a=(1,a_1,\ldots,a_d)$ have positive integer entries and write
+\[
+ B_j=\frac{a_j}{\binom dj},\qquad R_j=\frac{B_j^2}{B_{j-1}B_{j+1}}
+ \quad(1\le j<d),\qquad B_0=1.
+\]
+We count faces by cardinality, including the empty face. A complex of
+dimension $d-1$ is balanced if it admits a coloring by $d$ colors that
+is injective on each face. We do not require purity.
+
+Ultra log-concavity means $R_j\ge1$ for every $j$. It already implies
+Maclaurin's inequalities $B_1\ge B_2^{1/2}\ge\cdots\ge B_d^{1/d}$, since
+$B_k^{1/k}$ is the geometric mean of the first $k$ successive ratios.
+Even strict inequalities do not suffice for a balanced realization.
+For example, $a=(1,8,19,15)$ has
+\[
+ R_1=64/57,\qquad R_2=361/360,
+\]
+but the Frankl--F\"uredi--Kalai bound with three colors and nineteen
+edges permits at most fourteen triangles.
+
+\begin{theorem}\label{main}
+Set $c=\cc$. If $R_j\ge c$ for every $1\le j<d$, then $a$ is the face
+vector of a balanced simplicial complex, with exactly four exceptions
+\[
+                 (1,8,25,38,31,u,1),\qquad 9\le u\le12 .
+\]
+In particular $c$ is the least constant for which $R_j>c$ at every
+rank suffices in every degree.
+\end{theorem}
+
+The theorem concerns the optimal \emph{uniform multiplier}. Its
+hypothesis and real-rootedness are incomparable. The polynomial
+$(1+t)^d$ has $R_j=1$, whereas $1+4t+5t^2+t^3$ has ratios
+$16/15$ and $25/12$ and discriminant $-23$. Section~\ref{local}
+asks how much room is needed at a single rank when its face count
+is large.
+
+The failure can be arbitrarily large. For an integer $s\ge4$ take
+\[
+ (1,3s+1,3s^2+s,s^3+\lceil s^2/3\rceil-1).
+\]
+Here $R_1=(3s+1)/(3s)>1$ and $R_2=(s^3+s^2/3)/a_3>1$.
+The maximum possible $a_3$ is $s^3+\lfloor s^2/4\rfloor$ by
+\eqref{rec} below, leaving a discrepancy of $s^2/12+O(1)$.
+
+\section{The colored shadow and a uniform estimate}
+
+Let $T^d_j(N)$ count the $j$-cliques in the complete $d$-partite graph
+on $N$ vertices with part sizes differing by at most one. Set
+$t^d_j(N)=T^d_j(N)/\binom dj$. Write $\K(m)$ for the largest possible
+number of faces of size $k+1$ in a $d$-colorable complex with $m$ faces
+of size $k$. The Frankl--F\"uredi--Kalai theorem
+\cite{FFK,Froh} characterizes the vectors in question by
+\begin{equation}\label{ffk}
+                    a_{k+1}\le \K(a_k)\qquad(1\le k<d).
+\end{equation}
+It gives $\K(0)=0$, $K_{d,1}(m)=T^d_2(m)$, and, for $k\ge2$ and $m>0$,
+\begin{equation}\label{rec}
+ \K(m)=T^d_{k+1}(N)+K_{d-1,k-1}\big(m-T^d_k(N)\big),
+ \qquad N=\max\{v:T^d_k(v)\le m\}.
+\end{equation}
+In particular, $K_{3,2}(19)=12+K_{2,1}(3)=14$. Monotonicity in $m$
+also follows by adding isolated $k$-element faces on fresh vertices.
+
+\begin{lemma}\label{tail}
+Let $1\le k<d$, $m\ge\binom dk$, $x=(m/\binom dk)^{1/k}$ and $s=\lfloor x\rfloor$.
+Then
+\[
+          \frac{\K(m)}{\binom d{k+1}\,x^{k+1}}
+                \ \ge\ \left(\frac{2s}{2s+1}\right)^2 .
+\]
+\end{lemma}
+\begin{proof}
+Take $N$ as in \eqref{rec}, also when $k=1$. Since $t^d_k(ds)=s^k$,
+we have $ds\le N<d(s+1)$. The part sizes at $N+1$ are $s$ and $s+1$,
+with a fraction $p$ of the latter. Removing one vertex from a largest
+part retains at least $s/(s+1)$ of the $(k+1)$-cliques. Indeed, the
+fraction retained is $s/(s+1)$ for each choice of parts using that
+part and one for every other choice. Thus
+\[
+ \frac{\K(m)}{\binom d{k+1}\,x^{k+1}}
+ \ \ge\ \frac{s}{s+1}\frac{t^d_{k+1}(N+1)}{t^d_k(N+1)}
+                    \frac{1}{t^d_k(N+1)^{1/k}} .
+\]
+Newton's inequalities for the part sizes bound the ratio below by
+$t^d_d(N+1)/t^d_{d-1}(N+1)$, their harmonic mean. The last denominator
+is at most their arithmetic mean. This gives the lower bound
+\[
+ \frac{s}{s+1}\frac{s(s+1)}{(s+1-p)(s+p)}
+  =\frac{s^2}{s^2+s+p(1-p)}
+  \ge\left(\frac{2s}{2s+1}\right)^2.\qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{main}}
+
+\subsection*{Reduction to bounded parameters}
+Suppose $R_i\ge c$ at every rank. The sequence $D_i=c^{\binom i2}B_i$
+is log-concave with $D_0=1$. Hence $D_i^{1/i}$ is nonincreasing.
+Comparing $D_k$ with $D_d$ and $D_{k+1}$, and using $B_d\ge1$, yields
+\begin{equation}\label{bounds}
+  x=B_k^{1/k}\ge c^{(d-k)/2},
+  \qquad B_{k+1}\le x^{k+1}c^{-(k+1)/2}.
+\end{equation}
+By Lemma~\ref{tail}, a violation at rank $k$ requires
+\[
+             c^{k+1}(2s)^4<(2s+1)^4,\qquad s=\lfloor x\rfloor.
+\]
+Since $c^{35}\cdot2^4>3^4$, $c^2\cdot44^4>45^4$ and $c^{132}>22^2$, we obtain
+$k\le33$, $s\le21$ and $d-k\le131$. All three comparisons are rational.
+
+\subsection*{Finite verification}
+We give the algorithm in detail so the computation can be reproduced.
+The accompanying file \texttt{FFK\_check.py} implements it using only
+the Python standard library. All comparisons are exact.
+
+For $1\le k\le33$, let $S$ be the least positive integer for which
+$c^{k+1}(2S)^4>(2S+1)^4$. For $k<d\le k+131$ retain only the pairs
+with $c^{d-k}<S^2$. Write $A=\binom dk$ and $H=\binom d{k+1}$.
+A putative violation has $A\le m=a_k<AS^k$.
+Start with this integer interval. For a current subinterval $[l,h]$
+discard it if either
+\begin{equation}\label{prune}
+ h^2<A^2 c^{k(d-k)}\qquad\text{or}\qquad
+ \left(\frac{\K(l)+1}{H}\right)^{2k} c^{k(k+1)}
+       >\left(\frac hA\right)^{2k+2}.
+\end{equation}
+The first test uses the lower bound in \eqref{bounds}. For the second,
+integrality and monotonicity imply $a_{k+1}\ge\K(l)+1$ in any violation,
+so the upper bound in \eqref{bounds} excludes the entire interval.
+Bisect any surviving nonsingleton interval into consecutive halves.
+
+At a surviving singleton put $a_k=m$ and $a_{k+1}=\K(m)+1$.
+Lowering $a_{k+1}$ to this value preserves the inequalities $R_i\ge c$
+for $i\le k$. We now work backwards.
+Given $a_j,a_{j+1}$, enumerate all positive integer $a_{j-1}$ satisfying
+\begin{equation}\label{prefix}
+   B_{j-1}^j\ge c^{\binom j2}B_j^{j-1},
+   \qquad B_{j-1}\le\frac{B_j^2}{c B_{j+1}} .
+\end{equation}
+The first inequality follows from $D_{j-1}^{1/(j-1)}\ge D_j^{1/j}$
+for $j\ge2$, and the second is $R_j\ge c$. At $j=1$ use $B_0=1$
+and test only $R_1\ge c$.
+
+There are $1\,696$ rank pairs and $87\,044$ bisections. The two
+tests in \eqref{prune}, in order, discard $3\,366$ and $85\,133$
+intervals. The remaining $241$ singletons give the following counts.
+\[
+\begin{array}{c|rrrrr|r}
+ k & 2 & 3 & 4 & 5 & \text{all other ranks} & \text{total}\\ \hline
+ \text{singletons}&111&108&21&1&0&241\\
+ \text{admissible prefixes}&0&1&0&0&0&1
+\end{array}
+\]
+The unique prefix is $(1,8,25,38,31)$ for $(d,k)=(6,3)$.
+Indeed, \eqref{rec} gives
+\[
+ K_{6,3}(38)=25+K_{5,2}(8)=25+4+K_{4,1}(2)=30.
+\]
+Here $R_3=c$, so the original $a_4$ must also equal $31$.
+Writing $u=a_5$, $v=a_6$, the last two inequalities become
+\[
+       u\le \frac{6(31/15)^2}{c(38/20)}<13,\qquad
+       u^2\ge36c(31/15)v .
+\]
+Thus $v=1$ and $9\le u\le12$. Conversely, these four choices satisfy
+both inequalities, and the first three ratios are $16/15$, $125/114$
+and $c$. They all violate \eqref{ffk}, proving sharpness.
+\hfill$\square$
+
+\section{The asymptotically optimal correction at one rank}\label{local}
+
+For fixed $d$ and $2\le k<d$, set
+\[
+ x=\left(\frac{m}{\binom dk}\right)^{1/k},\qquad
+ Q(m)=\frac{\K(m)}{\binom d{k+1}x^k},\qquad
+ C_k=\frac{k+1}{k}\left(1-\frac1k\right)^{k-1}.
+\]
+At $m=a_k$, Maclaurin's bound on $q=B_{k+1}/B_k$ reads $q\le x$,
+whereas \eqref{ffk} reads $q\le Q(m)$. We quantify the difference.
+
+\begin{theorem}\label{asymptotic}
+For fixed $d$ and $2\le k<d$,
+\[
+             \limsup_{m\to\infty} d\bigl(x-Q(m)\bigr)= C_k .
+\]
+Consequently, for every $\varepsilon>0$, the inequality
+$q\le x-(C_k+\varepsilon)/d$ suffices at rank $k$ for all sufficiently
+large $m$. Replacing $+\varepsilon$ by $-\varepsilon$ fails for
+arbitrarily large $m$, even among strictly ultra log-concave integer
+vectors of degree $d$ starting with one.
+\end{theorem}
+
+\begin{proof}
+With $N$ as in \eqref{rec}, put $t=N/d$ and let
+\[
+ \alpha=\frac{m-T^d_k(N)}{T^d_k(N+1)-T^d_k(N)}\in[0,1).
+\]
+All error estimates below are uniform in $\alpha$, with $d,k$ fixed.
+Since the part sizes at $N$ are $t+O(1)$ and their deviations sum to
+zero, $t^d_j(N)=t^j+O(t^{j-2})$ for $j\ge2$. The increment in
+$T^d_k$ counts the $(k-1)$-cliques in the link of a new vertex and
+equals $\binom{d-1}{k-1}(t^{k-1}+O(t^{k-2}))$. It follows that
+\[
+ x^k=t^k+\frac{k\alpha}{d}t^{k-1}+O(t^{k-2}),
+ \qquad x=t+\frac{\alpha}{d}+O(t^{-1}).
+\]
+For any fixed $1\le j<r$ and $z=(v/\binom rj)^{1/j}$ one has
+\[
+ \frac{K_{r,j}(v)}{\binom r{j+1}}
+          =z^{j+1}+O\big((1+z)^j\big).
+\]
+Indeed, monotonicity bounds this expression between
+$\lfloor z\rfloor^{j+1}$ and $\lceil z\rceil^{j+1}$ by using equal
+part sizes at the two endpoints. Apply this estimate in \eqref{rec}
+with $j=k-1$, $r=d-1$ and $v=m-T^d_k(N)$. Then
+\[
+ \frac{\K(m)}{\binom d{k+1}}
+      =t^{k+1}+\frac{k+1}{d}\alpha^{k/(k-1)}t^k+O(t^{k-1}).
+\]
+Dividing by $x^k$ gives
+\begin{equation}\label{osc}
+       d(x-Q(m))=(k+1)(\alpha-\alpha^{k/(k-1)})+O(t^{-1}).
+\end{equation}
+The maximum of the main term is $C_k$ at
+$\alpha_*=(1-1/k)^{k-1}$. The increments of $T^d_k$ tend to infinity,
+so the mesh in $\alpha$ tends to zero. This proves the limit superior.
+
+We finish by constructing the integer vectors that show sharpness
+under strict ultra log-concavity. Take $N=dt$ with $t$ a large integer
+and choose $m$ so that $\alpha$ is nearest to $\alpha_*$. Set
+\[
+ a_1=dt+1,\qquad a_k=m,\qquad a_{k+1}=\K(m)+1.
+\]
+Write $w=B_1$ and $z=(B_k/w)^{1/(k-1)}$. The preceding estimates give
+\[
+ w-z=\frac{k(1-\alpha_*)}{d(k-1)}+O(t^{-1}),\qquad
+ z-q=\frac{1}{d}\left(C_k-\frac{1-\alpha_*}{k-1}\right)+O(t^{-1}).
+\]
+Both limits are positive. For the second this is equivalent to
+$(k+1-1/k)\alpha_*>1$, immediate for $k=2$ and following from
+$\alpha_*>1/e$ for $k\ge3$.
+
+For $2\le j<k$, take $a_j$ to be the nearest integer to
+\[
+     \binom dj\,wz^{j-1}
+             \exp\big((j-1)(k-j)t^{-3/2}\big).
+\]
+Before rounding, this formula agrees with the specified endpoints at
+$j=1,k$. On the interior the second differences of the logarithms
+of the normalized entries are $-2t^{-3/2}$. Rounding changes these
+differences by $O(t^{-2})$ and the consecutive ratios by $O(t^{-1})$.
+The exponential perturbation changes the ratios from $z$ by
+$O(t^{-1/2})$. Thus strict log-concavity holds at the interior ranks
+and at the two ends by the positive limits above.
+For $1\le \ell\le d-k-1$ round
+$\binom d{k+1+\ell} B_{k+1}t^\ell 2^{-\ell(\ell+1)/2}$ to the nearest
+integer for $a_{k+1+\ell}$. The new normalized ratios are asymptotic
+to $t/2,t/4,\ldots$, so the extension remains strictly ultra log-concave.
+Finally $q=Q(m)+1/(\binom d{k+1}x^k)$, hence $d(x-q)\to C_k$
+while \eqref{ffk} fails by one.
+\end{proof}
+
+\section{Other weakenings of real-rootedness}
+
+\subsection*{Testing derivatives}
+Consider the quartic
+\[
+            f(t)=1+18t+120t^2+351t^3+381t^4.
+\]
+Both $f'(t)$ and $(t^4 f(1/t))'$ have three distinct real zeros,
+as their discriminants are $7128$ and $432$, respectively. Thus every
+polynomial of positive degree less than four obtained by differentiation
+and reversal is real-rooted. Nevertheless
+\[
+     K_{4,3}(351)=320+K_{3,2}(47)=320+48+K_{2,1}(7)=380.
+\]
+Even the following bounds at fixed first coefficient hold in this
+example. Write $P_j(u)=\binom4j u^{j-1}(9j/2-(j-1)u)$, the elementary
+symmetric functions of $(u,u,u,18-3u)$. On $0\le u\le9/2$ they
+are increasing for $j\ge2$. For $j=2,3$, let $P_j(u_j)=a_j$.
+Then $a_{j+1}<P_{j+1}(u_j)$. Indeed, $P_2(4)=120$,
+$P_3(4)=352$, while $P_3(159/40)<351$ and $P_4(159/40)>381$.
+
+\subsection*{Real-rooted completions}
+Each inequality in \eqref{ffk} involves only two successive
+coefficients. Thus the theorem of the companion manuscript
+\emph{Real-rooted integer polynomials and balanced face vectors} has
+the following immediate consequence. It suffices that for each
+$1\le k<d$ there be a real-rooted polynomial $g_k$ of degree $d$, with
+positive integer coefficients and constant term one, satisfying
+\[
+       [t^k]g_k\le a_k,\qquad [t^{k+1}]g_k\ge a_{k+1}.
+\]
+Indeed, the companion theorem gives a balanced realization of each $g_k$. Apply \eqref{ffk} and monotonicity. Even if both
+comparisons are required to be equalities, this condition is strictly
+weaker than real-rootedness. For $(1,4,5,1)$ the two pairs are supplied
+by $(1+t)^2(1+2t)$ and $(1+t)(1+4t+t^2)$, respectively.
+
+\begin{thebibliography}{9}
+\bibitem{FFK} P. Frankl, Z. F\"uredi and G. Kalai,
+\emph{Shadows of colored complexes}, Math. Scand. \textbf{63} (1988),
+169--178.
+\bibitem{Froh} A. Frohmader,
+\href{https://pi.math.cornell.edu/~froh/flagcomp.pdf}{\emph{Face vectors
+of flag complexes}}, Israel J. Math. \textbf{164} (2008), 153--164.
+See Theorem~3.7.
+\end{thebibliography}
+\end{document}

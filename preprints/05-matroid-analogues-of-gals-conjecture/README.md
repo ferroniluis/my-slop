@@ -30,6 +30,14 @@ The discussion after Question 9.4 in [the first version](https://arxiv.org/abs/2
 
 Also filed under [Preprint 3](../../preprints/03-structural-properties-of-nested-set-complexes/).
 
+### M42 · A sharp strengthening of Newton’s inequalities for balanced face vectors
+
+**Sharp bound** · [PDF](Newton_FFK.pdf) · [LaTeX](Newton_FFK.tex) · [Verification code](FFK_check.py)
+
+**When do Newton’s inequalities imply the Frankl–Füredi–Kalai inequalities?** Strict ultra log-concavity alone fails already for $(1,8,19,15)$. For positive integer vectors starting with one, the draft gives the optimal uniform multiplier $3249/3100$ in the strict normalized log-concavity inequalities. With weak inequalities at this threshold, the only exceptions are $(1,8,25,38,31,u,1)$ for $9\le u\le 12$. Theorem 3 gives the asymptotically sharp correction to Maclaurin’s inequality at each fixed rank.
+
+Run `python3 FFK_check.py` with Python 3.9 or later to reproduce the finite verification in Section 3. The script uses only the standard library.
+
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
 ## Questions and progress
