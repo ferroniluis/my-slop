@@ -30,31 +30,26 @@ The discussion after Question 9.4 in [the first version](https://arxiv.org/abs/2
 
 Also filed under [Preprint 3](../../preprints/03-structural-properties-of-nested-set-complexes/).
 
-### M42 · A sharp strengthening of Newton’s inequalities for balanced face vectors
+### M42 · Sharp log-concavity constants for face vectors
 
-**Sharp bound** · [PDF](Newton_FFK.pdf) · [LaTeX](Newton_FFK.tex) · [Verification code](FFK_check.py)
+**Sharp bounds** · [PDF](Newton_FFK.pdf) · [LaTeX](Newton_FFK.tex) · [Verification and graph construction](LC_check.py)
 
-**How much of real-rootedness do we need?** The [featured manuscript](#featured-manuscript) starts with a real-rooted polynomial. Keeping only Newton’s inequalities loses information. Even strict ultra log-concavity permits $(1,8,19,15)$, whereas the Frankl–Füredi–Kalai inequalities allow at most 14 triangles on 19 edges in a three-colorable graph. For positive integer vectors starting with one, the draft gives the optimal uniform multiplier $3249/3100$ in the strict normalized log-concavity inequalities. With weak inequalities at this threshold, the only exceptions are $(1,8,25,38,31,u,1)$ for $9\le u\le 12$. Theorem 3 gives the asymptotically sharp correction to Maclaurin’s inequality at each fixed rank.
+This manuscript combines the former M42 and M43. Two graphs on twelve vertices explain the distinction between the last two rows. With 45 edges a three-colorable graph supports at most 54 triangles. With 33 edges a graph cannot have exactly one triangle. In a flag complex every triangle must be a face.
 
-Run `python3 FFK_check.py` with Python 3.9 or later to reproduce the finite verification in Section 3. The script uses only the standard library.
+Let $a=(1,a_1,\ldots,a_d)$ have positive integer entries. Theorem 1 gives the least uniform $c$ such that $b_i^2>c b_{i-1}b_{i+1}$ for all internal indices guarantees the indicated realization.
 
-### M43 · Sharp log-concavity constants for balanced and flag face vectors
+| Realization | Ordinary $b_i=a_i$ | Normalized $b_i=a_i/\binom di$ |
+| --- | --- | --- |
+| Multicomplex | $2$ | $1$ |
+| Simplicial complex | $16/7$ | $2420/2331$ |
+| Balanced complex | $4$ | $3249/3100$ |
+| Flag complex, also realizable with a proper $d$-coloring | $48/11$ | $2$ |
 
-**Sharp bound** · [PDF](LC_balanced_flag.pdf) · [LaTeX](LC_balanced_flag.tex) · [Verification code](LC_check.py)
+Theorem 1 lists every exception at equality. The normalized flag bound includes equality. In degrees at least three the ordinary balanced constant drops to $135/44$. Theorem 4 gives the asymptotically sharp correction to Maclaurin’s inequality at each fixed rank for colored faces.
 
-**What changes if every clique must be a face?** Two examples on twelve vertices explain the difference. With 45 edges, a balanced two-dimensional complex has at most 54 triangles. With 33 edges, a flag complex can have no triangles or several, but never exactly one. The polynomial $1+12x+33x^2+x^3$ even has three distinct real roots.
+[Bell and Skandera’s Theorem 3.6](https://www.lehigh.edu/~mas906/papers/logc.pdf) already gives a multicomplex under Maclaurin’s inequalities. Section 2 explains the additional implication of [Shing and Xie’s estimate](https://hexagonmath.org/2611.00919v1) and gives a direct proof. Sections 7–10 use one construction for both flag bounds.
 
-The draft drops the binomial normalization of [M42](Newton_FFK.pdf) and asks for the least constant $C$ such that $a_i^2>C a_{i-1}a_{i+1}$ at every internal index forces a realization. As in M42, the entries are positive integers and $a_0=1$.
-
-| Realization | Degree | Sharp $C$ | Exceptions if equality is allowed |
-| --- | --- | --- | --- |
-| Balanced | All | $4$ | None |
-| Balanced | $d\ge 3$ | $135/44$ | $(1,12,45,55)$ |
-| Flag, or simultaneously balanced and flag | All | $48/11$ | $(1,12,33,1)$ |
-
-The balanced proof uses M42 to reduce the problem to degrees two and three. The flag proof constructs a properly $d$-colored graph, starting with the largest cliques and working down to the edges.
-
-Run `python3 LC_check.py` to reproduce the checks for both theorems. Run `python3 LC_check.py 1 12 33 12 1 --edges` to construct the graph in Example 3. Both commands use only the Python 3.9+ standard library.
+Run `python3 LC_check.py` with Python 3.9 or later to verify the tables using the standard library. Add `--enumerate` to count cliques directly in all successful small graphs from the final check. For a single example, `python3 LC_check.py 1 12 33 12 1 --edges` prints the vertex groups and edge list from Example 5.
 
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 

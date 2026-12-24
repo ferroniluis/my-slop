@@ -1,219 +1,570 @@
 \documentclass[11pt,letterpaper]{amsart}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
-\usepackage[margin=1.35in,top=1.22in,bottom=1.24in]{geometry}
+\usepackage[margin=1.19in,top=1.05in,bottom=1.13in]{geometry}
 \usepackage{microtype}
 \usepackage[dvipsnames]{xcolor}
 \usepackage[colorlinks,linkcolor=NavyBlue,citecolor=NavyBlue,urlcolor=NavyBlue]{hyperref}
-\hypersetup{pdftitle={A sharp strengthening of Newton's inequalities for balanced face vectors}}
+\hypersetup{pdftitle={Sharp log-concavity constants for face vectors}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
-\newcommand{\K}{K_{d,k}}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
 \newcommand{\B}{\binom}
-\newcommand{\cc}{\frac{3249}{3100}}
+\newcommand{\K}{K^d_k}
+\newcommand{\one}{\mathbf1}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
 \setlength{\emergencystretch}{1em}
-\linespread{1.055}
-\title[Newton's inequalities and balanced face vectors]{A sharp strengthening of Newton's inequalities\\ for balanced face vectors}
+\linespread{1.035}
+\title[Log-concavity and face vectors]{Sharp log-concavity constants for face vectors}
 \date{}
 \begin{document}
+\raggedbottom
 \begin{abstract}
-Newton's inequalities alone do not force the coefficients of an
-integer polynomial to count the faces of a balanced simplicial complex.
-For positive coefficients and constant term one, we prove that the
-least uniform multiplier in the strict normalized inequalities is
-$3249/3100$. Exactly four exceptions occur at equality. The proof
-compares the normalized coefficients with the Frankl--F\"uredi--Kalai
-bounds and includes a finite verification in integer arithmetic.
-At each fixed rank we also determine the asymptotically sharp additive
-correction to Maclaurin's inequality.
+How much log-concavity forces a positive integer vector starting with
+one to count faces? For multicomplexes, simplicial complexes, balanced
+complexes and flag complexes the sharp uniform factors are $2$, $16/7$,
+$4$ and $48/11$, respectively. After binomial normalization they become
+$1$, $2420/2331$, $3249/3100$ and $2$. We classify the exceptions at
+equality. In both flag theorems a single complex realizes the prescribed
+counts and admits a proper coloring with as many colors as the size of
+a largest face. The proofs include finite verifications in exact arithmetic.
+We also determine the asymptotically sharp additive correction to
+Maclaurin's inequality for colored faces at each fixed rank.
 \end{abstract}
 \maketitle
+\section{Two graphs on twelve vertices}
 
-\section{Two questions about Newton's inequalities}
+Start with $K_{5,6}$ and join a twelfth vertex to one vertex on the left
+and two on the right. The resulting graph has $33$ edges and exactly two
+triangles. Include just one triangle as a face, together with every
+vertex and edge. This gives a balanced complex with face vector
+$(1,12,33,1)$. Could a different graph have precisely these clique counts?
 
-The companion manuscript \cite{Bell} proves that the coefficients of
-a real-rooted polynomial with positive integer coefficients and constant
-term one count the faces of a balanced simplicial complex. How much
-of the information about the roots can one discard? Newton's inequalities
-are a natural first test, since they compare just three consecutive
-coefficients at a time.
+In a graph with a unique triangle, each outside vertex has at most one
+neighbor on it. The other nine vertices induce a triangle-free graph.
+By Mantel's theorem there are at most
+$3+9+\lfloor9^2/4\rfloor=32$ edges altogether. Thus the answer is no.
+The triangle-counting inequality in Section~\ref{multi} also gives the
+triangle-free bound used here.
 
-Let $a=(1,a_1,\ldots,a_d)$ have positive integer entries and write
+Now delete the three edges of a triangle from $K_{4,4,4}$. This leaves
+$45$ edges and $64-(3\cdot4-3+1)=54$ triangles. Can we keep the numbers
+of vertices and edges and obtain one more triangle? Even a three-colorable
+complex with $55$ faces of size three is impossible, as we show below.
+
+In the first example, asking for one triangle forces a second. In the
+second, the edges support too few triangles. Both examples turn out to be extremal for the
+same question about log-concavity.
+
+\subsection*{Two ways to measure log-concavity}
+Let $a=(1,a_1,\ldots,a_d)$ have positive integer entries, with $a_0=1$
+and $d\ge1$. Put
 \[
- B_j=\frac{a_j}{\binom dj},\qquad R_j=\frac{B_j^2}{B_{j-1}B_{j+1}}
- \quad(1\le j<d),\qquad B_0=1.
+ B_i=\frac{a_i}{\binom di},\qquad
+ Q_i=\frac{a_i^2}{a_{i-1}a_{i+1}},\qquad
+ R_i=\frac{B_i^2}{B_{i-1}B_{i+1}}\qquad(1\le i<d).
 \]
-We count faces by cardinality, including the empty face. A complex of
-dimension $d-1$ is balanced if it admits a coloring by $d$ colors that
-is injective on each face. We do not require purity.
+The conditions $Q_i\ge1$ and $R_i\ge1$ at all internal indices are
+log-concavity and ultra log-concavity, respectively. The latter are
+Newton's inequalities. Throughout, we count faces by cardinality,
+including the empty face. An $M$-vector counts monomials by total degree
+in a finite set closed under divisibility. A simplicial complex of
+dimension $d-1$ is \emph{balanced} if its graph admits a proper
+$d$-coloring. It is \emph{flag} if every clique is a face. We impose
+no purity condition.
 
-Ultra log-concavity means $R_j\ge1$ for every $j$. It already implies
-Maclaurin's inequalities $B_1\ge B_2^{1/2}\ge\cdots\ge B_d^{1/d}$, since
-$B_k^{1/k}$ is the geometric mean of the first $k$ successive ratios.
-Even strict inequalities do not suffice for a balanced realization.
-For example, $a=(1,8,19,15)$ has
-\[
- R_1=64/57,\qquad R_2=361/360,
-\]
-but the Frankl--F\"uredi--Kalai bound with three colors and nineteen
-edges permits at most fourteen triangles.
+We ask how large a common lower bound on the $Q_i$ or on the $R_i$
+guarantees each realization. The degree may vary. The boundary cases
+matter because the smallest obstructions sometimes attain the optimal
+constant.
 
+\newpage
 \begin{theorem}\label{main}
-Set $c=\cc$. If $R_j\ge c$ for every $1\le j<d$, then $a$ is the face
-vector of a balanced simplicial complex, with exactly four exceptions
+In each row, $c_Q$ is the least constant for which $Q_i>c_Q$ for all $i$
+suffices for the indicated realization in all degrees. The analogous
+constant for $R_i>c_R$ is $c_R$. The columns next to the constants give
+the complete sets of exceptions when weak inequalities are used.
 \[
-                 (1,8,25,38,31,u,1),\qquad 9\le u\le12 .
+\renewcommand{\arraystretch}{1.27}
+\begin{array}{l|cc|cc}
+\text{realization}& c_Q &\text{exceptions}& c_R &\text{exceptions}\\\hline
+\text{multicomplex}&2&\varnothing&1&\varnothing\\
+\text{simplicial complex}&16/7&\mathcal E&2420/2331&\{u\}\\
+\text{balanced complex}&4&\varnothing&3249/3100&\mathcal B\\
+\text{flag complex}&48/11&\{v\}&2&\varnothing
+\end{array}
 \]
-In particular $c$ is the least constant for which $R_j>c$ at every
-rank suffices in every degree.
+Here the exceptional vectors are
+\begin{align*}
+ \mathcal E&=\{(1,4,7)\}\cup\{(1,4,7,j):1\le j\le5\}
+                 \cup\{(1,4,7,j,1):j=4,5\},\\
+ u&=(1,10,40,86,111,88,42,11,1),\\
+ \mathcal B&=\{(1,8,25,38,31,j,1):9\le j\le12\},\qquad
+ v=(1,12,33,1).
+\end{align*}
+In the last row one may require the same complex to be balanced and flag.
+For balanced complexes restricted to $d\ge3$, the sharp ordinary constant
+drops to $135/44$, with sole exception $(1,12,45,55)$ at equality.
 \end{theorem}
 
-The hypothesis of Theorem~\ref{main} and real-rootedness are
-incomparable. The polynomial $(1+t)^d$ has $R_j=1$, whereas
-$1+4t+5t^2+t^3$ has ratios $16/15$ and $25/12$ and discriminant $-23$.
-The proof of Theorem~\ref{main} uses only the coefficient inequalities
-and the colored shadow theorem.
+The two twelve-vertex examples attain their minima at opposite ends,
+since their pairs $(Q_1,Q_2)$ are $(48/11,363/4)$ and $(16/5,135/44)$.
+In contrast, $u$ attains its smallest normalized ratio at index five
+and violates the face inequality one step later. Its $42$ faces of size
+six can support only ten faces of size seven.
 
-A second question concerns the loss at a single rank. Even for cubics,
-strict ultra log-concavity can allow arbitrarily many excess triangles.
-For an integer $s\ge4$ take
+\subsection*{Earlier results}
+Bell and Skandera \cite[Theorem~3.6]{BS} proved that Maclaurin's
+inequalities $B_1\ge B_2^{1/2}\ge\cdots\ge B_d^{1/d}$ suffice for a
+multicomplex. In particular the sufficiency of $c_R=1$ in the first
+row is known. Their Questions~1.1 and~5.1 ask about simplicial and
+balanced realizations under real-rootedness. Mu and Welker
+\cite[Theorems~3.1 and~3.4]{MW} studied the real binomial parameters
+$a_i=\binom{x_i}i$, $x_i\ge i-1$. They proved that ultra log-concavity
+forces the $x_i$ to be nonincreasing under our hypotheses and gave
+a sufficient rounding condition in the real-rooted case.
+Section~\ref{multi} explains how an estimate of Shing and Xie
+\cite[Theorem~3.1]{SX} also implies the multicomplex bounds here.
+
+The factor $4$ has a long history in criteria for real zeros, going
+back to Hutchinson \cite{Hutch}. Kurtz \cite[Theorem~2]{Kurtz} proved
+that $Q_i>4$ throughout implies distinct real zeros. In particular $1+12x+33x^2+x^3$
+has three distinct real zeros. Thus even real-rootedness does not force
+a flag realization. In the other direction, $(1+x)^d$ has all $R_i=1$,
+whereas $1+4x+5x^2+x^3$ has normalized ratios $16/15$ and $25/12$
+and discriminant $-23$. The normalized balanced criterion and
+real-rootedness are therefore incomparable.
+
+Frohmader \cite{Vectors} proved that every flag face vector has a
+balanced realization. He also gave numerical conditions and constructions
+for prescribed flag face vectors \cite{Froh}. Our construction follows
+his idea of working downwards in clique size. We reserve one independent
+set, vary its size with the required triangle count and use the number
+of larger cliques to bound the smaller cliques forced by each step.
+In particular, the prescribed number of four-cliques helps control the
+edges. This lets us meet both flag thresholds, including their boundary
+cases, with a proper $d$-coloring.
+
+\subsection*{Interpolation}
+We use two elementary observations repeatedly. For $d\ge2$,
+\begin{equation}\label{norm}
+ R_i=Q_i\frac{i(d-i)}{(i+1)(d-i+1)}
+        \ge Q_i\frac{d-1}{2d},
+\end{equation}
+since the fraction equals $x/(x+d+1)$ with $x=i(d-i)\ge d-1$.
+If the ratios of a positive sequence $b$ are at least $c$, then
+$c^{\binom i2}b_i$ is log-concave. Interpolating its logarithm gives
+\begin{equation}\label{interpolate}
+ b_k\ge c^{(k-l)(j-k)/2}\,b_l^{(j-k)/(j-l)}b_j^{(k-l)/(j-l)}
+             \qquad(0\le l<k<j\le d).
+\end{equation}
+In particular if $b_0=1$, we have
+\begin{equation}\label{power}
+          b_{r-1}\ge c^{(r-1)/2} b_r^{(r-1)/r}
+                       \qquad(2\le r\le d).
+\end{equation}
+
+\section{Multicomplexes and two limiting obstructions}\label{multi}
+
+Write $M_k(m)$ for Macaulay's maximal growth from degree $k$ to degree
+$k+1$. If $m=\binom nk+u$ with $n$ maximal and $k\ge2$, then
+\[
+ M_k(m)=\binom{n+1}{k+1}+M_{k-1}(u),\qquad
+ M_1(m)=\binom{m+1}2,\qquad M_k(0)=0 .
+\]
+Macaulay's theorem characterizes $M$-vectors by $a_{k+1}\le M_k(a_k)$
+at each rank, see \cite[Theorem~1.4]{Nevo}.
+
+The next estimate also follows from earlier work. Let $K^\infty_k(m)$
+denote the largest possible number of faces of size $k+1$ supported by
+$m$ faces of size $k$ in a simplicial complex. Write $m=\binom{x}k>0$
+with $x\ge k$. Shing and Xie \cite[Theorem~3.1]{SX}, in their study of
+first differences, give
+$K^\infty_k(m)\ge\binom{x}{k+1}-m/(k+1)$.
+By Bell and Skandera \cite[Proposition~2.3]{BS},
+$M_k(m)=K^\infty_k(m)+m$. Thus $M_k(m)\ge mx/(k+1)$, which implies
+the lemma since $(k!m)^{1/k}\le x$. We give a direct proof.
+
+\begin{lemma}\label{mac}
+For all $m\ge0$ and $k\ge1$,
+\[
+                  M_k(m)\ \ge\ f_k(m):=\frac{m(k!m)^{1/k}}{k+1}.
+\]
+\end{lemma}
+\begin{proof}
+The cases $m=0$ and $k=1$ are immediate. Induct on $k$ and put
+$A=\binom nk$, $T=\binom n{k-1}$ and $\alpha=u/T$. At $A$ the
+arithmetic--geometric mean inequality gives
+\[
+ f_k(A)\le \frac{A}{k+1}\left(n-\frac{k-1}{2}\right)
+             = M_k(A)-A/2.
+\]
+The same bound holds at $A+T=\binom{n+1}k$. Convexity of $f_k$ and
+$M_k(A+T)-M_k(A)=\binom{n+1}k=A+T$ give
+\[
+          f_k(m)\le M_k(A)+u/2+A(\alpha-1/2).
+\]
+By induction and $((k-1)!T)^{1/(k-1)}\ge n-k+2$, we have
+\[
+ M_{k-1}(u)\ge \frac{u}{k}(n-k+1)\alpha=A\alpha^2.
+\]
+Here we used $\alpha^{1/(k-1)}\ge\alpha$ and $kA=(n-k+1)T$. Also $M_{k-1}(u)\ge u$
+by the binomial expansion. Averaging these two bounds gives
+$M_k(m)-f_k(m)\ge A(1-\alpha)^2/2$.
+\end{proof}
+
+The inequality $a_{k+1}\le f_k(a_k)$ is equivalent to
+$((k+1)!\,a_{k+1})^{1/(k+1)}\le(k!\,a_k)^{1/k}$. Thus for a multicomplex it suffices that
+\[
+      a_1\ge(2!\,a_2)^{1/2}\ge\cdots\ge(d!\,a_d)^{1/d}.
+\] Indeed, Maclaurin's inequalities imply this condition,
+since $(i!\binom di)^{1/i}$ is the geometric mean of the first $i$
+terms of $d,d-1,\ldots,1$. The converse fails for $(1,2,2)$.
+
+When $Q_i\ge2$ we have $Q_i\ge(i+1)/i$, so $i!\,a_i$ is log-concave
+and its $i$th roots are nonincreasing. This proves both sufficiency
+statements in the first row. For ordinary sharpness take
+$(1,n,\binom{n+1}2+1)$. There are too few quadratic monomials on $n$
+variables, while $Q_1$ tends to two.
+
+\subsection*{Sharpness of the normalized multicomplex and flag bounds}
+For rational $\beta>0$ and fixed $d\ge3$, set
+\[
+ B_1=N,\qquad B_j=\beta N^2\,2^{-\binom{j-1}2}\quad(2\le j\le d).
+\]
+Taking $N$ through sufficiently divisible integers gives integral $a_i$.
+Then $R_1=1/\beta$, $R_2=2\beta N$ and all subsequent ratios equal $2$.
+Write $n=dN$, $e=\binom d2\beta N^2$ and $t=\binom d3\beta N^2/2$.
+
+Given $0<c<1$, choose $d$ large and $d/(d-1)<\beta<1/c$.
+Then $e>\binom{n+1}2$ for large $N$, so there is no multicomplex.
+Given $0<c<2$, choose $d$ large and $d/(2(d-1))<\beta<1/c$.
+Now $e/n^2$ is a fixed number greater than $1/4$. In any graph with
+these counts, summing common neighbors over the edges gives
+\[
+ 3t\ge\sum_v\deg(v)^2-ne\ge4e^2/n-ne.
+\]
+The right side grows cubically in $N$ and $t$ only quadratically.
+This proves both lower bounds, including the flag obstruction without
+any restriction on the number of colors.
+
+\section{Simplicial complexes under ordinary log-concavity}\label{ordinary}
+For a simplicial complex the first test is $a_2\le\binom{a_1}2$.
+Among the impossible quadratic vectors $(1,n,\binom n2+1)$ we have
+\[
+          Q_1=\frac{2n^2}{n^2-n+2}\le\frac{16}7,
+\]
+with equality precisely at $n=4$, by $(n-4)^2\ge0$. Set $c=16/7$.
+We will show that, subject to $Q_i\ge c$, every failure is already
+visible at this first test.
+
+Equation~\eqref{power} applied to $b_i=a_i$ almost suffices. For example,
+$(1,5,8,6)$ satisfies these two-term bounds but six triangles need at
+least nine edges. The missing information is $Q_2=32/15<c$. We shall
+have to recover the preceding entry in just seven cases.
+
+\subsection*{A bound for the lower shadow}
+Let $S_r(t)$ be the minimum size of the lower shadow of $t$ sets
+of size $r$. For $r\ge2$ and $t>0$ write $t=\binom nr+u$ with $n$
+maximal. By Kruskal--Katona \cite[Theorem~1.1]{Nevo},
+\begin{equation}\label{shadow}
+ S_r(t)=\binom n{r-1}+S_{r-1}(u),\qquad
+ S_r(0)=0,\qquad S_1(t)=1\quad(t>0).
+\end{equation}
+The conditions $a_{r-1}\ge S_r(a_r)$ are necessary and sufficient.
+Put
+\[
+ H_r(t)=\frac{S_r(t)-1}{t^{(r-1)/r}},\qquad
+ A_r=\sup_{t\ge1}H_r(t).
+\]
+The subtraction of one records integrality. If the inequality at rank
+$r$ fails, then $a_{r-1}\le S_r(a_r)-1$, so \eqref{power} forces
+\begin{equation}\label{bad}
+                    H_r(a_r)\ge c^{(r-1)/2}.
+\end{equation}
+
+Let $b=\binom nr$, and let $s$ be the first summand in the
+recursion \eqref{shadow}. For $r\ge2$ and $u>0$ we have
+\[
+ S_r(t)-1\le s+A_{r-1}u^{(r-2)/(r-1)}
+           \le s+A_{r-1}u^{(r-1)/r}.
+\]
+The last bound also holds for $u=0$. Write $s=(s/b^{(r-1)/r})b^{(r-1)/r}$
+and apply H\"older's inequality with exponents $r$ and $r/(r-1)$.
+Since $b+u=t$, we obtain
+\begin{equation}\label{holder}
+              H_r(t)^r\le b\left(\frac{s}{b}\right)^r+A_{r-1}^r .
+\end{equation}
+Here $A_1=0$. The first term is bounded for fixed $r$, since
+$b\le(n-r+1)^r$ and $s/b\le r/(n-r+1)$. Hence all the suprema are
+finite by induction.
+
+The quadratic calculation gives $A_2=\sqrt c$, since $S_2(t)-1$ is the
+largest $n$ with $\binom n2<t$. For $r\ge3$ the first term in
+\eqref{holder} is
+\[
+  D_r(n)=\binom nr\left(\frac r{n-r+1}\right)^r
+       =\frac{r^r}{r!}\prod_{j=0}^{r-1}
+                            \left(1+\frac{j}{n-r+1}\right),
+\]
+which decreases with $n$.
+
+\subsection*{Ranks three and four}
+If $r=3$ and $t\ge20$, then $n\ge6$ and
+\[
+          H_3(t)^3\le D_3(6)+c^{3/2}
+                    =135/16+c^{3/2}<c^3 .
+\]
+For $1\le t\le19$, the successive values of $S_3(t)-1$ from
+\eqref{shadow} are
+\[
+           2,4,5,5,7,8,8,9,9,9,11,12,12,13,13,13,14,14,14 .
+\]
+In particular $A_3^3=16$, attained at $t=2$. At rank four, for
+$t\ge5$ we obtain
+\[
+ H_4(t)^4\le D_4(5)+16^{4/3}=80+16^{4/3}<c^6.
+\]
+For $t=1,2,3,4$ the values of $S_4(t)-1$ are $3,6,8,9$, so $A_4<4$.
+
+\subsection*{All higher ranks}
+We claim that $A_r\le r$ for $r\ge5$. Assume $A_{r-1}\le r-1$.
+For $t\ge r+1$, inequality \eqref{holder} yields
+\[
+ \frac{H_r(t)^r}{r^r}
+ \le\frac{D_r(r+1)}{r^r}+\left(1-\frac1r\right)^r
+ \le\frac{r+1}{2^r}+\mathrm e^{-1}<1 .
+\]
+For $1\le t\le r$ the binomial expansion consists of $t$ ones, so
+$S_r(t)=rt-\binom t2$. Using $t\log t\le t^2/\mathrm e
+\le\binom t2+1$ gives
+\[
+ S_r(t)-1\le rt-t\log t\le rt^{1-1/r}.
+\]
+Here $(\log t)/t\le1/\mathrm e<3/8$ and $3t^2/8\le\binom t2+1$.
+The last step uses $\exp(-x)\ge1-x$. This proves the claim.
+Since $5<c^2$ and $(r+1)/r<\sqrt c$ for $r\ge5$, we have
+$r<c^{(r-1)/2}$ throughout this range.
+
+\subsection*{The seven pairs}
+Write $m=a_{r-1}$ and $t=a_r$. For $r=3,4$ the two short lists above
+give all integer pairs with $c^{\binom r2}t^{r-1}\le m^r$ and
+$m\le S_r(t)-1$. To test each pair, apply \eqref{power} at rank
+$r-1$ and use $Q_{r-1}\ge c$. The preceding entry must satisfy
+\[
+             c^{(r-2)/2}m^{(r-2)/(r-1)}
+                \le a_{r-2}\le \frac{m^2}{ct}.
+\]
+Rounding the lower bound up and the upper bound down gives the table.
+\[
+ \begin{array}{c|ccccc|cc}
+     r&3&3&3&3&3&4&4\\ \hline
+     (m,t)&(4,2)&(5,3)&(7,5)&(8,6)&(12,12)&(6,2)&(8,3)\\
+     \text{lower bound}&4&4&4&5&6&8&10\\
+     \text{upper bound}&3&3&4&4&5&7&9
+ \end{array}
+\]
+The only surviving pair forces the prefix $(1,4,7,5)$, which already fails at
+rank two. Thus every failure begins with $(1,4,7)$, as claimed. Iterating $a_{i+1}\le\lfloor a_i^2/(ca_{i-1})\rfloor$
+from this prefix gives precisely eight exceptions,
+\[
+ (1,4,7),\qquad (1,4,7,j)\quad(1\le j\le5),\qquad
+ (1,4,7,j,1)\quad(j=4,5).
+\]
+
+\section{The normalized simplicial and balanced bounds}\label{shadows}
+
+Even strict Newton inequalities can fail to force a balanced realization.
+The vector $(1,8,19,15)$ has $R_1=64/57$ and $R_2=361/360$. Yet
+nineteen edges in a three-colorable graph support at most fourteen
+triangles. To find the sharp strengthening, we use the same argument
+for both types of complexes, changing only the shadow function.
+
+Let $K_k(m)$ denote the maximal number of faces of size $k+1$ given
+$m$ faces of size $k$, for the class under consideration. For ordinary
+simplicial complexes use the Kruskal--Katona theorem
+\cite[Theorem~1.1]{Nevo}. For the balanced case use the
+Frankl--F\"uredi--Kalai theorem \cite{FFK,Vectors}. Both say that all
+the inequalities $a_{k+1}\le K_k(a_k)$ together suffice.
+
+More precisely, let $T^b_j(n)$ count $j$-cliques in the complete
+$b$-partite graph on $n$ vertices with part sizes differing by at most
+one. Use $T^\infty_j(n)=\binom nj$. Start with $b=d$ or $\infty$,
+respectively for the colored and ordinary problems. For $k\ge2$ and
+$m>0$ the recursion is
+\begin{equation}\label{rec}
+ K^b_k(m)=T^b_{k+1}(n)+K^{b-1}_{k-1}(m-T^b_k(n)),\qquad
+ n=\max\{v:T^b_k(v)\le m\},
+\end{equation}
+where $\infty-1=\infty$, $K^b_1(m)=T^b_2(m)$ and $K^b_k(0)=0$.
+
+We will refer to the colored test as
+\begin{equation}\label{ffk}
+                 a_{k+1}\le \K(a_k)\qquad (1\le k<d).
+\end{equation}
+For instance, $K^3_2(19)=12+K^2_1(3)=14$. Both growth functions
+are nondecreasing because we may add isolated $k$-element faces
+on new vertices. For related numerical approximations to the shadow
+theorems see Frohmader \cite{Approx}.
+
+\begin{lemma}\label{coarse}
+For either problem and $m\ge\binom dk$, put
+$x=(m/\binom dk)^{1/k}$ and $s=\lfloor x\rfloor$. Then
+\[
+ K_k(m)\ \ge\ \binom d{k+1} x^{k+1}
+                        \left(\frac{2s}{2s+1}\right)^2.
+\]
+\end{lemma}
+\begin{proof}
+Choose $n$ maximal with $T^d_k(n)\le m$. Since $T^d_k(ds)=\binom dk s^k$,
+we have $ds\le n<d(s+1)$. The equitable graph on $n$
+vertices, with isolated $k$-faces added as needed, suffices for a
+lower bound in either class. At $n+1$, the part sizes are $s$ and
+$s+1$, with a fraction $p$ of the latter. Removing a vertex from a
+largest part retains at least $s/(s+1)$ of the $(k+1)$-cliques.
+Write $t_j=T^d_j(n+1)/\binom dj$. Newton's inequalities bound
+$t_{k+1}/t_k$ below by the harmonic mean of the sizes and $t_k^{1/k}$
+above by the arithmetic mean. As $x^k<t_k$, the required ratio is
+at least
+\[
+ \frac{s}{s+1}\frac{s(s+1)}{(s+1-p)(s+p)}
+ \ge\frac{s^2}{s^2+s+1/4}.\qedhere
+\]
+\end{proof}
+
+\subsection*{A finite search}
+Take $c=2420/2331$ or $3249/3100$, respectively. Since
+$c^{\binom i2}B_i$ is log-concave, starts at one and $B_d\ge1$,
+at $m=a_k$ we have
+\begin{equation}\label{interp}
+ x\ge c^{(d-k)/2},\qquad B_{k+1}\le x^{k+1}c^{-(k+1)/2}.
+\end{equation}
+A violation requires $c^{k+1}(2s)^4<(2s+1)^4$ by
+Lemma~\ref{coarse}. At rank one in the ordinary problem,
+$a_1\ge d$ and $a_2\le a_1^2(d-1)/(2d)\le\binom{a_1}2$ suffice.
+
+Run over $k$ starting at two in the ordinary case and one in the
+colored case, stopping as soon as $16c^{k+1}\ge81$. Let $S$ be the
+least positive integer with $c^{k+1}(2S)^4\ge(2S+1)^4$. Consider
+$k<d$ with $c^{d-k}<S^2$. Put $A=\binom dk$, $B=\binom d{k+1}$.
+Begin with $[A,AS^k-1]$ and discard any interval $[l,h]$ satisfying
+\[
+ h^2<A^2c^{k(d-k)}\quad\text{or}\quad
+ (K_k(l)+1)^k A^{k+1}c^{\binom{k+1}2}>h^{k+1}B^k.
+\]
+These tests follow from \eqref{interp} and monotonicity of $K_k$.
+Bisect surviving nonsingleton intervals. At each surviving singleton
+$m$, use $a_{k+1}=K_k(m)+1$ temporarily. This can only ease the
+inequalities through index $k$. Enumerate the prefix backwards using
+\[
+ B_{j-1}^j\ge c^{\binom j2}B_j^{j-1},\qquad
+ B_{j-1}\le B_j^2/(cB_{j+1})
+\]
+for $j=k,\ldots,2$, then test $R_1$. Finally restore all possible
+values of $a_{k+1}$ starting at the first violation, and extend
+forwards, trying every positive integer allowed by the next ratio.
+
+\[
+\begin{array}{l|r|r|rrrrrr}
+ & (d,k)\text{ pairs}&\text{bisections}&
+ \multicolumn{6}{c}{\text{singletons at }k=2,3,4,5,6,7}\\ \hline
+ \text{ordinary}&2529&94581&3&9&12&10&3&2\\
+ \text{colored}&1696&87044&111&108&21&1&0&0
+\end{array}
+\]
+All other ranks give zero singletons. The only surviving prefixes
+with the temporary last entry are
+\[
+\begin{array}{l|c|l}
+ & (d,k)&(1,a_1,\ldots,a_{k+1})\\\hline
+ \text{ordinary}&(7,3)&(1,8,26,44,43)\\
+ & (8,6)&(1,10,40,86,111,88,42,11)\\
+ \text{colored}&(6,3)&(1,8,25,38,31).
+\end{array}
+\]
+In the first row $R_3\ge c$ gives $a_4\le43$, contradicting $a_4\ge35c^6>43$.
+In the second row the only extension has $a_7=11$, $a_8=1$ and
+attains equality at $R_5$.
+In the last row $R_3=c$ forces $a_4=31$ and the possible tails
+are exactly $(u,1)$ with $9\le u\le12$. These vectors do violate
+the respective shadow inequalities, since $K^\infty_6(42)=10$ and $K^6_3(38)=30$. Indeed, the eleven faces of
+size seven would have lower shadow at least
+$\binom86+\binom65+\binom54+\binom43=43$ by \eqref{shadow}.
+For the colored calculation \eqref{rec} gives
+$K^6_3(38)=25+K^5_2(8)=25+4+K^4_1(2)=30$.
+This proves both normalized assertions.
+
+\section{The ordinary balanced bounds}\label{balancedsection}
+In degree two the condition $Q_1\ge4$ is exact, since $N$ vertices
+support at most $\lfloor N^2/4\rfloor$ edges in a bipartite graph.
+The vectors $(1,2m,m^2+1)$ are impossible and have $Q_1\to4$.
+In higher degrees a smaller constant suffices.
+\begin{proof}[Proof of the ordinary balanced assertions]
+For $d=1$ take isolated vertices. For $d=2$ choose $a_2$ edges between
+two parts of sizes $\lfloor a_1/2\rfloor$ and $\lceil a_1/2\rceil$.
+
+Now put $c=135/44$. If $d\ge4$ and every $Q_i\ge c$, then
+\eqref{norm} gives $R_i\ge(135/44)(3/8)=405/352>3249/3100$.
+It remains to classify the cubic vectors $a=(1,N,e,t)$ with both
+ratios at least $c$. This will also finish the proof for the factor $4$,
+since the exceptional cubic has $Q_2=c<4$.
+
+Here $Q_1\ge c>3$ implies $e\le\lfloor N^2/3\rfloor$.
+By the Frankl--F\"uredi--Kalai theorem \cite{FFK,Vectors} the remaining
+condition is $t\le K(e)$. The three-color expansion gives
+\[
+ v=\lfloor\sqrt{3e+2}\rfloor,\quad
+ r=e-\lfloor v^2/3\rfloor,\qquad
+ K(e)=\left\lfloor\frac v3\right\rfloor
+ \left\lfloor\frac{v+1}3\right\rfloor
+ \left\lfloor\frac{v+2}3\right\rfloor+\left\lfloor\frac{r^2}4\right\rfloor .
+\]
+Indeed, $v$ is the largest integer with $\lfloor v^2/3\rfloor\le e$.
+The product counts triangles in an equitable complete tripartite graph
+on $v$ vertices, and the remainder contributes the bipartite bound on
+$r$ vertices. In particular, $K(45)=3\cdot4\cdot4+\lfloor5^2/4\rfloor=54$,
+as claimed in the introduction.
+
+If $t>K(e)$, put $s=\lfloor\sqrt{e/3}\rfloor$. Since $v\ge3s$,
+we have $t>s^3$. For $s\ge90$ this gives
+\[
+ c\ \le\ (Q_1Q_2^2)^{1/3}
+     =\frac{e}{t^{2/3}}
+     <3\left(1+\frac1s\right)^2
+     \le 3\left(\frac{91}{90}\right)^2<c .
+\]
+Thus $1\le e<24300$. For each such $e$ calculate
+\[
+ N_0=\left\lceil\sqrt{ce}\right\rceil,\qquad
+ t_0=\left\lfloor\frac{e^2}{cN_0}\right\rfloor,\qquad
+ N_1=\left\lfloor\frac{e^2}{c(K(e)+1)}\right\rfloor .
+\]
+Every violation has $N_0\le N\le N_1$ and $K(e)+1\le t\le t_0$.
+The loop \texttt{balanced\_checks} in \texttt{LC\_check.py}
+finds just one tuple with $t_0>K(e)$, namely
+\[
+                (e,N_0,N_1,K(e)+1,t_0)=(45,12,12,55,55).
+\]
+This proves the assertion, including the classification at equality.
+\end{proof}
+
+\section{The asymptotically optimal correction at one rank}\label{local}
+
+The loss at a single rank is unbounded even for cubics. For any integer
+$s\ge4$ consider
 \[
  (1,3s+1,3s^2+s,s^3+\lceil s^2/3\rceil-1).
 \]
 Here $R_1=(3s+1)/(3s)>1$ and $R_2=(s^3+s^2/3)/a_3>1$.
-The maximum possible $a_3$ is $s^3+\lfloor s^2/4\rfloor$ by
-\eqref{rec} below, leaving a discrepancy of $s^2/12+O(1)$.
-Theorem~\ref{asymptotic} quantifies the largest such loss in the
-ratio of successive normalized coefficients at any fixed rank.
+Yet \eqref{rec} gives at most $s^3+\lfloor s^2/4\rfloor$ triangles,
+a discrepancy of $s^2/12+O(1)$. The scale becomes particularly
+simple for the ratio of consecutive normalized entries.
 
-\section{The colored shadow and a uniform estimate}
-
-Let $T^d_j(N)$ count the $j$-cliques in the complete $d$-partite graph
-on $N$ vertices with part sizes differing by at most one. Set
-$t^d_j(N)=T^d_j(N)/\binom dj$. Write $\K(m)$ for the largest possible
-number of faces of size $k+1$ in a $d$-colorable complex with $m$ faces
-of size $k$. The Frankl--F\"uredi--Kalai theorem
-\cite{FFK,Froh} characterizes the vectors in question by
-\begin{equation}\label{ffk}
-                    a_{k+1}\le \K(a_k)\qquad(1\le k<d).
-\end{equation}
-It gives $\K(0)=0$, $K_{d,1}(m)=T^d_2(m)$, and, for $k\ge2$ and $m>0$,
-\begin{equation}\label{rec}
- \K(m)=T^d_{k+1}(N)+K_{d-1,k-1}\big(m-T^d_k(N)\big),
- \qquad N=\max\{v:T^d_k(v)\le m\}.
-\end{equation}
-In particular, $K_{3,2}(19)=12+K_{2,1}(3)=14$. Monotonicity in $m$
-also follows by adding isolated $k$-element faces on fresh vertices.
-
-\begin{lemma}\label{tail}
-Let $1\le k<d$, $m\ge\binom dk$, $x=(m/\binom dk)^{1/k}$ and $s=\lfloor x\rfloor$.
-Then
-\[
-          \frac{\K(m)}{\binom d{k+1}\,x^{k+1}}
-                \ \ge\ \left(\frac{2s}{2s+1}\right)^2 .
-\]
-\end{lemma}
-\begin{proof}
-Take $N$ as in \eqref{rec}, also when $k=1$. Since $t^d_k(ds)=s^k$,
-we have $ds\le N<d(s+1)$. The part sizes at $N+1$ are $s$ and $s+1$,
-with a fraction $p$ of the latter. Removing one vertex from a largest
-part retains at least $s/(s+1)$ of the $(k+1)$-cliques. Indeed, the
-fraction retained is $s/(s+1)$ for each choice of parts using that
-part and one for every other choice. Thus
-\[
- \frac{\K(m)}{\binom d{k+1}\,x^{k+1}}
- \ \ge\ \frac{s}{s+1}\frac{t^d_{k+1}(N+1)}{t^d_k(N+1)}
-                    \frac{1}{t^d_k(N+1)^{1/k}} .
-\]
-Newton's inequalities for the part sizes bound the ratio below by
-$t^d_d(N+1)/t^d_{d-1}(N+1)$, their harmonic mean. The last denominator
-is at most their arithmetic mean. This gives the lower bound
-\[
- \frac{s}{s+1}\frac{s(s+1)}{(s+1-p)(s+p)}
-  =\frac{s^2}{s^2+s+p(1-p)}
-  \ge\left(\frac{2s}{2s+1}\right)^2.\qedhere
-\]
-\end{proof}
-
-\section{Proof of the uniform bound}
-
-\subsection*{Reduction to bounded parameters}
-Suppose $R_i\ge c$ at every rank. The sequence $D_i=c^{\binom i2}B_i$
-is log-concave with $D_0=1$. Hence $D_i^{1/i}$ is nonincreasing.
-Comparing $D_k$ with $D_d$ and $D_{k+1}$, and using $B_d\ge1$, yields
-\begin{equation}\label{bounds}
-  x=B_k^{1/k}\ge c^{(d-k)/2},
-  \qquad B_{k+1}\le x^{k+1}c^{-(k+1)/2}.
-\end{equation}
-By Lemma~\ref{tail}, a violation at rank $k$ requires
-\[
-             c^{k+1}(2s)^4<(2s+1)^4,\qquad s=\lfloor x\rfloor.
-\]
-Since $c^{35}\cdot2^4>3^4$, $c^2\cdot44^4>45^4$ and $c^{132}>22^2$, we obtain
-$k\le33$, $s\le21$ and $d-k\le131$. All three comparisons are rational.
-
-\subsection*{Finite verification}
-We give the algorithm in detail so the computation can be reproduced.
-The accompanying file \texttt{FFK\_check.py} implements it using only
-the Python standard library. All comparisons are exact.
-
-For $1\le k\le33$, let $S$ be the least positive integer for which
-$c^{k+1}(2S)^4>(2S+1)^4$. For $k<d\le k+131$ retain only the pairs
-with $c^{d-k}<S^2$. Write $A=\binom dk$ and $H=\binom d{k+1}$.
-A putative violation has $A\le m=a_k<AS^k$.
-Start with this integer interval. For a current subinterval $[l,h]$
-discard it if either
-\begin{equation}\label{prune}
- h^2<A^2 c^{k(d-k)}\qquad\text{or}\qquad
- \left(\frac{\K(l)+1}{H}\right)^{2k} c^{k(k+1)}
-       >\left(\frac hA\right)^{2k+2}.
-\end{equation}
-The first test uses the lower bound in \eqref{bounds}. For the second,
-integrality and monotonicity imply $a_{k+1}\ge\K(l)+1$ in any violation,
-so the upper bound in \eqref{bounds} excludes the entire interval.
-Bisect any surviving nonsingleton interval into consecutive halves.
-
-At a surviving singleton put $a_k=m$ and $a_{k+1}=\K(m)+1$.
-Lowering $a_{k+1}$ to this value preserves the inequalities $R_i\ge c$
-for $i\le k$. We now work backwards.
-Given $a_j,a_{j+1}$, enumerate all positive integer $a_{j-1}$ satisfying
-\begin{equation}\label{prefix}
-   B_{j-1}^j\ge c^{\binom j2}B_j^{j-1},
-   \qquad B_{j-1}\le\frac{B_j^2}{c B_{j+1}} .
-\end{equation}
-The first inequality follows from $D_{j-1}^{1/(j-1)}\ge D_j^{1/j}$
-for $j\ge2$, and the second is $R_j\ge c$. At $j=1$ use $B_0=1$
-and test only $R_1\ge c$.
-
-There are $1\,696$ rank pairs and $87\,044$ bisections. The two
-tests in \eqref{prune}, in order, discard $3\,366$ and $85\,133$
-intervals. The remaining $241$ singletons give the following counts.
-\[
-\begin{array}{c|rrrrr|r}
- k & 2 & 3 & 4 & 5 & \text{all other ranks} & \text{total}\\ \hline
- \text{singletons}&111&108&21&1&0&241\\
- \text{admissible prefixes}&0&1&0&0&0&1
-\end{array}
-\]
-The unique prefix is $(1,8,25,38,31)$ for $(d,k)=(6,3)$.
-Indeed, \eqref{rec} gives
-\[
- K_{6,3}(38)=25+K_{5,2}(8)=25+4+K_{4,1}(2)=30.
-\]
-Here $R_3=c$, so the original $a_4$ must also equal $31$.
-Writing $u=a_5$, $v=a_6$, the last two inequalities become
-\[
-       u\le \frac{6(31/15)^2}{c(38/20)}<13,\qquad
-       u^2\ge36c(31/15)v .
-\]
-Thus $v=1$ and $9\le u\le12$. Conversely, these four choices satisfy
-both inequalities, and the first three ratios are $16/15$, $125/114$
-and $c$. They all violate \eqref{ffk}, proving sharpness.
-\hfill$\square$
-
-\section{The asymptotically optimal correction at one rank}\label{local}
-
-For fixed $d$ and $2\le k<d$, set
+Write $t^d_j(N)=T^d_j(N)/\binom dj$. For fixed $d$ and $2\le k<d$, set
 \[
  x=\left(\frac{m}{\binom dk}\right)^{1/k},\qquad
  Q(m)=\frac{\K(m)}{\binom d{k+1}x^k},\qquad
@@ -250,7 +601,7 @@ equals $\binom{d-1}{k-1}(t^{k-1}+O(t^{k-2}))$. It follows that
 \]
 For any fixed $1\le j<r$ and $z=(v/\binom rj)^{1/j}$ one has
 \[
- \frac{K_{r,j}(v)}{\binom r{j+1}}
+ \frac{K^r_j(v)}{\binom r{j+1}}
           =z^{j+1}+O\big((1+z)^j\big).
 \]
 Indeed, monotonicity bounds this expression between
@@ -304,9 +655,9 @@ Finally $q=Q(m)+1/(\binom d{k+1}x^k)$, hence $d(x-q)\to C_k$
 while \eqref{ffk} fails by one.
 \end{proof}
 
-\section{Other weakenings of real-rootedness}
+\subsection*{Two further tests}
 
-\subsection*{Testing derivatives}
+\noindent\emph{Differentiation and reversal.}
 Consider the quartic
 \[
             f(t)=1+18t+120t^2+351t^3+381t^4.
@@ -316,7 +667,7 @@ as their discriminants are $7128$ and $432$, respectively. Thus every
 polynomial of positive degree less than four obtained by differentiation
 and reversal is real-rooted. Nevertheless
 \[
-     K_{4,3}(351)=320+K_{3,2}(47)=320+48+K_{2,1}(7)=380.
+     K^4_3(351)=320+K^3_2(47)=320+48+K^2_1(7)=380.
 \]
 Even the following bounds at fixed first coefficient hold in this
 example. Write $P_j(u)=\binom4j u^{j-1}(9j/2-(j-1)u)$, the elementary
@@ -325,50 +676,783 @@ are increasing for $j\ge2$. For $j=2,3$, let $P_j(u_j)=a_j$.
 Then $a_{j+1}<P_{j+1}(u_j)$. Indeed, $P_2(4)=120$,
 $P_3(4)=352$, while $P_3(159/40)<351$ and $P_4(159/40)>381$.
 
-\subsection*{Real-rooted completions}
-Each inequality in \eqref{ffk} involves only two successive
-coefficients. Thus the theorem of \cite{Bell} has the following
-immediate consequence. It suffices that for each
-$1\le k<d$ there be a real-rooted polynomial $g_k$ of degree $d$, with
-positive integer coefficients and constant term one, satisfying
+\smallskip
+\noindent\emph{Completing pairs of coefficients.}
+Let $\mathcal C$ be any class of balanced face polynomials of degree $d$.
+If for each $k$ there is a $g_k\in\mathcal C$ such that
 \[
-       [t^k]g_k\le a_k,\qquad [t^{k+1}]g_k\ge a_{k+1}.
+        [x^k]g_k\le a_k,\qquad [x^{k+1}]g_k\ge a_{k+1},
 \]
-Indeed, the companion theorem gives a balanced realization of each $g_k$. Apply \eqref{ffk} and monotonicity. Even if both
-comparisons are required to be equalities, this condition is strictly
-weaker than real-rootedness. For $(1,4,5,1)$ the two pairs are supplied
-by $(1+t)^2(1+2t)$ and $(1+t)(1+4t+t^2)$, respectively.
+then $a$ is balanced by monotonicity in \eqref{ffk}. In particular,
+an affirmative answer to Bell and Skandera's Question~5.1 is equivalent
+to the same assertion with this pairwise hypothesis in place of
+real-rootedness, using all real-rooted polynomials of degree $d$ with
+positive integer coefficients and constant term one as witnesses.
+The reverse implication takes $g_k$ equal to the given polynomial.
+Even requiring both comparisons to be equalities gives a weaker hypothesis
+than real-rootedness. For $(1,4,5,1)$ the pairs are supplied by
+$(1+x)^2(1+2x)$ and $(1+x)(1+4x+x^2)$, respectively. The first is the face polynomial of $K_{1,1,2}$ regarded as a clique
+complex. The second comes from coning over a four-vertex graph with one edge.
+Both are balanced.
 
-\subsection*{Ordinary log-concavity and the flag condition}
-For the ordinary ratios $Q_j=a_j^2/(a_{j-1}a_{j+1})$ one has
+\section{One graph construction for both flag bounds}\label{flagproof}
+
+We turn to the final row of Theorem~\ref{main}. The example
+$(1,12,33,1)$ proves sharpness for the ordinary bound and the family
+in Section~\ref{multi} proves sharpness after normalization.
+For $d=1$ take isolated vertices. For $d=2$ either hypothesis implies
+$a_1^2\ge4a_2$, so a bipartite graph suffices. For $d\ge12$, the
+condition $Q_i\ge48/11$ implies $R_i\ge2$ by \eqref{norm}. Thus it
+suffices to treat two cases. In each, choose weights $\omega_i$ and
+a constant $c$ so that $c^{\binom i2}a_i/\omega_i$ is log-concave.
 \[
- R_j=Q_j\frac{j(d-j)}{(j+1)(d-j+1)}\ge Q_j\frac{d-1}{2d}.
+\begin{array}{l|c|c|cc}
+  &\text{hypothesis}&\text{degrees}& \omega_i&c\\\hline
+ \mathrm{O}& Q_i\ge48/11&3\le d\le11&1&48/11\\
+ \mathrm{N}& R_i\ge2&d\ge3&\binom di&2
+\end{array}
 \]
-Thus a lower bound on the $Q_j$ has different consequences in different
-degrees. The companion paper \cite{LC} uses Theorem~\ref{main} to reduce
-the balanced problem to degrees two and three. The sharp multiplier is
-$4$ over all degrees and $135/44$ over degrees at least three.
+We first describe the graph, including the conditions for completing
+each step. Section~\ref{high} handles cliques of size at least three.
+Sections~\ref{last} and~\ref{choice} settle the edge and vertex counts.
 
-For flag complexes every triangle in the graph must be a face.
-This introduces an obstruction in the other direction. For example,
-$(1,12,33,1)$ satisfies the hypothesis of Theorem~\ref{main}, but
-a graph on twelve vertices with exactly one triangle has at most
-$32$ edges. This example determines the sharp strict multiplier
-$48/11$ for ordinary log-concavity in the flag problem \cite{LC}.
+\subsection*{The scale set by the edges}
+Put
+\[
+ N=a_1,\quad e=a_2,\quad t=a_3,\quad y=\sqrt e,\quad
+ Y_d=\sqrt{\omega_2c^{d-2}},\qquad \tau=6t/y^3.
+\]
+Then $y\ge Y_d$ by \eqref{interpolate} and $a_d\ge1$. Also
+$N/y\ge\sqrt{48/11}$ in case O and $N/y\ge2\sqrt{d/(d-1)}$ in case N.
+Define
+\[
+ g_i=\frac{\omega_i\,c^{-i(i-2)/2}}{\omega_2^{i/2}},
+ \qquad G_i=\frac{2^{i-\binom i2}}{i!}.
+\]
+The sequence $a_i/(g_iy^i)$ differs from $c^{\binom i2}a_i/\omega_i$
+by a geometric factor. It is log-concave, with values one at zero and
+two. The sequence $g_i/G_i$ is also log-concave, as is seen by taking
+successive ratios. Indeed $G_i^2/(G_{i-1}G_{i+1})=2(i+1)/i$,
+and $g_i^2/(g_{i-1}g_{i+1})=c\omega_i^2/(\omega_{i-1}\omega_{i+1})$ is at least
+as large. Thus $a_i/(G_i y^i)$ is log-concave as well.
+For $3\le k\le d$ write
+\[
+ \sigma_k=\left(\frac{a_k}{g_k y^k}\right)^{1/(k-2)}.
+\]
+The successive secant slopes of the first log-concave sequence,
+taken on the logarithmic scale from index two, give
+\begin{equation}\label{scale}
+  1\ge\sigma_3\ge\sigma_k\ge\sigma_d\ge(Y_d/y)^{d/(d-2)},\qquad
+  a_i\le g_i y^i\sigma_k^{i-2}\quad(i\ge k).
+\end{equation}
+We used $a_d\ge1$ in the last lower bound. In particular
+$\tau\le1$, since $\tau=6g_3\sigma_3$ and $g_3\le G_3=1/6$.
 
-\begin{thebibliography}{9}
-\bibitem{FFK} P. Frankl, Z. F\"uredi and G. Kalai,
-\emph{Shadows of colored complexes}, Math. Scand. \textbf{63} (1988),
-169--178.
-\bibitem{Froh} A. Frohmader,
-\href{https://pi.math.cornell.edu/~froh/flagcomp.pdf}{\emph{Face vectors
+\subsection*{The first color}
+Following Frohmader \cite[Construction~5.1]{Froh}, we work in decreasing
+order of clique size. We take the first color class to be an independent
+set of $A$ vertices, where $A$ will depend on $e$ and $t$.
+All but at most one vertex of each color $i\ge3$ will see this entire
+set. A large $A$ leaves room for many edges without triangles.
+A smaller $A$ is useful when the other colors must support a large
+number of triangles.
+
+Order the colors $1,\ldots,d$ and order vertices within each color.
+We specify each edge at its end of larger color. Every
+neighborhood in an earlier color will be an initial segment. A list
+of lengths prescribes these segments in increasing order of color.
+
+For $1\le k\le i$ let $F_{ik}$ count $k$-cliques with largest color $i$.
+Suppose the earlier neighbors of a vertex of color $i$ form a complete
+multipartite graph with part sizes $v_1,\ldots,v_{i-1}$. Its contribution
+to the clique counts, recorded by size, is
+\[
+                   x\prod_{j<i}(1+v_jx).
+\]
+Indeed, each earlier color supplies either one neighbor or none. We
+will compute the $F_{ik}$ by this rule as we go, and verify that the
+specified neighborhoods are complete multipartite in the final graph.
+
+The construction processes $i=d,d-1,\ldots,3$. At step $i$ we need
+\begin{equation}\label{mi}
+                  m_i=a_i-\sum_{\ell>i} F_{\ell i}
+\end{equation}
+cliques of size $i$ with largest color $i$. We first describe the step
+when $m_i>0$, deferring the proof that the required neighborhoods fit.
+
+\subsection*{The full vertices}
+Put $n=i-1$ and write $m_i=Ah+r$, with $0\le r<A$.
+A full vertex has all $A$ vertices of color one as neighbors. If $h=0$,
+there are no full vertices at this step. If $h>0$, take the weakly
+decreasing $n$-tuple of positive integers
+\[
+              (p_1,\ldots,p_{n-1},s)=(p,s)
+\]
+with entries differing by at most one, of largest sum among such tuples
+with product at most $h$. These tuples are ordered coordinatewise by
+their sum, and their products increase strictly. The next product is
+$(s+1)P$, where $P=\prod_{\ell=1}^{n-1}p_\ell$. Consequently
+\[
+      h=sP+\sum_{\ell=1}^{n-1} z_\ell\prod_{b<\ell}p_b,\qquad
+                     0\le z_\ell<p_\ell .
+\]
+Indeed, increasing one of the smallest parts and then reordering
+gives the next equitable tuple, of product $(s+1)P$.
+The digits are given by successive division of $h-sP$ by
+$p_1,\ldots,p_{n-1}$.
+
+Start color $i$ with $s$ full vertices having neighborhood lengths
+$(A,p)$. For every nonzero digit $z_\ell$ add one more full vertex
+with lengths
+\[
+               (A,p_1,\ldots,p_{\ell-1},z_\ell,1,\ldots,1).
+\]
+There are at most $n-1$ such additional full vertices.
+
+\subsection*{The partial vertex}
+If $r>0$, append a single vertex of color $i$ with lengths
+$(r,1,\ldots,1)$. There are no other vertices of this color.
+Let $P_i$ be the product of the lengths of the first vertex, so
+$P_i=AP$ when $h>0$ and $P_i=r$ otherwise. We require that its earlier
+neighbors span a complete multipartite graph. This also covers the
+neighborhood of every other vertex of the same color. The products
+of the neighborhood lengths then sum to $Ah+r$, giving $F_{ii}=m_i$.
+Until the graph is complete we use $F_{ik}$ for these formal counts
+from the products. No assertion about the existence of the earlier
+edges is needed to compute them.
+
+\subsection*{Compatibility and the last two colors}
+To meet the requirement passed down from color $i+1$ it suffices to have
+$m_i\ge P_{i+1}$. Indeed, if the previous step had full vertices, then
+$P_{i+1}$ is $A$ times the product of an equitable tuple on colors
+$2,\ldots,i$, where equitable means weakly decreasing with entries
+differing by at most one. Call this tuple $p'$. Then
+$h=\lfloor m_i/A\rfloor\ge\prod_{j=1}^{i-1}p'_j$. Since the equitable
+tuples form a chain, $(p,s)$ dominates $p'$ coordinatewise.
+In particular the first $p'_{i-1}$ vertices of color $i$ belong to the
+initial group of $s$ full vertices and see each earlier required segment. If the previous step had only a partial vertex, it
+requires just one vertex per color after the first, and a first segment
+of length $P_{i+1}$ in color one. Both cases give all the required edges
+to color $i$ and pass down only the requirement on the earlier colors.
+
+Put $E=\sum_{i\ge3}F_{i2}$ and $V=\sum_{i\ge3}F_{i1}$. The final
+$m_2=e-E$ edges are placed between the first two colors by taking
+$\lfloor m_2/A\rfloor$ full vertices of color two and a partial vertex if
+there is a remainder. Fill out the vertex count with isolated vertices.
+The inequality $m_2\ge P_3$ ensures compatibility here as well. Since
+$N-A-V$ is integral, the two conditions are
+\begin{align}
+  \sum_{i>k} F_{ik}+P_{k+1}&\le a_k &&(2\le k<d), \label{fit}\\
+               A+V+(e-E)/A&\le N. &&\label{vertex}
+\end{align}
+The top step starts with $m_d=a_d>0$. Under these conditions every
+earlier neighborhood has the asserted edges, so the counts made in
+decreasing order agree with the counts in the final graph.
+
+\begin{example}
+Return to the twelve vertices and $33$ edges of the first example,
+this time asking for twelve triangles and one four-clique. The resulting
+vector $(1,12,33,12,1)$ has equality in the ordinary bound $48/11$ at both ends.
+Take $A=5$. The vertex of color four has lengths $(1,1,1)$ and accounts
+for three triangles. The two vertices of color three have lengths
+$(5,1)$ and $(4,1)$, contributing nine more triangles. There remain
+$33-3-6-5=19$ edges, realized by the four vertices of color two with
+lengths $5,5,5,4$. This gives the prescribed cliques on twelve vertices.
+\end{example}
+
+\begin{example}
+All normalized ratios of $(1,16,48,32,4)$ equal two.
+Take $A=4$. One vertex of color four with lengths $(4,1,1)$
+gives four tetrahedra and nine triangles. Use four vertices of
+color three with lengths $(4,2),(4,2),(4,1),(3,1)$. They give the
+remaining $23$ triangles. There are $21$ edges left. Use seven
+vertices of color two with lengths $4,4,4,4,4,1,0$.
+\end{example}
+
+\section{Controlling cliques of size at least three}\label{high}
+
+We first give a range of choices for $A$ that settle all but the last
+two inequalities. In \eqref{fit} at rank $k$ we must count the
+$k$-cliques already present and for the complete multipartite graph
+required by color $k+1$. The useful observation is that we know
+\emph{exactly} how many $(k+1)$-cliques the same vertices give.
+Subtracting a multiple of that count before bounding each color
+separately improves the estimate.
+
+\begin{lemma}\label{bands}
+Write $\rho=A/y$. In case O assume $0.46\le\rho\le1$.
+In case N assume that $\rho$ lies in one of the following
+closed intervals and that $\sigma_3$ is at most the indicated bound.
+\[
+\begin{array}{c|rrrrrr}
+100\rho &[46,64]&[64,68]&[68,73]&[73,79]&[79,87]&[87,100]\\\hline
+100\sigma_3\text{ at most}&100&87&82&80&69&60
+\end{array}
+\]
+In case N the first interval for $100\rho$ may be extended to $[46,100]$
+when $d\le5$, and to $[46,75]$ when $d=6$. Then \eqref{fit} holds for every $3\le k<d$
+as soon as the higher colors have been constructed.
+\end{lemma}
+
+\begin{proof}
+Fix $k$ and write $\sigma=\sigma_k$. For $i>k$ put
+\[
+ X_i=y\left(\frac{g_i\sigma^{i-2}}{\rho}\right)^{1/(i-1)},\qquad
+ X=X_{k+1},\qquad H=\frac{AX^{k-1}}{a_k}.
+\]
+Then $m_i\le a_i\le AX_i^{i-1}$ by \eqref{scale}. Write $n=i-1$, $j=i-2$,
+$R=\binom{j}{k-2}$, $W=\binom{j}{k-1}$ and $\delta=\one_{i=k+1}$.
+Use $P=\prod p_\ell$ when $h>0$, and $P=0$ otherwise.
+Put $\theta=r/A$, $\epsilon=\one_{r>0}$ and $x=(h+\theta)^{1/n}$.
+Let $V_b$ count $b$-cliques with largest color $i$ and a full vertex
+there, omitting color one. Thus $V_n=h$. Set
+\[
+ L=V_{k-1}+R\theta+\delta P_i/A,\qquad
+ J=V_k+W\theta .
+\]
+In this notation
+\[
+ F_{ik}+\delta P_i=AL+V_k+W\epsilon,\qquad F_{i,k+1}\ge AJ .
+\]
+Let $\mu=k-1$ if $k\le7$ and $\mu=0$ otherwise.
+Subtract $(1/A+\mu/X)F_{i,k+1}$ in the first formula and sum over $i>k$.
+Since $\sum_{i>k}F_{i,k+1}=a_{k+1}$, the left side of \eqref{fit}
+divided by $a_k$ is at most
+\begin{equation}\label{master}
+ \frac{g_{k+1}\sigma}{g_k\rho}+\frac{\binom{d-1}k}{a_k}
+ +H\left[\mu+\sum_{i>k}\frac{L-\mu J/X}{X^{k-1}}\right].
+\end{equation}
+Here the first term bounds $a_{k+1}/(Aa_k)$ and the binomial term
+bounds the sum of $W\epsilon/a_k$. More explicitly, for a single color
+the subtraction leaves at most
+$A(L-\mu J/X)+W(\epsilon-\theta)$. On adding the multiple of
+$a_{k+1}$ back, use $a_{k+1}\le AX^k$ to get $\mu H$ after division
+by $a_k$. The identity $\sum_{i=k+1}^d\binom{i-2}{k-1}=\binom{d-1}k$
+accounts for the remaining partial vertices.
+
+\subsection*{Bounds for one color}
+For $h>0$ seek constants $a,b,S$ such that
+\[
+              L\le a x^{k-1},\qquad J\ge b x^k,\qquad x\le S .
+\]
+We allow $S=\infty$. Each entry of an earlier neighborhood is at least
+one, so $V_{k-1}\le Rh$, $V_k\le Wh$, and $P\le h$. Consequently
+$a=(R+\delta)S^{i-k}$ always works for finite $S$.
+
+For an individual integer $h>0$ we may take $S=\lfloor h^{1/n}\rfloor+1$
+and
+\begin{equation}\label{short}
+ a=\max_{\eta=0,1}
+     \frac{V_{k-1}+\delta P+R\eta}{(h+\eta)^{(k-1)/n}},
+ \qquad b=\frac{V_k}{h^{k/n}} .
+\end{equation}
+Indeed, the derivative of the quotient defining $a$ has the sign
+of an increasing affine function, so an endpoint gives the maximum.
+Also $V_k+W\theta\ge V_k(1+\theta/h)\ge V_k(1+\theta/h)^{k/n}$.
+For $h=0$ use $(a,b,S)=(R+\delta,W,1)$ for the \emph{positive part}
+of the expression in \eqref{master}. In fact $L=(R+\delta)x^n$
+and $J=Wx^n$. With $v=x/X$, the two coefficients acquire factors
+$x^{n-k+1}$ and $x^{n-k}$, respectively. Since $x\le1$, the first factor is no larger than the second.
+
+For all tuples with smallest entry $s\ge M\ge1$ put
+$g=1+1/(8M^2)$. We can take
+\begin{align}
+ a&=(R+\delta)g^{k-1}+\frac{R}{M^{k-1}}+
+     \min\left\{\frac{(n-1)R}{M}\left(g+\frac1{nM}\right)^{k-2},
+       \frac{\sum_{\ell=1}^{n-1}e_{k-2}(w_\ell)}{M^{k-1}}\right\},
+       \label{big}\\
+ b&=W\left(\frac M{M+1}\right)^{n-k},\nonumber
+\end{align}
+where $e_b$ denotes the elementary symmetric polynomial and $w_\ell$
+has $\ell$ entries $M+1$ and $n-1-\ell$ entries one.
+
+To prove this, the arithmetic mean of the equitable $n$-tuple is at
+most $gx$. Indeed, for a fraction $\xi$ of entries equal to $s+1$,
+Taylor's inequality gives
+$(1+1/s)^\xi\ge1+\xi/s-\xi(1-\xi)/(2s^2)$.
+In $e_{k-1}(p,s)$ the sum of terms using the last entry is at most
+the average such sum over the $n$ entries. Maclaurin's inequality
+therefore bounds the first $s$ vertices' contribution to $V_{k-1}$
+by $R(gx)^{k-1}$. If $\delta=1$, adding $P$ gives exactly
+$e_{k-1}(p,s)$, giving coefficient $R+1$.
+
+The mean of the entries of $p$ exceeds the full mean by at most $1/n$.
+Bounding each digit by a full neighborhood gives the first term of
+the minimum. A digit in position $\ell$ has its last $n-1-\ell$
+lengths equal to one, with the others at most $s+1$. Dividing its
+contribution by $s^{k-1}$ gives a decreasing function of $s$ in
+this upper bound, proving the second estimate. Finally, each product
+of $k-1$ earlier lengths is at least the full product divided by
+$(s+1)^{n-k}$. Thus $J\ge W(h+\theta)/(s+1)^{n-k}$, as required.
+
+\subsection*{Summing the bounds}
+Take an interval $l\le\rho\le q$ with $\sigma\le b_0$ as in the statement.
+Straight substitution gives
+\[
+ H\le H_0=\frac{g_{k+1}^{(k-1)/k}}{g_k}(q b_0)^{1/k},
+ \qquad
+ v=\frac{x}{X}\le r_i=\frac{g_i^{1/n}}{g_{k+1}^{1/k}}
+                         (q b_0)^{1/k-1/n}.
+\]
+We also have $H/H_0\le X/X_*$, where
+\[
+ X_*=Y_d(g_{k+1}/q)^{1/k}
+   \begin{cases}1&d\ge2k,\\ b_0^{1/k}&d<2k.\end{cases}
+\]
+To see this, $H/H_0=(\rho\sigma/(qb_0))^{1/k}$. When $d\ge2k$,
+\eqref{scale} gives
+$(y/Y_d)\sigma^{(k-1)/k}\ge1$. In the other case it gives
+$(y/Y_d)\sigma^{(k-2)/k}\ge1$, which suffices by the formula for $H$.
+Consequently the contribution of a triple $(a,b,S)$ to the sum,
+including the factor $H$, is bounded by
+\begin{equation}\label{curve}
+ H_0\max_{0\le v\le r_i}
+           (a-\mu b v)v^{k-1}\min\{1,S/(X_*v)\}.
+\end{equation}
+Indeed $H/H_0\le\min\{1,x/(vX_*)\}$ and $x\le S$. Negative
+contributions can be replaced by zero. Take the value zero at $v=0$. On each of the two pieces the maximum
+is at an endpoint or at $v=ja/((j+1)\mu b)$ with $j=k-1$ or $k-2$,
+respectively, when $\mu b>0$.
+
+In both cases bound the first term of \eqref{master} using
+$\sigma/\rho\le b_0/l$. For the second use \eqref{interpolate} to get
+\[
+ \frac{\binom{d-1}k}{a_k}\le
+ \frac{\binom{d-1}k}{\omega_k}c^{-k(d-k)/2}.
+\]
+In case O take $4\le d\le11$, $3\le k<d$ and the single interval
+$l=0.46$, $q=b_0=1$.
+
+In case N, for $3\le k\le10$ take $d=k+1,\ldots,30$ and one common bound
+for all $d\ge31$. In the latter use $G_i$ in place of $g_i$ in $H_0$,
+$r_i$ and $g_{k+1}/g_k$, and $d=31$ in $X_*$. To justify these
+substitutions, note that
+\[
+  \frac{g_i}{G_i}=\prod_{j=2}^{i-1}\frac{d-j}{\sqrt{d(d-1)}}\qquad (i\ge2)
+\]
+in case N. Each factor increases with $d$ and decreases with $j$.
+In particular $(g_i/G_i)^{1/(i-1)}$ is nonincreasing in $i$.
+Thus replacing $g_i$ by $G_i$ increases the three ratios, and the
+degree-$31$ value of $X_*$ gives a lower bound.
+Use $2^{-k(31-k)/2}$ for the second term of \eqref{master} in the
+common bound. Split the first interval at $50,54,58,62$ in hundredths,
+using the two additional intervals $[64,75]$ and $[75,100]$ when allowed.
+
+For $4\le i\le15$ use \eqref{short} for $1\le h<M_i^n$ with
+$M_i=20,9,6,4,3,3,3,2$ for $i=4,\ldots,11$ and $M_i=1$ thereafter.
+Group by $s$, taking the largest $a$ and smallest $b$.
+For the remaining groups use \eqref{big} on intervals of integers
+$s$ starting at each integer from $M_i$ to $40$ and then at
+\[
+ 55,75,100,150,225,340,510,765,1150,2000,5000,100000 .
+\]
+Use the start as $M$ and the next start as $S$, with no final upper
+limit. If $S$ is finite, also bound $a$ by $(R+\delta)S^{i-k}$.
+The digit sum may be omitted from the minimum for $i>13$.
+For $i\ge16$, or whenever $k\ge11$, one triple suffices.
+Use $b=0$, $S=\infty$ and the least over $1\le M\le13$ of the larger
+of $(R+\delta)M^{i-k}$ and the estimate \eqref{big}. For $11\le k\le45$
+use $G_i$ throughout, $q=b_0=1$, $l=0.46$ and $2^{-k/2}$ for the
+second term of \eqref{master}. There is no dependence on $X_*$.
+
+\subsection*{Tails and verification}
+As $G_i^{1/(i-1)}=2^{-(i-2)/2}(2/i!)^{1/(i-1)}$, the successive
+ratios are at most $1/\sqrt2$. For $I=\max\{55,k+1\}$ and
+$z=2^{-(k-1)/2}$, \eqref{big} with $M=1$ bounds the tail of
+\eqref{master} starting at $i=I$ by
+\begin{equation}\label{tail}
+ \frac{4I\binom{I-2}{k-2}(9/8)^{k-1}z^{I-k}}
+      {1-z(I+1)/(I+1-k)} .
+\end{equation}
+Indeed, cancellation gives
+\[
+ H_0r_i^{k-1}
+ =\left(\frac{g_i^{1/(i-1)}}{g_k^{1/(k-1)}}\right)^{k-1}
+       (q b_0)^{(i-k)/(i-1)}
+ \le z^{i-k}.
+\]
+Also $a$ in \eqref{big} is at most
+$4iR(9/8)^{k-1}$ by $(1+1/n)^n<3$. Successive bounds have ratio
+at most $z(i+1)/(i+1-k)$. For $k\ge46$ start instead at $I=k+1$.
+Adding $2^{-k/2}+G_{k+1}/(0.46G_k)$ to this last bound gives less
+than $0.30$ at $k=46$ and decreases thereafter. Indeed the numerator
+in \eqref{tail} has successive ratio
+$\frac{9}{8\sqrt2}\frac{k(k+2)}{(k-1)(k+1)}<1$ and the denominator
+$1-z(k+2)/2$ increases.
+
+The routine \texttt{high\_checks} maximizes \eqref{curve} over groups
+for each $i$, sums these bounds in \eqref{master} and adds \eqref{tail}
+when required. It gives the following upper bounds in thousandths.
+\[
+ \begin{array}{c|rrrrrrrr|r}
+ k&3&4&5&6&7&8&9&10&11\text{--}45\\\hline
+ \mathrm{O}&887&517&335&261&233&155&94&50&\text{--}\\
+ \mathrm{N}&980&820&743&762&827&754&641&456&815
+ \end{array}
+\]
+For every radical $w^{1/j}$ of a positive rational take $D=10^{23}$
+and the integer $p$ with $p^j\le D^jw<(p+1)^j$. Use $p/D$ below
+and $(p+1)/D$ above, keeping quotients in the indicated direction.
+Thus in \eqref{curve} use upper bounds for $a,H_0,r_i$ and lower
+bounds for $b,X_*$. The maximum is nonnegative since $v=0$ is
+available. The code rounds this maximum before multiplication by $H_0$
+up to the next multiple of $1/D$ when needed.
+All the bounds in the table are strictly below one, so downward
+induction starting with $m_d=a_d$ proves the lemma.
+\end{proof}
+
+\section{The last two colors}\label{last}
+It remains to choose an integer $A$ in the range of Lemma~\ref{bands}
+so that
+\begin{equation}\label{lasttwo}
+           E+P_3\le e,\qquad A+V+(e-E)/A\le N.
+\end{equation}
+From here on we use the formal clique counts of the construction.
+The conditions through color three have already been proved. All sums
+over colors begin at three. Write
+$j=i-2$, and attach an index $i$ to the quantities $h,r,\epsilon$ of
+color $i$. Thus $m_i=Ah_i+r_i$, $\epsilon_i=\one_{r_i>0}$.
+Let $b_i$ count the full vertices of color $i$ and $w_i$ their
+edges to earlier colors other than the first. We have
+\begin{equation}\label{account}
+ V=\sum_i(b_i+\epsilon_i),\quad E=\sum_i(Ab_i+w_i+r_i+j\epsilon_i),
+ \quad t=\sum_i(Aw_i+jr_i)+Z ,
+\end{equation}
+where $Z$ is the number of triangles avoiding color one.
+
+\subsection*{Vertices}
+Set $a_4=0$ for $d=3$. Each triangle counted by $Z$ whose vertex of highest color is full
+extends in $A$ ways to a four-clique, since its earlier neighbors
+span a complete multipartite graph including color one in full.
+The resulting four-cliques determine the triangles uniquely. The
+partial vertices account for at most $\sum_i\binom j2=\binom{d-1}3$
+other triangles. Thus
+\[
+                 Z\le a_4/A+\binom{d-1}3,\qquad
+                 a_4\le 3t^2/(8e).
+\]
+Indeed $Q_3\ge8/3$ under either hypothesis if $d\ge4$.
+These counting arguments also hold for the formal counts before the
+first two colors are completed. They take place within one prescribed
+neighborhood at a time, where choosing a vertex in color one is an
+independent choice.
+Write
+\[
+            U=A(N-A-d+2)-e+\sum_{j=1}^{d-2}\min(j,A).
+\]
+Then $A(N-A-V)-e+E\ge U+\sum_i(w_i+r_i)$ by \eqref{account}.
+In particular $U\ge0$ suffices. If $A\ge d-2$, a second sufficient
+condition, for any $T\ge t$, is
+\begin{equation}\label{vertexbound}
+             t\left(1-\frac{3T}{8eA}\right)
+                          \ge\binom{d-1}3-AU,
+\end{equation}
+because $A\sum_i(w_i+r_i)\ge t-Z$.
+
+\subsection*{Edges}
+Take $\lambda>1/A$ and $\nu\ge0$. Assume that every full vertex
+of color $i$ has earlier neighborhood lengths outside color one at
+most $L_i$ and that
+\begin{equation}\label{charge4}
+           \nu\left(A+\frac{(i-4)_+L_i}{3}\right)\le\lambda
+                    \qquad(i\ge4).
+\end{equation}
+Here and below $z_+=\max(z,0)$. Set $X=1/(\lambda-1/A)$ and
+\[
+                  J_i=b_i-w_i/X+\one_{i=3}P_3/A .
+\]
+If $a_i\le D_i$, then
+\begin{align}
+ E+P_3\le \lambda t-\nu a_4+\sum_i\bigg[AJ_i
+ &+\pos{1-\lambda j+\nu\binom j2}\min(A-1,D_i) \notag\\
+ &+\pos{j-\lambda\binom j2+\nu\binom j3}\bigg].\label{edge}
+\end{align}
+Indeed, subtract $\lambda$ times the triangle count and add $\nu$
+times the four-clique count. A full vertex with earlier lengths
+$(A,v)$ contributes
+\[
+     A-(\lambda A-1)e_1(v)+(\nu A-\lambda)e_2(v)+\nu e_3(v).
+\]
+The last two terms sum to at most zero by \eqref{charge4}, since
+$3e_3(v)\le(j-2)L_i e_2(v)$ for $j\ge2$. A partial vertex with
+lengths $(r_i,1,\ldots,1)$ gives the other two terms in \eqref{edge}
+before taking positive parts and bounding $r_i$.
+
+If $h_3>0$, the equitable pair used in color three gives
+$b_3+P_3/A=\lceil2\sqrt{h_3}\rceil$ and $w_3=h_3$.
+This follows because the largest product of two nonnegative integers
+of sum $m$ is $\lfloor m^2/4\rfloor$, and a nonzero remainder uses
+one extra vertex. If $h_3=0$, then $J_3<1$. For $i\ge4$ the initial
+$s$ full vertices have at least $js$ neighbors each outside color
+one, and at most $j$ digits follow. We obtain
+\begin{equation}\label{simple}
+ J_3\le X+1,\qquad J_i\le j+
+       \max_{0\le u\le(D_i/A)^{1/(i-1)}}(u-ju^2/X)\quad(i\ge4).
+\end{equation}
+
+\section{Choosing the first color}\label{choice}
+\subsection*{The range \texorpdfstring{$y\ge10^5$}{y at least 100000}}
+Here $d/y\le\gamma=27/10^5$ and $d^2/y\le27\gamma$.
+For $d\le26$ this is immediate. For $d\ge27$ use $y\ge Y_d$, check
+the bounds at $27$ and note that $d^2/Y_d$ decreases thereafter.
+
+Choose the first column for which $\tau$ does not exceed the number in
+the first row. Set $A=\lfloor p y\rfloor$. The last row gives upper
+bounds for $(E+P_3)/e$ in thousandths.
+\[
+\begin{array}{c|rrrrrr}
+ 100\tau\text{ at most}&28&48&57&75&90&100\\\hline
+ 100p&100&82&68&64&55&50\\
+ 10^3\,\text{bound}&686&760&780&890&972&993
+\end{array}
+\]
+Write $l=p-10^{-5}$, so $l\le\rho\le p$. These choices obey
+Lemma~\ref{bands}. Case O has no restriction on $\sigma_3$ beyond one.
+In case N, for $d\ge6$ we have
+$\sigma_3\le\tau\sqrt{30}/4$, which suffices for the first three
+columns. The others use the unrestricted band.
+
+If $p=1$, then
+\[
+ \rho+1/\rho+(d-2)/y
+ \le 2+2/y^2+(d-2)/y\le N/y .
+\]
+In case O use $N/y\ge\sqrt{48/11}$ and $d\le11$. In case N use
+$N/y\ge2+1/d$, $d\le y\gamma$ and $d^2/y\le27\gamma$.
+Here $(1-\rho)^2/\rho\le2/y^2$ accounts for rounding. Thus $U\ge0$.
+Otherwise, for the endpoints $\alpha<\tau\le\beta$ of each column,
+\[
+ \frac{\alpha}{6}\left(1-\frac{\beta}{16l}\right)
+      >p(1-l)^2+p^2\gamma+\gamma^3/6 .
+\]
+This is \eqref{vertexbound} after division by $y^3$, with $T=t$,
+using $N\ge2y$ and dropping the nonnegative sum in $U$.
+
+For the edge estimate take $\lambda=4/y$ and $\nu=\eta/y^2$, where
+$\eta=0$ except in the last column, in which $\eta=6$. Only in this
+column do we need to count four-cliques.
+For $d\ge4$ put
+\[
+       v=\frac{a_4}{G_4 y^4\tau^2}\le1,\qquad G_4=1/96.
+\]
+For $d=3$ put $v=0$. Log-concavity of $a_i/(G_i y^i)$ yields
+\[
+ a_i\le G_i y^i\tau^{i-2}v^{i-3}\quad(i\ge4).
+\]
+If $\eta=0$ replace $v$ by one in this upper bound.
+For $\eta=6$, subdivide $[0,1]$ into hundredths $[v_-,v_+]$. Otherwise
+take $[v_-,v_+]=[0,1]$. Define
+\[
+ z_i=\left(G_i v_+^{i-3}/l\right)^{1/(i-1)},\qquad
+ u_i=\min\left\{z_i,\frac p{2(i-2)(4l-1)}\right\}.
+\]
+Then $L_i=yz_i+1$ suffices in \eqref{charge4}. The required numerical
+inequality $\eta(p+(i-4)(z_i+10^{-5})/3)\le4$ for $4\le i\le36$
+is checked directly. For $i\ge37$ use $(i-4)z_i\le33 z_{37}$ and
+$(i-4)/y\le\gamma$, since $z_{i+1}/z_i\le1/\sqrt2$.
+
+In \eqref{edge} each partial vertex costs at most $A+j$ since
+$\eta d/y<4$. The additive terms in \eqref{simple} together with
+these costs contribute at most $(A+1)\binom d2$. Also
+$4\tau/6-\eta\tau^2 v/96$ is increasing in $\tau\le1$.
+Consequently \eqref{edge} and \eqref{simple} give
+\begin{align*}
+ \frac{E+P_3}{e}\le{}&
+   \frac{4\beta}6-\frac{\eta\beta^2v_-}{96}
+     +\frac{p^2}{4l-1}+(p+10^{-5})\frac{27\gamma}{2}\\
+ &+\sum_{i=4}^{36}\left(pu_i-(4l-1)(i-2)u_i^2\right)+4p z_{37}.
+\end{align*}
+For clarity, $AJ_3$ contributes at most $A^2/(4\rho-1)+A$.
+For each $i\ge4$ put $u=s/y$. After division by $e$, the first $s$
+vertices contribute at most $pu-(4l-1)(i-2)u^2$, with $u\le z_i$.
+This quadratic is maximized at $u_i$ on the allowed interval.
+The last term bounds the geometric tail, since
+$(1-1/\sqrt2)^{-1}<4$. In that term we may always use $v_+=1$. Substitution gives the table
+above, using the same radical bounds as before. The calculations are
+implemented in \texttt{large\_checks}.
+
+\subsection*{The range \texorpdfstring{$y<10^5$}{y below 100000}}
+Since $Y_{27}>10^5$ in case N, it remains to check $3\le d\le26$
+in that case and $3\le d\le11$ in case O. We give the interval
+verification in detail. An interval of edge counts is certified by
+covering its possible triangle counts, from largest to smallest.
+The first color can change with the triangle count.
+
+Fix $d$ and consider integer intervals $e_0\le e\le e_1$, starting
+with $[\lceil Y_d^2\rceil,10^{10}-1]$. Write
+$C_i=c\omega_i^2/(\omega_{i-1}\omega_{i+1})$ for the required lower bound on $Q_i$.
+Take $n=\lceil\sqrt{C_1 e_0}\rceil\le N$.
+Interpolating between indices $b<d$ and $d$, and extrapolating from
+two and three, gives
+\begin{align}
+ a_i&\ge L(i,b,z):=\ceil{\omega_i
+    \left(\frac{z}{\omega_b}\right)^{(d-i)/(d-b)}
+     c^{(i-b)(d-i)/2}}\qquad(b\le i\le d,\ 0<z\le a_b),\label{low}\\
+ a_i&\le D_i(T):=\floor{\omega_i\frac{(T/\omega_3)^{i-2}}
+             {(e_0/\omega_2)^{i-3}\,c^{\binom{i-2}2}}}
+                         \qquad(3\le i\le d,\ t\le T).\label{upp}
+\end{align}
+Initially $L(3,2,e_0)\le t\le T$ with
+$T=\lfloor e_1^2/(C_2 n)\rfloor$.
+
+Try integers $A$ in descending order, requiring the hypotheses
+of Lemma~\ref{bands} throughout the interval. Use
+$A/\sqrt{e_1}\le\rho\le A/\sqrt{e_0}$ and, in case N,
+$\sigma_3\le6T\sqrt{d(d-1)}/((d-2)e_0^{3/2})$. For an interval spanning several columns take the restriction
+corresponding to its upper endpoint, using the extended intervals in
+degrees at most six. The candidates are all integers in
+$[0.46\sqrt{e_1},\sqrt{e_0}]$ when $\lfloor\sqrt{e_0}\rfloor\le25$.
+Otherwise try only $\lfloor b\sqrt{e_0}/100\rfloor$ in this interval for
+\[
+            b=47,50,54,58,62,64,68,73,79,87,100 .
+\]
+In the vertex test take $N=n$ and $e=e_1$ in $U$, and use $e=e_0$
+in the factor on the left of \eqref{vertexbound}. Obtain a lower
+endpoint $t_0$ for which the vertex inequality holds throughout
+$[t_0,T]$. If $U\ge0$, take $t_0=L(3,2,e_0)$. Otherwise require
+$A\ge d-2$ and a positive factor in \eqref{vertexbound}, then take the
+least integer in the triangle interval satisfying that inequality.
+Skip the choice if the test gives no eligible count.
+
+For the edge test try the lower endpoints $b=t_0$ and
+$b=\max(t_0,\lfloor0.95T\rfloor)$ in this order. In \eqref{edge} use
+$t\le T$, $a_4\ge L(4,3,b)$ if $d\ge4$, $D_i=D_i(T)$ and
+\[
+ H_i=\lfloor D_i/A\rfloor,\quad
+ L_i=1+\lfloor H_i^{1/(i-1)}\rfloor,\quad
+ X=\frac{\max(1,\lfloor90\sqrt{T/A}\rfloor)}{100}.
+\]
+Take $\lambda=1/A+1/X$ and
+$\nu=\lambda/(A+\max_{4\le i\le d}(i-4)L_i/3)$, with $\nu=0$
+for $d=3$. The choice ensures \eqref{charge4}, since each full
+neighborhood has lengths outside color one at most $s+1\le L_i$.
+Require the resulting right hand side of \eqref{edge} to be at most $e_0$.
+
+\subsection*{Computing the bounds on \texorpdfstring{$J_i$}{Ji}}
+Always use \eqref{simple}, bounding the maximum for $i\ge4$ also
+by $\min\{X/(4j),\lfloor H_i^{1/(i-1)}\rfloor\}$ for the initial
+$s$ vertices, since $s^{i-1}\le H_i$. In implementing the bound
+$J_i\le j+X/(4j)$ for $i\ge4$, one can round the right side down
+to a multiple of $1/(100X)$, since $100X$ and $100XJ_i$ are integers.
+For $H_i\le14^{i-1}$ improve these bounds as follows.
+For $i=3$ maximize $1$ and $\lceil2\sqrt h\rceil-h/X$
+over $1\le h\le H_3$. It suffices to check $1$ and
+$s^2+1,s^2+s+1$ in range, the left endpoints of the constant
+pieces of the ceiling.
+
+For $i\ge4$, take the maximum of zero and the following upper bounds
+over $s\ge1$ and $0\le b\le j$ with
+$P_0=(s+1)^b s^{j+1-b}\le H_i$. The first $s$ vertices contribute
+$s(1-(js+b)/X)$. A nonzero digit in position $\ell+1$, $0\le\ell<j$,
+uses at least
+\[
+ c_\ell=(s+1)^{\min(b,\ell)}s^{\max(0,\ell-b)}
+\]
+units of $H_i-P_0$ and contributes at most
+\[
+        \pos{1-\frac{j+\ell(s-1)+\min(b,\ell)}{X}} .
+\]
+Omit positions of radix one. Add the displayed bounds for the longest
+initial segment whose costs sum to at most $H_i-P_0$. Costs are
+nondecreasing and the bounds are nonincreasing, so this is valid for
+every digit pattern.
+
+\subsection*{Completion of the verification}
+When both tests hold on $[b,T]$, remove this interval by replacing
+$T$ by $b-1$ and repeat. Once the triangle interval is empty the edge
+interval is certified. If no candidate works, bisect the edge interval
+when possible and restart on each half. For efficiency, bisect immediately
+when $20e_1\ge21e_0$. In case N this certifies all $8592$ final
+intervals. Here are the counts by degree.
+\[
+\setlength{\arraycolsep}{3.4pt}
+\begin{array}{c|rrrrrrrrrrrr}
+d&3&4&5&6&7&8&9&10&11&12&13&14\\\hline
+ &575&559&535&510&509&503&476&441&413&385&393&394\\[2pt]
+d&15&16&17&18&19&20&21&22&23&24&25&26\\\hline
+ &394&391&380&359&330&294&250&199&144&92&49&17
+\end{array}
+\]
+
+In case O the first row below counts fully certified intervals. The
+second counts singleton edge intervals for which some triangle counts
+remain. For such an $e$, take $N=\lceil\sqrt{48e/11}\rceil$.
+Decreasing $a_1$ to $N$ preserves the inequalities and we can later
+restore any missing vertices as isolated vertices. For each remaining
+$t$ from $L(3,2,e)$ to the current $T$, start with $(1,N,e,t)$ and
+successively append each positive integer
+$a_{i+1}\le\lfloor 11a_i^2/(48a_{i-1})\rfloor$ until reaching degree $d$.
+For each resulting vector, try $A=\lfloor\sqrt e\rfloor$ and then all
+$1\le A<N$, stopping at the first successful construction.
+Here we check \eqref{fit} and \eqref{vertex} directly, so no range
+restriction on $A$ is needed.
+\[
+\setlength{\arraycolsep}{4pt}
+\begin{array}{l|rrrrrrrrr}
+d&3&4&5&6&7&8&9&10&11\\\hline
+\text{certified intervals}&583&609&618&511&454&413&370&329&286\\
+\text{remaining edge counts}&15&121&189&0&0&0&0&0&0\\
+\text{vectors tested}&79&11\,409&104\,318&0&0&0&0&0&0\\
+\text{failures}&1&0&0&0&0&0&0&0&0
+\end{array}
+\]
+
+The sole failure is $(1,12,33,1)$, which the unique-triangle argument
+already excluded. For $(1,13,33,1)$ delete an edge of $K_{4,8}$ and
+add a vertex joined just to the endpoints of a remaining edge. This
+realizes the vector with three colors, and isolated vertices cover
+every larger vertex count. In all other cases the construction gives
+a properly $d$-colored graph. Its counts by largest color give the
+prescribed face vector, and the coloring precludes larger cliques.
+This completes the proof of Theorem~\ref{main}.
+
+\subsection*{Reproducibility}
+Run \texttt{python3 LC\_check.py} with Python 3.9 or later.
+The verifier uses only the standard library. The option \texttt{--part}
+accepts \texttt{shadows}, \texttt{higher}, \texttt{large},
+\texttt{finite} or \texttt{examples}. The first checks the shadow
+computations. The next three check Lemma~\ref{bands} and the two ranges
+of $y$. The last constructs graphs and checks examples. All comparisons
+in the proof use integer or rational arithmetic, with outward rounding
+for radicals. The command
+\texttt{python3 LC\_check.py 1 12 33 12 1} prints the ordered vertex
+groups and their earlier neighborhood lengths. Add \texttt{--edges}
+to obtain the edge list. With no vector, the option \texttt{--enumerate}
+also counts cliques directly from the edges in every successful direct
+test of case O.
+
+\begin{thebibliography}{10}
+\bibitem{BS} J.~Bell and M.~Skandera,
+\href{https://www.lehigh.edu/~mas906/papers/logc.pdf}{\emph{Multicomplexes
+and polynomials with real zeros}}, Discrete Math. \textbf{307}
+(2007), 668--682.
+\bibitem{FFK} P.~Frankl, Z.~F\"uredi and G.~Kalai,
+\href{https://doi.org/10.7146/math.scand.a-12231}{\emph{Shadows of
+colored complexes}}, Math. Scand. \textbf{63} (1988), 169--178.
+\bibitem{Vectors} A.~Frohmader,
+\href{https://arxiv.org/abs/math/0605673}{\emph{Face vectors
 of flag complexes}}, Israel J. Math. \textbf{164} (2008), 153--164.
-See Theorem~3.7.
-\bibitem{Bell}
-\emph{Real-rooted integer polynomials and balanced face vectors},
-companion manuscript.
-\bibitem{LC}
-\href{https://github.com/ferroniluis/my-slop/blob/main/preprints/05-matroid-analogues-of-gals-conjecture/LC_balanced_flag.pdf}{\emph{Sharp log-concavity constants for balanced and flag face vectors}},
-companion manuscript.
+\bibitem{Approx} A.~Frohmader, \emph{Approximations to the
+Kruskal--Katona theorem}, \href{https://arxiv.org/abs/1010.2288}{arXiv:1010.2288}
+(2010).
+\bibitem{Froh} A.~Frohmader, \emph{How to construct a flag complex with
+a given face vector}, \href{https://arxiv.org/abs/1112.6061}{arXiv:1112.6061}
+(2011).
+\bibitem{Hutch} J.~I.~Hutchinson, \emph{On a remarkable class of entire
+functions}, Trans. Amer. Math. Soc. \textbf{25} (1923), 325--332.
+\bibitem{Kurtz} D.~C.~Kurtz, \emph{A sufficient condition for all the roots of a
+polynomial to be real}, Amer. Math. Monthly \textbf{99} (1992), 259--263.
+\bibitem{MW} L.~Mu and V.~Welker,
+\emph{On a question about real-rooted polynomials and $f$-polynomials
+of simplicial complexes},
+\href{https://arxiv.org/abs/2503.24076v2}{arXiv:2503.24076v2} (2026).
+\bibitem{Nevo} E.~Nevo,
+\href{https://arxiv.org/abs/math/0505330}{\emph{A generalized
+Macaulay theorem and generalized face rings}}, J. Combin. Theory Ser. A
+\textbf{113} (2006), 1321--1331.
+\bibitem{SX} H.~Shing and X.~Xie,
+\href{https://hexagonmath.org/2611.00919v1}{\emph{First differences
+of real-rooted integer polynomials and simplicial complexes}},
+Hexagon 2611.00919v1, November 23, 2026.
 \end{thebibliography}
 \end{document}
