@@ -1,0 +1,447 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry}
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Tutte ranks of simple matroids]{Tutte ranks of simple matroids over finite fields and of simple graphic matroids}
+\dedicatory{\normalfont\sffamily\bfseries\color{NavyBlue}Proof of Conjecture}
+\hypersetup{pdftitle={Tutte ranks of simple matroids over finite fields and of simple graphic matroids},pdfsubject={Proof of Conjecture}}
+\date{December 25, 2026}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\gdim}{d_{\mathrm{gr}}}
+\newcommand{\Gbin}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_{\!q}}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We compute the Tutte ranks asked for in Problem~6.5 of Ferroni and Schr\"oter. For simple matroids representable over a fixed finite field we obtain a sum with one term for each intermediate rank. For simple graphic matroids we obtain a similar sum when at least $2r-3$ edges are missing from the complete graph on $r+1$ vertices. In the remaining cases we give a matrix indexed by integer partitions. We also give a determinantal formula valid for all graphic parameters.
+\end{abstract}
+\maketitle
+
+\section{Tutte rank}
+For a family of matroids of rank $r$ on $n$ elements, the \emph{Tutte rank} is the dimension over $\mathbb Q$ of the span of their Tutte polynomials. Ferroni and Schr\"oter~\cite[Problem~6.5]{FS} ask for the Tutte ranks of the simple binary and the simple graphic matroids. Write $d_q(r,n)$ for the answer in the representable case over $\mathbb F_q$, so the binary case is $q=2$, and $\gdim(r,n)$ for the answer in the graphic case.
+
+For a matroid on $S$, write
+\[
+ A_{s,i}(S)=\#\{D\subseteq S:|D|=s,\ \rk D=i\}.
+\]
+The expansion
+\[
+ T_S(x,y)=\sum_{s,i} A_{s,i}(S)(x-1)^{r-i}(y-1)^{s-i}
+\]
+shows that the Tutte rank is the dimension of the span of the functions $A_{s,i}$ on the family. In particular, repeating a matroid by taking different representations has no effect. In both cases we use a fixed ambient matroid, and test linear relations among these functions by alternating over choices of elements of $S$.
+
+\section{Finite fields}
+For a prime power $q$ write $P_i=(q^i-1)/(q-1)$.
+
+\begin{theorem}\label{thm:field}
+If $r\le n\le P_r$, put $m=P_r-n$. Then
+\[
+ d_q(r,n)=1+\sum_{i=2}^{r-1}\max\{0,\min\{n-r,P_i-i,m-i\}\}.
+\]
+Outside this range $d_q(r,n)=0$.
+\end{theorem}
+
+\begin{proof}
+The empty matroid gives $d_q(0,0)=1$, and rank one is immediate. For $r\ge2$ take $\Omega=\operatorname{PG}(r-1,q)$. The family consists precisely of restrictions to spanning $n$-subsets $S$ of $\Omega$, so the stated range is necessary and sufficient.
+
+\smallskip
+\noindent\emph{The smaller side.}
+Suppose $n\le P_r/2$. For each $s$ eliminate $A_{s,\min(s,r)}$ by the identity $\sum_i A_{s,i}=\binom ns$. A rank-$i$ subset has at most $P_i$ points and requires at least $r-i$ further points to span. This leaves the constant and the list
+\begin{equation}\label{eq:small}
+ A_{s,i},\qquad 2\le i<r,\qquad i<s\le\min\{P_i,n-r+i\}.
+\end{equation}
+As $m\ge P_{r-1}$, this gives the asserted upper bound.
+
+Suppose these functions satisfy a nontrivial relation. Take the largest $s$ occurring and, for this $s$, the largest $i$. Fix a subspace $V$ with basis $e_1,\ldots,e_i$ and a vector $e$ outside $V$. We use $s$ disjoint pairs of points represented by
+\[
+ (x_j,e+y_j),\qquad x_j,y_j\in V.
+\]
+Take $x_j=e_j$ for $1\le j\le i$ and
+\[
+ y_1=e_1,\qquad y_j=e_j+e_{j-1}\quad(2\le j\le i).
+\]
+Set $x_{i+1}=e_1+e_2$ and $y_{i+1}=e_i$. If $i=2$ and $s\ge4$, then $q\ge3$. In this case choose $c\notin\{0,1\}$ and set $x_4=e_1+ce_2$, $y_4=ce_2$. Complete the first list with unused projective points of $V$ and the second with unused nonzero vectors of $V$. This is possible since $s\le P_i\le q^i-1$.
+
+A transversal chooses one point from each pair. In every transversal the first $i$ representatives project to a basis of $V$ along $e$, by triangularity. Choose a fixed set $F$ of $n-s$ points off the pairs containing a basis of a complement of $V$ which includes $e$. Such a basis avoids all pairs, and we have $n-s\ge r-i$ and $n+s\le P_r$. Thus $F$ together with any transversal spans.
+
+Sum the relation over these $2^s$ sets with sign the product of the signs $+$ for $x_j$ and $-$ for $e+y_j$. Every subset missing a pair cancels. Hence the terms of smaller size disappear, and at size $s$ only the transversals survive. All have rank at least $i$. A transversal of rank $i$ spans the graph of a unique linear form on $V$, with the coefficient of $e$ as value. Thus the signed count multiplying the coefficient of $A_{s,i}$ is
+\[
+ \sum_{\ell\in V^*}\prod_{j=1}^s
+ \bigl(\ind_{\ell(x_j)=0}-\ind_{\ell(y_j)=1}\bigr).
+\]
+The first factor requires $\ell(e_1)\in\{0,1\}$. If $\ell(e_1)=1$, then the second factor vanishes. Continuing gives $\ell(e_1)=\cdots=\ell(e_{i-1})=0$ and $\ell(e_i)\in\{0,1\}$. The zero form contributes $1$. For the other form, factor $i+1$ vanishes if $i\ge3$. When $i=2$, this form contributes $1$ if $s=3$, and factor $4$ vanishes if $s\ge4$. The signed count is therefore $1$ or $2$, a contradiction.
+
+\smallskip
+\noindent\emph{The larger side.}
+Suppose $n>P_r/2$. Then $n>P_{r-1}$, so every $n$-subset spans. For $T=\Omega\setminus S$, the spans of the coordinate functions of $S$ and $T$ agree under complementation. Indeed,
+\[
+ B_{s,i}(S)=\sum_{\dim W=i}\binom{|S\cap\mathbb P(W)|}{s}
+ =\sum_{j\le i}\Gbin{r-j}{i-j}A_{s,j}(S),
+\]
+where the Gaussian binomial counts the $i$-spaces through a fixed $j$-space. This change is unitriangular. Substituting $P_i-|T\cap\mathbb P(W)|$ in the binomial and expanding in the binomial basis gives one inclusion of spans. Interchanging $S$ and $T$ gives the other.
+
+On unrestricted $m$-subsets $T$ the proof of~\eqref{eq:small} applies with $i<s\le\min\{P_i,m\}$ and an arbitrary fixed set of $m-s$ points off the pairs. The spanning condition is unnecessary, and $2m\le P_r$. Finally $n\ge P_{r-1}+1$ implies $n-r+i\ge P_i$ for all $i<r$. Counting the remaining functions gives the formula.
+\end{proof}
+
+\begin{example}
+Direct enumeration gives these ranks for $n=r,\ldots,P_r$.
+\[
+\begin{array}{c|l}
+ (r,q)& d_q(r,n)\\ \hline
+ (3,2)&1,2,1,1,1\\
+ (3,3)&1,2,3,3,3,3,3,2,1,1,1\\
+ (4,2)&1,3,4,5,6,5,4,3,2,1,1,1
+\end{array}
+\]
+\end{example}
+
+\section{Simple graphic matroids}
+Put $v=r+1$, $N=\binom v2$ and $m=N-n$. A simple graphic matroid of rank $r$ is represented by a connected simple graph on $v$ vertices. Indeed, identify one vertex from each nontrivial component and discard isolated vertices. The cycles are unchanged. We thus take $S$ to be a connected spanning subgraph of $K_v$ with $n$ edges, identified with its edge set. The answer is zero outside $r\le n\le N$, and one when $n=r$, including the empty matroid.
+
+For a set partition $P$ of the vertices, let $i(P)=v-\#P$, let $h_P(S)$ count edges of $S$ internal to the blocks of $P$, and put $a(P)=h_P(K_v)$. For $i=i(P)$ write $t=r-i$, so there are $t+1$ blocks. The minimum and maximum of $a(P)$ at rank $i$ are
+\[
+ a_i=(t+1)\binom b2+bc,\qquad M_i=\binom{i+1}2,
+ \qquad v=b(t+1)+c,\quad 0\le c<t+1.
+\]
+These follow by balancing the block sizes or by concentrating all $i$ excess vertices in one block. Since at least $t$ edges of $S$ must join distinct blocks,
+\[
+ L_i=\max\{0,a_i-m\}\ \le\ h_P(S)\ \le\
+ U_i=\min\{M_i,n-t\}.
+\]
+
+\begin{theorem}\label{thm:graphic}
+For $r\le n\le N$ and $m\ge 2r-3$ we have
+\begin{equation}\label{eq:sum}
+ \gdim(r,n)=1+\sum_{i=2}^{r-1}(U_i-L_i-i).
+\end{equation}
+The right hand side is an upper bound whenever $m\ge r-1$.
+\end{theorem}
+
+\subsection{The upper bound}
+By coarsening the component partition of each edge subset, including its isolated vertices, we obtain
+\[
+ B_{s,i}(S)=\sum_{i(P)=i}\binom{h_P(S)}s
+   =\sum_{j\le i}\genfrac{\{}{\}}{0pt}{}{v-j}{v-i}A_{s,j}(S),
+\]
+where the braces denote Stirling numbers of the second kind. This is a unitriangular change of coordinates. Interpolation on $[L_i,U_i]\cap\mathbb Z$ allows us to keep just $0\le s\le U_i-L_i$. For $s\le i$, the identity $\sum_{j\le s}A_{s,j}=\binom ns$ expresses $B_{s,i}$ as a constant plus terms of rank less than $i$. The rank-$r$ terms are constant. Thus the constant and
+\begin{equation}\label{eq:list}
+ B_{s,i},\qquad 2\le i<r,\qquad i<s\le U_i-L_i
+\end{equation}
+span. When $m\ge r-1$, we have $U_i-L_i\ge i$. Indeed $M_i,n-t,m$ are all at least $i$, and
+\begin{equation}\label{eq:external}
+ N-a_i-t\ge N-M_i-t=ti+\binom t2\ge i.
+\end{equation}
+This proves the upper bound. For $n=r$ we have $U_i=i$, so equality follows as well.
+
+\subsection{Alternating differences}
+Suppose $n>r$, $m\ge2r-3$ and there is a nontrivial relation among the constant and~\eqref{eq:list}. Choose the largest rank $i$ occurring. The terms of rank $i$ sum to
+\[
+ \sum_{i(P)=i} f(h_P(S)),\qquad
+ f(x)=\sum_{s=i+1}^{U_i-L_i} b_s\binom xs,\qquad f\ne0.
+\]
+We will show that $f$ agrees with a polynomial of degree at most $i$ throughout the integer interval $[L_i,U_i]$. As $\deg f\le U_i-L_i$, this will give a contradiction.
+
+Fix a target partition $Q$ of rank $i$ and mark one root in each block. Use $d\ge i$ disjoint pairs of edges $(e_j,e'_j)$, each consisting of an edge internal to $Q$ and one external to $Q$, in this order. Edges from different pairs may share vertices. Reserve a fixed tree on the roots disjoint from the pairs. The first $i$ pairs will be chosen so that every transversal of them gives a forest with one root per component. Thus any transversal of all the pairs, together with a fixed set $F$ of $n-d$ edges containing this tree and avoiding the pairs, gives a connected graph.
+
+Write $\Delta f(x)=f(x+1)-f(x)$ and let $\epsilon_P(e)$ indicate that $e$ is internal to $P$. Alternating as before, positively on $e_j$ and negatively on $e'_j$, takes the term of $P$ to
+\begin{equation}\label{eq:delta}
+ \Delta^d f(h_P(F))
+ \prod_{j=1}^d\bigl(\epsilon_P(e_j)-\epsilon_P(e'_j)\bigr).
+\end{equation}
+Indeed each pair acts by the difference of two shifts, with shift sizes zero or one. A nonzero product requires $P$ to contain a forest from the first $i$ pairs. This kills all terms of lower rank. At rank $i$, $P$ must be the component partition of such a forest. We can thus treat the roots as distinct colors and each other vertex as colored by its root.
+
+Suppose that only the target coloring gives a nonzero product. For $a=a(Q)$ put
+\[
+ J(a)=[\max\{0,a-m\},\min\{a,n-t\}],
+\]
+with integer endpoints and arguments throughout. The possible values of $h_Q(F)$ run from the left endpoint to the right endpoint minus $d$. Indeed there are $a-d$ internal and $N-a-d$ external edges off the pairs, the latter including the tree. It follows from~\eqref{eq:delta} that $f$ agrees on $J(a)$ with a polynomial of degree at most $d-1$. This is automatic by interpolation when $J(a)$ contains at most $d$ points. Otherwise it follows by vanishing of the $d$th forward differences.
+
+\subsection{At least three roots}
+Let $t\ge2$ and let $h$ be the number of nonsingleton blocks of $Q$. Suppose $a\ge i+h$. We construct $d=i+h$ pairs forcing the target. In each nonsingleton block with root $A$ and other vertices $x_1,\ldots,x_p$, choose a second root $B$ and use the $p$ pairs
+\begin{equation}\label{eq:chain}
+ (x_jx_{j-1},x_jB),\qquad 1\le j\le p,\qquad x_0=A.
+\end{equation}
+Together these give the first $i$ pairs. Each vertex attaches to a root or to a predecessor. For the product in~\eqref{eq:delta} to be nonzero, every $x_j$ with $j<p$ must have color $A$. Indeed, color $B$ would give the two possible parents of $x_{j+1}$ the same color.
+
+When $p\ge2$, add $(x_pA,x_1C)$ with $C$ a third root. This forces $x_p$ to have color $A$. When $p=1$, choose $B$ in a block of size at least three, which exists since $a\ge i+h$. For the extra pair take the external edge $x_1y$ to a nonroot $y$ of that block and an unused internal edge of any block of size at least three. The latter edge is already forced internal, so $x_1$ cannot have color $B$. There are enough such edges since blocks of size two have used their only internal edge and $a\ge i+h$. All external edges are distinct, and no pair uses an edge between roots.
+
+Start with the partition of type $(i+1,1,\ldots,1)$. Here $a=M_i\ge i+1$ and $h=1$, so the degree bound on $J(M_i)$ is $i$. While $a>m$ and the partition is unbalanced, move a vertex from a largest block to a smallest one. The new value $a'=a-\delta$ satisfies $1\le\delta\le i-1$. Writing $h'$ for the new number of nonsingleton blocks and $d'=i+h'$, we have
+\[
+ a'\ge m-i+2\ge r+t-1\ge r+1\ge d'.
+\]
+Thus we obtain a polynomial of degree at most $d'-1$ on $J(a')$. Moreover,
+\[
+\begin{aligned}
+ \min\{a',n-t\}-(a-m)
+ &=\min\{m-\delta,N-a-t\}\\
+ &\ge\min\{r+t-2,ti+\tbinom t2\}\ge r\ge d'-1.
+\end{aligned}
+\]
+The intervals overlap in at least $d'$ points, so the new polynomial equals the previous one. At termination the lower endpoint is $L_i$, whereas the initial upper endpoint was $U_i$.
+
+\subsection{Two roots}
+Here $i=r-1$ and $i\ge3$ since $n>r$ and $m\ge2r-3$. Let the block sizes be $p\ge q\ge2$ with roots $A,B$, respectively. Order the other vertices $u_1,\ldots,u_i$ so that $u_i$ belongs to the block of $A$. Pair $u_1A$ with $u_1B$. For $2\le j\le i$, pair $u_ju_{j-1}$ with the edge joining $u_j$ to the root opposite the target color of $u_{j-1}$. Orient each pair by its internal edge. These choices force the first $i-1$ colors, since the two parents of each successive vertex must have different colors.
+
+To force $u_i$, take an additional pair with exactly one edge incident to $u_i$ and the other among earlier vertices, including the roots. Both edge types remain incident to $u_i$ since $p-1,q\ge2$. Among the earlier vertices, excluding $AB$, there are $\binom{i-1}2$ unused edges. Choose one and take the opposite type at $u_i$. Changing the color of $u_i$ would now give two edges of the same type. Thus the degree bound on $J(a)$ is $i$. Start at $q=2$ and increase $q$ until balanced or $a\le m$. At each step $\delta\le i-3$, $m\ge2i-1$ and $N-a-t\ge i$. The same overlap argument gives one polynomial of degree at most $i$ down to $L_i$.
+
+It remains to adjoin $J(M_i)$. For $q=1$ use just the first $i$ pairs with all target colors $A$. Two colorings survive with opposite signs, the second moving $u_i$ to $B$. The corresponding partition has $a'=M_i-(i-1)$, the value for $q=2$. Consequently every $i$th difference on $J(M_i)$ equals one on $J(a')$. Indeed, for each fixed $F$ the second coloring also has exactly one internal edge per pair, so its full difference lies on that interval. These differences are constant. Hence $f$ agrees on $J(M_i)$ with a polynomial of degree at most $i$ having the same coefficient of $x^i$ as on $J(a')$. The intervals overlap in at least $i+1$ points, since $m-(i-1)\ge i$ and $N-M_i-t=i$ if $M_i>m$, and otherwise both start at zero and extend to at least $i$. This completes the proof of Theorem~\ref{thm:graphic}.\qed
+
+\section{A partition formula for dense graphs}
+Throughout this section assume $r\le n\le N$ and $m\le2r-4$. Put $T=K_v\setminus S$. For a partition $\lambda$ of the integer $v$ define
+\[
+ j(\lambda)=v-\ell(\lambda),\qquad a(\lambda)=\sum_{d=1}^{\ell(\lambda)}\binom{\lambda_d}2.
+\]
+For $0\le k\le m$ let $\Lambda_k$ consist of all $\lambda$ satisfying $j(\lambda)\le k\le a(\lambda)$, with the two types $(v)$ and $(v-1,1)$ omitted if $k\ge r$. These inequalities simply say that a $k$-edge graph can have component sizes $\lambda$. Fix a vertex partition $Q_\lambda$ of each type.
+
+For a vertex partition $P$ put $i=i(P)$, $a=a(P)$ and $t=r-i$. Since $S$ is connected,
+\[
+ l=\max\{0,m-N+a+t\}\ \le\ h_P(T)\ \le\ b=\min\{m,a\}.
+\]
+Interpolate $y^{a-z}$ on the integers $l\le z\le b$ by a polynomial in $z$ of degree at most $b-l$. Write this polynomial as
+\[
+ \sum_{k=0}^m c_k(P;y)\binom zk,
+ \qquad c_k(P;y)=0\quad(k>b-l).
+\]
+For example, when $l=0$ the coefficients are $y^{a-k}(1-y)^k$ for $k\le b$. Define a vector of polynomials by
+\[
+ V_{k,\lambda}(i;y)=
+ \sum_{\substack{P\ge Q_\lambda\\i(P)=i}}c_k(P;y),\qquad 0\le i\le r,
+\]
+where $P\ge Q_\lambda$ means that $P$ is coarser. Only the sizes of the blocks of $Q_\lambda$ matter. In particular, coarsenings may be counted recursively by choosing which other blocks to merge with a fixed block and then coarsening the remaining blocks. Blocks of equal size count separately.
+
+\begin{theorem}\label{thm:dense}
+For each $k<r$ with $k\le m$ choose $\lambda_k\in\Lambda_k$. Then $\gdim(r,n)$ is one plus the dimension over $\mathbb Q$ of the span of the following vectors, read as coefficient vectors in $y$,
+\[
+ \begin{array}{ll}
+ V_{k,\lambda}-V_{k,\lambda_k},&0\le k\le m,\ k<r,\ \lambda\in\Lambda_k,\\
+ V_{k,\lambda},&r\le k\le m,\ \lambda\in\Lambda_k.
+ \end{array}
+\]
+\end{theorem}
+
+Write $X_{k,\lambda}(T)$ for the number of $k$-edge subsets of $T$ with component sizes $\lambda$, including isolated vertices.
+
+\begin{lemma}\label{lem:affine}
+On the complements of connected $n$-edge graphs, the only affine relations among the retained $X_{k,\lambda}$ are generated by
+\begin{equation}\label{eq:affine}
+ \sum_{\lambda\in\Lambda_k} X_{k,\lambda}(T)=\binom mk,
+ \qquad 0\le k\le m,\quad k<r.
+\end{equation}
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dense}]
+For the one-block partition, $h_P(T)=m$ and the interpolant is constant. For type $(v-1,1)$ its degree is at most $N-a-t=r-1$. These are the only possible coarsenings of the two omitted types. Thus the omissions at $k\ge r$ do not affect the expansion
+\[
+ \sum_{i(P)=i} y^{h_P(S)}
+ =\sum_{k=0}^m\ \sum_{\lambda\in\Lambda_k}
+ X_{k,\lambda}(T)V_{k,\lambda}(i;y).
+\]
+Indeed, $\binom{h_P(T)}k$ counts exactly the $k$-edge sets whose component partition refines $P$. The coefficients of $(y-1)^s$ on the left are the $B_{s,i}$. Eliminate one variable for each $k<r$ by~\eqref{eq:affine}. By the lemma the remaining variables have full affine span, so the vectors of the theorem span precisely the space of differences of the left hand sides. The $i=0$ coordinate is identically one, giving one more dimension for the linear span.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:affine}]
+Eliminate one type at each $k<r$ using~\eqref{eq:affine}. Suppose some nontrivial affine relation remains, and take the largest size $k$ with a nonzero coefficient. Write $f(\lambda)$ for its coefficients at this size, setting the eliminated and omitted ones to zero. We have $k\ge1$ since the only type at zero was eliminated.
+
+We alternate over $k$ disjoint pairs, this time choosing the transversal in $T$. Fix $v-j$ roots. Every transversal of the first $j$ pairs will give a forest with exactly one root in each tree. Reserve a tree joining the roots in $S$, disjoint from all pairs. Since the complementary choices in the first $j$ pairs also give a rooted forest, $S$ will be connected. Fix the remaining $m-k$ edges of $T$ off the pairs and the reserved tree. There is space provided
+\[
+ N-2k-(r-j)\ge m-k,\qquad\text{or equivalently}\qquad n-r\ge k-j.
+\]
+This holds for $j=k$, and also for $j\ge2$ since
+\[
+ n-r\ge (r-2)(r-3)/2+1\ge 2r-6\ge k-2.
+\]
+Alternating kills the constant and all lower sizes. Thus the signed sum of $f$ on the component types of the transversals is zero.
+
+\smallskip
+\noindent\emph{Forest types.}
+First suppose $k<r$ and take $j=k$. Color the nonroots $x_1,\ldots,x_k$ by their roots, of which there are at least two. For each $x_d$ pair its edges to two distinct parents chosen from the roots and, when $d>1$, the predecessor $x_{d-1}$. These pairs always give forests. The signed counts of transversals, viewed as functions on the colorings, span all tensors
+\begin{equation}\label{eq:tensor}
+ \delta_{a_1}\otimes\cdots\otimes\delta_{a_{k-1}}
+ \otimes(\delta_b-\delta_c),
+\end{equation}
+where $\delta_a$ denotes the indicator of color $a$.
+
+For $k=1$ this follows by pairing the two root edges. For the induction step put $a=a_{k-1}$. It suffices to obtain the last differences $\delta_a-\delta_b$ as $b$ varies. On the first $k-1$ arguments take the tensor ending in $\delta_a-\delta_b$ given by induction. Append to every construction in its linear combination the pair joining $x_k$ to $x_{k-1}$ or to root $b$. On a coloring $(c_1,\ldots,c_k)$ this multiplies the preceding function by
+\[
+ \ind_{c_k=c_{k-1}}-\ind_{c_k=b}.
+\]
+The term $c_{k-1}=b$ vanishes and we obtain the desired tensor.
+
+Pairing $f$ with~\eqref{eq:tensor} shows that its value on the component type is unchanged by altering the last color. Permuting the nonroots gives the same for each color position. All forest types occur among these colorings, so $f$ is constant on them. Temporarily subtract this constant from $f$ on \emph{all} types at this size. The signed sums remain zero.
+
+\smallskip
+\noindent\emph{The remaining types.}
+Descend on the rank $j<k$ and, for fixed $j$, descend on $a(\lambda)$. For $k\ge r$ the one-block type and $(v-1,1)$ already have coefficient zero. Fix a remaining type $\lambda$ and a partition $Q$ of this type and rank $j$. Necessarily $j\ge2$, since $a(\lambda)\ge k>j$. Mark one root in each block and put $t=r-j$. At least $k$ external edges are available off the reserved tree. Indeed, for $t\ge2$ we have
+\[
+ N-a(\lambda)-t\ge tj+\binom t2\ge 2r-3.
+\]
+For $t=1$ we have $k\ge r$, and both blocks have size at least two. Thus $N-a(\lambda)-1\ge2(v-2)-1=2r-3$.
+
+Each pair will have one edge internal to $Q$ and one external. Start with $j$ pairs giving rooted forests and append $k-j$ more. Every transversal has rank at least $j$, and higher ranks now have zero coefficient. To preserve rank $j$, every further edge must be internal to the forest partition $P$. For each coloring the signed weight at rank $j$ is therefore
+\[
+ \prod_{d=1}^k \bigl(\epsilon_P(e_d)-\epsilon_P(e'_d)\bigr).
+\]
+Indeed, when the chosen edges of the first $j$ pairs are all internal to $P$, their forest has exactly $P$ as its component partition.
+
+For two roots we have $j=r-1\ge3$ since $r\le k\le2r-4$. Use the $j+1$ pairs constructed in the proof of Theorem~\ref{thm:graphic} for two blocks of size at least two. They force the target coloring. Pad to $k$ pairs with unused internal and external edges avoiding the reserved tree. This is possible by the preceding bounds.
+
+For at least three roots, choose a largest block with root $A$ and other vertices $x_1,\ldots,x_p$. We have $p\ge2$ since $a(\lambda)>j$. Use the chain~\eqref{eq:chain} for a second root $B$. For each remaining nonroot pair its edge to its own root with its edge to $A$. This completes the first $j$ pairs. Add $(x_p A,x_1 C)$ for a third root $C$ and pad to $k$ pairs as before. The chain and the extra pair force all $x_d$ to have color $A$. Every other vertex that changes color moves into a largest block. Moving a vertex from a block of size $b$ to one of size $c\ge b$ increases the internal edge count by $c-b+1>0$. Thus every other surviving type has coefficient zero by the inner induction.
+
+In both cases only the target can contribute, with weight one. Thus $f(\lambda)=0$. This completes the induction. For $k<r$ the original coefficients were therefore constant, and the eliminated coefficient was zero. In every case we obtain a contradiction.
+\end{proof}
+
+\begin{conjecture}\label{conj:threshold}
+Formula~\eqref{eq:sum} holds for $r\le n\le N$ whenever $m\ge r-1$.
+\end{conjecture}
+
+Computing the rank of the partition matrix verifies Conjecture~\ref{conj:threshold} for $3\le r\le15$ throughout the additional range $r-1\le m\le 2r-4$. For $r=4$ and $m=2$ the sum gives $3$, whereas $\gdim(4,8)=2$. Indeed the two missing edges are either adjacent or disjoint, giving respectively five and four triangles in the remaining graph.
+
+The file \texttt{tutte\_ranks.py} implements the formulas in Theorems~\ref{thm:field}, \ref{thm:graphic} and~\ref{thm:dense}. The matrix has integer entries since the interpolant has integer polynomial coefficients in the basis $\binom{z-l}{k}$ by finite differences, and translating by $l$ preserves integrality in the binomial basis. In the conjectural range a rank modulo $1\,000\,003$ attaining the upper bound after adding one certifies equality over $\mathbb Q$. The program tries this test for $r\ge8$. For smaller ranks or an inconclusive test it uses integer row operations. The command \texttt{python tutte\_ranks.py test} compares the graphic answers with direct enumeration through six vertices.
+
+\section{A determinant for the graphic case}
+We give a second formula for $\gdim(r,n)$, valid without any condition on the number of missing edges. For $1\le a,b\le v$ let $M=(m_{kl})$ range over $a$ by $b$ matrices of nonnegative integers. Put $j=|M|=\sum_{k,l}m_{kl}$ and let $R,C,D$ be the sums of $\binom h2$ over the row sums, column sums and entries of $M$, respectively. Write
+\[
+\begin{aligned}
+ W(M)={}&(1+z)^{\binom j2-R-C+D}
+ (1+z(1+u))^{R-D}\\
+ &\cdot(1+z(1+w))^{C-D}
+ (1+z(1+u)(1+w))^D,\\
+ F_{a,b}={}&\sum_{|M|\le v}\frac{x^{|M|}W(M)}{\prod_{k,l}m_{kl}!}.
+\end{aligned}
+\]
+Form a matrix $H$ indexed by pairs $(a,s)$ with $1\le a\le v$ and $0\le s\le n$ by setting
+\[
+ H_{(a,s),(b,t)}=v!\,[x^v z^n u^s w^t]\log F_{a,b}.
+\]
+
+\begin{theorem}
+For all $r\le n\le N$ we have
+\[
+ \gdim(r,n)=\deg_y\det(I+yH).
+\]
+The formula can be evaluated in $\exp(O(\sqrt v))$ arithmetic operations.
+\end{theorem}
+
+\begin{proof}
+For a graph $S$ on $v$ vertices put
+\[
+ Z_S(a,u)=\sum_{E\subseteq S}a^{c(E)}u^{|E|},
+\]
+where $c(E)$ counts the components including isolated vertices. The factor $a^{c(E)}$ counts colorings constant on the components of $E$. In a product of two such evaluations, record the joint color multiplicities by $M$. On $j$ labeled vertices there are $j!/\prod m_{kl}!$ assignments of the color pairs. A present edge has weight $z$ and can be selected independently in each subgraph for which the corresponding colors agree. The four possibilities for agreements at the two ends give precisely the factors of $W(M)$.
+
+Thus $F_{a,b}$ counts the resulting labeled graphs with their two colorings and selected subgraphs, through order $v$ in $x$. Each decoration restricts independently to the connected components. The exponential formula therefore restricts the underlying graph to be connected on taking the logarithm. It follows that $H$ is the Gram matrix of the columns $[u^s]Z_S(a,u)$ over connected labeled graphs $S$ with $n$ edges. For each $s$ the evaluations at $1,\ldots,v$ recover all coefficients in $a$ by interpolation, since the degree is at most $v$ and the constant term vanishes. These coefficients are the $A_{s,i}$, with $i=v-c(E)$. The degree of $\det(I+yH)$ counts the nonzero eigenvalues of the positive semidefinite matrix $H$, proving the first assertion.
+
+To compute $F_{a,b}$, aggregate matrices row by row. Retain $R,D$ and the sorted multiset of column sums, a partition of at most $v$ padded with zeros. Process one group of equal old column sums at a time within each row, retaining separately the multiset still to be processed and that of the updated columns. For a group of $g$ columns choose a multiset of $g$ increments, again a padded partition. Discard totals above $v$. If $h_d$ increments are equal to $d$, multiply the weight by
+\[
+ \frac{g!}{\prod_d h_d!}\prod_d\frac1{(d!)^{h_d}}.
+\]
+The first factor accounts for the labeled columns. Add $\sum_d h_d\binom d2$ to $D$, update $R$ on finishing the row and recover $C$ from the final column sums.
+
+Each state and transition uses a bounded number of partitions of size at most $v$ and polynomially bounded counters. The number of such partitions is $\exp(O(\sqrt v))$. Indeed, with $x=e^{-1/\sqrt v}$ the logarithm of the partition generating function satisfies
+\[
+ \log\prod_{j\ge1}(1-x^j)^{-1}
+ =\sum_{k\ge1}\frac1{k(e^{k/\sqrt v}-1)}
+ \le\sqrt v\sum_{k\ge1}\frac1{k^2},
+\]
+and each partition of size at most $v$ contributes at least $e^{-\sqrt v}$ to the product. The remaining truncated series operations and the determinant have polynomial cost, giving the claimed bound.
+\end{proof}
+
+\begin{thebibliography}{FS}
+
+\bibitem{FS} L. Ferroni and B. Schr\"oter, \emph{Tutte polynomials of matroids as universal valuative invariants}, Combinatorial Theory \textbf{5} (2025), no.~2, Paper~3. \href{https://arxiv.org/abs/2403.17696v3}{arXiv:2403.17696v3}.
+
+\end{thebibliography}
+\end{document}

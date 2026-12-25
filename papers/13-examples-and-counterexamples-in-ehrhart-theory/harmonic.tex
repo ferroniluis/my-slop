@@ -1,0 +1,481 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry}
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[Magic positivity for the harmonic polytope]{Magic positivity for the harmonic polytope}
+\dedicatory{\normalfont\sffamily\bfseries\color{NavyBlue}Proof of Conjecture}
+\hypersetup{pdfsubject={Proof of Conjecture},pdftitle={Magic positivity for the harmonic polytope}}
+\date{December 25, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}
+\begin{abstract}
+We prove that every magic coefficient of the Ehrhart polynomial of the harmonic polytope is positive. This answers the harmonic polytope part of Problem~4.23 of Ferroni and Higashitani. Allowing independent dilations of the two permutohedra, we prove coefficientwise positivity in the two excess dilation factors and determine the support of each coefficient. The proof uses estimates for pairs of labelled forests and a finite verification in rational arithmetic. The Eulerian polynomial of order $2n-2$ strictly interlaces all the resulting Ehrhart numerators for $n\ge2$.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+Let $e_1,\ldots,e_n,f_1,\ldots,f_n$ be the standard basis of $\mathbb R^{2n}$. Denote by $\Pi_n$ and $\Pi'_n$ the convex hulls of the permutations of $(1,\ldots,n)$ in the two respective coordinate blocks. For nonnegative integers $u,v$ put
+\[
+ H_n(u,v)=\operatorname{conv}\{e_i+f_i:1\le i\le n\}
+            +(1+u)\Pi_n+(1+v)\Pi'_n .
+\]
+The harmonic polytope of Ardila and Escobar \cite[Definition~3.1]{AE} is $H_n(0,0)$. The two block sums are fixed and the permutohedra span $D=2n-2$ directions, so $\dim H_n(u,v)=D$.
+
+Write the Ehrhart polynomial of $H_n(u,v)$ in the form
+\[
+ E(t)=\big|tH_n(u,v)\cap\mathbb Z^{2n}\big|
+     =\sum_{k=0}^D m_k(u,v)t^k(1+t)^{D-k}.
+\]
+Ferroni and Higashitani \cite[Problem~4.23]{FH} asked whether the \emph{magic coefficients} $m_k(0,0)$ are nonnegative. Schubr \cite{S} gave a forest expansion, proved positivity for the three lowest indices and established eventual positivity at each fixed distance from the top. He also verified positivity at every index for $n\le9$.
+
+\begin{theorem}\label{magic}
+For every $n\ge1$ and $0\le k\le D$, the polynomial $m_k(u,v)$ has nonnegative rational coefficients. For nonnegative integers $\alpha,\beta$ we have
+\[
+ [u^\alpha v^\beta]m_k(u,v)>0
+ \quad\Longleftrightarrow\quad
+ \alpha,\beta\le n-1\quad\text{and}\quad\alpha+\beta\le k.
+\]
+\end{theorem}
+
+In particular every magic coefficient of the harmonic polytope is positive. Write $h^*_{H_n(u,v)}(x)=(1-x)^{D+1}\sum_{t\ge0}E(t)x^t$. Magic positivity implies real-rootedness of this polynomial \cite[Theorem~4.19]{FH}. The support in Theorem~\ref{magic} gives the following stronger statement. Let $A_D(x)$ be the Eulerian polynomial enumerating permutations of $[D]$ by descents.
+
+\begin{theorem}\label{interlace}
+For $n\ge2$, the polynomial $A_D(x)$ strictly interlaces $h^*_{H_n(u,v)}(x)$ for all nonnegative integers $u,v$. It also strictly interlaces each polynomial
+\[
+ [u^\alpha v^\beta]h^*_{H_n(u,v)}(x),
+ \qquad 0\le\alpha,\beta\le n-1,\qquad \alpha+\beta<D.
+\]
+For $\alpha=\beta=n-1$ this coefficient is a positive multiple of $xA_D(x)$.
+\end{theorem}
+
+We group pairs of forests by their total number of components. Cutting an edge relates the weights of successive groups. Marking components in one forest bounds the average Ehrhart numerator of an associated bipartite root polytope. The two estimates reduce the proof to finite inequalities, verified by the accompanying program \texttt{harmonic\_weighted.py}.
+
+\section{Pairs of forests}
+
+For $n=1$ the Ehrhart polynomial is $1$. Fix $n\ge2$. For an ordered pair of forests $F,G$ on $[n]$ let $r,s$ be their respective numbers of components, counting isolated vertices, and put $a=r+s-2$. Form a simple bipartite graph $H=H(F,G)$ on the two sets of components by joining $A$ to $B$ if $A\cap B\ne\varnothing$. Write $E_H$ for the Ehrhart polynomial of its root polytope
+\[
+ Q_H=\operatorname{conv}\{e_A+f_B:AB\in E(H)\}\subseteq\mathbb R^{r+s}.
+\]
+
+\begin{lemma}\label{forest}
+We have
+\begin{equation}\label{expansion}
+ E(t)=\sum_{F,G}(1+u)^{n-r}(1+v)^{n-s}t^{D-a}E_H(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the argument for the weighted version of the expansion in \cite{S}. Up to integral translation, $\Pi_n$ is the sum of the segments $[0,e_i-e_j]$ for $i<j$. Indeed, maximizing a generic linear functional on $\sum_{i<j}[e_i,e_j]$ gives a permutation of $(0,\ldots,n-1)$, with every permutation attained. The second block has the analogous description.
+
+For a primitive lattice vector $w$ and integer $m\ge1$, adjoining $[0,mw]$ to a polytope increases the count at dilation $t$ by $mt$ times the count for its projection to the lattice quotient by $\mathbb Zw$. Each nonempty real fiber over a quotient lattice point is a closed interval, possibly a singleton, and extending it by $mt$ adds exactly $mt$ lattice points.
+
+Apply this rule successively to the segments. Quotienting by the directions of a forest sums the coordinates within each component, since edge differences in a tree generate the entire lattice of coordinate sum zero on its vertices. Each remaining direction is primitive between distinct components and zero within a component. Thus the selections contributing increments are exactly the forest pairs. They select $D-a$ segments and project the diagonal simplex to $Q_H$.
+\end{proof}
+
+Fix $0\le\alpha,\beta\le n-1$ and write $c_k=[u^\alpha v^\beta]m_k(u,v)$. Higher parameter degrees are excluded by \eqref{expansion}. Let $F(n,r)$ count labelled forests on $[n]$ with $r$ components. Give each pair at level $a$ weight $w(r,s)$, with total weight $C_a$, where
+\[
+ w(r,s)=\binom{n-r}{\alpha}\binom{n-s}{\beta},\qquad
+ C_a=\sum_{r+s=a+2}w(r,s)F(n,r)F(n,s).
+\]
+Throughout, the component counts range from $1$ to $n$. Since positive weight requires $r\le n-\alpha$ and $s\le n-\beta$, the levels of positive weight are exactly $0\le a\le A:=D-\alpha-\beta$. Put
+\[
+ q_a=(a+1)\frac{C_{a+1}}{C_a}\quad(0\le a<A),\qquad
+ q_a=0\quad(a\ge A).
+\]
+Let $\mathbb E_a$ denote expectation on level $a\le A$ with probabilities proportional to the weights. For $0\le j\le a$ put
+\[
+ V(a,j)=\binom aj^{-1}\mathbb E_a\left(
+ [x^j](1-x)^a E_H\left(\frac{x}{1-x}\right)\right).
+\]
+The magic coefficients are the ordinary coefficients of $(1-x)^DE(x/(1-x))$. In this transform the factor $t^{D-a}$ in \eqref{expansion} supplies $x^{D-a}$ and leaves the power $(1-x)^a$. Hence $c_{D-b}=0$ for $A<b\le D$. For $0\le b\le A$ we get
+\begin{equation}\label{main}
+ \frac{c_{D-b}}{C_b}
+ =\sum_{j=0}^{A-b}\frac{q_b\cdots q_{b+j-1}}{j!}\,V(b+j,j),
+\end{equation}
+since the prefactor is $\binom{b+j}j C_{b+j}/C_b$. The term at $j=0$ equals $1$. We will bound the next two terms together and estimate the rest separately.
+
+\section{Ratios of consecutive weights}
+
+Let $R=R(z)$ and $T=T(z)$ be the exponential generating functions for rooted and unrooted labelled trees. Rooting at a vertex gives $zT'=R$, and decomposing at the root gives $R=ze^R$. Thus $T=R-R^2/2$ and $F(n,r)=n![z^n]T^r/r!$. Write
+\[
+ p_r(n)=r\frac{F(n,r+1)}{F(n,r)}
+       =\frac{[z^n]RT^r}{[z^n]RT^{r-1}}\qquad(1\le r\le n).
+\]
+The second equality follows by applying $z\,d/dz$ to the two powers of $T$. For $m\ge0$ put
+\[
+ P_m(n)=\sum_{j=0}^m(-1)^j\binom mj(m+j+1)
+                 (n-m-1)_{\underline j}(2n)^{m-j},
+\]
+where the underline denotes a falling factorial. Lagrange inversion gives
+\[
+ [z^n]R^\ell=\frac{\ell}{n}\frac{n^{n-\ell}}{(n-\ell)!}
+ \quad(1\le\ell\le n),
+\]
+and the coefficient is zero for $\ell>n$. Expanding $RT^m=R^{m+1}(1-R/2)^m$ therefore gives
+\begin{equation}\label{pr}
+ p_r(n)=\frac{(n-r)P_r(n)}{2n^2 P_{r-1}(n)} .
+\end{equation}
+Indeed, for $m<n$ the coefficient of $z^n$ in $RT^m$ is $P_m(n)$ times $n^{n-m-2}/((n-m-1)!(2n)^m)$. In particular the denominator in \eqref{pr} is positive, and both sides vanish when $r=n$.
+
+\begin{lemma}\label{ratios}
+For all $a\ge0$,
+\[
+ 0\le q_a\le2,\qquad q_{a+1}\ge q_a-\frac2n .
+\]
+If $n\ge325$ then $q_a\le26/25$.
+\end{lemma}
+\begin{proof}
+Give the cut of an edge splitting a tree into parts of sizes $i,j$ weight $1/i+1/j$. In a uniform labelled tree on $k$ vertices the mean total cutting weight is
+\[
+ z(k)=k p_1(k)=\frac k2+\frac52-\frac3k .
+\]
+Indeed, from a forest with two components there are $ij$ ways to join them, of total weight $i+j=k$. This proves the first equality, and \eqref{pr} gives the second. For $k=1$ both sides are zero. We have $z(k)\le k$ for integer $k\ge1$, hence also $z(k)\le2(k-1)$. Moreover
+\[
+ z(i)+z(j)-z(i+j)\ge-2
+\]
+because $1/i+1/j-1/(i+j)\le3/2$.
+
+On pairs of positive weight, multiply the cutting weight in the first forest by $\rho_\alpha(n-r)$, where $\rho_\alpha(m)=1-\alpha/m$ for $m>0$ and $\rho_\alpha(0)=0$. Use $\rho_\beta(n-s)$ in the second forest. For each possible first cut we have
+\[
+ w(r,s)\rho_\alpha(n-r)=w(r+1,s).
+\]
+On reversing the cut, summing the unmodified weights over all merges in a forest with $r'$ components gives $n(r'-1)$, since each component size appears $r'-1$ times. Thus at level $a+1$ the total over the two forests is $n(a+1)$ for every pair. Double counting gives mean modified cutting weight $nq_a$ at level $a\le A$.
+
+Condition on the two component partitions. The trees in their blocks are independent and uniform. For the first forest put $Z_F=\sum_{B\in F}z(|B|)$, summing over its blocks, and define $Z_G$ similarly. The conditional mean is
+\[
+ Z=\rho_\alpha(n-r)Z_F+\rho_\beta(n-s)Z_G.
+\]
+In particular $nq_a=\mathbb E_a Z\le2n$.
+
+Under any cut of positive modified weight, $Z$ decreases by at most two. Indeed, for a cut in the first forest put $m=n-r>\alpha$. If $m\ge2$, use $Z_F\le2m$ to bound the loss by
+\[
+ 2\rho_\alpha(m-1)+
+ \big(\rho_\alpha(m)-\rho_\alpha(m-1)\big)Z_F
+ \le 2\left(1-\frac{\alpha}{m-1}\right)+\frac{2\alpha}{m-1}=2 .
+\]
+For $m=1$ use $Z_F\le2$ directly. The calculation in the other forest is identical.
+
+For $a<A$ sample a pair and a cut with probability proportional to the product of the pair weight and the modified cutting weight. The input partitions have their original probabilities multiplied by $Z/\mathbb E_a Z$. The reverse count shows that the output pair has the prescribed distribution on level $a+1$. Hence
+\[
+ nq_{a+1}\ge\frac{\mathbb E_a Z^2}{\mathbb E_a Z}-2\ge nq_a-2 .
+\]
+For $a\ge A$ the claim is immediate.
+
+Conditioning only on $r,s$ in the merging count gives
+\begin{equation}\label{meanratio}
+ q_a=\mathbb E_a\big(\rho_\alpha(n-r)p_r(n)+\rho_\beta(n-s)p_s(n)\big)
+ \qquad(a\le A).
+\end{equation}
+We finish by proving $p_r(n)\le13/25$ for $n\ge325$. The first finite calculation, \texttt{check\_ratios} in \texttt{harmonic\_weighted.py}, expands the polynomial
+\[
+ 26n^2P_{r-1}(n)-25(n-r)P_r(n)
+\]
+at $n=325+x$ for $1\le r\le150$. Every coefficient is nonnegative. For $r=150$ the calculation also checks its nonnegativity at all integers $150\le n<325$. By \eqref{pr} this gives $RT^{150}\le(13/25)RT^{149}$ coefficientwise, including the degrees below $150$ where both sides vanish. Multiplication by powers of $T$ proves the bound for all larger $r$. Now apply \eqref{meanratio}.
+\end{proof}
+
+\section{An average over root polytopes}
+
+Condition on the ordered component counts. The two forests are then independent and uniform with those counts, regardless of $\alpha,\beta$. In this section and the next, interchange the sides if necessary so that $r\le s$. Write $c$ for the number of connected components of $H$. Its incidence matrix has rank $r+s-c$, as is seen by changing signs on one side. Its columns lie in the affine hyperplane with sum one on the first side, so
+\[
+ d:=\dim Q_H=r+s-c-1=a+1-c .
+\]
+Write $h_i=[x^i]h^*_{Q_H}(x)$ and $S=zT'-T=R^2/2$.
+
+\begin{lemma}\label{average}
+If $h_i\ne0$ then $d\ge s-1+i$. For $0\le i<r$ we have
+\begin{equation}\label{boundB}
+ \mathbb E[h_i\mid r,s]\le
+ B(n,r,i):=\binom{r-1}i\frac{[z^n]RT^{r-1-i}S^i}{[z^n]RT^{r-1}}
+ \le (2i+1)\binom{r-1}i .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Suppose first that $H$ is connected. A hypertree on the $r$-side records the degrees on this side in a spanning tree, each decreased by one. Fix an order on the $r$-side. A coordinate is internally inactive if one can transfer a unit from it to an earlier coordinate and still have a hypertree. By K\'alm\'an and Postnikov \cite[Theorem~1.1 and (1.2)]{KP}, $h_i$ counts hypertrees with exactly $i$ internally inactive coordinates.
+
+For disconnected $H$ the Ehrhart series multiply over connected components. Indeed, a lattice point of $tQ_H$ determines nonnegative integers summing to $t$ by summing its coordinates on the first side of each component. Given these integers, the points of the corresponding dilations of the component polytopes can be chosen independently. Since $d+1=\sum_C(\dim Q_C+1)$ over components $C$, the numerators multiply as well. Thus we count tuples of hypertrees, with transfers within components. The first coordinate in each component is active, giving $i\le r-c$ and hence $d\ge s-1+i$.
+
+Such a tuple is determined by its inactive coordinates and their values. Indeed, suppose two tuples $f,g$ agree on these data and differ first at $e$, with $f(e)<g(e)$. In the component of $e$, the hypertrees are nonnegative integral vectors satisfying upper bounds on subset sums, with equality for the whole set. The bounds are integral and the sets tight at $f$, those attaining their bounds, are closed under intersection \cite[Lemmas~2.7 and~2.8]{KP}. Let $I$ be the smallest such set containing $e$. Since $g(I)\le f(I)$ there is some $e'\in I$ with $f(e')>g(e')$. A unit can be transferred in $f$ from $e'$ to $e$, since every tight set containing $e$ contains $e'$. But $e'$ is later than $e$, so this would make $e'$ inactive in $f$, a contradiction.
+
+A block $B$ on the $r$-side, when inactive, has value between $1$ and $\deg_H(B)-1\le |B|-1$. Choosing any block $B_0$ to be first gives
+\[
+ h_i\le e_i\big((|B|-1)_{B\ne B_0}\big),
+\]
+where $e_i$ denotes the elementary symmetric function. Mark a uniform random vertex of $[n]$ and take its block for $B_0$. In the generating function this block contributes $R$, each of the $i$ chosen blocks contributes $S$, and the remaining blocks contribute $T$. Dividing by the count with only the vertex marked proves the first inequality of \eqref{boundB}.
+
+For $k\ge1$ we have, coefficientwise,
+\[
+ R^k S\le\frac{k+2}{k}R^k T .
+\]
+Indeed, after substituting $S=R^2/2$ and $T=R-R^2/2$, this is $R^{k+2}\le\frac{k+2}{k+1}R^{k+1}$, which follows from Lagrange inversion. In $RS^i$ replace one factor $S$ at a time using $k=2i-1,2i-3,\ldots,1$. The factors telescope to $2i+1$.
+\end{proof}
+
+\section{Lower bounds for the summands}
+
+For $0\le i\le d\le a$ put
+\[
+ L(a,d,i,j)=\frac1{d!}[x^j](1+x)^{a-d}
+ \prod_{k=1}^{d-i}\big(k+(k-1)x\big)
+ \prod_{k=0}^{i-1}\big(k+(k+1)x\big).
+\]
+Substitution in $E_H(t)=\sum_i h_i\binom{t+d-i}d$ gives
+\begin{equation}\label{sign}
+ [x^j](1-x)^a E_H\left(\frac{x}{1-x}\right)
+ =\sum_i(-1)^{i+j}h_i L(a,d,i,j).
+\end{equation}
+Indeed, replacing $x$ by $-x$ leaves $i$ negative factors in the binomial product. Each $L$ is nonnegative and weakly decreasing in $d$ for fixed $a,i,j$. Increasing $d$ by one replaces a factor $1+x$ by
+\[
+ \frac{d+1-i+(d-i)x}{d+1}.
+\]
+
+For fixed $r\le s$ with $r+s=a+2$, let $d_0=s-1$ for odd $j$ and $d_0=\min(a,n-1)$ for even $j$. Set
+\begin{equation}\label{conditional}
+ \binom aj U_n(a,r,j)=(-1)^j L(a,d_0,0,j)
+ -\sum_{\substack{1\le i<r\\i+j\text{ odd}}}
+ B(n,r,i)L(a,s-1+i,i,j).
+\end{equation}
+This bounds the conditional mean in $V(a,j)$ from below. In fact $h_0=1$ and $s-1\le d\le\min(a,n-1)$, as $Q_H$ has at most $n$ vertices. For $i>0$ discard the positive terms of \eqref{sign} and apply Lemma~\ref{average} to the others.
+
+Define $U(a,j)$ by \eqref{conditional} with $r=\lfloor a/2\rfloor+1$, $s=a+2-r$, replacing $B(n,r,i)$ by $(2i+1)\binom{r-1}i$ and taking $d_0=a$ for even $j$. Increasing $r$ to this value decreases $s$ and increases the binomial factors. By monotonicity in $d$ this maximizes each subtracted term. Thus $V(a,j)\ge U(a,j)$.
+
+\begin{lemma}\label{tail}
+For $1\le j\le a$ we have $|U(a,j)|\le1+3j/2$. For $a\ge650$ we have
+\[
+ U(a,j)\ge
+ \begin{cases}
+ -1-0.06j,&j\text{ odd},\\
+ -0.06j,&j\text{ even},
+ \end{cases}
+ \qquad U(a,2)\ge0.856 .
+\]
+\end{lemma}
+\begin{proof}
+For $1\le i<r$ and $d\ge s-1+i$ we claim
+\begin{equation}\label{mac}
+ \frac{L(a,d,i,j)}{\binom aj}\le \frac{j}{a\,i\binom di}.
+\end{equation}
+Factor $x/(i\binom di)$ from the defining polynomial, including $1/d!$. The remaining $a-1$ factors $1+\lambda x$ have nonnegative slopes of sum
+\[
+ a-1+\eta_{i-1}-\eta_{d-i}\le a-1,
+ \qquad \eta_m=\sum_{k=1}^m\frac1k ,
+\]
+since $d-i\ge s-1\ge i$. Maclaurin's inequality bounds their elementary symmetric function of degree $j-1$ by $\binom{a-1}{j-1}$. This proves \eqref{mac}. For $i=0$ the slopes are at most one, so the normalized contribution has absolute value at most one. For $i>0$ the total subtracted in $U(a,j)$ is at most
+\begin{equation}\label{parity}
+ \frac{3j}a\sum_{\substack{1\le i<r\\i+j\text{ odd}}}
+ \frac{\binom{r-1}i}{\binom{s-1+i}i}
+ \le \frac{3j}a(r-1)\le\frac{3j}2 .
+\end{equation}
+
+To sharpen the estimate use
+\[
+ \frac{\binom{r-1}i}{\binom{s-1+i}i}
+ \le\left(1-\frac i{s-1+i}\right)^i\le e^{-i^2/a}.
+\]
+For either parity, the sum of the last bound is at most $1+\sqrt{\pi a}/4$ by integral comparison with step two. Hence for $a\ge650$ the left side of \eqref{parity} is at most $0.06j$. Finally the term at $i=0$ for $j=2$ is the average of $(1-1/k)(1-1/\ell)$ over distinct indices in $[a]$. This average is at least $1-2\eta_a/a$, so
+\[
+ U(a,2)\ge 1-\frac{2(1+\log a)}a-0.12\ge0.856.\qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{magic}}
+
+It remains to prove positivity of \eqref{main} for $0\le b\le A$. All estimates below use the convention $q_a=0$ beyond the last level, so a lower bound for $V(b+j,j)$ can be assigned arbitrarily if $b+j>A$.
+
+\subsection{Large distances from the top}
+Suppose $b\ge650$, so $n\ge325$. Put $q=26/25$, $\delta=1/160$ and $x=q_b$. By Lemma~\ref{ratios}, $0\le x\le q$ and $q_{b+1}\ge x-\delta$. Lemma~\ref{tail} bounds the first two terms after the constant in \eqref{main} from below by
+\[
+ -1.06x+0.856x(x-\delta)/2 .
+\]
+This is decreasing on $[0,q]$. For $j\ge3$ use $q_a\le q$ and the parity bounds in Lemma~\ref{tail}. Summing the odd terms of the exponential series and bounding the remaining losses by $0.06qe^q$ gives
+\[
+ \frac{c_{D-b}}{C_b}\ge
+ 1-\sinh q-0.06qe^q+\frac{0.856}2 q(q-\delta)>0.04.
+\]
+For the last inequality one can use $e^q<2.830$ and $\sinh q<1.239$, by summing through degree eight and bounding both tails by $q^9/(9!(1-q/10))$.
+
+\subsection{The finite inequalities}
+For all $b,n$ the loss from omitting the terms with $j>12$ in a lower bound for \eqref{main} is at most
+\begin{equation}\label{error}
+ \sum_{j\ge13}(1+3j/2)\frac{2^j}{j!}<\frac1{10000}
+\end{equation}
+by Lemmas~\ref{ratios} and~\ref{tail}. Consecutive summands have ratio at most $1/6$.
+
+Let $Q_a\ge q_a$, let $\delta\ge2/n$ and choose lower bounds $v_j$ for $V(b+j,j)$. Set $\ell=v_1$, $h=v_2/2$ and
+\[
+ y(x)=
+ \begin{cases}
+ x-\delta,& h\ge0,\\
+ Q_{b+1},& h<0.
+ \end{cases}
+\]
+By $q_{b+1}\ge q_b-\delta$, the sum through $j=12$ is at least
+\begin{equation}\label{test}
+ 1+\min_{0\le x\le Q_b}\big(\ell x+hxy(x)\big)
+ +\sum_{j=3}^{12}\min(0,v_j)\frac{Q_b\cdots Q_{b+j-1}}{j!}.
+\end{equation}
+The minimum uses only the endpoints and, for $h>0$, the stationary point $(\delta h-\ell)/(2h)$ if it lies in the interval.
+
+For $n\ge325$ and $0\le b<650$ take $Q_a=26/25$, $\delta=1/160$ and $v_j=U(b+j,j)$. The calculation \texttt{large\_n} checks the $650$ rational numbers in \eqref{test}. Each exceeds $19/4000$ and the minimum occurs at $b=9$.
+
+For $2\le n<325$ take $\delta=2/n$. Compute $F(0,0)=1$ and
+\[
+ F(n,r)=\sum_{k=1}^{n-r+1}\binom{n-1}{k-1} k^{k-2} F(n-k,r-1)
+\]
+by separating the component of the first label, with unavailable entries zero and one tree on a singleton. Round $p_r(n)$ up to $P'_r=10^{-4}\lceil 10^4 p_r(n)\rceil$ and set
+\[
+ Q_a=\max_{r+s=a+2}(P'_r+P'_s)\quad(0\le a<D),\qquad
+ Q_a=0\quad(a\ge D).
+\]
+These are upper bounds by \eqref{meanratio}.
+
+The calculation \texttt{small\_n} tests \eqref{test} for $0\le b\le D$, first with $v_j=U(b+j,j)$. Whenever the result is at most $1/10000$, it repeats the calculation with
+\[
+ v_j=\min_{\substack{1\le r\le s\le n\\ r+s=b+j+2}}U_n(b+j,r,j)
+\]
+for $b+j\le D$, and $v_j=0$ otherwise. The second calculation is needed for $2341$ pairs $(n,b)$. Every refined value exceeds $1/25$ and the smallest occurs at $(13,5)$. All bounds are independent of the two exponents, since the conditional laws given the ordered counts are uniform. Together with \eqref{error}, this proves Theorem~\ref{magic}.
+
+For reproducibility, the program computes $W(n,r,i)=n F(n,r)B(n,r,i)$ starting at $W(n,r,0)=n F(n,r)$. Separating one of the $i$ chosen blocks gives
+\[
+ iW(n,r,i)=\sum_{t=2}^{n-r-i+2}\binom nt(t-1)t^{t-2}W(n-t,r-1,i-1).
+\]
+Here $W$ vanishes if $r\le i$ or $n<r+i$. The program keeps the coefficients of the polynomials defining $L$ through degree $12$, multiplied by $a!$. For $d=s-1+i$, advancing from $i-1$ to $i$ divides by $1+x$ and multiplies by $(i-1+ix)/(s-1+i)$. The truncated division is exact as a power series. All three finite checks run with \texttt{python3 harmonic\_weighted.py} using Python~3.9 or later and only standard library integer and rational arithmetic.
+
+\section{A common strict interlacer}
+
+\begin{proof}[Proof of Theorem~\ref{interlace}]
+For a polynomial $f$ of degree at most $D$ write
+\[
+ W_D(f)=(1-x)^{D+1}\sum_{t\ge0}f(t)x^t.
+\]
+In particular $W_D((1+t)^D)=A_D$ and $W_D(t^D)=xA_D$. By Br\"and\'en's theorem \cite[Theorem~4.2]{B}, in the form of \cite[Remark~4.21]{FH}, $W_D$ sends every nonzero nonnegative combination of the magic basis to a real-rooted polynomial.
+
+Let $P$ be such an image and $r$ a zero of $A_D$. The recurrence
+\[
+ A_D=(1+(D-1)x)A_{D-1}+x(1-x)A_{D-1}'
+\]
+shows by induction from $A_2=1+x$ that the zeros are simple and negative, with consecutive Eulerian polynomials strictly interlacing. Indeed, the signs of $A_D$ alternate at $-\infty$, the zeros of $A_{D-1}$ and $0$.
+
+For every $\epsilon>0$ the polynomial
+\[
+ (x-r)A_D(x)+\epsilon P(x)
+\]
+is real-rooted, since $-r>0$. Thus $P(r)A_D'(r)\le0$. Otherwise both terms have the same sign in a punctured neighborhood of $r$, and the perturbed polynomial has no zero there or at $r$. This contradicts convergence of two real zeros to $r$ as $\epsilon$ tends to zero. The inequality is strict for
+\[
+ W_D(t^{D-1}(1+t))=xA_D+x(1-x)A_{D-1},
+\]
+which does not vanish at $r$.
+
+In each of the asserted strict cases Theorem~\ref{magic} gives a positive coefficient of $t^{D-1}(1+t)$, so $P(r)A_D'(r)<0$. The leading coefficient in degree $D$ is positive as well. In fact $[x^D]W_D(f)=(-1)^D f(-1)$ by the binomial expansion in $\binom{t+D-i}D$, and this equals the last magic coefficient. Hence $P$ has one simple zero in each of the $D$ intervals determined by the zeros of $A_D$. The rightmost zero is negative for the Ehrhart numerator, whose constant term is one, and zero for a parameter coefficient of positive total degree. At $\alpha=\beta=n-1$ only the multiple of $t^D$ survives, which proves the last claim.
+\end{proof}
+
+\begin{thebibliography}{FH24}
+
+\bibitem[AE21]{AE} F.~Ardila and L.~Escobar, \emph{The harmonic polytope},
+Selecta Math. (N.S.) \textbf{27} (2021), no.~5, Paper No.~91.
+
+\bibitem[B06]{B} P.~Br\"and\'en, \emph{On linear transformations preserving the P\'olya frequency property},
+Trans. Amer. Math. Soc. \textbf{358} (2006), 3697--3716.
+
+\bibitem[FH24]{FH} L.~Ferroni and A.~Higashitani, \emph{Examples and counterexamples in Ehrhart theory},
+\href{https://arxiv.org/abs/2307.10852v4}{\mbox{arXiv:2307.10852v4}} (2024).
+
+\bibitem[KP17]{KP} T.~K\'alm\'an and A.~Postnikov, \emph{Root polytopes, Tutte polynomials, and a duality theorem for bipartite graphs},
+Proc. Lond. Math. Soc. (3) \textbf{114} (2017), 561--588.
+
+\bibitem[S26]{S} S.~Schubr, \emph{Magic positivity of fertilitopes and the upper coefficients of the harmonic polytope},
+\href{https://research.luminaryoddities.org/LO-2026-0233/v/1}{Luminary Research Archive, LO-2026-0233}, first edition (2026).
+
+\end{thebibliography}
+\end{document}

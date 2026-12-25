@@ -22,6 +22,12 @@ Also filed under [Preprint 5](../../preprints/05-matroid-analogues-of-gals-conje
 
 **Problem 6.3 and Question 6.4.** The reflection index in Problem 6.3 should be $n-1-k$ in place of $n-k$. The draft constructs the injections and counts type B nested sets using colored Stirling permutations.
 
+### M44 · A nonshellable order complex with a convex ear decomposition
+
+**Proof of Conjecture** · [PDF](convex_ears.pdf) · [LaTeX](convex_ears.tex)
+
+**Problem 6.6.** Attaching copies of the barycentric subdivision of Furch’s cubical ball along a common boundary gives a three-dimensional example. The complex is flag and balanced. The draft also proves that dimension three is minimal.
+
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
 ## Questions and progress
@@ -58,7 +64,7 @@ Public sources checked on 14 December 2026. [How to read the statuses](../../REA
 
 #### Problem 6.6 — A nonshellable simplicial complex admitting a convex ear decomposition
 
-**Open in the public record checked.** The requested example need not be a nested set complex. The shellability theorem in this paper therefore does not settle the question.
+**Open in the public record checked.** The requested example need not be a nested set complex. The shellability theorem in this paper therefore does not settle the question. Repository draft [M44](convex_ears.pdf) constructs a nonshellable order complex with a convex ear decomposition in dimension three.
 
 [Back to questions](#questions-and-progress)
 

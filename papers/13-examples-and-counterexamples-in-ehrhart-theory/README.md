@@ -14,6 +14,14 @@
 
 **Question 5.1.** The draft gives a finite test for log-concavity of the Ehrhart series and a sharp asymptotic bound on the last index where the inequality can fail.
 
+### M43 · Magic positivity for the harmonic polytope
+
+**Proof of Conjecture** · [PDF](harmonic.pdf) · [LaTeX](harmonic.tex) · [Verification code](harmonic_weighted.py)
+
+**Problem 4.23, item 2.** Every magic coefficient of the harmonic polytope is positive. The draft determines the support of each coefficient when the two permutohedra are dilated independently and gives a common strict interlacer for the resulting $h^*$-polynomials.
+
+Run `python harmonic_weighted.py` with Python 3.9 or later to verify the finite inequalities in rational arithmetic. The program uses only the standard library.
+
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
 ## Questions and progress
@@ -50,7 +58,7 @@ For n ≥ m−1 the only exception is P(2,1). The paper also treats n = 1, 2, 3 
 
 #### Problem 4.23, item 2 — Magic positivity for harmonic polytopes
 
-**Open in general.** S. Schubr, 2026-11-27, reports explicit positive formulas at the lower end and asymptotic results at the upper end of the coefficient sequence. These bounds leave the general question open. [Manuscript on magic positivity](https://research.luminaryoddities.org/all-research?edition=1&paper=magic-positivity-fertilitopes-harmonic-polytope-upper-coefficients)
+**Open in the public record checked.** S. Schubr, 2026-11-27, reports explicit positive formulas at the lower end and asymptotic results at the upper end of the coefficient sequence. [Manuscript on magic positivity](https://research.luminaryoddities.org/all-research?edition=1&paper=magic-positivity-fertilitopes-harmonic-polytope-upper-coefficients). Repository draft [M43](harmonic.pdf) proposes a proof for all $n$, including a two-parameter extension.
 
 #### Problem 4.23, item 3 — Magic positivity for bipermutahedra
 

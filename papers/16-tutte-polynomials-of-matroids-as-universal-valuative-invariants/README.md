@@ -14,6 +14,14 @@
 
 **Problem 6.4 and Theorem D.** Deletion–contraction trees give a signed counting rule. The rank-two obstruction to integrality was already recorded by [Kung in 2015](https://arxiv.org/abs/1509.02117v1), immediately after Proposition 6.7. M19 applies it to Theorem D and gives a formula for the quotient of the two integer lattices.
 
+### M45 · Tutte ranks of simple matroids over finite fields and of simple graphic matroids
+
+**Proof of Conjecture** · [PDF](tutte_ranks.pdf) · [LaTeX](tutte_ranks.tex) · [Verification code](tutte_ranks.py)
+
+**Problem 6.5.** The draft gives a sum for simple matroids representable over any fixed finite field, including the binary case. For simple graphic matroids of rank $r$ it gives a sum when at least $2r-3$ edges are missing from the complete graph on $r+1$ vertices, a partition matrix for the remaining cases and a determinant valid throughout.
+
+Run `python tutte_ranks.py test` with Python 3.10 or later to compare the graphic formula with direct enumeration through six vertices. For example, `python tutte_ranks.py field 4 7 --q 2` returns 5 and `python tutte_ranks.py graphic 9 38` returns 60. Only the standard library is needed.
+
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
 ## Questions and progress
@@ -42,7 +50,7 @@ Public sources checked on 14 December 2026. [How to read the statuses](../../REA
 
 #### Problem 6.5 (v1 Problem 6.4, suggested by Kung) — Tutte ranks of simple graphic and simple binary matroids
 
-**Open in general.** The formula for all simple matroids in Section 6.4 does not determine the rank for either of these more restricted classes.
+**Open in the public record checked.** The formula for all simple matroids in Section 6.4 does not determine the rank for either of these more restricted classes. Repository draft [M45](tutte_ranks.pdf) proposes formulas for both families. The extension of the shorter graphic sum to all cases with at least $r-1$ missing edges remains conjectural.
 
 ### Resolved questions
 

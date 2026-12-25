@@ -14,6 +14,12 @@
 
 **Question 5.1.** A complete fan realizes the Z-polynomial of a rational polytope, with a construction for every interval.
 
+### M46 · The γ-vector of the Eulerian Z-polynomial
+
+**Partial result** · [PDF](Eulerian_gamma.pdf) · [LaTeX](Eulerian_gamma.tex)
+
+**Question 5.2.** The draft proves γ-positivity for simple and simplicial polytopes in every dimension and for all convex polytopes through dimension nine. It also treats certain polytopes with nonsimplicial facets and gives formulas for the last coefficients for arbitrary Eulerian posets.
+
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
 ## Questions and progress
@@ -40,7 +46,7 @@ The obstruction to a geometric antiprism in general does not settle the rational
 
 #### Question 5.2 — γ-positivity of Z for Gorenstein\* lattices
 
-**Open in general.** The counterexample in the source is for a poset that is not a lattice. The theorem on Z-polynomials of matroids concerns a different kernel.
+**Open in general.** The counterexample in the source is for a poset that is not a lattice. The theorem on Z-polynomials of matroids concerns a different kernel. Repository draft [M46](Eulerian_gamma.pdf) treats simple and simplicial polytopes in all dimensions and arbitrary convex polytopes of dimension at most nine. The general Gorenstein\* lattice question remains open.
 
 ### Resolved questions
 

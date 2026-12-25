@@ -1,0 +1,518 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath} % utilities for mathematics
+\usepackage{amsthm} % utilities for theorem environment
+\usepackage{amssymb} % loads mathematical fonts
+\usepackage[dvipsnames]{xcolor}
+\usepackage{amscd} % utilities for commutative diagrams
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{subcaption}% <-- added
+
+\usepackage{array} % core package
+%\usepackage{stix2} %new font AMS
+\usepackage[cal=boondoxo,scr=euler]{mathalfa}
+\usepackage[backref=page,linktocpage]{hyperref} % permits navigating on the pdf
+\usepackage{cleveref} % smart referencing
+\usepackage{caption} %
+\usepackage{graphics,graphicx} % permits putting images
+\usepackage{tikz,tikz-cd} % tool for diagrams
+
+%\usetikzlibrary{graphdrawing.force}% quotes library is for the [""] edges
+\usetikzlibrary{graphs,graphs.standard,calc}
+
+\usetikzlibrary{decorations.pathreplacing,}%angles,quotes
+
+\usepackage{enumerate} % permits enumerating using letters or other symbols
+%\usepackage{newtxtext,newtxmath} %times font
+%\usepackage{newpxtext} %times font
+
+
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\newcommand{\nocontentsline}[3]{}
+\newcommand{\tocless}[2]{\bgroup\let\addcontentsline=\nocontentsline#1{#2}\egroup}
+
+
+\hypersetup{
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.65in]{geometry}
+%typically, the typographical "folklore rules" say that we should use approximately margin=1.5in if the font is 11pt and approximately margin=1.25in if it is 12pt --here I put 1.5, i.e. the prescribed value with 11pt
+
+
+%\usepackage[textwidth=360pt,textheight=615pt]{geometry}
+\linespread{1.1}
+%\setlength\parindent{0.3in}
+
+\usepackage{verbatim}
+
+
+\usepackage{scalerel}
+
+\newtheoremstyle{teoremas}% <name>
+{12pt}% <Space above>
+{13pt}% <Space below>
+{\itshape}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+
+
+\theoremstyle{teoremas}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+
+\newtheoremstyle{definition}% <name>
+{12pt}% <Space above>
+{12pt}% <Space below>
+{}% <Body font>
+{}% <Indent amount>
+{\bfseries}% <Theorem head font>
+{}% <Punctuation after theorem head>
+{.5em}% <Space after theorem headi>
+{}% <Theorem head spec (can be left empty, meaning `normal')>
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{openproblem}[theorem]{Open Problem}
+\newtheorem{problem}[theorem]{Problem}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+
+\title[The $\gamma$-vector of the Eulerian $Z$-polynomial]{The $\gamma$-vector of the Eulerian $Z$-polynomial}
+\dedicatory{\normalfont\sffamily\bfseries\color{NavyBlue}Partial result}
+\hypersetup{pdfsubject={Partial result},pdftitle={The gamma-vector of the Eulerian Z-polynomial}}
+\date{December 25, 2026}
+\begin{document}
+\setlength{\emergencystretch}{3em}\setlength{\abovedisplayskip}{8pt plus 2pt minus 4pt}\setlength{\belowdisplayskip}{8pt plus 2pt minus 4pt}
+
+\begin{abstract}
+We prove that the Eulerian $Z$-polynomial of a convex polytope is $\gamma$-positive in dimension at most nine. In arbitrary dimension we prove the same assertion for simplicial and simple polytopes, and for certain extensions of both classes. We obtain inequalities for the toric $g$-vectors of a polytope and its facets which imply the nonnegativity of the first three nonconstant $\gamma$-coefficients. A differential equation in the incidence algebra gives formulas for the last coefficients of every Eulerian poset. These results give a partial answer to Question~5.2 of Ferroni and Riccardi.
+\end{abstract}
+\maketitle\enlargethispage{6pt}
+
+\section{Introduction}
+
+Ferroni and Riccardi \cite[Question~5.2]{FR} ask whether the Eulerian $Z$-polynomial of every Gorenstein* lattice is $\gamma$-positive. We consider the case of face lattices of convex polytopes. Throughout we identify a polytope $P$ with its face lattice, including the empty face, and write $P^*$ for the dual. If $P$ has dimension $d$, its rank is $N=d+1$. We define $\gamma_P$ by
+\[
+ Z_P(t)=(1+t)^N\gamma_P\left(\frac{t}{(1+t)^2}\right),
+ \qquad \gamma_P(z)=\sum_{i=0}^{\lfloor N/2\rfloor}\gamma_i(P)z^i.
+\]
+We say that $Z_P$ is $\gamma$-positive if all the $\gamma_i(P)$ are nonnegative.
+
+\begin{theorem}\label{thm:main}
+Let $P$ be a convex $d$-polytope. Then $Z_P$ is $\gamma$-positive in each of the following cases.
+\begin{enumerate}[\rm (i)]
+\item $d\le9$.
+\item $P$ is simplicial or simple.
+\item In $P$ or in $P^*$, all proper faces that are not simplices are facets, and any two such facets have at most three common vertices.
+\end{enumerate}
+In every dimension $\gamma_i(P)\ge0$ for $i\le3$ and for $i=\lfloor d/2\rfloor$.
+\end{theorem}
+
+Part~(iii) includes almost simplicial polytopes, which allow one exceptional facet. We deduce part~(i) by studying the two ends of the $\gamma$-vector. For parts~(ii) and~(iii) we express $\gamma_P$ in terms of toric $g$-polynomials.
+
+\section{A differential equation for Eulerian posets}
+
+We use the notation of \cite[Section~2]{FR}. Let $P$ be a finite bounded Eulerian poset, with rank function $r$, minimum $\widehat0$ and maximum $\widehat1$. Write $n=r(v)-r(u)$ on the interval $[u,v]$, and $N=r(\widehat1)$. In the incidence algebra the product is given by
+\[
+ (AB)_{uv}=\sum_{u\le w\le v} A_{uw}B_{wv}.
+\]
+Write $\mathbf1$ for the identity, and set
+\[
+ A^{\mathrm{rev}}_{uv}(t)=t^n A_{uv}(1/t),\qquad
+ \widehat A_{uv}(t)=(-1)^n A_{uv}(t),\qquad
+ \varepsilon_{uv}(t)=(t-1)^n.
+\]
+The left and right Kazhdan--Lusztig--Stanley functions $g$ and $f$ are characterized by
+\begin{equation}\label{eq:KLS}
+ g^{\mathrm{rev}}=g\varepsilon,\qquad f^{\mathrm{rev}}=\varepsilon f,
+\end{equation}
+with diagonal entries $1$ and degrees strictly less than $n/2$ off the diagonal. Thus $g$ is the toric $g$-function and $f$ is its counterpart for the dual poset. Write $g_P=g_{\widehat0\widehat1}$, $g_i(P)=[t^i]g_P(t)$, and similarly for $f$ and for
+\[
+ Z=g^{\mathrm{rev}}f=gf^{\mathrm{rev}}.
+\]
+In particular $Z^{\mathrm{rev}}=Z$, so the expansion defining $\gamma_P$ makes sense, and $Z_{P^*}=Z_P$. Comparing leading coefficients in \eqref{eq:KLS} gives $g_0(P)=f_0(P)=1$, whence $\gamma_0(P)=1$.
+
+Since $P$ is Eulerian, $\widehat\varepsilon=\varepsilon^{-1}$. Applying the sign involution to the first equation of \eqref{eq:KLS} and inverting shows that $(\widehat g)^{-1}$ satisfies the second equation. The strict degree bound is preserved under inversion, as is seen by expanding over strict chains. Hence
+\begin{equation}\label{eq:inverse}
+ f=(\widehat g)^{-1}.
+\end{equation}
+
+On each interval $I$ of rank $n$ put
+\begin{align*}
+ G_I(x,u)&=\sum_i g_i(I)x^{n-2i}u^i, &
+ F_I(x,u)&=\sum_i f_i(I)x^{n-2i}u^i,\\
+ K_I(s,u)&=\sum_i \gamma_i(I)s^{n-2i}u^i, &
+ H_I(u)&=\begin{cases}
+ (i+1)g_i(I)u^i&\text{if }n=2i+1,\\
+ 0&\text{if }n\text{ is even}.
+ \end{cases}
+\end{align*}
+
+\begin{proposition}\label{prop:PDE}
+In the incidence algebra of $P$ we have
+\begin{equation}\label{eq:PDE}
+ 2K_s+sK_u=HK+KH,\qquad K(0,u)=\mathbf1.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Let $E(w)$ have entry $w^n$ on each interval of rank $n$. Substituting $t=x/y$ in the first identity of \eqref{eq:KLS} and multiplying by $y^n$ on each such interval gives
+\[
+ G(x,xy)=G(y,xy)E(x-y).
+\]
+Apply $\partial_x+\partial_y$ and multiply on the right by $G(x,xy)^{-1}$. The derivative of $E(x-y)$ vanishes, so $B(x,xy)=B(y,xy)$, where
+\[
+ B(x,u)=\big(G_x(x,u)+(x+u/x)G_u(x,u)\big)G(x,u)^{-1}.
+\]
+The degree bound gives $G(0,u)=\mathbf1$. Thus $G_u(x,u)$ is divisible by $x$, and $B$ is polynomial in $x$ and $u$. After setting $y=u/x$ we have $B(x,u)=B(u/x,u)$. The left side involves only nonnegative powers of $x$ and the right side only nonpositive powers. Consequently
+\[
+ B(x,u)=(1+u\partial_u)[x]G(x,u)=H(u).
+\]
+By \eqref{eq:inverse}, $F(x,u)=G(-x,u)^{-1}$. Differentiating the inverse now gives
+\[
+ G_x+(x+u/x)G_u=HG,\qquad
+ F_x+(x+u/x)F_u=FH.
+\]
+Put $s=x+y$ and $u=xy$. Since $Z=g^{\mathrm{rev}}f$, on each interval $I$ of rank $n$ we have
+\[
+ \big(G(x,xy)F(y,xy)\big)_I=y^n Z_I(x/y)=K_I(s,u).
+\]
+Apply $\partial_x+\partial_y$ to the product to obtain \eqref{eq:PDE}. Taking $y=-x$ gives the initial value by signed inversion.
+\end{proof}
+
+\begin{corollary}\label{cor:top}
+Let $P$ be Eulerian of positive rank $N$. If $N=2k+1$, then
+\[
+ \gamma_k(P)=(k+1)g_k(P).
+\]
+If $N=2k+2$, then $\gamma_{k+1}(P)=0$ and
+\[
+ \gamma_k(P)=\frac12\sum_{i+j=k}(i+1)(j+1)
+ \sum_{r(w)=2i+1}g_i([\widehat0,w])g_j([w,\widehat1]).
+\]
+\end{corollary}
+
+\begin{proof}
+Comparing the constant and linear terms in $s$ in \eqref{eq:PDE} gives $[s]K=H$ and $[s^2]K=H^2/2$. The assertion follows from the definition of $H$ and the initial value.
+\end{proof}
+
+In particular, $g_k(P)=g_k(P^*)$ when $N=2k+1$. Every interval of a face lattice is polytopal, so all the coefficients in Corollary~\ref{cor:top} are nonnegative for convex polytopes by Karu's theorem \cite{Kar}.
+
+\section{The first three coefficients}
+
+Let $P$ be a convex $d$-polytope of rank $N=d+1$. For $q\ge1$ put
+\[
+ D_q(P)=\sum_{i\ge q}(N-2i)g_i(P)
+       -\sum_{H\text{ facet of }P}\sum_{i\ge q}g_i(H).
+\]
+We begin with an inequality for these tails of the toric $g$-vectors. The weights $N-2i$ are the lengths of the Lefschetz strings starting in degree $i$.
+
+\begin{lemma}\label{lem:tails}
+For every convex polytope $P$ and every $q\ge1$ we have $D_q(P)\ge0$.
+\end{lemma}
+
+\begin{proof}
+The assertion is immediate for $d=0$. Place the origin in the interior of $P$ and let $\Delta$ be the complete fan of cones over the proper faces of $P$. We use the minimal extension sheaf $\mathscr L$ on $\Delta$, with linear forms of degree one. For the facts about this sheaf used below, see Braden \cite[Section~2 and Theorem~3.2]{Bra} and Braden and Proudfoot \cite[Sections~5.1--5.2]{BP}.
+
+Let $A$ be the polynomial ring of the ambient space and $\mathfrak m$ its ideal of elements of positive degree. The module $M=\mathscr L(\Delta)$ is graded free over $A$, and the Hilbert series of $M/\mathfrak m M$ is
+\begin{equation}\label{eq:h}
+ h_P(t)=\frac{t^N g_P(1/t)-g_P(t)}{t-1}
+       =\sum_{u<\widehat1}g_{[\widehat0,u]}(t)(t-1)^{N-r(u)-1}.
+\end{equation}
+The second equality is \eqref{eq:KLS}. For each facet $H$ let $\sigma_H$ be the corresponding maximal cone. The stalk $\mathscr L_{\sigma_H}$ is free over $A$ with $g_i(H)$ generators of degree $i$. Restriction gives an injection
+\[
+ M\longrightarrow\bigoplus_H\mathscr L_{\sigma_H},
+\]
+since the maximal cones cover $\Delta$. By \eqref{eq:h} the ranks of both sides are equal to
+\begin{equation}\label{eq:ranks}
+ h_P(1)=\sum_i(N-2i)g_i(P)=\sum_H g_H(1).
+\end{equation}
+Thus the map becomes an isomorphism over the fraction field of $A$.
+
+Choose a strictly convex piecewise linear function $\ell$ on $\Delta$, for instance the gauge of $P$. By hard Lefschetz \cite{Kar}, multiplication by $\ell$ on $M/\mathfrak m M$ gives a primitive decomposition. In degree $i\le d/2$ the number of primitive generators is $[t^i](1-t)h_P(t)=g_i(P)$. Lift a homogeneous primitive basis to elements $b_{ij}$ of $M$. Then
+\[
+ \ell^k b_{ij},\qquad 1\le j\le g_i(P),\qquad 0\le k<N-2i,
+\]
+form a free basis of $M$, since their images form a basis modulo $\mathfrak m$ and $M$ is graded free.
+
+Fix homogeneous bases of the stalks. On each maximal cone $b_{ij}$ uses only stalk generators of degrees at most $i$. The restriction of $\ell$ to that cone belongs to $A$, so the same is true of the entire string generated by $b_{ij}$. Project the isomorphism over the fraction field onto the coordinates of the stalk generators of degrees at least $q$. Only strings starting in degrees at least $q$ contribute. Counting their elements gives the inequality.
+\end{proof}
+
+Write $V$, $F$ and $I$ for the numbers of vertices, facets and vertex--facet incidences of $P$, respectively. For $N\ge3$ we have $g_1(P)=V-N$ by \eqref{eq:KLS}. Removing degrees zero and one from \eqref{eq:ranks} gives, for $N\ge5$,
+\begin{equation}\label{eq:D2}
+ D_2(P)=I-(N-2)(V+F)+N(N-3)=D_2(P^*).
+\end{equation}
+
+\begin{proposition}\label{prop:first}
+For a convex polytope $P$ the following formulas hold.
+\begin{align*}
+ \gamma_1(P)&=V+F-2N &&(N\ge3),\\
+ \gamma_2(P)&=g_2(P)+g_2(P^*)+D_2(P) &&(N\ge5),\\
+ \gamma_3(P)&=g_3(P)+g_3(P^*)+D_3(P)+D_3(P^*) &&(N\ge7).
+\end{align*}
+\end{proposition}
+
+\begin{proof}
+For brevity write $S_j=S_j(P)$, where
+\[
+ S_j(P)=\sum_{\substack{u,i\\r(u)-i=j}}g_i([\widehat0,u]),
+ \qquad A_3=\sum_{r(u)=3}g_1([\widehat0,u]).
+\]
+Comparing the coefficients of $t^{N-2}$ and $t^{N-3}$ in the first equation of \eqref{eq:KLS} gives, in the respective ranges above,
+\begin{align}
+ g_2(P)&=S_2-(N-1)V+\binom N2,\label{eq:g2}\\
+ g_3(P)&=S_3-(N-2)S_2+A_3+\binom{N-1}2 V-\binom N3.\label{eq:g3}
+\end{align}
+In the second formula the correction $A_3$ occurs because the terms of $S_2$ coming from faces of rank three are multiplied by $-(N-3)$.
+
+Write $Z_j=[t^j]Z_P(t)$. The identity $Z=g^{\mathrm{rev}}f$ gives
+\[
+ Z_1=V+g_1(P^*),\qquad Z_2=g_2(P^*)+I-(N-1)V+S_2.
+\]
+Subtracting $N$ from $Z_1$ gives the first assertion. Subtracting $\binom N2+(N-2)\gamma_1(P)$ from $Z_2$ and using \eqref{eq:g2} and \eqref{eq:D2} gives the second.
+
+In degree three we obtain
+\begin{align*}
+ Z_3={}&g_3(P^*)+\sum_{v\text{ vertex}}g_2([v,\widehat1]^*)+S_3\\
+       &+\sum_H S_2(H)-(N-2)S_2+A_3.
+\end{align*}
+Indeed the second line collects all the products of $g_i([\widehat0,u])$ and $f_1([u,\widehat1])$ with $r(u)-i=2$. The latter factor is the number of facets containing $u$ minus $N-r(u)$, and $r(u)$ is either two or three. Apply \eqref{eq:g2} to each facet and \eqref{eq:g3} to $P$ to get
+\begin{align*}
+ Z_3={}&g_3(P)+g_3(P^*)+\sum_Hg_2(H)+\sum_{v\text{ vertex}} g_2([v,\widehat1]^*)\\
+       &+(N-2)I-\binom{N-1}2(V+F)+\binom N3.
+\end{align*}
+The intervals $[v,\widehat1]^*$ are the facets of $P^*$. Subtracting
+\[
+ \binom N3+\binom{N-2}2\gamma_1(P)+(N-4)\gamma_2(P)
+\]
+and using \eqref{eq:D2}, we obtain the last assertion from
+\[
+ D_3(P)=D_2(P)-(N-4)g_2(P)+\sum_Hg_2(H)
+\]
+and its dual.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\,\textup{(i)}]
+The first three nonconstant coefficients are nonnegative by Proposition~\ref{prop:first}, Lemma~\ref{lem:tails} and nonnegativity of the toric $g$-vector. In the omitted ranks $N=2i$ we have $\gamma_i=0$ by Corollary~\ref{cor:top}. The same corollary handles $\gamma_{\lfloor d/2\rfloor}$ in every dimension. For $d\le9$ this accounts for all the coefficients.
+\end{proof}
+
+\begin{remark}
+In dimension ten the only coefficient left untreated is $\gamma_4$. Comparing the quadratic terms in \eqref{eq:PDE} gives
+\[
+ 6[s^3]K=H^3-H'.
+\]
+Thus the next coefficient already involves a subtraction.
+\end{remark}
+
+\section{Simplicial polytopes}
+
+For a polynomial $p(t)=\sum_{0\le b<N/2}p_bt^b$ define
+\begin{equation}\label{eq:transform}
+ C_N(p)=\sum_{\substack{a+b=N\\a>b\ge0}}p_b[X^aY^b]\,
+ \frac{X-Y}{(1-zXY)((1-X)(1-Y)-zXY)}.
+\end{equation}
+The result is a polynomial in $z$. We will apply the following formula to linear combinations of flag vectors in Section~5.
+
+\begin{proposition}\label{prop:Boolean}
+Let $P$ be an Eulerian poset of positive rank $N$ such that every interval $[\widehat0,u]$ with $u<\widehat1$ is Boolean. Then $\gamma_P=C_N(g_P)$.
+\end{proposition}
+
+\begin{proof}
+Put $F_P(s)=\sum_{u<\widehat1}s^{r(u)}$. The toric $g$-polynomial of a Boolean lattice is $1$, by the binomial theorem and \eqref{eq:KLS}. Substituting $t=1+1/s$ in the first identity of \eqref{eq:KLS} gives
+\begin{equation}\label{eq:brackets}
+ F_P(s)=\sum_{\substack{a+b=N\\a>b\ge0}}g_b(P)
+ \big(s^b(1+s)^a-s^a(1+s)^b\big).
+\end{equation}
+For fixed $N$ the polynomials in parentheses are linearly independent, since they have distinct orders of vanishing at $s=0$. For an antisymmetric series $B(X,Y)$ write $\langle F_P,B\rangle$ for the result of replacing each parenthesis by $[X^aY^b]B$. We always use the rank of the indicated poset in this pairing.
+
+For an indeterminate $w$ define
+\[
+ T_w B=\frac{1}{(1-wX)(1-wY)}
+ B\left(\frac{X}{1-wX},\frac{Y}{1-wY}\right).
+\]
+We claim that
+\begin{equation}\label{eq:transfer}
+ \sum_{u<\widehat1}w^{r(u)}
+ \langle F_{[u,\widehat1]},B\rangle=\langle F_P,T_wB\rangle.
+\end{equation}
+Indeed, every proper element of rank $m$ has $\binom mj$ elements of rank $j$ below it, so
+\[
+ F_P(s+w)=\sum_{u<\widehat1}w^{r(u)}F_{[u,\widehat1]}(s).
+\]
+All the intervals on the right satisfy the hypothesis of the proposition. In the expansion of the left side using \eqref{eq:brackets}, the coefficient of $w^j$ in each parenthesis is a linear combination of parentheses of total rank $N-j$. More precisely, for $p+q=N-j$ and $p>q$, the multiplier of $s^q(1+s)^p-s^p(1+s)^q$ is
+\[
+ \binom ap\binom bq-\binom aq\binom bp.
+\]
+This is also $[w^jX^aY^b]T_w(X^pY^q-X^qY^p)$, proving \eqref{eq:transfer}.
+
+Now take
+\[
+ B_t(X,Y)=\frac{X-Y}{(1-X)(1-Y)-tXY}.
+\]
+Expanding in $t$ shows that $\langle F_P,B_t\rangle$ has degree strictly less than $N/2$. Direct substitution gives
+\[
+ B_{1/t}(tX,tY)-T_{t-1}B_t
+ =\frac{(t-1)(X-Y)}{(1-(t-1)X)(1-(t-1)Y)}.
+\]
+For $a>b$ with $a+b=N$ the coefficient of $X^aY^b$ on the right is $(t-1)^N$ if $b=0$ and zero otherwise. Pairing with $F_P$ and using $g_0(P)=1$ gives
+\[
+ t^N\langle F_P,B_{1/t}\rangle
+ =\sum_{u<\widehat1}(t-1)^{r(u)}
+ \langle F_{[u,\widehat1]},B_t\rangle+(t-1)^N.
+\]
+This is the right recursion in \eqref{eq:KLS}, with the diagonal term written separately. Hence $f_P=\langle F_P,B_t\rangle$.
+
+Finally,
+\[
+ Z_P(t)=t^Ng_P(1/t)+\sum_{u<\widehat1} t^{r(u)} f_{[u,\widehat1]}(t).
+\]
+By \eqref{eq:transfer} this is the pairing of $F_P$ with
+\begin{align*}
+ &T_t B_t+\sum_{a>b\ge0}t^a(X^aY^b-X^bY^a)\\
+ &\hspace{1cm}=\frac{(1+t)(X-Y)}
+ {(1-tXY)((1-(1+t)X)(1-(1+t)Y)-tXY)}.
+\end{align*}
+Replacing $X$ and $Y$ by $X/(1+t)$ and $Y/(1+t)$ divides the pairing by $(1+t)^N$ and gives the series in \eqref{eq:transform} with $z=t/(1+t)^2$.
+\end{proof}
+
+\begin{lemma}\label{lem:positive}
+If $0\le b<N/2$, then $C_N(t^b)$ has nonnegative coefficients and degree $b$.
+\end{lemma}
+
+\begin{proof}
+Put $a=N-b$. The coefficient of $z^k$ is
+\[
+ [X^{a-k}Y^{b-k}](X-Y)
+ \sum_{\ell=0}^k\frac{1}{(1-X)^{\ell+1}(1-Y)^{\ell+1}}.
+\]
+This vanishes for $k>b$ and equals $\binom ab$ for $k=b$. For $0\le k<b$ it is
+\[
+ \sum_{\ell=0}^k
+ \binom{a-k+\ell}{\ell}\binom{b-k+\ell}{\ell}
+ \left(\frac{a-k}{a-k+\ell}-\frac{b-k}{b-k+\ell}\right).
+\]
+Each summand is nonnegative because $a>b$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\,\textup{(ii)}]
+For a simplicial polytope apply Proposition~\ref{prop:Boolean} and Lemma~\ref{lem:positive} to the nonnegative $g$-vector. The result for a simple polytope follows by duality.
+\end{proof}
+
+\section{Exceptional facets}
+
+Assume that every proper face of $P$ that is not a simplex is a facet. Denote the set of such facets by $\mathscr E$. Each $D\in\mathscr E$ is itself a simplicial polytope.
+
+\begin{lemma}\label{lem:pyramid}
+Under these hypotheses we have
+\[
+ \gamma_P=C_N\left(g_P-\sum_{D\in\mathscr E}g_D\right)
+              +\sum_{D\in\mathscr E} C_{N-1}(g_D).
+\]
+\end{lemma}
+
+\begin{proof}
+For $D\in\mathscr E$ let $\Pi D$ denote the pyramid over $D$. Its face lattice is the product of the face lattice of $D$ with the two-element chain. The functions $g$ and $f$ are multiplicative on products by \eqref{eq:KLS} and uniqueness, so $Z$ is multiplicative as well. In particular
+\[
+ g_{\Pi D}=g_D,\qquad Z_{\Pi D}=(1+t)Z_D,\qquad
+ \gamma_{\Pi D}=\gamma_D=C_{N-1}(g_D).
+\]
+
+For a polytope $Q$ write $\Phi(Q)$ for its flag vector, whose coordinates count chains of proper nonempty faces with prescribed ranks, including the empty chain. Consider the formal difference
+\[
+ \Phi=\Phi(P)-\sum_{D\in\mathscr E}\Phi(\Pi D).
+\]
+Every pyramid in the sum has precisely its base as a proper face that is not a simplex. Thus the contributions of all chains whose largest face is exceptional cancel. For a nonempty set of ranks with largest member $m$, the corresponding coordinate of $\Phi$ is the rank-$m$ count times the number of chains of the prescribed smaller ranks in a Boolean lattice of rank $m$.
+
+For fixed rank, $g$, $f$ and $Z$ are linear functions of the flag vector. Indeed the degree bounds in \eqref{eq:KLS} recover each coefficient of $g$ and $f$ recursively as a sum over chains, with weights depending only on the ranks. The product $g^{\mathrm{rev}}f$ concatenates such chains. The same linearity holds for $\gamma$ by the change of basis. In particular \eqref{eq:brackets} holds for $\Phi$ with
+\[
+ g_\Phi=g_P-\sum_{D\in\mathscr E}g_D,
+\]
+since the non-Boolean proper lower intervals cancel in the left recursion. Here $F_\Phi$ denotes the same formal difference of the polynomials $F_Q$, whose constant terms count the empty chain.
+
+We may assume $\mathscr E\ne\varnothing$, so $d\ge3$. The $g$-vectors of simplicial $d$-polytopes span the space of polynomials of degree at most $\lfloor d/2\rfloor$. Indeed, let $Q$ be the convex hull of $n\ge d+2$ distinct points on the moment curve in $\mathbb R^d$. Any $d+1$ of them are affinely independent, and every subset of size at most $\lfloor d/2\rfloor$ is a face. For the latter assertion a supporting hyperplane is given on the curve by the product of the squares of the linear factors vanishing at the chosen parameters. Thus $F_Q(s)$ agrees with $(1+s)^n$ through degree $\lfloor d/2\rfloor$. Dividing \eqref{eq:brackets} by $(1+s)^N$ and putting $t=s/(1+s)$ gives
+\[
+ g_i(Q)=[t^i](1-t)^{N-n}=\binom{n-d-2+i}{i}
+ \qquad (0\le i\le\lfloor d/2\rfloor).
+\]
+These are polynomials in $n$ of distinct degrees, proving the spanning assertion.
+
+Choose a linear combination of simplicial flag vectors with $g$-polynomial $g_\Phi$. By \eqref{eq:brackets} it has the same rank counts as $\Phi$, including its empty-chain coordinate. The preceding description of chains with largest rank $m$ shows that all flag numbers agree. Applying Proposition~\ref{prop:Boolean} by linearity gives $\gamma_\Phi=C_N(g_\Phi)$, as desired.
+\end{proof}
+
+\begin{lemma}\label{lem:skeleton}
+If $4\le j\le\lfloor d/2\rfloor$ and any two members of $\mathscr E$ have at most three common vertices, then
+\[
+ g_j(P)\ge\sum_{D\in\mathscr E}g_j(D).
+\]
+\end{lemma}
+
+\begin{proof}
+Embed $P$ at height one in $\mathbb R^{d+1}$ and let $\sigma$ be the cone over $P$. Use the minimal extension sheaf $\mathscr L$ on the fan of faces of $\sigma$. For a module of sections, a bar will denote reduction modulo all ambient linear forms. By the stalk description of the toric $g$-polynomial \cite[Section~2]{Bra}, the degree-$j$ part of $\overline{\mathscr L_\sigma}$ has dimension $g_j(P)$.
+
+Let $\Delta_j$ consist of the faces of $\sigma$ of dimension at most $j$. This is a simplicial fan. On it $\mathscr L$ is the sheaf of piecewise polynomial functions, whose section ring is the Stanley--Reisner ring $\mathbb R[\Delta_j]$ with one variable for each ray. Indeed, upon choosing one generator on each ray, the dual coordinates on simplicial cones agree on intersections. The monomials supported on cones give a vector space basis of the section ring. By flabbiness restriction is surjective, and remains so after reduction. In particular we have a surjection
+\[
+ \overline{\mathscr L_\sigma}\longrightarrow
+ \overline{\mathbb R[\Delta_j]}.
+\]
+
+For $D\in\mathscr E$ let $\sigma_D$ be the cone over $D$ and $\Delta_j(D)$ the subfan of $\Delta_j$ contained in $\sigma_D$. We claim that
+\[
+ \dim\big(\overline{\mathbb R[\Delta_j(D)]}\big)_j=g_j(D).
+\]
+By the minimal extension property, restriction from $\sigma_D$ to its boundary induces an isomorphism on reduced sections. The ambient linear forms restrict onto all linear forms on the span of $\sigma_D$. Since the boundary is simplicial, passing to $\Delta_j(D)$ only kills monomials with support of size greater than $j$, so the section rings agree through degree $j$, also after reduction. This proves the claim.
+
+It remains to show that the simultaneous restriction
+\[
+ \big(\overline{\mathbb R[\Delta_j]}\big)_j
+ \longrightarrow
+ \bigoplus_{D\in\mathscr E}
+ \big(\overline{\mathbb R[\Delta_j(D)]}\big)_j
+\]
+is surjective. In each summand the squarefree monomials span. Indeed, if a variable occurs at least twice, choose a linear form taking value one on its ray generator and zero on the other generators in the support. This is possible by simpliciality. Multiply the resulting linear relation by the monomial with one copy of the variable removed. Every surviving term other than the original one has strictly larger support, so induction gives the assertion.
+
+A squarefree monomial of degree $j$ in one summand lifts to the same monomial on $\Delta_j$. As $j\ge4$, the hypothesis on common vertices guarantees that its restriction to every other summand vanishes. This proves surjectivity and the inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}\,\textup{(iii)}]
+By duality we may impose the hypotheses on $P$. The coefficients of degrees at most three were treated in Section~3. For $k\ge4$, Lemma~\ref{lem:positive} shows that $[z^k]C_N(p)$ is a nonnegative linear combination of the coefficients $p_j$ with $j\ge k$. Apply Lemma~\ref{lem:skeleton} to the first term of Lemma~\ref{lem:pyramid}. The remaining terms are nonnegative by part~(ii).
+\end{proof}
+
+\begin{thebibliography}{FR26}
+
+\bibitem[BP25]{BP}
+T.~Braden and N.~Proudfoot, \emph{Intersection cohomology without spaces}, preprint,
+\mbox{\href{https://arxiv.org/abs/2510.09488}{arXiv:2510.09488}} (2025).
+
+\bibitem[Bra05]{Bra}
+T.~Braden, \emph{Remarks on the combinatorial intersection cohomology of fans},
+\href{https://arxiv.org/abs/math/0511488}{arXiv:math/0511488} (2005).
+
+\bibitem[FR26]{FR}
+L.~Ferroni and R.~Riccardi, \emph{Eulerian posets and $Z$-polynomials},
+Forum Math. Sigma \textbf{14} (2026), e120,
+\href{https://arxiv.org/abs/2510.17679v2}{arXiv:2510.17679v2}.
+
+\bibitem[Kar01]{Kar}
+K.~Karu, \emph{Hard Lefschetz theorem for nonrational polytopes},
+\href{https://arxiv.org/abs/math/0112087}{arXiv:math/0112087} (2001).
+
+\end{thebibliography}
+\end{document}
