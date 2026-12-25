@@ -28,7 +28,7 @@ I plan to write-up (some of) the results on these manuscripts in a curated and r
   [PDF](featured%20papers/ehrhart-positivity-for-polypositroids/ehr_polypositroids.pdf) · [LaTeX](featured%20papers/ehrhart-positivity-for-polypositroids/ehr_polypositroids.tex) · [Priority note](featured%20papers/ehrhart-positivity-for-polypositroids/README.md#priority)
 - **Uniform matroids maximize Kazhdan–Lusztig polynomials coefficientwise**  
   [PDF](featured%20papers/uniform-maximality-matroid-kazhdan-lusztig/uniform_maximality.pdf) · [LaTeX](featured%20papers/uniform-maximality-matroid-kazhdan-lusztig/uniform_maximality.tex) · [Paper 11, Conjecture 3.29](papers/11-hilbert-poincare-series-of-matroid-chow-rings-and-intersection-cohomology/)
-- **Two inequalities on Kazhdan–Lusztig polynomials of matroids**  
+- **Three inequalities on Kazhdan–Lusztig polynomials of matroids**  
   [PDF](featured%20papers/two-inequalities-matroid-kazhdan-lusztig/kl_inequalities.pdf) · [LaTeX](featured%20papers/two-inequalities-matroid-kazhdan-lusztig/kl_inequalities.tex) · [Elias–Proudfoot–Wakefield, §2](https://arxiv.org/abs/1412.7408)
 - **A product inequality for the $p$-Kazhdan–Lusztig polynomials of matroids**  
   [PDF](featured%20papers/product-inequality-matroid-p-kazhdan-lusztig/pkl_product.pdf) · [LaTeX](featured%20papers/product-inequality-matroid-p-kazhdan-lusztig/pkl_product.tex) · [Braden–Huh–Matherne–Proudfoot–Wang, §1.2](https://arxiv.org/abs/2610.20234)
