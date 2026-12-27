@@ -1,0 +1,810 @@
+\documentclass[11pt,a4paper,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools,booktabs}
+\usepackage[margin=25mm,top=26mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{14,69,100}
+\definecolor{sea}{RGB}{3,105,98}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=sea,urlcolor=sea,
+ pdftitle={Nonunimodal face vectors of matroid base polytopes}]{hyperref}
+\usepackage{microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ff}{\mathrm f}
+\newcommand{\fall}[2]{(#1)_{\underline{#2}}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\rank}{\operatorname{rk}}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\setlength{\emergencystretch}{1.2em}
+\allowdisplaybreaks[2]
+\raggedbottom
+\title[Nonunimodal face vectors of matroid base polytopes]{Nonunimodal face vectors of matroid base polytopes}
+\date{27 December 2026}
+\begin{document}
+\begin{abstract}
+A rational matrix of size $23\times46$ gives a matroid base polytope with
+$f_{17}>f_{18}<f_{19}$. This answers both parts of a question of Ferroni
+and Schr\"oter. Among sparse paving matroids the least sizes for failure
+of unimodality and log-concavity are $46$ and $44$, respectively, and the
+least ranks are $20$ and $11$. The lower bounds use finite integer
+certificates. We also construct rational matroids on $N$ elements with
+linearly growing connectivity and $\Omega(\sqrt{N/\log N})$ strict local
+maxima in their face vectors.
+\end{abstract}
+\maketitle
+
+\section{A counterexample in three entries}\label{sec:example}
+For a matroid $M$ on $E$ let $\cP(M)$ be the convex hull of its basis
+indicators. Write $f_d$ for the number of $d$-dimensional faces, including
+the whole polytope. Ferroni and Schr\"oter \cite[Question~3.4]{FS} ask
+whether this sequence is always unimodal, or even log-concave.
+
+\begin{theorem}\label{thm:main}
+Let $E=\{0,1,\ldots,44\}\cup\{57\}$. The matroid represented over $\Q$
+by the columns
+\[
+             (1,x,x^2,\ldots,x^{21},x^{23}-361x^{22})^{\mathsf T},
+                \qquad x\in E,
+\]
+is a connected sparse paving matroid of rank $23$. Its base polytope has
+a nonunimodal face vector.
+\end{theorem}
+
+\begin{proof}
+More generally take $n>k$ distinct integer labels and use the exponents
+$0,\ldots,k-2$ followed by $x^k-cx^{k-1}$. On an ordered $k$-set $H$
+the determinant is
+\begin{equation}\label{eq:det}
+ \left(\sum_{x\in H}x-c\right)\prod_{i<j}(x_j-x_i).
+\end{equation}
+Indeed, reduce the last row modulo $\prod_{x\in H}(t-x)$ and use the
+Vandermonde determinant. Thus the nonbases of size $k$ are the sets of
+sum $c$. Two cannot agree in $k-1$ elements. This gives a sparse paving
+matroid, connected here by the observation in Section~\ref{sec:formula}.
+
+In the stated example the number of circuit-hyperplanes is
+\[
+ \lambda=[u^{23}v^{361}](1+uv^{57})\prod_{x=0}^{44}(1+uv^x)
+         =132603936+3913727=136517663.
+\]
+The two counts separate sets omitting and containing $57$. The face
+formula of \cite[Corollary~2.10]{FS}, expanded in
+\eqref{eq:faces}--\eqref{eq:P}, gives
+\begin{center}
+\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$d$ & $F_d$ & $P_d$ & $f_d=F_d+\lambda P_d$\\
+\midrule
+17 &756016666568015021400 &4154240462834 &1323143866094151058342\\
+18 &557400284541838399200 &5608231048420 &\textcolor{sea}{\bfseries 1323022880836176641660}\\
+19 &376329035149197752160 &6943526090974 &1324242990068493625922\\
+\bottomrule
+\end{tabular}
+\end{center}
+Hence $f_{17}>f_{18}<f_{19}$. In particular $f_{18}^2<f_{17}f_{19}$.
+\end{proof}
+
+\smallskip
+\noindent\textit{A short proof without the subset count.}
+The table itself gives $f_{17}>f_{18}<f_{19}$ for every integer
+\[
+             135603926\le\lambda\le136600872 .
+\]
+Among the $23$-subsets of $\{0,\ldots,45\}$ there are only $23^2+1$
+possible sums. A single sum therefore occurs at least
+$\binom{46}{23}/530>136000000$ times. Choose any $136000000$ sets
+of that sum as the circuit-hyperplanes. This already answers both
+questions. The matrix above additionally gives rational representability.
+\
+\newpage
+\section{How the two contributions compete}\label{sec:formula}
+Let $k$ and $m$ be the rank and corank, $n=k+m$, and $R=\binom nk$.
+We use $\binom ab=0$ outside $0\le b\le a$ for $a\ge0$. In a sparse
+paving matroid the family $\cH$ of nonbases of size $k$ consists of
+circuit-hyperplanes and satisfies $|H\cap H'|\le k-2$ for distinct
+members. Conversely, this intersection condition suffices. Among the
+extensions of any $(k-1)$-set at most one is excluded, giving basis exchange
+(the case of a single possible exchange is immediate). The complements
+satisfy the dual condition.
+
+Suppose $k,m\ge2$. There are no loops or coloops. In a disconnected
+example each component contains a circuit and therefore has rank at
+least $k-1$. Thus $k\le2$, and dually $m\le2$. The only exception is
+$U_{1,2}\oplus U_{1,2}$, whose polytope is a square. If the rank or
+corank is at most one the polytope is a simplex or a point.
+
+\subsection{The face formula}
+For the connected case put $\lambda=|\cH|$ and let $\mu$ count unordered
+pairs in $\cH$ meeting in $k-2$ elements. Write
+$\eps_d=\ind_{\{2,3\}}(d)$. In the notation of \cite[Corollary~2.10]{FS},
+with the sign of the correction reversed, we have
+\begin{equation}\label{eq:faces}
+       f_d=F_d+\lambda P_d-\eps_d\mu \qquad(0\le d<n).
+\end{equation}
+Here $F_0=R$, $P_0=-1$, $P_1=-km$, and
+\begin{align}
+ F_d&=\binom n{d+1}\sum_{a=1}^d\binom{n-d-1}{k-a}
+                  &&(d\ge1),\label{eq:F}\\
+ P_d&=\binom n{d+2}-\binom k{d+2}-\binom m{d+2}
+        -k\binom{m+1}{d+1}-m\binom{k+1}{d+1}
+                  &&(d\ge2).\label{eq:P}
+\end{align}
+The first expression counts faces of the hypersimplex
+$\Delta_{k,n}=\{x\in[0,1]^n:x(E)=k\}$ by the $d+1$ free coordinates
+and their sum $a$, with $x(A)=\sum_{i\in A}x_i$. The second follows by
+expanding the correction polynomial of \cite{FS}. Equivalently,
+Vandermonde's identity gives
+\begin{equation}\label{eq:S}
+ S_d=\sum_{a=2}^{d}\binom ka\binom m{d+2-a},\qquad
+ P_d=S_d-k\binom md-m\binom kd \quad(d\ge2).
+\end{equation}
+
+\subsection{A geometric check of the formula}
+The rank inequalities cut the hypersimplex by $x(H)\le k-1$ for
+$H\in\cH$. First count the intersections of hypersimplex faces with
+the new polytope that retain their dimension. Each lies in a unique
+minimal hypersimplex face. A vertex in $\cH$ is lost, together with
+its $km$ incident edges. Through it pass $k\binom md+m\binom kd$
+simplex faces of dimension $d\ge2$, with one free one and $d$ free
+zeros or the reverse. Each loses one dimension. No simplex contains
+two deleted vertices.
+
+On a nonsimplex face with $a$ free ones and $b$ free zeros,
+$a,b\ge2$, the barycenter satisfies every cut strictly if
+$ab/(a+b)>1$. Indeed the sum of its largest $k$ coordinates is
+$k-ab/(a+b)$. The exception $a=b=2$ is an octahedron. Only its
+vertices in $\cH$ give tight cuts at the barycenter. For one such
+vertex move slightly toward the opposite vertex. Two must be opposite
+and their cuts force a square. Thus exactly $\mu$ octahedra are lost.
+
+Every remaining face lies on some $x(H)=k-1$, since otherwise only
+coordinate bounds are tight. There the deficits on $H$ and the
+coordinates off $H$ each sum to one. This whole product of simplices
+survives because its vertices are single exchanges from $H$. Its faces
+with either support a singleton are already counted as full-dimensional
+intersections in their minimal hypersimplex faces. Supports of sizes
+$a,b\ge2$ give dimension $a+b-2$ inside a carrier of dimension
+$a+b-1$, yielding $S_d$. Two products can intersect only for
+$|H\cap H'|=k-2$, in the square of their four common single exchanges.
+Only the square itself is counted twice in the new terms, and no
+third product contains it. This accounts for $-\mu$ in degree two.
+
+\
+\newpage
+\subsection{Locating a valley}
+With $k=m$ large, the main contribution to $F_d$ near its maximum
+behaves like $\binom n{d+1}2^{n-d-1}$, peaking near $n/3$.
+The main contribution to $P_d$ peaks near $n/2$. In the overlap, $F_d$
+can be falling while $P_d$ is rising. For example, to force a valley
+at $d$ when both adjacent differences of $P$ are positive and $d\ge5$,
+the exact condition is
+\begin{equation}\label{eq:window}
+   \frac{F_d-F_{d+1}}{P_{d+1}-P_d}<\lambda<
+   \frac{F_{d-1}-F_d}{P_d-P_{d-1}} .
+\end{equation}
+This is how the desired number of circuit-hyperplanes can be selected
+before constructing a matroid.
+
+\section{Sharp thresholds within sparse paving matroids}\label{sec:thresholds}
+\begin{theorem}\label{thm:min}
+Among sparse paving matroids, the least ground-set sizes and least ranks
+giving failures are as follows. Each minimum is attained over $\Q$.
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Property that fails&Least size&Least rank\\
+\midrule
+Unimodality&46&20\\
+Log-concavity&44&11\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The two columns minimize separately. Duality gives the same thresholds
+for corank as for rank, since $x\mapsto\ind-x$ identifies the two base
+polytopes. We make no minimality claim outside this class.
+
+\subsection{Four witnesses}
+Use \eqref{eq:det} on $\{0,\ldots,n-2\}\cup\{z\}$ with the following
+parameters. In rows A and B the entry $f_d$ is strictly smaller than
+both neighbors. In C and D its square is strictly smaller than their
+product.
+\begin{center}
+\begin{tabular}{@{}crrrrrr@{}}
+\toprule
+& $n$& $k$ & $z$ & $c$ & $\lambda$ & $d$\\
+\midrule
+A&46&23&57&361&136517663&18\\
+B&48&20&54&306&285683297&19\\
+C&44&22&43&316&14068905&19\\
+D&154&11&153&111&167672&139\\
+\bottomrule
+\end{tabular}
+\end{center}
+For completeness, the entries for B--D are
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}crrr@{}}
+\toprule
+& $f_{d-1}$ & $f_d$ & $f_{d+1}$ \\
+\midrule
+B&10787150976660785533150&10787011564885259004872&10789879006073221562972\\
+C&72041030743435127220&57859585252178390340&46485321703587023130\\
+D&11989246306937078637823112&857279843531207846584912&61300528997630202673976\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries can be verified by \eqref{eq:faces} without computing $\mu$.
+For labels $x_1,\ldots,x_n$, start with $D_0(0,0)=1$ and all other
+entries zero. The recurrence
+\[
+  D_i(j,s)=D_{i-1}(j,s)+D_{i-1}(j-1,s-x_i)
+\]
+counts subsets by size and sum. Use $\lambda=D_n(k,c)$, taking negative
+indices to give zero. The command \code{python3 check\_faces.py --examples}
+performs these computations and checks two expressions for each of $F_d$
+and $P_d$.
+
+\subsection{Bounds used in the certificates}
+We may assume $2\le k\le m$. When $k=m=2$ the three possibilities are
+an octahedron, a square pyramid and a square. All have log-concave face
+vectors. Henceforth $m\ge3$. We use
+\begin{equation}\label{eq:pack}
+ 0\le\lambda\le U=\frac{\binom nk}{m+1},\qquad
+ 0\le 2\mu\le J\lambda,\qquad J=\binom k2\left\lfloor\frac m2\right\rfloor.
+\end{equation}
+Count $(k-1)$-sets in the circuit-hyperplanes for the first bound.
+For the second, fix $H$ and the two elements omitted from $H$. The
+replacement pairs outside $H$ must be disjoint, giving the asserted
+bound on the number of neighbors of $H$.
+
+\subsection{Finite ranges of parameters}\label{sub:finite}
+For a fixed $(k,m)$ put $u=\lfloor U\rfloor$. To check log-concavity
+define $H_d=2(F_d+\lambda P_d)$ and $G_d=H_d-\eps_d J\lambda$.
+Then $G_d\le 2f_d\le H_d$. For $1\le d\le n-2$ the verifier checks
+\[
+ G_d\ge0,\qquad G_d^2-H_{d-1}H_{d+1}\ge0
+ \qquad(0\le\lambda\le u,\ \lambda\in\mathbb Z).
+\]
+For a quadratic it suffices to check the endpoints and, if convex, the
+two integers bracketing its vertex when in range.
+
+For unimodality we exclude a strict drop followed later by a strict
+rise. Write $f_{d+1}-f_d=a+b\lambda+c\mu$ by \eqref{eq:faces}. Twice
+this difference lies between the affine functions
+\[
+ D_d^-=2a+(2b+\min(c,0)J)\lambda,\qquad
+ D_d^+=2a+(2b+\max(c,0)J)\lambda .
+\]
+Scan $d=0,\ldots,n-2$ in order. Keep the smallest interval containing
+all integers in $[0,u]$ for which $D_i^-\le-2$ at some $i<d$.
+Initially it is empty. Whenever it is nonempty, check $D_d^+<2$ at
+both endpoints. Then enlarge it to include the solutions of
+$D_d^-\le-2$ in the same integer range. A genuine drop and later rise
+would necessarily fail one of these checks.
+
+The following are the full ranges used in this step. Every test passes.
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Test&Range, always $2\le k\le m$ and $m\ge3$ &Pairs\\
+\midrule
+Log-concavity &$5\le n\le43$&419\\
+Unimodality &$2\le k\le19$, $m<8k$&1322\\
+Unimodality &$k\ge20$, $n\le45$&12\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Reduction for unbounded corank}
+We first locate every possible reversal of the first differences.
+\begin{lemma}\label{lem:central}
+Suppose $m=2s+p\ge8k$, with $p\in\{0,1\}$. If
+$f_{a+1}<f_a$ and $f_{b+1}>f_b$ with $a<b$, then
+\[
+                       s-1\le a<b\le s+k-2 .
+\]
+\end{lemma}
+\begin{proof}
+First, $f_1=km(R/2-\lambda)>R\ge f_0$ by \eqref{eq:pack}.
+For $1\le d\le k+1$, put $e=d+1$. Comparing the common summands in
+\eqref{eq:F} at fixed $k-a$ gives
+\[
+    \frac{F_e}{F_d}\ge\frac{m-d}{d+2}
+       \ge\frac{7k-1}{k+3}\ge\frac{13}{5}.
+\]
+Indeed the ratio of corresponding summands with lower index $j=k-a$
+is $(n-d-1-j)/(d+2)$. Counting the incidences of hypersimplex faces
+with vertices also gives
+\begin{equation}\label{eq:incident}
+ F_e=R\sum_{a=1}^e
+     \frac{\binom ka\binom m{e+1-a}}{\binom{e+1}a}.
+\end{equation}
+The two end summands imply
+\[
+ \lambda\left(k\binom me+m\binom ke\right)
+     \le\frac{e+1}{m+1}F_e\le\frac5{17}F_e .
+\]
+When $e=2,3$, using just the first summand we obtain
+\[
+ \frac{\mu}{F_e}\le\frac{(e+1)(k-1)m}{8(m+1)\binom me}
+       \le\frac{k-1}{m^2-1}\le\frac18 .
+\]
+Moreover $S_e\ge S_d$ by \eqref{eq:S}, since the lower indices in
+the $m$-binomials are still on the increasing side. Take $S_1=0$.
+Consequently
+\[
+ f_e\ \ge\ \tfrac12 F_e+\lambda S_e\
+      >\ F_d+\lambda S_d\ \ge\ f_d .
+\]
+
+For $d\ge k+2$ we have
+\begin{align*}
+ F_d&=\sum_{j=0}^{k-1}\binom nj\binom{n-j}{d+1},\\
+ P_d&=\left(\binom k2-k\right)\binom md+
+       \sum_{a=3}^k\binom ka\binom m{d+2-a}.
+\end{align*}
+If $k=2$, absorb the negative term by writing
+\[
+ n\binom{n-1}{d+1}-\lambda\binom md
+ =(n-\lambda)\binom{n-1}{d+1}+\lambda\binom m{d+1}.
+\]
+Thus $f_d$ is a nonnegative linear combination of shifted binomial
+sequences $\binom{N}{d-h}$, all with centers $h+N/2$ between
+$m/2-1$ and $m/2+k-2$. A drop requires $a+1/2>m/2-1$ and a rise
+requires $b+1/2<m/2+k-2$. These bounds imply the claimed window.
+\end{proof}
+
+\subsection{Polynomial certificates for the rank bounds}\label{sub:newton}
+Here is the remaining part of the proof of Theorem~\ref{thm:min}. All
+sign tests below are finite. For a polynomial $g$ of degree at most $D$
+we certify nonnegativity on the integers $v\ge v_0$ by checking that
+every forward difference $\Delta^j g(v_0)$ for $0\le j\le D$ is
+nonnegative. This suffices by the identity
+\[
+  g(v_0+t)=\sum_{j=0}^D \Delta^j g(v_0)\binom tj .
+\]
+In two variables we apply the identity in each variable and check
+the mixed differences. Thus a test of order $D$ uses $D+1$ consecutive
+samples per variable, including the initial one.
+
+Let $\theta=\lambda/U\in[0,1]$ and write $\fall xj$ for a falling
+factorial. For $e\ge k+1$ set $h_e=n-e-1$ and define
+\begin{align*}
+ A_e&=k!(m+1)(e+2)\sum_{j=0}^{k-1}\binom{h_e}j,\\
+ B_e&=A_e+\fall nk h_e-\fall{h_e}{k+1}
+                   -k(e+2)(m+1)\fall{h_e}{k-1},\\
+ T_e&=(1-\theta)A_e+\theta B_e.
+\end{align*}
+Factoring out the binomial coefficient in \eqref{eq:F} and \eqref{eq:P}
+gives
+\begin{equation}\label{eq:normal}
+ F_e+\lambda P_e=\frac{\binom{n+1}{e+2}}{k!(m+1)(n+1)}\,T_e .
+\end{equation}
+Both endpoints are polynomials of total degree at most $k+1$ in $e,h_e$.
+
+\smallskip
+\noindent\textit{Unimodality in rank at most $19$.}
+For $2\le k\le19$ and each parity $p$, take $s\ge4k$ as in
+Lemma~\ref{lem:central}. For $-1\le i\le k-2$ put $d=s+i$ and
+\[
+ X_i=h_d A_{d+1}-(d+3)A_d,\qquad
+ Y_i=h_d B_{d+1}-(d+3)B_d .
+\]
+By \eqref{eq:normal}, $f_{d+1}-f_d$ has the sign of
+$(1-\theta)X_i+\theta Y_i$. For every $i<j$ in this window the
+forward differences certify at least one of the following alternatives.
+\begin{enumerate}
+\item $X_i,Y_i\ge0$,
+\item $X_j,Y_j\le0$,
+\item $X_j\le0\le Y_i$ and $X_iY_j-Y_iX_j\ge0$.
+\end{enumerate}
+In the third case a drop followed by a rise would require $X_i<0<Y_j$
+and $(-X_i)Y_j>Y_i(-X_j)$, a contradiction. All tests are in $s$ at
+$4k$ through order $2k+4$, since each increment has degree at most $k+2$.
+This completes the proof for unimodality.
+
+\smallskip
+\noindent\textit{Log-concavity in rank at most $10$.}
+Take $2\le k\le10$ and $1\le d\le n-2$. We use three pairs of endpoints,
+indexed by $e=d-1,d,d+1$. If $d\ge k+2$ use \eqref{eq:normal} and put
+\[
+              w=(d+3)(h_d+1),\qquad z=(d+2)h_d.
+\]
+Then $z/w$ is the product of the neighboring binomial factors divided by
+the square of the central one. The omitted $\mu$ correction can only
+decrease a neighbor, since $d\ge4$.
+
+For $1\le d\le k+1$ instead take $w=z=1$ and replace the endpoints by
+\[
+ A_e=4k!F_e,\qquad
+ B_e=A_e+\fall n{k-1}
+      \left(4P_e-\ind_{\{e=d\}}\eps_e\binom k2m\right).
+\]
+Here $U=\fall n{k-1}/k!$. With the same linear interpolation as before,
+$T_d\le4k!f_d$ by \eqref{eq:pack}, whereas $T_e\ge4k!f_e$ at both
+neighbors. In either range expand
+\[
+ wT_d^2-zT_{d-1}T_{d+1}
+     = a(1-\theta)^2+b\theta(1-\theta)+c\theta^2 .
+\]
+It suffices to certify $B_d,a,c\ge0$ and either $b\ge0$ or
+$4ac-b^2\ge0$. The first test ensures a nonnegative central lower bound.
+The others imply nonnegativity of the displayed quadratic throughout
+$[0,1]$.
+
+The following domains and orders give successful forward-difference
+tests in every case. The order in the last row applies in both variables.
+\begin{center}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Fixed parameters in addition to $k$&Variables and initial values&Order\\
+\midrule
+Each $1\le d\le k+1$ & $m\ge\max(k,3)$ & $8k+12$\\
+Each $1\le h_d\le9$ & $d\ge k+2$ & $4k+8$\\
+None & $d\ge k+2$, $h_d\ge10$ & $4k+8$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed, for the first row $e\le k+2$ and the low endpoints have degree
+at most $2k+3$ in $m$ by \eqref{eq:F}--\eqref{eq:P}. For the other rows
+the endpoints have degree at most $k+1$ and $w,z$ have degree two.
+The stated bounds therefore cover $4ac-b^2$ and all the lower degree
+tests. These regions exhaust the possible indices.
+
+The complete certificate is reproducible with
+\code{python3 check\_faces.py}. It uses only integer arithmetic in the
+Python standard library. The functions \code{unimodality} and
+\code{log\_concavity} implement Section~\ref{sub:finite}, and
+\code{certify\_uni\_rank} and \code{certify\_log\_rank} perform the
+forward-difference checks. This finishes Theorem~\ref{thm:min}.
+\hfill$\square$
+
+\section{Many peaks in highly connected matroids}\label{sec:many}
+The valley of Theorem~\ref{thm:main} is small in relative terms. The
+next construction shows that the number of changes of direction can
+grow without bound. The proof of this result uses no computer checks.
+
+\begin{theorem}\label{thm:peaks}
+For infinitely many $N$ there exists a rank-$N/2$ matroid $M$ on $N$
+elements, representable over $\Q$, with at least
+$c_0\sqrt{N/\log N}$ strict local maxima in the face vector of
+$\cP(M)$, for an absolute $c_0>0$. Moreover, for every partition
+$E=A\sqcup B$,
+\begin{equation}\label{eq:connectivity}
+  \rank_M(A)+\rank_M(B)-\rank_M(E)
+       \ge\min\{|A|,|B|,6N/25\}.
+\end{equation}
+\end{theorem}
+
+We will combine blocks of different sizes. Each block gives a choice
+between a contribution centered near one third of its size and another
+near one half. Taking the sizes in geometric progression separates
+the resulting peaks. Two additional sets of elements let us impose
+high connectivity while preserving the counts near those peaks.
+
+\subsection{Blocks with comparable contributions}
+\begin{lemma}\label{lem:blocks}
+For every sufficiently large even $n=2r$ there is a rational sparse
+paving matroid of rank $r$ with
+$(3/2)^n\le\lambda\le 6(3/2)^n$.
+\end{lemma}
+\begin{proof}
+Let $a(l,j)$ be the largest size of a family of $j$-subsets of
+$\{1,\ldots,l\}$ having the same sum. Choose the least $l$ for which
+$a(l,r)\ge(3/2)^n$. We have $l\le2r$ by averaging $\binom{2r}r$
+sets over at most $2r^2+1$ sums. Also $l>5r/4$ for large $r$, since
+$\binom{\lfloor 5r/4\rfloor}r\le(5\ee)^{r/4}<(9/4)^r$.
+Splitting according to the presence of $l$ gives
+\[
+ a(l,r)\le a(l-1,r)+a(l-1,r-1),\qquad
+ (l-r)a(l-1,r-1)\le(l-1)a(l-1,r).
+\]
+For the latter bound, extend every member of a maximizing family by one
+unused element. With that element fixed all extensions have the same
+sum. Thus $a(l,r)\le6a(l-1,r)$. Use \eqref{eq:det} with a maximizing
+sum, and take the other $n-l$ labels distinct and larger than $rl$.
+\end{proof}
+
+\subsection{Counting the cells of a piecewise linear function}
+For a matroid $D$ on a set $I$ define on $[0,1]^I$ the convex function
+\[
+ g_D(x)=\max_{A\subseteq I}\{x(A)-\rank_D(A)\}.
+\]
+It is nonnegative because the empty set is allowed. Subdivide the cube
+by the domains of linearity of $g_D$, including all their nonempty
+faces. Equivalently, a relatively open cell is specified by the tight
+coordinate bounds and the exact set of maximizing affine forms. Write
+$G_D(t)$ for the sum of $t^{\dim C}$ over the cells, each counted once.
+The graph of $g_D$ is affine on each cell.
+
+For Laurent polynomials use $\|P\|_1=\sum_j|[t^j]P|$. Throughout the
+proof all constants in norm bounds are absolute and may change from
+line to line.
+\begin{lemma}\label{lem:cells}
+For a block $D$ from Lemma~\ref{lem:blocks}, put
+\[
+             U_n=t^{-1}(2+t)^n,\qquad V_n=\lambda t^{-2}(1+t)^n .
+\]
+There are absolute constants $C,c>0$ such that
+\begin{equation}\label{eq:cells}
+ \left\|G_D-(1+2t)U_n-(1+t)^2V_n\right\|_1
+                 \le C3^n\ee^{-cn}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The rank function of a sparse paving matroid gives
+\[
+ g_D(x)=\max\left(0,\ x(I)-r,\ x(H)-r+1\ (H\in\cH)\right).
+\]
+Indeed, sets of size below $r$ are independent and every set of size
+above $r$ spans. It suffices to keep the displayed forms, since a
+discarded form can tie its dominating form only on coordinate bounds
+or when identical. Two different $H$-forms can be simultaneously
+maximal only where $0=x(I)-r$ is also maximal. To see this, their sum
+is at most $x(I)-r$ by $|H\cap H'|\le r-2$.
+
+\smallskip
+\noindent\textit{Both $0$ and $x(I)-r$ attain the maximum.}
+These cells are precisely the faces of $\cP(D)$, by the rank-inequality
+description of a base polytope. Their polynomial is
+$U_n+V_n$ up to the error in \eqref{eq:cells}. To check this for $U_n$,
+assign each coordinate one of the symbols $0,1,*$, the last meaning
+free. When both fixed counts are below $r$, the hypersimplex face has
+dimension $\#*-1$. All other words together number at most
+$C3^n\ee^{-cn}$ by the binomial tail bound of \cite{Hoeffding}.
+The $\binom nr$ vertices fit within the same error. For $V_n$ use
+\eqref{eq:P}. Summing the absolute sizes of all corrections, including
+the terms in degrees $-2,-1,0,1$ and the pair term bounded by
+\eqref{eq:pack}, costs at most $C n^3\lambda 2^r$.
+This too is exponentially smaller than $3^n$.
+
+\smallskip
+\noindent\textit{The zero form is maximal and $x(I)-r$ is not.}
+For cells with no tight $H$-form there is at most one cell per word,
+of dimension $\#*$. Every word with fewer than $5n/12$ fixed ones and
+fewer than $5n/12$ fixed zeros works. Indeed, assigning small positive
+values to the free coordinates makes the total less than $r-1$.
+Thus the contribution is $tU_n$ up to the same exponential error.
+
+If the $H$-form is also tight then the deficits $1-x_i$ on $H$ sum to
+one and the coordinates outside $H$ sum to less than one. The support
+of the deficits has size $a\ge2$ if they are all strictly below one.
+The free coordinates off $H$ form an arbitrary subset. This gives
+dimension $a-1$ plus the size of that subset. If a single deficit equals
+one, the other deficits are zero and the same dimension rule holds
+with $a=1$. The sum is therefore
+\[
+          \lambda t^{-1}\big((1+t)^r-1\big)(1+t)^r ,
+\]
+which equals $tV_n$ up to the required error. Here the maximizing
+$H$ is unique and the support of size one lies on coordinate bounds,
+so its cell is counted only in this tight case.
+
+\smallskip
+\noindent\textit{The form $x(I)-r$ is maximal and zero is not.}
+Complementation gives the preceding count for the dual block, since
+$g_D(x)=x(I)-r+g_{D^*}(\ind-x)$. The dual has the same rank and
+number of circuit-hyperplanes. This contributes another $t(U_n+V_n)$
+up to the same error.
+
+\smallskip
+\noindent\textit{Neither form is maximal.}
+Exactly one $H$-form dominates strictly. The deficits on $H$ and the
+coordinates off $H$ each have sum less than one. Either support can
+be chosen arbitrarily, and the dimension is their combined size.
+This contributes exactly $\lambda(1+t)^n=t^2 V_n$.
+Adding the four cases proves the lemma.
+\end{proof}
+
+\subsection{Combining the blocks and counting boundary faces}
+Take $q$ large and a sufficiently large absolute constant $C_*$.
+Choose
+\[
+ b=12\lceil C_*q2^q\rceil,\qquad n_i=b2^i\ (0\le i<q),\qquad
+ L=\sum_i n_i=b(2^q-1).
+\]
+Put $T=12L$, $K=T/2$ and $N=L+2T$. Let $D$ be the direct sum of blocks $D_i$ from Lemma~\ref{lem:blocks}
+of sizes $n_i$, together with a set $J_0$ of $T$ loops and a set $J_1$
+of $T$ coloops. Write $I$ for the union of the block ground sets.
+The rank of $D$ is $R=N/2$. Add $K$ generic rational rows to a
+representing matrix, then project generically to $R$ dimensions.
+The resulting matroid $M$ satisfies
+\[
+ \rank_M(A)=\min\{|A|,\rank_D(A)+K,R\}.
+\]
+Indeed, for each fixed subset these are the maximum possible ranks
+and are attained by suitable rows and projection. Nonvanishing of
+finitely many minors can be imposed simultaneously over the infinite
+field $\Q$.
+
+The formula gives \eqref{eq:connectivity}. If either part has rank
+$R$, the other has rank at least its size capped at $K$. Otherwise,
+when both parts are independent the left side equals $N-R$.
+If one or both use the middle term, use
+$\rank_D(A)+\rank_D(B)\ge R$ and $|A|\ge\rank_D(A)$.
+
+Write $x_i$ for the restriction of $x$ to block $i$. The base polytope
+is therefore given by
+\begin{equation}\label{eq:slice}
+ 0\le x\le\ind,\qquad x(E)=R,\qquad
+       x(J_0)+\sum_i g_{D_i}(x_i)\le K .
+\end{equation}
+Indeed, by the rank formula the only additional inequalities are
+$x(A)-\rank_D(A)\le K$ for all $A$. Their maximum splits over the
+direct sum. Recall that the rank inequalities with $x\ge0$ and total
+equal to rank describe the convex hull of basis indicators. For
+completeness, for weights in decreasing order, write their scalar
+product with $x$ as the last weight times the total plus a nonnegative
+combination of prefix sums. The greedy basis attains the prefix ranks
+simultaneously, proving the description by linear optimization.
+
+Let $F^{=}(t)$ count faces on which the last inequality of
+\eqref{eq:slice} is tight, and let $F^{<}(t)$ count the others, using
+relative interiors. We claim
+\begin{align}
+ \left\|F^{=}-t^{-2}(2+t)^{2T}\prod_i G_{D_i}\right\|_1
+       &\le C_1^q 3^N\ee^{-cT},\label{eq:boundgraph}\\
+ [t^j]F^{<}&\le \binom N{j+1}2^{N-j-1}\qquad(j\ge1).\label{eq:interior}
+\end{align}
+For \eqref{eq:interior}, only the coordinate bounds and the total are
+active in a strict face. Its relative interior lies in a unique open
+cube face, and the total removes one dimension.
+
+For \eqref{eq:boundgraph}, take one relatively open cell per block and
+one open cube face on each $J_a$. Intersect their product with the two
+equalities in \eqref{eq:slice}. On this product both are affine.
+Every nonempty intersection is exactly the relative interior of one
+face. In fact, the tight inequalities from the maximum are indexed by
+all tuples of local maximizers, with the loop and coloop choices
+determined up to coordinates fixed at zero or one. From this set of
+tuples one recovers each local set of maximizers by projection.
+Together with the tight coordinate bounds this recovers precisely the
+chosen product. The active inequalities characterize the relative
+interior, proving both directions and uniqueness.
+
+If both cube faces have fewer than $2T/5$ fixed entries of each kind,
+any choice of block points in their cells works. The required totals are
+\begin{align*}
+ x(J_0)&=K-\sum_i g_{D_i}(x_i),\\
+ T-x(J_1)&=K-\sum_i\left(n_i/2-x_i(E_i)+g_{D_i}(x_i)\right),
+\end{align*}
+where $E_i$ denotes the ground set of $D_i$. Each sum lies in $[0,L]$
+by the dual identity. The interval $[K-L,K]$ is strictly inside
+$(2T/5,3T/5)$, so both totals can be realized and the dimension
+decreases by exactly two. The exceptional choices of the two faces
+number at most $C3^{2T}\ee^{-cT}$ by \cite{Hoeffding}. Each product
+can contribute at most one face, and $G_{D_i}(1)\le C3^{n_i}$ by
+Lemma~\ref{lem:cells}. This proves \eqref{eq:boundgraph}.
+
+Using $\|PQ\|_1\le\|P\|_1\|Q\|_1$, we may replace each $G_{D_i}$ in
+\eqref{eq:boundgraph} by the two terms in \eqref{eq:cells}. Telescoping
+the product gives
+\begin{equation}\label{eq:expansion}
+ \left\|F^{=}-\sum_{S\subseteq\{0,\ldots,q-1\}}W_S(t)\right\|_1
+      \le C_2^q 3^N\ee^{-cb}.
+\end{equation}
+For $h=|S|$, $\ell=q-h$, $B=\sum_{i\in S}n_i$ and $A=N-B$, the terms
+are
+\begin{equation}\label{eq:term}
+ W_S(t)=\left(\prod_{i\in S}\lambda_i\right)
+ t^{-q-h-2}(1+2t)^\ell(1+t)^{2h}(2+t)^A(1+t)^B .
+\end{equation}
+In particular
+\begin{equation}\label{eq:mass}
+ 3^N\le W_S(1)=3^N\,3^\ell4^h
+       \prod_{i\in S}\frac{\lambda_i}{(3/2)^{n_i}}
+        \le 24^q3^N .
+\end{equation}
+
+\subsection{Strict peaks}
+We include the local estimate needed to distinguish a strict maximum
+from a plateau.
+
+\begin{lemma}\label{lem:fourier}
+Let $Z$ be the sum of $m$ independent Bernoulli variables with
+parameters $p_i\in\{1/3,1/2,2/3\}$. Suppose its mean $a$ is an integer.
+Write $V=\sum_i p_i(1-p_i)$ and
+$\kappa=\sum_i p_i(1-p_i)(1-2p_i)$. For $u=-1,0$, uniformly as
+$m\to\infty$,
+\[
+ \pr(Z=a+u+1)-\pr(Z=a+u)
+  =-\frac{u+1/2+\kappa/(2V)+o(1)}
+                {\sqrt{2\pi}\,V^{3/2}} .
+\]
+In particular the probability at $a$ exceeds each neighboring
+probability by at least $c m^{-3/2}$ for all sufficiently large $m$.
+\end{lemma}
+\begin{proof}
+Let $\phi(\alpha)=\E\exp(i\alpha(Z-a))$. The identity
+$|1-p+p\ee^{i\alpha}|^2=1-4p(1-p)\sin^2(\alpha/2)$ gives
+$|\phi(\alpha)|\le\exp(-c m\alpha^2)$ for $|\alpha|\le\pi$.
+Fourier inversion expresses the difference as the integral of
+$\phi(\alpha)\ee^{-iu\alpha}(\ee^{-i\alpha}-1)$ divided by $2\pi$.
+Only $|\alpha|\le(\log m)/\sqrt V$ is needed, with a negligible error.
+There,
+\begin{align*}
+ \log\phi(\alpha)&=-V\alpha^2/2-i\kappa\alpha^3/6+O(m\alpha^4),\\
+ \ee^{-iu\alpha}(\ee^{-i\alpha}-1)&=-i\alpha-(u+1/2)\alpha^2
+                                           +O(|\alpha|^3).
+\end{align*}
+After removing the Gaussian factor the odd leading term integrates
+to zero. The next terms are $-(u+1/2)\alpha^2-\kappa\alpha^4/6$.
+The integrated remainder is $O(m^{-2})$, since it is bounded by the
+Gaussian integral of a constant times
+$|\alpha|^3+m|\alpha|^5+m^2|\alpha|^7$ and $V\asymp m$.
+The second and fourth Gaussian moments give the stated formula.
+Finally $|\kappa|\le V/3$, so the leading signs are strict.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{thm:peaks}]
+After division by $W_S(1)$, the coefficients of \eqref{eq:term} give
+the distribution of the independent sum
+\[
+ \Bin(A,1/3)+\Bin(B,1/2)+\Bin(\ell,2/3)+\Bin(2h,1/2)-q-h-2 .
+\]
+Its mean is
+\[
+              j_S=N/3+B/6-h-\ell/3-2 .
+\]
+Restrict attention to $S$ containing the largest index $q-1$ and
+satisfying $\ell\equiv0\pmod3$. There are at least $2^{q-3}$ such
+sets for large $q$. Indeed, choose the omitted indices arbitrarily
+among the first $q-3$, then omit zero, one or two of the remaining
+two available indices to adjust the residue. Since $12\mid b$, every
+selected $j_S$ is an integer. By Lemma~\ref{lem:fourier} and
+\eqref{eq:mass}, the coefficient of $W_S$ at $j_S$ exceeds each
+neighbor by at least $c3^N N^{-3/2}$.
+
+Any other subset has a different binary sum $B$, separated by at
+least $b$. Thus its mean is at distance at least $b/6-O(q)$ from
+$j_S$. By Hoeffding's inequality \cite{Hoeffding}, the combined
+contribution of all other terms at any of $j_S-1,j_S,j_S+1$ is at
+most
+\[
+                     2\cdot48^q 3^N\exp(-c b^2/N).
+\]
+Since $b^2/N\ge 12C_*q/25$ and $\log N=O(q)$, choose $C_*$ large
+enough that this is $o(3^N N^{-3/2})$. The error in
+\eqref{eq:expansion} is smaller still. The selected subsets have
+$B\ge L/2$, so $j_S-N/3\ge L/12-O(q)$. The binomial tail in
+\eqref{eq:interior} bounds the contribution from strict faces by
+$O(3^N\ee^{-c'N})$ at all three indices. Consequently each selected
+$j_S$ is a strict local maximum of the actual face vector.
+Finally $N=\Theta(q4^q)$ and hence
+$2^{q-3}=\Omega(\sqrt{N/\log N})$. The rank, rationality and
+connectivity have already been verified.
+\end{proof}
+
+\begin{thebibliography}{FS}
+\bibitem[FS]{FS}
+L.~Ferroni and B.~Schr\"oter,
+\href{https://doi.org/10.1017/S0963548325000021}{Face enumeration for split matroid polytopes},
+\emph{Combin. Probab. Comput.} \textbf{34} (2025), 528--544.
+\bibitem[H]{Hoeffding}
+W.~Hoeffding,
+\href{https://doi.org/10.1080/01621459.1963.10500830}{Probability inequalities for sums of bounded random variables},
+\emph{J. Amer. Statist. Assoc.} \textbf{58} (1963), 13--30.
+\end{thebibliography}
+\end{document}

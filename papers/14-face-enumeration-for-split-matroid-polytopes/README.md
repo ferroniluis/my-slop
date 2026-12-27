@@ -14,6 +14,14 @@
 
 **Problems 3.1, 3.3 and Question 3.2.** The draft gives a face formula for independence polytopes of split matroids. Its tests for simultaneous cuts use full incidence data.
 
+### M47 · Nonunimodal face vectors of matroid base polytopes
+
+**Counterexample to conjecture** · [PDF](Matroid_faces.pdf) · [LaTeX](Matroid_faces.tex) · [Verification code](check_faces.py)
+
+**Question 3.4.** The draft gives a rationally representable sparse paving matroid of rank 23 on 46 elements with $f_{17}>f_{18}<f_{19}$. It also gives sharp size and rank thresholds for both failures within sparse paving matroids, and constructs highly connected rational matroids whose base-polytope face vectors have arbitrarily many strict local maxima.
+
+Run `python3 check_faces.py` to verify the four examples and the lower-bound certificates. Use `python3 check_faces.py --examples` for the examples alone. Both commands use only the Python standard library.
+
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
 ## Questions and progress
@@ -42,7 +50,7 @@ Public sources checked on 14 December 2026. [How to read the statuses](../../REA
 
 #### Question 3.4 — Unimodality and log-concavity of matroid base-polytope f-vectors
 
-**Open in general for both assertions.** The computations reported in the paper cover particular families and sizes. The failures for flat counts and augmented Bergman complexes do not answer this question.
+**Open in the public record checked on 14 December 2026.** [M47](Matroid_faces.pdf) gives a proposed counterexample to both unimodality and log-concavity. The first page also gives a counting argument that avoids the computer checks.
 
 #### Conjecture 3.6 — Extension complexity of the specified sparse paving family
 
