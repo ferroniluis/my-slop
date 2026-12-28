@@ -1,0 +1,523 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[letterpaper,hmargin=1.04in,top=1.02in,bottom=1in,headsep=17pt]{geometry}
+\usepackage{amsmath,amssymb,mathtools,microtype,booktabs,xcolor}
+\definecolor{ink}{HTML}{174C66}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink,
+pdftitle={Negative Ehrhart coefficients of self-dual fundamental transversal matroids}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\wh}{\mathcal W}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\arc}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\title[Negative Ehrhart coefficients of bitransversal matroids]{Negative Ehrhart coefficients of self-dual\\ fundamental transversal matroids}
+\date{}
+\begin{document}
+\begin{abstract}
+A free coextension followed by a free extension of a direct sum of $m$ rank-three
+whirls gives a $3$-connected self-dual fundamental transversal matroid.
+Its quadratic Ehrhart coefficient is asymptotic to
+$-(2/9)^4 2^m/m^4$ and lies between $-5908$ and $-5907$ at $m=45$.
+We prove the asymptotic formula and give two independent exact calculations.
+A variant yields a counterexample of rank $106$ on $212$ elements.
+\end{abstract}
+\maketitle
+
+\section{The construction}
+Write $L_M(t)=|tP(M)\cap\ZZ^E|$ for the Ehrhart polynomial of the convex hull
+of the basis indicators of a matroid $M$ on $E$. Li and Shao
+\cite[Proposition~7.1]{LS} exhibited a transversal matroid with a negative Ehrhart
+coefficient. One can ask whether requiring the dual to be transversal as well
+restores positivity. The following construction answers this question.
+
+Take $m$ disjoint copies of $K_{3,3}$ minus a perfect matching.
+Add a left vertex $a$ and a right vertex $c$, each adjacent to every vertex
+on the other side, including each other. Denote the two sides by $A,B$.
+The ground set of $M_m$ is $A\sqcup B$. Its transversal presentation has one set
+\[
+                 \{b\}\cup N(b)\qquad (b\in B),
+\]
+where $N(b)\subseteq A$ denotes the neighbors of $b$. Thus the elements of $B$
+are private representatives. In matrix form the board of allowable exchanges is
+\[
+ \begin{pmatrix}
+ C &        & 0  & \mathbf{1}\\
+   & \ddots &    & \vdots\\
+ 0 &        & C  & \mathbf{1}\\
+ \mathbf{1}^{\mathsf T}&\cdots&\mathbf{1}^{\mathsf T}&1
+ \end{pmatrix},
+ \qquad
+ C=\begin{pmatrix}0&1&1\\1&0&1\\1&1&0\end{pmatrix}.
+\]
+\begin{theorem}\label{main}
+For every $m\ge1$, the matroid $M_m$ is a $3$-connected self-dual fundamental
+transversal matroid of rank $3m+1$ on $6m+2$ elements. Furthermore,
+\[
+ [t^2]L_{M_m}(t)\sim -\left(\frac{2}{9}\right)^4\frac{2^m}{m^4}
+ \qquad(m\longrightarrow\infty),\qquad
+ -5908<[t^2]L_{M_{45}}(t)<-5907 .
+\]
+\end{theorem}
+
+\begin{proof}[Proof of the structural assertions]
+A set $U$ of size $|B|$ is a basis exactly when $U\cap A$ can be matched
+bijectively to $B\setminus U$. Complementing $U$ interchanges the sides.
+The board is symmetric, so the matroid is self-dual. In particular it is
+\emph{bitransversal}, meaning that it and its dual are transversal.
+
+Adding a universal left vertex gives a free extension, since any independent
+set of size below the rank leaves a position available. Dually, adding a universal
+right vertex gives a free coextension. Thus $M_m$ is obtained from the direct
+sum of the $m$ blocks by freely coextending by $c$ and then freely extending
+by $a$. A single block is the rank-three whirl $\wh$. Its only nonbasis
+triples consist of a left vertex and its two neighbors.
+
+The coextension $Q=M_m\setminus a$ is simple since $Q/c$ is simple and $c$
+is a nonloop. A free extension of a loopless matroid of positive rank is
+connected, since each old basis forms a circuit with the new element.
+Applying this to $Q^*$ and $M_m$ shows that $Q$ and $M_m$ are connected. For a partition $X\sqcup(Y\cup\{a\})$
+with both parts of size at least two, its connectivity value is
+\[
+ \min\{r_Q(X),\ 1+r_Q(X)+r_Q(Y)-r(Q)\}\ge 2 ,
+\]
+by simplicity and connectedness of $Q$. This proves $3$-connectivity.
+\end{proof}
+
+\newpage
+\section{The quadratic coefficient from two disjoint sets}\label{general}
+
+Let $M$ be a matroid of rank $r$ on $E$, with $|E|=n\ge1$. Write
+$f(X)=|X|-r_M(X)$ and $f^*(X)=|X|-r_{M^*}(X)$ for the two nullities.
+Let $F(p)=\EE_p f(X)$, where each element belongs to $X$ independently
+with probability $p$. Define $F^*$ in the same way using $f^*$.
+
+For $p,s\in[0,1]$ give a disjoint pair $X,Z$ the weight
+$p^{|X|}s^{|Z|}(1-p-s)^{n-|X|-|Z|}$. These weights sum to one.
+They may be negative for $p+s>1$. We use $\EE_{p,s}$ for the corresponding
+weighted sum. Put
+\begin{equation}\label{cov}
+ W(p,s)=\EE_{p,s}\big[f(X)f^*(Z)\big],\qquad
+ V(p,s)=\frac{W(p,s)-F(p)F^*(s)}{ps}.
+\end{equation}
+The quotient is polynomial since the numerator vanishes on both axes.
+For any bivariate polynomial $R$ put
+\[
+ \mathcal B(R)=\frac12\int_0^1\!\!\int_0^1
+ \frac{R(p,s)-R(1-s,1-p)}{p+s-1}\dd p\dd s.
+\]
+The integrand is again a polynomial, with the quotient extended across the
+line $p+s=1$. Let $H_j=\sum_{i=1}^j 1/i$, including $H_0=0$.
+
+\begin{proposition}\label{moments}
+If $F(p)=\sum_{k\ge1}F_kp^k$ and $\ell=[t]L_M(t)$, then
+\begin{equation}\label{quadratic}
+ \ell=\sum_{k\ge1}F_kH_{k-1},\qquad
+ [t^2]L_M(t)=\frac{\ell^2}{2}-\ell-\mathcal B(V).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\emph{Extracting two degrees.}
+Define $y_S$ by $f(X)=\sum_{S\subseteq X}y_S$. Then
+$F(p)=\sum_{S\ne\varnothing}y_Sp^{|S|}$. For
+$\Delta_S=\operatorname{conv}\{e_i:i\in S\}$ we have
+\[
+ P(M^*)+\sum_{y_S<0}(-y_S)\Delta_S=\sum_{y_S>0}y_S\Delta_S .
+\]
+Indeed the minimum of $x(X)=\sum_{i\in X}x_i$ on $P(M^*)$ is $f(X)$,
+and on $\Delta_S$ it is $\one_{S\subseteq X}$. These minima determine
+the two sums, since for any chain of sets all the minima are attained
+simultaneously by the greedy algorithm. Any linear form is a constant multiple
+of $x(E)$ plus a nonnegative combination of sums along a chain.
+Also $P(M^*)=\one-P(M)$, so $L_{M^*}=L_M$.
+
+Postnikov's lattice-point formula \cite[Theorem~11.3]{P} now gives
+\begin{equation}\label{post}
+ L_M(t)=\sum_{\mathbf b}\prod_{\varnothing\ne S\subseteq E}
+ \binom{ty_S+b_S-1}{b_S},
+\end{equation}
+where $\mathbf b$ ranges over nonnegative integer vectors satisfying
+$\sum_{S\in\mathcal A} b_S<|\bigcup_{S\in\mathcal A} S|$ for each nonempty
+family $\mathcal A$ of nonempty subsets. To obtain this form, append an
+extra copy of $\Delta_E$ of weight one in the trimmed formula. Its
+multiplicity is $n-1-\sum b_S$ and its binomial factor is one.
+
+For clarity, the signed substitution follows by applying the nonnegative
+formula to $tP(M^*)+u\sum_{y_S<0}(-y_S)\Delta_S$ for integers $u\ge t\ge0$.
+Both sides are polynomials in $t,u$ by multivariate Ehrhart polynomiality
+\cite[Theorem~2.3]{H}. They therefore agree at $u=0$.
+
+For $b\ge1$, the coefficients of $z,z^2$ in $\binom{z+b-1}{b}$ are
+$1/b$ and $H_{b-1}/b=\frac12\sum_{i+j=b,\ i,j\ge1}1/(ij)$.
+This gives the formula for $\ell$. For degree two it gives
+\begin{equation}\label{defect}
+ \ell^2-2[t^2]L_M(t)=\sum_{S,T}y_Sy_T
+ \sum_{\substack{1\le i<|S|,\ 1\le j<|T|\\i+j\ge |S\cup T|}}\frac1{ij}.
+\end{equation}
+Indeed, the right side removes precisely the pairs forbidden by the union
+inequality, including the case $S=T$.
+
+\newpage
+\emph{Divided differences.}
+Set
+\[
+ G(p,q,z)=\sum_{S,T}y_Sy_T\, p^{|S\setminus T|}q^{|T\setminus S|}
+ z^{|S\cap T|},\qquad
+ A(p,q)=\frac{G(p,q,p)-G(p,q,pq)}{p(1-q)} .
+\]
+Then the right side of \eqref{defect} equals
+\begin{equation}\label{div}
+ \int_0^1\!\!\int_0^1\frac{A(p,q)-A(q,p)}{p-q}\dd p\dd q .
+\end{equation}
+Indeed $G(q,p,z)=G(p,q,z)$ by interchanging $S,T$ in the sum. So we may
+use the same order of the sets in both terms of \eqref{div}. For $k=|S\cap T|$ the second divided difference
+of $z^k$ at $p,q,pq$ is obtained by factoring differences of powers twice,
+\[
+ \frac1{p-q}\left(\frac{p^k-(pq)^k}{p-pq}-\frac{q^k-(pq)^k}{q-pq}\right)
+ =\sum_{\gamma=0}^{k-1}(pq)^\gamma
+       \frac{p^{k-1-\gamma}-q^{k-1-\gamma}}{p-q}
+ =\sum_{\alpha+\beta+\gamma=k-2}p^\alpha q^\beta(pq)^\gamma,
+\]
+with nonnegative indices and the empty sum for $k<2$. Multiplication by
+$p^{|S|-k}q^{|T|-k}$ gives precisely the monomials $p^{i-1}q^{j-1}$ in
+\eqref{defect}, once each, since
+\[
+ i=|S|-1-\beta,\qquad j=|T|-1-\alpha,\qquad
+ \gamma=i+j-|S\cup T|.
+\]
+Integrating gives $1/(ij)$.
+
+\smallskip
+\emph{Passing to disjoint sets.}
+We have $G(p,q,pq)=F(p)F(q)$. To interpret $G(p,q,p)$, put $s=1-q$
+and $Y=E\setminus Z$ in the disjoint-pair sum of \eqref{cov}.
+Then $X\subseteq Y$, with marginal weights $p,q$. Expanding both nullities
+shows $G(p,q,p)=\EE_{p,s}[f(X)f(Y)]$. In fact, for
+$S\subseteq X$ and $T\subseteq Y$, elements of $S\cap T$ must be in $X$
+and each contributes $p$, while those of $T\setminus S$ contribute $q$.
+Duality gives
+$f(Y)=|Y|-r+f^*(Z)$, and
+\[
+ \EE_{p,s}[f(X)|Y|]=nqF(p)+p(1-q)F'(p).
+\]
+Indeed, for the summand $\one_{S\subseteq X}$, the $|S|$ elements of $S$
+are forced into $Y$, and the others have weight $q$.
+Using $F(q)=nq-r+F^*(1-q)$, we conclude that
+\[
+                 A(p,q)=F'(p)+V(p,1-q).
+\]
+The term from $V$ in \eqref{div} is $2\mathcal B(V)$ by $s=1-q$.
+The derivative contributes $2\ell$, since
+\[
+ \int_0^1\!\!\int_0^1\frac{p^h-q^h}{p-q}\dd p\dd q
+   =\sum_{j=1}^h\frac1{j(h+1-j)}=\frac{2H_h}{h+1}.
+\]
+Substitution into \eqref{defect} proves \eqref{quadratic}.
+\end{proof}
+
+\section{The six-cycle calculation}
+Label the block $l_1,l_2,l_3$ and $r_1,r_2,r_3$ with the diagonal edges
+missing. Any two left vertices see all three positions. Thus by Hall's
+theorem the only dependent triples are
+$T_i=\{l_i\}\cup\{r_j:j\ne i\}$ for $1\le i\le3$.
+All pairs are independent and every four-set spans. The mean nullity $d(p)$,
+independence probability $I(p)$ and basis probability $J(p)$ are
+\begin{align*}
+ d(p)&=3p^3(1-p)^3+\sum_{j=4}^6(j-3)\binom6j p^j(1-p)^{6-j},\\
+ I(p)&=\sum_{j=0}^2\binom6j p^j(1-p)^{6-j}+J(p),\qquad
+ J(p)=17p^3(1-p)^3 .
+\end{align*}
+By self-duality the probability of spanning is $I(1-p)$.
+
+\newpage
+\linespread{1.04}\selectfont
+In a disjoint pair $X,Z$ on one block, dependence of $X$ in $\wh$ and of
+$Z$ in $\wh^*$ can occur together only for two complementary dependent
+triples. There are exactly three such ordered pairs. Each has weight $p^3s^3$
+and both nullities equal one. Thus
+\begin{equation}\label{K}
+ h=3p^3s^3,\qquad K(p,s)=I(p)+I(s)-1+h
+\end{equation}
+are respectively the weights of simultaneous dependence and simultaneous
+independence. The key feature of this block is that $K(1,1)=2$.
+
+\begin{lemma}\label{factor}
+For $M_m$, with $P_p=I(p)^m$, the polynomials of \eqref{cov} satisfy
+\begin{align}
+ F(p)=F^*(p)&=m d(p)-(1-p)(1-P_p)+pP_{1-p}-p(1-p)J(p)^m,
+ \label{mean}\\
+ W(p,s)&=m h+m(m-1)d(p)d(s)+T(p,s)+T(s,p)\notag\\
+ &\hspace{12mm}+(1-p)(1-s)\big(1-P_p-P_s+K(p,s)^m\big),\label{cross}\\
+ T(p,s)&=m(1-s)\big((d(p)-h)I(s)^{m-1}-d(p)\big).\notag
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $X_0=X\setminus\{a,c\}$ and let $D$ be its nullity in $N=\wh^{\oplus m}$.
+Write $U,S,B_0$ for the indicators that $X_0$ is independent, spanning,
+or a basis of $N$, respectively. Set $u=\one_{c\notin X}$, $x=\one_{a\in X}$.
+We claim that
+\begin{equation}\label{nullity}
+ f(X)=(D-u)_++x(S-uB_0)=D+u(U-1)+x(S-uB_0).
+\end{equation}
+In the free coextension by $c$, a set containing $c$ has nullity $D$.
+If $c$ is absent, its nullity is $(D-1)_+$. Indeed, take a maximum matching
+that assigns all present private elements first. Any unmatched element is
+then a left vertex, eligible for the new position. The resulting set spans the coextension exactly when $X_0$
+spans $N$ and either $c$ is present or $D>0$. Adding $a$ increases
+nullity by one precisely in this case. This gives \eqref{nullity}, and taking
+expectations gives \eqref{mean}.
+
+Use primed symbols for the analogous data of $Z$ in the dual, interchanging
+$a,c$, so $u'=\one_{a\notin Z}$. If $xS=1$, then $u'=1$ and $Z_0$ is
+independent in $N^*$, since it is disjoint from a spanning set of $N$.
+In particular $D'=0$ and $S'=B'_0$, so $f^*(Z)=0$. The symmetric
+statement holds when $x'S'=1$. Consequently for disjoint $X,Z$,
+\begin{equation}\label{fact}
+ f(X) f^*(Z)=\big(D+u(U-1)\big)\big(D'+u'(U'-1)\big).
+\end{equation}
+
+The weight of $DD'$ is $mh+m(m-1)d(p)d(s)$ by separating contributions
+on the same and on distinct blocks. For $DU'$ the distinguished block
+contributes $d(p)-h$, as simultaneous dependence always has nullity one.
+The other blocks contribute $I(s)^{m-1}$. Thus $Du'(U'-1)$ contributes
+$T(p,s)$. Finally $u,u'$ concern distinct elements, and
+$\EE_{p,s}[UU']=K^m$ by factorization over the blocks. Expanding
+\eqref{fact} proves \eqref{cross}.
+\end{proof}
+
+\begin{remark}
+The factor $K^m$ comes from testing independence in all blocks on both sides
+at once. The extrapolation to $p+s>1$ in Proposition~\ref{moments} is essential.
+On the probability triangle $p+s\le1$ this factor could never exceed one.
+\end{remark}
+
+\begin{remark}[Why these examples lie outside the positroid class]
+Contract $c$ and the private basis elements of all blocks except the first.
+Delete the remaining elements of those other blocks. This leaves a rank-three
+whirl with the free element $a$ added. Its only dependent triples are
+$T_1,T_2,T_3$. In a cyclic ordering for a positroid, each $T_i$ would have
+to be an interval. Indeed, otherwise two of its elements would alternate
+with two outsiders. In the three-term Pl\"ucker relation with the third
+element of $T_i$ fixed, the product for the crossing pair would vanish
+while both products on the other side would be positive. Cutting the order
+at $a$ would now give three pairwise intersecting intervals on a line
+with empty common intersection. This is impossible. Since positroids are
+closed under minors, no ordering of $M_m$ makes it a positroid.
+\end{remark}
+
+\newpage
+\linespread{1.11}\selectfont
+\section{The sign for large \texorpdfstring{$m$}{m}}
+
+\begin{proof}[Proof of the asymptotic formula in Theorem~\ref{main}]
+Since a fixed dependent triple is contained in the random set with
+probability $p^3$, we have $I(p)\le1-p^3$. Thus
+\begin{equation}\label{bound}
+       -1\le K(p,s)\le 1-p^3-s^3+3p^3s^3\le2 .
+\end{equation}
+The value $2$ is attained only at $(1,1)$, as is seen by maximizing
+the bilinear expression in $p^3,s^3$ on the unit square. On the region
+$D=\{(p,s)\in[0,1]^2:p+s\le3/2\}$ even $|K|\le1$, since $ps\le9/16$
+implies $3(ps)^3\le2(ps)^{3/2}\le p^3+s^3$.
+
+\smallskip
+\emph{Bounding the terms away from the corner.}
+Put $C(p,s)=W(p,s)-F(p)F(s)$. By Lemma~\ref{factor}, all partial derivatives
+of $C$ of order at most three are $O(m^5)$ on $D$. Indeed, each power
+in the formulas has a fixed polynomial base of absolute value at most
+one there, and each differentiation costs at most a factor of order $m$.
+The prefactors are $O(m^2)$. Dividing by $ps$ poses no problem even on
+the axes, since
+\[
+ V(p,s)=\int_0^1\!\!\int_0^1
+             (\partial_1\partial_2 C)(up,vs)\dd u\dd v.
+\]
+Thus $V$ and its first derivatives are $O(m^5)$ on $D$. Likewise $\ell$
+is polynomially bounded, since
+\[
+ \ell=\int_0^1\frac{F(1)-F(p)/p}{1-p}\dd p,\qquad
+ \frac{F(p)}p=\int_0^1 F'(up)\dd u
+\]
+and \eqref{mean} bounds $F''$ by $O(m^3)$ on $[0,1]$.
+
+Reflection in $p+s=1$ allows us to evaluate $\mathcal B(V)$ by integrating
+its difference quotient over $p+s>1$ alone, omitting the factor $1/2$.
+For $1<p+s\le3/2$ the segment joining $(p,s)$ and $(1-s,1-p)$ lies
+in $D$, so the quotient is $O(m^5)$ by the mean value theorem.
+For $p+s>3/2$ the reflected point still lies in $D$, while $p,s,p+s-1$
+are all bounded below by $1/2$. The only term of \eqref{cross} that can
+grow faster than polynomially is the one containing $K^m$. We obtain
+\begin{equation}\label{asym}
+ [t^2]L_{M_m}(t)=-\iint_{p+s>3/2}
+ \frac{(1-p)(1-s)K(p,s)^m}{ps(p+s-1)}\dd p\dd s+O(m^6),
+\end{equation}
+where the integral is inside the unit square.
+
+\smallskip
+\emph{Evaluating the corner.}
+As $I'(1)=0$, equation \eqref{K} gives
+\[
+ K(1-x,1-y)=2-9(x+y)+O((x+y)^2).
+\]
+On a sufficiently small fixed square at this corner,
+$0<K/2\le e^{-b(x+y)}$ for some $b>0$. Outside the square,
+$|K|\le 2-\epsilon$ for some $\epsilon>0$ by \eqref{bound}.
+Set $x=u/m$, $y=v/m$ in the corner integral. After multiplication by
+$m^4/2^m$ its integrand is bounded by $8uv e^{-b(u+v)}$ and converges
+pointwise to $uv e^{-9(u+v)/2}$ on the positive quadrant, extending by
+zero outside the scaled square. Dominated convergence now yields
+\[
+ \lim_{m\to\infty}\frac{m^4}{2^m}[t^2]L_{M_m}(t)
+      =-\left(\int_0^\infty u e^{-9u/2}\dd u\right)^2
+      =-\left(\frac29\right)^4 .\qedhere
+\]
+\end{proof}
+
+\newpage
+\section{Exact verification at rank 136}
+
+\subsection{Polynomial calculation}
+Here is a rational-arithmetic certificate for the finite inequality in
+Theorem~\ref{main}. Put $B_{ij}=\mathcal B(p^i s^j)$ for $i,j\ge0$. Then
+\begin{equation}\label{rows}
+ B_{0j}=\frac{H_j}{j+1},\qquad
+ B_{i+1,j}=B_{ij}-B_{i,j+1}+\frac1{(i+1)(j+1)}.
+\end{equation}
+The first identity follows by integrating the difference quotient of a power. For the second,
+apply $\mathcal B$ to $(p+s-1)p^i s^j$ and cancel the denominator.
+Let $C_{ij}=[p^i s^j](W-F(p)F(s))$. Equations \eqref{quadratic} and
+\eqref{rows} give the following finite calculation, with $n=6m+2$.
+\[
+ \ell=\sum_{i=1}^n F_i H_{i-1},\qquad
+ [t^2]L_{M_m}(t)=\frac{\ell^2}2-\ell-
+           \sum_{i,j=1}^n C_{ij}B_{i-1,j-1}.
+\]
+Start \eqref{rows} with $0\le j\le 2n-2$, reducing the row length by one
+at each step. Multiplying $B_{ij}$ by $\operatorname{lcm}(1,\ldots,2n)^2$
+makes every entry integral. Substitution of \eqref{mean} and \eqref{cross}
+gives the following floors, computed by \texttt{check\_bitransversal.py}.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & rank & size & $\floor{\ell}$ & $\floor{[t^2]L_{M_m}(t)}$\\
+\midrule
+1 &4&8&5&12\\
+2 &7&14&8&40\\
+44&133&266&162&2408\\
+45&136&272&165&$-5908$\\
+46&139&278&169&$-21681$\\
+\bottomrule
+\end{tabular}
+\end{center}
+More precisely, for $m=45$ the exact rational result satisfies
+\[
+ -5907.910125 < [t^2]L_{M_{45}}(t) < -5907.910124 .
+\]
+This completes the proof of the finite assertion. For example, the first row
+has $\ell=2123/420$ and $[t^2]L_{M_1}(t)=4457/360$.
+
+\subsection{A separate check by counting lattice points}
+There is also a direct method that uses only the board and interpolation.
+For a point of $tP(M_m)$ keep the left coordinates and replace each
+right coordinate $z_b$ by $t-z_b$. The transformed points are precisely
+the vectors of vertex sums of nonnegative edge weights, with all vertex
+sums at most $t$. Indeed, at $t=1$ the transformed bases are the degree
+vectors of matchings. The bipartite matching polytope is integral by total
+unimodularity, and projection and dilation give the assertion.
+
+In one block write the prescribed sums as $l_i,r_i$ for $1\le i\le3$,
+with $l_i$ opposite the missing edge to $r_i$. Put $L=\sum l_i$, $R=\sum r_i$.
+If $w$ is the maximum total weight that can be matched internally, the two
+unmatched amounts are
+\begin{equation}\label{deficits}
+ A=L-w=\max\{0,L-R,\max_i(l_i+r_i-R)\},\qquad B=R-w=A+R-L.
+\end{equation}
+This is the capacitated Hall formula, since every two left vertices have all
+three right vertices as neighbors. The unmatched amounts may be routed to
+$c$ and from $a$, respectively.
+
+\newpage
+\linespread{1.01}\selectfont
+Write $P_t(x,y)=\sum x^A y^B$ over all $(t+1)^6$ integral choices in a
+block. For fixed choices in all blocks, the possible sums at $(c,a)$ are
+\[
+       \left(\sum_i A_i+k,\ \sum_i B_i+k\right),\qquad
+       0\le k\le t-\max\left\{\sum_i A_i,\sum_i B_i\right\}.
+\]
+Indeed, using less than the maximum internal weight in a block increases
+both unmatched amounts equally. Every allowed $k$ can be realized just by
+putting weight $k$ on the edge $ac$ after maximizing each block. This counts
+distinct vertex sums, regardless of how many matchings realize them. The
+number of integral choices is the number of $d$ between $\max(\sum A_i,\sum B_i)$
+and $t$, inclusive. Hence
+\begin{equation}\label{inventory}
+ L_{M_m}(t)=\sum_{d=0}^t[x^dy^d]\frac{P_t(x,y)^m}{(1-x)(1-y)} .
+\end{equation}
+For $0\le i,j\le t$ put $b_i=\binom{t-i+2}{2}$ and $p_{ij}=[x^iy^j]P_t$.
+The needed entries are
+\begin{align*}
+ p_{ij}&=3b_i b_j \qquad(i,j>0),\\
+ p_{i0}=p_{0i}&=[z^{3t+i}](1+z+\cdots+z^t)^6
+                       -3\sum_{j=1}^{t-i} b_{i+j}b_j .
+\end{align*}
+In fact, $A,B>0$ requires a unique index $h$ with
+$l_h+r_h>\max(L,R)$. Then $l_h=i+\sum_{k\ne h}r_k$ and
+$r_h=j+\sum_{k\ne h}l_k$. The two pairs of remaining coordinates can be
+chosen in $b_i b_j$ ways. For $A-B=i\ge0$, count all choices with
+$L-R=i$ by complementing the right coordinates, then subtract those with
+$B>0$. This proves both formulas.
+
+For efficient evaluation, modulo $x^{t+1},y^{t+1}$, the numerator
+$N=(1-x)^6(1-y)^6P_t$ has degree at most six in each variable.
+Indeed, the axis formula is polynomial in $i$ of degree at most five on
+$0\le i\le t$, by inclusion-exclusion for the first term and summation of a
+degree-four polynomial for the second. The interior entries are quadratic
+in each variable. Thus sixth differences vanish beyond index six.
+With $D=(1-x)(1-y)$, $\Theta=x\partial_x+y\partial_y$, and $Q=P_t^m/D$,
+the identity
+\[
+ ND\,\Theta Q=\big(mD\,\Theta N+(6m+1)(x+y-2xy)N\big)Q
+\]
+determines each positive-degree coefficient of $Q$ from lower degrees.
+The script \texttt{direct\_count.py} evaluates \eqref{inventory} for
+$t=0,\ldots,271$ at $m=45$. Since $\deg L_{M_{45}}\le271$, Newton
+interpolation gives the same rational coefficient via
+\[
+ [t^2]L_{M_{45}}(t)=
+ \sum_{j=1}^{271}\frac{(-1)^j H_{j-1}}{j}\,\Delta^j L_{M_{45}}(0),
+ \qquad (\Delta L)(t)=L(t+1)-L(t).
+\]
+
+\subsection{A smaller counterexample}
+Replace each six-cycle by $K_{b,b}$ minus a perfect matching, $b\ge3$.
+Every two left vertices together see all $b$ positions, so by Hall's theorem
+the only nonbasis $b$-sets are the $b$ sets formed by a left vertex and all
+its neighbors. The formulas for $d,I,J$ carry over with block size $2b$,
+rank $b$ and $\binom{2b}{b}-b$ bases. Now $h=b(ps)^b$ in \eqref{K}.
+In the direct count, replace $3,6$ by $b,2b$ and use
+$b_i=\binom{t-i+b-1}{b-1}$. Taking $m=21$ and $b=5$ gives a $3$-connected
+self-dual fundamental transversal matroid $M$ of rank $106$ on $212$ elements.
+Both scripts, run with arguments \texttt{21 5}, verify
+\[
+                 -4020.953448<[t^2]L_M(t)<-4020.953447 .
+\]
+
+\begin{thebibliography}{9}
+\bibitem{H} C. Haase, M. Juhnke-Kubitzke, R. Sanyal, and T. Theobald,
+\emph{Mixed Ehrhart polynomials}, \arc{1509.02254}.
+\bibitem{LS} Y. Li and S. Shao,
+\emph{Series-parallel extensions and Ehrhart positivity}, \arc{2610.03122}.
+\bibitem{P} A. Postnikov,
+\emph{Permutohedra, associahedra, and beyond}, \arc{math/0507163}.
+\end{thebibliography}
+\end{document}

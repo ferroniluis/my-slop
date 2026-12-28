@@ -16,6 +16,14 @@
 
 Run `python3 Graphic_checks.py` to check the finite bound and test the identities on small examples. The script uses only the Python standard library. The proof of the counterexample does not depend on these tests.
 
+### M49 · Negative Ehrhart coefficients of self-dual fundamental transversal matroids
+
+**Counterexample to conjecture** · [PDF](bitransversal.pdf) · [LaTeX](bitransversal.tex) · [Polynomial calculation](check_bitransversal.py) · [Direct count](direct_count.py)
+
+**Ehrhart positivity for bitransversal matroids.** Take a direct sum of $m$ rank-three whirls, freely coextend it by one element and then freely extend it by another. The result is a 3-connected self-dual fundamental transversal matroid whose quadratic Ehrhart coefficient is asymptotic to $-(2/9)^4 2^m/m^4$. At $m=45$ this coefficient lies between $-5908$ and $-5907$. Replacing the six-cycle blocks by 21 copies of $K_{5,5}$ minus a perfect matching gives a rank-106 example on 212 elements with quadratic coefficient between $-4020.953448$ and $-4020.953447$.
+
+Run `python3 check_bitransversal.py` for the table and both counterexamples. For an independent check by lattice-point enumeration and interpolation, run `python3 direct_count.py 45 3` and `python3 direct_count.py 21 5`. Both scripts use only the Python standard library.
+
 *Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
 
 ## Questions and progress
