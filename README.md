@@ -18,7 +18,7 @@ Please, do not slopify the arXiv nor the mathematical journals. Thank you. :)
 
 
 
-**[Papers](#papers)** · **[Preprints](#preprints)** · [Reading the results](#reading-the-results) · [Research page](https://sites.google.com/view/ferroniluis/home/research)
+**[Papers](#papers)** · **[Preprints](#preprints)** · [Reading the results](#reading-the-results) · [How to cite](#how-to-cite) · [Research page](https://sites.google.com/view/ferroniluis/home/research)
 
 ## Featured manuscripts
 
@@ -44,6 +44,21 @@ I plan to write-up (some of) the results on these manuscripts in a curated and r
   [PDF](featured%20papers/bell-skandera-balanced-complexes/Bell_Skandera.pdf) · [LaTeX](featured%20papers/bell-skandera-balanced-complexes/Bell_Skandera.tex) · [Verification](featured%20papers/bell-skandera-balanced-complexes/README.md#verification) · [Bell–Skandera, Question 5.1](https://www.lehigh.edu/~mas906/papers/logc.pdf) · [Preprint 5](preprints/05-matroid-analogues-of-gals-conjecture/)
 - **The Neggers–Stanley conjecture for graded posets** · Released **December 23, 2026** on [Hexagon](https://hexagonmath.org/2612.06502v1)  
   [PDF](featured%20papers/neggers-stanley-conjecture-for-graded-posets/Neggers_Stanley.pdf) · [LaTeX](featured%20papers/neggers-stanley-conjecture-for-graded-posets/Neggers_Stanley.tex)
+
+## How to cite
+
+If you use a result from one of these drafts, please cite the individual manuscript. The [BibTeX file](my-slop.bib) has an entry for each featured and numbered manuscript. You can search by title or manuscript number. For example, to cite M48, use `\cite{mySlopM48}` with the following entry.
+
+```bibtex
+@article{mySlopM48,
+  author  = {ChatGPT and Luis Ferroni},
+  title   = {{The first negative Ehrhart coefficient of a graphic matroid}},
+  journal = {my slop},
+  year    = {2026},
+  note    = {Manuscript M48},
+  url     = {https://github.com/ferroniluis/my-slop/blob/main/papers/05-matroids-are-not-ehrhart-positive/Graphic_Ehrhart.pdf}
+}
+```
 
 ## Reading the results
 
