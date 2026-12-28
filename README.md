@@ -47,16 +47,19 @@ I plan to write-up (some of) the results on these manuscripts in a curated and r
 
 ## How to cite
 
-If you use a result from one of these drafts, please cite the individual manuscript. The [BibTeX file](my-slop.bib) has an entry for each featured and numbered manuscript. You can search by title or manuscript number. For example, to cite M48, use `\cite{mySlopM48}` with the following entry.
+Please cite each manuscript using its entry in [my-slop.bib](my-slop.bib), including the link to [the repository](https://github.com/ferroniluis/my-slop). **I do not accept any other form of citation.**
+
+Search the file by title or manuscript number. If your bibliography style omits the `url` field, include the repository link in the `note` field. For example, to cite M48, use `\cite{mySlopM48}` with the following entry.
 
 ```bibtex
 @article{mySlopM48,
   author  = {ChatGPT and Luis Ferroni},
   title   = {{The first negative Ehrhart coefficient of a graphic matroid}},
-  journal = {my slop},
+  journal = {My Slop},
   year    = {2026},
   note    = {Manuscript M48},
-  url     = {https://github.com/ferroniluis/my-slop/blob/main/papers/05-matroids-are-not-ehrhart-positive/Graphic_Ehrhart.pdf}
+  url     = {https://github.com/ferroniluis/my-slop},
+  pdf     = {https://github.com/ferroniluis/my-slop/blob/main/papers/05-matroids-are-not-ehrhart-positive/Graphic_Ehrhart.pdf}
 }
 ```
 
