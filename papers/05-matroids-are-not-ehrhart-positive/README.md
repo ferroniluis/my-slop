@@ -4,6 +4,20 @@
 
 [arXiv:2105.04465](https://arxiv.org/abs/2105.04465) · [First version](https://arxiv.org/abs/2105.04465v1) · [Version reviewed (v3)](https://arxiv.org/abs/2105.04465v3)
 
+[New findings](#new-findings) · [Questions and progress](#questions-and-progress)
+
+## New findings
+
+### M48 · The first negative Ehrhart coefficient of a graphic matroid
+
+**Counterexample to conjecture** · [PDF](Graphic_Ehrhart.pdf) · [LaTeX](Graphic_Ehrhart.tex) · [Verification code](Graphic_checks.py)
+
+**Ehrhart positivity for graphic matroids.** Replace every vertex of an $n$-cycle by an independent pair and every edge by a complete bipartite graph between the corresponding pairs. The draft proves that the cubic Ehrhart coefficient of the spanning tree polytope is asymptotic to $-2^n/(8n^4)$ and is less than $-10^{21}$ for $n=100$. It also proves that the quadratic coefficient is strictly positive for every graphic matroid base polytope of dimension at least two.
+
+Run `python3 Graphic_checks.py` to check the finite bound and test the identities on small examples. The script uses only the Python standard library. The proof of the counterexample does not depend on these tests.
+
+*Flags describe the claims in the AI-generated manuscripts. No claim of correctness is made.*
+
 ## Questions and progress
 
 Public sources checked on 14 December 2026. [How to read the statuses](../../README.md#reading-the-results)

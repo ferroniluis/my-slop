@@ -1,0 +1,448 @@
+\documentclass[11pt,letterpaper,english]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,mathtools,amssymb,amsthm}
+\usepackage[margin=1.31in]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,linkcolor=MidnightBlue,citecolor=MidnightBlue,urlcolor=MidnightBlue]{hyperref}
+\hypersetup{pdftitle={The first negative Ehrhart coefficient of a graphic matroid},pdfauthor={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\setlength{\emergencystretch}{1.2em}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\Dcal}{\mathcal D}
+\newcommand{\Lcal}{\mathcal L}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\conv}{conv}
+\allowdisplaybreaks[2]
+\title[The first negative Ehrhart coefficient of a graphic matroid]{The first negative Ehrhart coefficient\\of a graphic matroid}
+\date{}
+\begin{document}
+\begin{abstract}
+We show that the cubic Ehrhart coefficient of a spanning tree polytope can be negative, even for simple, bipartite, $4$-regular, $4$-vertex-connected graphs. Replace each vertex of an $n$-cycle by an independent pair and each edge by a complete bipartite graph between the corresponding pairs. The cubic coefficient is asymptotic to $-2^n/(8n^4)$, and we give a concrete bound for $n=100$. We also prove that every graphic matroid base polytope of dimension at least two has strictly positive quadratic Ehrhart coefficient.
+\end{abstract}
+\maketitle
+
+\section{The graphs and the result}
+Write $P(M)=\conv\{\ind_B:B\text{ a basis of }M\}$ and
+$E_M(t)=|tP(M)\cap\Z^E|$ for a matroid on $E$. For a graph $G$, write
+$E_G=E_{M(G)}$. In particular, when $G$ is connected this counts lattice points in dilates of its spanning tree polytope.
+
+Let $G_n$ have vertex set $(\Z/n\Z)\times\{0,1\}$. Join $(i,a)$ to
+$(i+1,b)$ for every $i$ and every $a,b\in\{0,1\}$. We call the two vertices with first coordinate $i$ a \emph{layer}. We take $n\ge5$.
+\begin{theorem}\label{main}
+The graphs $G_n$ satisfy
+\[
+ [t^3]E_{G_n}(t)\sim -\frac{2^n}{8n^4},
+ \qquad [t^3]E_{G_{100}}(t)<-10^{21}.
+\]
+For every graphic matroid $M$, $[t^j]E_M(t)>0$ for
+$0\le j\le\min\{2,\dim P(M)\}$.
+\end{theorem}
+The finite inequality follows from explicit estimates, independently of the asymptotic notation. The graph $G_{100}$ has $200$ vertices and $400$ edges. It is simple, $4$-regular and bipartite by layer parity. Removing at most three vertices empties at most one layer, so the remaining graph is connected. Thus it is also $4$-vertex-connected.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.08cm,y=.72cm]
+\foreach \i in {0,...,6}{
+ \pgfmathtruncatemacro{\j}{\i+1}
+ \foreach \a in {0,1}{\foreach \b in {0,1}{
+ \draw[black!32,line width=.57pt] (\i,\a) -- (\j,\b);}}
+}
+\foreach \i/\a/\b in {0/1/0,1/0/0,2/0/1,3/1/0,4/0/1,5/1/1,6/1/0}{
+ \draw[MidnightBlue,line width=1.25pt] (\i,\a)--({\i+1},\b);
+ \draw[BrickRed,line width=1.25pt] (\i,{1-\a})--({\i+1},{1-\b});}
+\foreach \i/\a in {0/1,1/0,2/0,3/1,4/0,5/1,6/1,7/0}{
+ \fill[MidnightBlue] (\i,\a) circle (2.9pt);
+ \fill[BrickRed] (\i,{1-\a}) circle (2.9pt);}
+\foreach \a in {0,1}{\node at (-.53,\a) {$\cdots$};\node at (7.53,\a) {$\cdots$};}
+\end{tikzpicture}
+\caption{Consecutive layers of $G_n$. Selecting one blue vertex per layer and coloring its partner red gives two complementary cycles. The $2^n$ ordered choices account for the exponential term in the proof.}
+\end{figure}
+
+Negative coefficients for general matroids were established in \cite{Fer}. Our proof uses signed sums of coordinate simplices. We extract individual coefficients by combining Postnikov's formula with a lattice-point transform in as many variables as the degree under consideration. For graphs, a coloring identity isolates the contribution of the two cycles in the figure. Positivity in degree two uses the same transform and a different argument involving a spanning forest.
+
+\section{An integral for individual coefficients}\label{transform}
+Assume $E\ne\varnothing$, as the empty case is immediate. Let $r$ be the rank function of $M$, $R=r(E)$, and set
+\[
+ f(A)=R-r(E\setminus A),\qquad f(A)=\sum_{S\subseteq A}y_S .
+\]
+Thus $y_\varnothing=0$. Define ordered polynomials, with $F_0=1$, by
+\begin{equation}\label{F}
+ F_s(x_1,\ldots,x_s)=
+ \sum_{S_1,\ldots,S_s\subseteq E}
+ \prod_{i=1}^s y_{S_i} x_i^{|S_i\setminus(S_1\cup\cdots\cup S_{i-1})|}.
+\end{equation}
+We will use the same definitions with $f$ replaced by a function differing from it by a modular function $\sum_{e\in A}c_e$. In that case $R$ in the formulas below denotes the new $f(E)$.
+
+\begin{proposition}\label{integral}
+For $j\ge1$ define the following function at distinct $x_i\in(0,1)$:
+\begin{equation}\label{B}
+ B_j(x)=\sum_{(i_1,\ldots,i_s)}
+ \frac{(-1)^s F_s(x_{i_1},\ldots,x_{i_s})}
+ {x_{i_1}(x_{i_2}-x_{i_1})\cdots(x_{i_s}-x_{i_{s-1}})(1-x_{i_s})}
+ \prod_{k\notin\{i_1,\ldots,i_s\}}\frac{R}{1-x_k}.
+\end{equation}
+The sum runs over all ordered subsets of $[j]$. For $s=0$ the fraction is $1$, and for $s=1$ the denominator is $x_{i_1}(1-x_{i_1})$. The function $B_j$ is a polynomial of total degree at most $|E|-1-j$ (zero for a negative bound), and
+\begin{equation}\label{coefficient}
+ j!\,[t^j]E_M(t)=\int_{[0,1]^j}B_j(x)\,dx .
+\end{equation}
+Changing $f$ by a modular function as above leaves $B_j$ unchanged.
+\end{proposition}
+
+\begin{proof}
+Write $\Delta_S=\conv\{e_i:i\in S\}$ for $S\ne\varnothing$. In the sense of signed Minkowski sums, $P(M)=\sum_S y_S\Delta_S$. Indeed the minimum of the coordinate sum over $A$ is $f(A)$ for $P(M)$ and $\ind_{S\subseteq A}$ for $\Delta_S$. For each ordering these minima on its chain of prefixes are achieved simultaneously, by the greedy algorithm. This proves equality of support functions after moving negative summands to the other side.
+
+The lattice-point formula of Postnikov \cite[Theorem 11.3]{Pos} gives
+\begin{equation}\label{post}
+ E_M(t)=\sum_{a}\prod_{\varnothing\ne S\subseteq E}
+ \frac{(t y_S)^{\overline{a_S}}}{a_S!},
+ \quad u^{\overline a}=u(u+1)\cdots(u+a-1).
+\end{equation}
+Here $a_S\ge0$ are integers and for every nonempty family $\mathcal I$ of indices,
+$\sum_{S\in\mathcal I}a_S<|\bigcup_{S\in\mathcal I} S|$.
+For clarity, the untrimmed formula follows by adding one copy of $\Delta_E$ before trimming. Its extra index receives the deficit $|E|-1-\sum a_S$ and weight $1$. The extra index may be listed separately even if $\Delta_E$ already occurs. For signed $y_S$, fix integral $t\ge0$ and add $\sum_S b_S\Delta_S$ to $tP(M)$. For all sufficiently large $b_S$ the formula holds with $ty_S+b_S$ in place of $ty_S$. Both sides are polynomial in the $b_S$ by multivariate Ehrhart polynomiality (see also \cite[Theorem 19.3]{Pos}), so we may put all $b_S=0$.
+
+Use
+$\sum_{a\ge0} u^{\overline a}z^a/a!=\exp(u\sum_{k\ge1}z^k/k)$
+with a separate variable for each index. Extracting $t^j$ in \eqref{post} and integrating $x_i^{k_i-1}$ for each factor $1/k_i$ gives \eqref{coefficient} with
+\begin{equation}\label{hall}
+ B_j(x)=\sum_{\varnothing\ne S_1,\ldots,S_j\subseteq E}
+ y_{S_1}\cdots y_{S_j}
+ \sum_{\substack{k_i\ge1\\
+ \sum_{i\in I}k_i<|\bigcup_{i\in I} S_i|\ (\varnothing\ne I\subseteq[j])}}
+ \prod_i x_i^{k_i-1}.
+\end{equation}
+The exponential expansion supplies the factor $1/j!$ for the ordered list. If an index is repeated, the strongest constraint includes all its copies. This explains the indexed inequalities in \eqref{hall}. They give the degree bound and exclude singleton $S_i$, which proves the modular invariance.
+
+To obtain \eqref{B}, fix the $S_i$ and put $b(I)=|\bigcup_{i\in I}S_i|$.
+The inner sum in \eqref{hall} is the interior lattice-point transform of
+\[
+ Q=\{w\in\R_{\ge0}^j:w(I)\le b(I)\text{ for all } I\subseteq[j]\}
+\]
+divided by $\prod x_i$. This integral polymatroid is full dimensional since it contains $0,e_1,\ldots,e_j$. In the space of maximizing functionals $c$, take the cones
+\[
+ c_{i_1}\ge\cdots\ge c_{i_s}\ge0,\qquad c_k\le0\quad (k\notin\{i_1,\ldots,i_s\}).
+\]
+They refine the normal fan by polymatroid greediness. The selected vertex has coordinates $b(I_a)-b(I_{a-1})$ at $i_a$, where $I_a=\{i_1,\ldots,i_a\}$, and zeros elsewhere. The polar cone has unimodular generators
+$e_{i_{a+1}}-e_{i_a}$ for $a<s$, $-e_{i_s}$ if $s>0$, and $e_k$ at omitted indices.
+
+For a cone $C$ at the origin let $\sigma_C(x)$ denote its rational lattice-point transform. By Brion's formula \cite{Bri}, the contribution of a vertex $v$ to the transform of the \emph{interior} of $Q$ is
+\[
+ x^v\sigma_{\operatorname{int} C_v}(x)=(-1)^j x^v\sigma_{C_v}(x^{-1}),
+\]
+where $C_v$ is its closed tangent cone translated to the origin. Indeed apply the closed formula to the alternating face sum
+$\ind_{\operatorname{int} Q}=\sum_{\varnothing\ne F\le Q}(-1)^{j-\dim F}\ind_F$.
+At $v$ the faces containing $v$ give exactly the analogous sum for $C_v$. The equality displayed above is cone reciprocity, with the factor $x^v$ unchanged.
+
+We can compute $\sigma_{C_v}$ using the indicated refinement of the normal cone. Indeed cutting a normal cone by a hyperplane gives two polars whose intersection is the original polar and whose union is the polar of the section, which contains a line. That union has zero rational transform. Repeating the cuts in a common hyperplane refinement justifies the formula also at repeated vertices. Thus for $s>0$, after division by $\prod x_i$, the vertex monomial is multiplied by
+\[
+ \frac{(-1)^j}{\prod_i x_i}\,
+ \frac1{1-x_{i_s}}\prod_{a<s}\frac1{1-x_{i_a}/x_{i_{a+1}}}
+ \prod_{k\notin I_s}\frac1{1-1/x_k}.
+\]
+For $s=0$ the corresponding multiplier is $\prod_k(1-x_k)^{-1}$.
+Simplifying and summing the monomials with the weights $y_{S_i}$ gives \eqref{B}.
+\end{proof}
+
+\section{Ordered polynomials for a graph}\label{color}
+Let $G$ be connected on a nonempty vertex set $V$ and write $c(H)$ for the number of components of a graph $H$, including isolated vertices. We take $c(\varnothing)=0$ for the graph on no vertices. Then $f(A)=c(G-A)-1$, where $A$ is a set of edges. For intermediate graphs $H$ we continue to use $c(H-A)-1$ even when $H$ is disconnected. In this case the empty coefficient $y_\varnothing$ in \eqref{F} can be nonzero.
+
+Independently for $i=1,\ldots,s$, take a spanning subgraph $H_i$ of $G$ by retaining each edge independently with probability $1-x_i$. For a coloring $\phi:V\to[q]$, let $H^\phi$ retain the vertices of $H$ and precisely the edges with equally colored endpoints. Let $\Ccal(H)$ be the set of vertex sets of components. Write $\Dcal p=p'(1)$ for polynomials in $q$.
+
+\begin{lemma}\label{colorrec}
+Set $\Phi_0=1$ and define
+\begin{equation}\label{phirec}
+ \Phi_s(H_1,\ldots,H_s)
+ =\Dcal\left(\frac1q
+ \sum_{\phi\text{ constant on components of } H_1}
+ \Phi_{s-1}(H_2^\phi,\ldots,H_s^\phi)\right).
+\end{equation}
+Then $F_s(x_1,\ldots,x_s)=\E\Phi_s(H_1,\ldots,H_s)$.
+In particular
+\begin{align}
+ \Phi_1(H_1)&=c(H_1)-1, \notag\\
+ \Phi_2(H_1,H_2)&=1-c(H_1)+
+ \sum_{D\in\Ccal(H_1)}c(H_2[V\setminus D]).\label{two}
+\end{align}
+\end{lemma}
+\begin{proof}
+The normalized sums are polynomials, as is seen by grouping colorings by their partitions into nonempty classes. For an edge set $S$, the weight $y_S$ is $\Dcal$ applied to $1/q$ times the number of colorings whose set of bichromatic edges is exactly $S$. Indeed summing over $S\subseteq A$ gives $\Dcal q^{c(G-A)-1}=f(A)$.
+
+Fixing the first set $S$ in \eqref{F} replaces the subsequent set function by $A\mapsto f(S\cup A)$ on $E\setminus S$. Its coefficients are obtained by grouping the old indices $B$ by $B\setminus S$. Thus the remaining graph is $G-S$. The factor $x_1^{|S|}$ is the probability that $H_1$ avoids $S$. For a fixed coloring with cut $S$, the remaining independent subgraphs of $G-S$ have the laws of $H_i^\phi$. This proves \eqref{phirec} by induction.
+
+Put $U=\Ccal(H_1)$, $m=|U|$, and let $X_a\subseteq U$ be the components colored $a$. For any function $p$ on subsets of $U$ we have
+\begin{equation}\label{single}
+ \Dcal\left(\frac1q\sum_{\phi:U\to[q]}\sum_a p(X_a)\right)
+ =\Dcal\sum_{X\subseteq U}(q-1)^{m-|X|}p(X)
+ =\sum_{D\in U}p(U\setminus\{D\}).
+\end{equation}
+Applying this to component counts in the individual colors gives \eqref{two}. The constant $-1$ contributes $-(m-1)$.
+\end{proof}
+
+For $X\subseteq U$ write $\widehat X=\bigcup_{D\in X} D$.
+Define the bilinear form
+\begin{equation}\label{pair}
+ \Lcal(p,h)=\sum_{\substack{X,Y\subseteq U\\X\cap Y=\varnothing}}
+ (-1)^{m-|X|-|Y|}p(X)h(Y).
+\end{equation}
+This is the two-color analogue of \eqref{single}, for the sum over ordered
+distinct colors of $p(X_a)h(X_b)$. Indeed the multiplier before differentiation is $(q-1)(q-2)^{m-|X|-|Y|}$.
+Most importantly, if $p_I(X)=\ind_{I\subseteq X}$, then
+\begin{equation}\label{collapse}
+ \Lcal(p_I,h)=h(U\setminus I).
+\end{equation}
+For fixed $Y$ the alternating sum over $I\subseteq X\subseteq U\setminus Y$ vanishes unless $I=U\setminus Y$.
+
+\begin{lemma}\label{three}
+Put $p_i(X)=c(H_i[\widehat X])$ for $i=2,3$ and
+\[
+ b(X)=\sum_{D\in\Ccal(H_2[\widehat X])}
+       c(H_3[\widehat X\setminus D]).
+\]
+Then
+\begin{equation}\label{threeform}
+ \Phi_3=m-1+
+ \sum_{D\in U}(b-p_2)(U\setminus\{D\})+\Lcal(p_2,p_3).
+\end{equation}
+In particular the absolute difference between $\Phi_3$ and $\Lcal(p_2,p_3)$ is at most $3|V|^3$.
+\end{lemma}
+\begin{proof}
+Apply \eqref{two} to the two monochromatic subgraphs in \eqref{phirec}. Removing a component in color $a$ leaves a contribution from that same color, giving $b(X_a)$ after summing over the removed component. Each other color $b'$ contributes $p_2(X_a)p_3(X_{b'})$ after that sum. The term $-c(H_2^\phi)$ gives $-\sum_a p_2(X_a)$. The result follows from \eqref{single} and \eqref{pair}, using $m,p_i\le|V|$ and $0\le b\le |V|^2$.
+\end{proof}
+
+\section{The two complementary cycles}\label{arc}
+Now take $G=G_n$. Fix any spanning subgraph $H$ of $G_n$. For a vertex set $W$ let $p(W)=c(H[W])$. We describe a sum of functions of intervals of layers that agrees with $p$ whenever $W$ misses a layer.
+
+For a nonempty proper cyclic interval $I$ of layers, put
+$p_I^H(W)=c(H[W\cap V_I])$, with $V_I$ the union of its layers.
+Take $p_\varnothing^H=0$. If $I$ has first and last layers $a,b$ and length at least two, put
+\[
+ d_I=p_I^H-p_{I\setminus\{a\}}^H-p_{I\setminus\{b\}}^H
+             +p_{I\setminus\{a,b\}}^H.
+\]
+For a single layer take $d_I=p_I^H$. Define
+\[
+ L_H(W)=\sum_{I} d_I(W),\qquad w_H(W)=c(H[W])-L_H(W)
+\]
+where the sum runs over all nonempty proper cyclic intervals.
+\begin{lemma}\label{local}
+The following properties hold.
+\begin{enumerate}
+\item If $W$ misses a layer then $w_H(W)=0$. If $W$ contains exactly one vertex from each layer then $w_H(W)$ is the indicator that all $n$ edges of the resulting cycle belong to $H$.
+\item The function $L_H$ is a sum of inclusion monomials $\ind_{A\subseteq W}$ with sum of absolute coefficients at most $648 n^2$. Also $\|w_H\|_\infty\le 10 n^2$. Both bounds persist upon substituting $W=\widehat X$ for any partition $U$ of the vertices.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+If a layer is empty in $W$, every interval containing it has $d_I(W)=0$. For an empty endpoint this follows by cancellation. For an empty interior layer the graph splits into two parts, each independent of one endpoint. The intervals avoiding the empty layer form all subintervals of a path. Their differences telescope to $p(W)$. If precisely one vertex in every layer is selected, the graph on each proper interval is a forest. Thus its component count is the number of selected vertices minus the number of retained edges. Only singletons and adjacent pairs contribute to $L_H$, giving $n-|E(H[W])|$. The difference from $p(W)$ is exactly the cycle indicator.
+
+More generally $d_I(W)=0$ if an interior layer contains only one selected vertex. The two sides of the interval, each including that vertex, meet only there and have no edges between their exclusive parts. Their component counts add with a correction of $-1$, which cancels in $d_I$. Hence $d_I$ is the product of the inclusion monomial requiring every interior vertex and a function of at most four endpoint bits.
+
+In an interval of length at least two each vertex in an endpoint layer has degree at most two within the interval. Its removal changes the component count by at most one, since a component can split into at most two pieces. Taking the two differences shows $|d_I|\le 4$ (the weaker bound $8$ suffices). Expand a function of $k\le4$ bits in the indicators of exact assignments, then expand each factor $1-x$ in those indicators. The sum of absolute coefficients is at most $8\cdot3^k$. There are $n(n-1)$ intervals, proving the asserted coefficient bound. The supremum estimate follows from $|p|\le2n$ and $|d_I|\le8$. Identifying bits in any part of a partition sends an inclusion monomial to another such monomial.
+\end{proof}
+
+\begin{proposition}\label{exp}
+For $G_n$ and all $a,b,c\in[0,1]$,
+\begin{equation}\label{asymF}
+ \left| F_3(a,b,c)-2^n a^{2n}(1-b)^n(1-c)^n\right|\le 10^4 n^4 .
+\end{equation}
+For $0\le s<3$ we have $|R^{3-s}F_s|\le 10^4 n^4$ on the corresponding cubes.
+\end{proposition}
+\begin{proof}
+Fix $H_1,H_2,H_3$ as in Lemma~\ref{colorrec} and use the notation of Lemma~\ref{three}. Write $p_i=L_i+w_i$ by evaluating the two functions of Lemma~\ref{local} on $\widehat X$. By \eqref{collapse} and symmetry,
+\[
+ \left|\Lcal(p_2,p_3)-\Lcal(w_2,w_3)\right|
+ \le |\Lcal(L_2,p_3)|+|\Lcal(w_2,L_3)|
+ \le648 n^2(2n+10n^2).
+\]
+In a nonzero summand of $\Lcal(w_2,w_3)$, both $\widehat X$ and $\widehat Y$ must hit every layer. They are disjoint, so they split every pair, cover all vertices and give sign $+1$. The conditions on such a split are precisely
+\begin{enumerate}
+\item no edge of $H_1$ crosses the split, so each side is a union of components of $H_1$,
+\item $H_2$ contains the cycle on the first side and $H_3$ the cycle on the second side.
+\end{enumerate}
+There are $2^n$ ordered splits. For each, the first condition excludes exactly $2n$ edges and the second requires $n$ edges in each of two independent subgraphs. Taking expectations gives the subtracted term in \eqref{asymF}. The error bound follows since $648 n^2(2n+10n^2)+3(2n)^3\le10^4 n^4$. The other estimates follow directly from \eqref{two} and $R=2n-1$.
+\end{proof}
+
+\section{The negative cubic coefficient}\label{cubic}
+Use \eqref{B} with $j=3$. In the terms of length three substitute just the exponential term of \eqref{asymF}. For each fixed first argument $a$, adding the orders $(a,b,c)$ and $(a,c,b)$ gives
+\[
+ -2^n\frac{a^{2n-1}(1-a)(1-b)^{n-1}(1-c)^{n-1}}{(a-b)(a-c)}.
+\]
+Thus, writing $x=(x_1,x_2,x_3)$, we have
+\begin{align}
+ B_3(x)&=-2^n Q_n(x)+P_n(x),\label{split}\\
+ Q_n(x)&=\sum_{(a,b,c)\ {\rm cyclic\ in}\ x}
+ \frac{a^{2n-1}(1-a)(1-b)^{n-1}(1-c)^{n-1}}{(a-b)(a-c)}.\label{Q}
+\end{align}
+Both $Q_n$ and the remainder $P_n$ are polynomials of degree at most $4n-4$. Indeed, multiplication of $Q_n$ by the Vandermonde gives an alternating polynomial of degree at most $4n-1$, divisible by the Vandermonde. Proposition~\ref{integral} then deals with $P_n$.
+
+\begin{lemma}\label{lower}
+We have $Q_n\ge0$ on $[0,1]^3$ and
+\[
+ \int_{[0,1]^3} Q_n\ge \frac{3}{n^2(2n-2)(2n-1)} .
+\]
+\end{lemma}
+\begin{proof}
+Factor $\prod_i(1-x_i)^{n-1}$ out of \eqref{Q}. The remaining expression is the second divided difference at the $x_i$ of
+\[
+ g(s)=\frac{s^{2n-1}}{(1-s)^{n-2}}.
+\]
+For $d\ge2$ the second divided difference of $s^d$ is
+$\sum_{i+j+k=d-2}x_1^i x_2^j x_3^k$, as follows by taking two successive differences. Expand $g$ at zero and work first on the open cube. All terms are nonnegative. From the power $s^{2n-1+k}$ retain just the three pure powers of degree $2n-3+k$ in the divided difference. Summing over $k\ge0$ gives
+\[
+ Q_n(x)\ge\sum_{(a,b,c)\ {\rm cyclic\ in}\ x}
+ a^{2n-3}(1-a)(1-b)^{n-1}(1-c)^{n-1}.
+\]
+This holds on the closed cube by continuity. Integrate the displayed monomials with their factors to obtain the bound.
+\end{proof}
+
+We give details controlling the apparent poles in \eqref{B}. In particular, we will only integrate the separate rational terms where their denominators stay away from zero.
+
+\begin{lemma}\label{strips}
+Let $\delta=n^{-8}$ and let $K$ consist of the points of the cube with each coordinate at distance at least $\delta$ from $0,1$ and from the other coordinates. If $p$ has degree at most $4n$, then
+\[
+ \int_{[0,1]^3\setminus K}|p|\le 2304 n^{-6}
+ \int_{[0,1]^3}|p|.
+\]
+Furthermore,
+\begin{equation}\label{error}
+ \int_{[0,1]^3}|P_n|\le 128\cdot10^4 n^4(16\log n)^3 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+On the unit interval Markov's inequality gives $\|p'\|_\infty\le 2d^2\|p\|_\infty$ for a polynomial of degree at most $d\ge1$. On an interval of length $1/(4d^2)$ adjacent to a maximum of $|p|$, the absolute value is at least half the maximum. Hence $\|p\|_\infty\le8d^2\int_0^1 |p|$. Fixing the other two coordinates excludes length at most $6\delta$ for a given coordinate. Apply the univariate bound with $d=4n$, integrate and sum over the three choices of coordinate. This gives the first assertion. In particular $\int|p|\le2\int_K |p|$ for $n\ge5$.
+
+By Proposition~\ref{exp}, on $K$ each of the $1+3+6+6=16$ terms defining $P_n$ has numerator at most $10^4 n^4$ in absolute value. Its denominator in absolute value is a product of four distances. These are the edges of a path from $0$ through the ordered subset to $1$, with the omitted variables each joined to $1$. For the empty subset insert the factor $|1-0|=1$. The path lengths sum to at least one, so multiplying the reciprocal product by their sum bounds it by a sum of at most four reciprocal products, each omitting one path edge. Removing this edge leaves two trees rooted at $0$ and $1$. Integrate the three variable vertices from the leaves inward, retaining only the separation from each parent. Each costs at most
+\[
+ \int_{\substack{0\le x\le1\\|x-u|\ge\delta}}\frac{dx}{|x-u|}
+ \le 2\log(1/\delta)=16\log n.
+\]
+The $16$ terms, the at most four choices of omitted edge, and the factor of two for restoring the strips give \eqref{error}.
+\end{proof}
+
+For $n=100$ use $\log 100<5$ in \eqref{error}. By Lemma~\ref{lower},
+\[
+ 6[t^3]E_{G_{100}}
+ \le -\frac{3\cdot 2^{100}}{100^2\cdot198\cdot199}
+       +128\cdot10^4\cdot100^4\cdot80^3
+ <-6\cdot 10^{21}.
+\]
+This proves the finite counterexample without numerical integration.
+
+For the asymptotic formula, Lemmas~\ref{lower} and \ref{strips} give
+$\int Q_n=(1+o(1))\int_K Q_n$. Consider the summand with first argument $a$ in \eqref{Q}. On $K$ outside
+\[
+ a\ge2/3,\qquad b,c\le1/3
+\]
+its absolute value is at most $n^{16}(2/3)^{n-1}$. On this box the denominator is bounded away from zero, so restoring the strips costs $O(n^{-8})$ in the integral. The numerator has integral $1/(2n(2n+1)n^2)$ over the entire cube. After normalization it is a product probability density concentrating at $(1,0,0)$, as follows directly by integrating each factor. The reciprocal denominator tends to one there. Thus the integral on the box is asymptotic to $1/(4n^4)$. Adding the three terms gives $\int Q_n\sim3/(4n^4)$. Equations \eqref{coefficient}, \eqref{split} and \eqref{error} give the asserted asymptotic.
+
+\section{Positivity through degree two}\label{positive}
+We prove the final assertion of Theorem~\ref{main}. Fix a spanning forest $T$ of a graph representing $M$, allowing loops, multiple edges and isolated vertices. Set
+\[
+ h(A)=|A\cap T|-f(A)=r(E\setminus A)-|T\setminus A|.
+\]
+Thus $h\ge0$ and $h(\varnothing)=h(E)=0$. Use independent uniform labels on the edges, and let $A_z$ be the set with labels at most $z$. In \eqref{B} replace $f$ by $-h$. Since the new total is zero, only full orders remain. For $j=1$ the result is
+\[
+ B_1(z)=\frac{\E h(A_z)}{z(1-z)} .
+\]
+This is strictly positive on $(0,1)$ as soon as the matroid has more than one basis, by taking $A_z=T$.
+
+For a function $g$ on subsets of a finite set $D$ write $g(C)=\sum_{S\subseteq C}d_g(S)$, and define
+\[
+ H(g)=\sum_{S\subseteq D}d_g(S)\big(g(S)-g(\varnothing)\big).
+\]
+Adding a constant does not affect $H$. For $0<x<y<1$, put $A=A_x$, $D=A_y\setminus A_x$, and $g(C)=h(A\cup C)$ for $C\subseteq D$.
+
+\begin{lemma}\label{rev}
+We have
+\begin{equation}\label{B2}
+ x(1-x)y(1-y)B_2(x,y)
+ =\E[h(A_x)h(A_y)]-\frac{x(1-y)}{y-x}\E H(g).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the coefficients $d_h$ in \eqref{F}, as the two signs cancel. For fixed $S,T'$ the monomial in the first order is
+\[
+ x^{|S|} y^{|T'\setminus S|}=\Prb(S\subseteq A_x,\ T'\subseteq A_y).
+\]
+Consequently $F_2(x,y)=\E[h(A_x)h(A_y)]$. In the order $(y,x)$ the corresponding event is $S\subseteq A_y$ and $T'\setminus S\subseteq A_x$. For fixed $A,D$ the weighted sum is therefore
+\[
+ \sum_{S\subseteq A\cup D}d_h(S)h(A\cup S)
+ =\sum_{C\subseteq D}d_g(C)g(C)
+ =g(D)g(\varnothing)+H(g).
+\]
+Substitute the two expressions in \eqref{B}.
+\end{proof}
+
+\begin{lemma}\label{variation}
+For fixed $A,D$, add the elements of $D$ to $A$ in uniformly random order. The expected sum of absolute changes in $h$ is at least $H(g)$.
+\end{lemma}
+\begin{proof}
+Let $N$ be the graphic minor on $D$ obtained by deleting $A$ and contracting $E\setminus(A\cup D)$. With $J=T\cap D$ we have
+\[
+ g(C)-g(\varnothing)=|C\cap J|-f_N(C),
+ \qquad f_N(C)=r_N(D)-r_N(D\setminus C).
+\]
+Both expected total variation and $H$ add over direct sums. For $H$ this follows because the nonempty M\"obius coefficients of a sum on disjoint sets are supported within individual summands. The relative order in each summand is uniform.
+
+A loop contributes $\ind_{e\in J}$ to both quantities and a coloop contributes $\ind_{e\notin J}$. Consider a nontrivial connected matroid summand. It has a connected graph representation $K$ with no cut vertex, loops or bridges, after discarding isolated vertices. Indeed a cut vertex partitions the edges into groups with no circuit meeting different groups. Write $D'$ for its edge set and $J'=J\cap D'$. On this summand $H(g)=H(f_N)$, using $N$ now for the summand. To see the cancellation, $f_N(\{e\})=0$ and
+$\sum_{S\ni e}d_{f_N}(S)=f_N(D')-f_N(D'\setminus\{e\})=1$.
+These give the two cross terms when the product defining $H$ is expanded, and $H(C\mapsto |C\cap J'|)=|J'|$.
+
+We have $H(f_N)=1$. Indeed the coloring formula for $d_{f_N}(S)$ gives
+\[
+ H(f_N)=\Dcal\left(\frac1q\sum_{\phi:V(K)\to[q]}(c(K^\phi)-1)\right)
+       =\sum_{v\in V(K)}c(K-v)-(|V(K)|-1)=1
+\]
+by \eqref{single}, since every $K-v$ is connected.
+
+Finally the edges at which $f_N$ increases in the random order form the greedy basis in the reverse order. Thus the variation is the cardinality of the symmetric difference of that basis with $J'$. It is always at least one unless $J'$ is a basis. For a basis $J'$ choose an exchange $J'-e+e'$ that is also a basis. With probability $1/2$ the reverse order puts $e'$ before $e$. In that event the greedy basis cannot equal $J'$, since the exchanged basis is earlier in lexicographic order. The difference then has size at least two. This proves the claimed bound.
+\end{proof}
+
+To finish, take a matrix representing the matroid with the columns of $T$ equal to the identity, and denote the other columns by $L$. Eliminating the surviving identity columns gives
+\begin{equation}\label{matrix}
+ h(S)=\rk L[S\cap T,\ (E\setminus T)\setminus S].
+\end{equation}
+As the parameter increases, rows appear and columns disappear. For $x<z<y$, conditional on $A_z$, the two sides of the process are independent. Going back to $x$ retains each present row with probability $x/z$ and can add columns. Going forward to $y$ retains each present column with probability $(1-y)/(1-z)$ and can add rows. By retaining the surviving members of a row basis and a column basis, respectively, we get
+\begin{equation}\label{thin}
+ \E[h(A_x)h(A_y)]
+ \ge \frac{x(1-y)}{z(1-z)}\E[h(A_z)^2].
+\end{equation}
+
+Write $a(S)$ and $b(S)$ for the numbers of rows and columns in \eqref{matrix} whose individual removal lowers its rank. Both are at most $h(S)$. The expected variation between $x$ and $y$ is
+\begin{equation}\label{rates}
+ \int_x^y \left(\frac{\E a(A_z)}z+
+                 \frac{\E b(A_z)}{1-z}\right) dz
+ \le \int_x^y \frac{\E h(A_z)}{z(1-z)}\,dz .
+\end{equation}
+Indeed, condition on the label of each edge being $z$. For a row this tests essentiality just after addition, which is the ordinary Bernoulli sample conditioned on that row being present. Its inclusion probability is $z$. For a column the test is just before removal, with presence probability $1-z$.
+
+Given $A,D$ the intermediate order is uniform. Lemma~\ref{variation} and \eqref{rates} therefore bound $\E H(g)$ by the final integral there. Average \eqref{thin} over $x<z<y$ and use the integrality of $h$ to conclude from \eqref{B2} that
+\[
+ x(1-x)y(1-y)B_2(x,y)
+ \ge \frac{x(1-y)}{y-x}\int_x^y
+ \frac{\E[h(A_z)(h(A_z)-1)]}{z(1-z)}\,dz\ge0.
+\]
+
+For strictness assume $\dim P(M)\ge2$. If $\rk L\ge2$ then $A_z=T$ makes $h^2>h$ with positive probability. If $\rk L=1$, at least two rows or at least two columns of $L$ are nonzero. Otherwise the only possible change of basis is a single fixed exchange, contradicting the dimension assumption. At $A_z=T$ the side with at least two nonzero vectors has no essential vector, so \eqref{rates} is strict. Rank zero would give a unique basis. This proves strict positivity in degree two by \eqref{coefficient}. The constant coefficient is one, completing the proof of Theorem~\ref{main}.
+
+\medskip
+\noindent\textit{Checks.} The accompanying \texttt{Graphic\_checks.py} compares the formulas with direct enumeration for small graphs. The proof of the bound for $G_{100}$ uses only the displayed inequalities.
+
+\begin{thebibliography}{9}
+\bibitem{Bri} M.~Brion, \emph{Points entiers dans les poly\`edres convexes},
+Ann. Sci. \'{E}cole Norm. Sup. (4) \textbf{21} (1988), no.~4, 653--663.
+\bibitem{Fer} L.~Ferroni, \emph{Matroids are not Ehrhart positive},
+Adv. Math. \textbf{402} (2022), 108337.
+\href{https://arxiv.org/abs/2105.04465}{arXiv:2105.04465}.
+\bibitem{Pos} A.~Postnikov, \emph{Permutohedra, associahedra, and beyond},
+Int. Math. Res. Not. IMRN (2009), no.~6, 1026--1106.
+\href{https://arxiv.org/abs/math/0507163}{arXiv:math/0507163}.
+\end{thebibliography}
+\end{document}
