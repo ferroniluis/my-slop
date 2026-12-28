@@ -32,7 +32,7 @@ I plan to write-up (some of) the results on these manuscripts in a curated and r
   [PDF](featured%20papers/two-inequalities-matroid-kazhdan-lusztig/kl_inequalities.pdf) · [LaTeX](featured%20papers/two-inequalities-matroid-kazhdan-lusztig/kl_inequalities.tex) · [Elias–Proudfoot–Wakefield, §2](https://arxiv.org/abs/1412.7408)
 - **A product inequality for the $p$-Kazhdan–Lusztig polynomials of matroids**  
   [PDF](featured%20papers/product-inequality-matroid-p-kazhdan-lusztig/pkl_product.pdf) · [LaTeX](featured%20papers/product-inequality-matroid-p-kazhdan-lusztig/pkl_product.tex) · [Braden–Huh–Matherne–Proudfoot–Wang, §1.2](https://arxiv.org/abs/2610.20234)
-- **Nonnegativity of the complete $cd$-index**  
+- **Nonnegativity of the complete $cd$-index** · Released **December 25, 2026** on [Hexagon](https://hexagonmath.org/2612.07849v1)  
   [PDF](featured%20papers/nonnegativity-complete-cd-index-bruhat-intervals/cd_index.pdf) · [LaTeX](featured%20papers/nonnegativity-complete-cd-index-bruhat-intervals/cd_index.tex) · [Preprint 1, Conjecture 6.13](preprints/01-chow-functions-for-partially-ordered-sets/)
 - **How many facets can a 0/1-polytope have?** · Released **December 15, 2026** on [Hexagon](https://hexagonmath.org/2612.02379v1)  
   [PDF](featured%20papers/factorial-deficit/factorial_deficit.pdf) · [LaTeX](featured%20papers/factorial-deficit/factorial_deficit.tex) · [Preprint 12, Conjecture 5.1](preprints/12-almost-factorial-many-facets-for-01-polytopes/) 
@@ -42,6 +42,8 @@ I plan to write-up (some of) the results on these manuscripts in a curated and r
   [PDF](featured%20papers/binary-spikes-without-flag-unimodular-triangulations/spike_triangulations.pdf) · [LaTeX](featured%20papers/binary-spikes-without-flag-unimodular-triangulations/spike_triangulations.tex) · [Verification](featured%20papers/binary-spikes-without-flag-unimodular-triangulations/README.md#verification) · [Preprint 10, Conjecture 6.2](preprints/10-there-are-matroid-toric-ideals-without-quadratic-grobner-bases/)
 - **Real-rooted integer polynomials and balanced face vectors**  
   [PDF](featured%20papers/bell-skandera-balanced-complexes/Bell_Skandera.pdf) · [LaTeX](featured%20papers/bell-skandera-balanced-complexes/Bell_Skandera.tex) · [Verification](featured%20papers/bell-skandera-balanced-complexes/README.md#verification) · [Bell–Skandera, Question 5.1](https://www.lehigh.edu/~mas906/papers/logc.pdf) · [Preprint 5](preprints/05-matroid-analogues-of-gals-conjecture/)
+- **The Neggers–Stanley conjecture for graded posets** · Released **December 23, 2026** on [Hexagon](https://hexagonmath.org/2612.06502v1)  
+  [PDF](featured%20papers/neggers-stanley-conjecture-for-graded-posets/Neggers_Stanley.pdf) · [LaTeX](featured%20papers/neggers-stanley-conjecture-for-graded-posets/Neggers_Stanley.tex)
 
 ## Reading the results
 

@@ -1,0 +1,113 @@
+\documentclass[11pt, letterpaper, english]{amsart}
+\usepackage{amsmath,amsthm,amssymb,mathtools}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[T1]{fontenc}
+\IfFileExists{BOONDOX-r-calo.tfm}{%
+    \usepackage[cal=boondoxo,scr=euler]{mathalfa}%
+}{%
+    \usepackage{lmodern}
+    \usepackage[scr=euler]{mathalfa}%
+}
+\usepackage{microtype}
+\usepackage{tikz}
+\usepackage[linktocpage]{hyperref}
+\usepackage{cleveref}
+\DeclareMathAlphabet{\mathsf}{OT1}{\sfdefault}{m}{n}
+
+\hypersetup{
+    pdftitle = {The Neggers--Stanley conjecture for graded posets},
+    colorlinks = true,
+    linkbordercolor = {white},
+    linkcolor = {NavyBlue},
+    anchorcolor = {black},
+    citecolor = {NavyBlue},
+    filecolor = {cyan},
+    menucolor = {NavyBlue},
+    runcolor = {cyan},
+    urlcolor = {NavyBlue}
+}
+
+\usepackage[margin=1.35in]{geometry}
+\linespread{1.1}
+\setlength{\emergencystretch}{1em}
+
+\title[The Neggers--Stanley conjecture for graded posets]
+{The Neggers--Stanley conjecture\\ for graded posets}
+% J. Neggers, Representations of finite partially ordered sets (1978).
+% R. P. Stanley, Positivity problems and conjectures in algebraic combinatorics (2000).
+% P. Branden, Unimodality, log-concavity, real-rootedness and beyond (2015).
+% Question 7.6.4 in print is Section 6, Question 2 on arXiv:1410.6601.
+\thanks{\hspace*{-1.25em}J.~Neggers, \emph{J. Combin. Inform. System Sci.} \textbf{3} (1978), 113--133, p.~114.\newline
+R.~P.~Stanley, \emph{Mathematics: Frontiers and Perspectives} (2000), 295--319, \href{https://math.mit.edu/~rstan/pubs/pubfiles/116.pdf\#page=23}{Problem~20}.\newline
+P.~Br\"and\'en, \emph{Handbook of Enumerative Combinatorics} (2015), 437--483, p.~455, \href{https://doi.org/10.1201/b18255-13}{Question~7.6.4}.}
+\date{}
+
+\begin{document}
+
+\begin{abstract}
+Take the disjoint union of the ordinal sums of antichains
+$A_1\oplus\cdots\oplus A_{22}$ (left) and $B_1\oplus\cdots\oplus B_{22}$ (right). Impose
+$A_i<B_{i+1}$ for $i=6,7,8$.
+The resulting $175$-element poset $P$ answers Br\"and\'en's question in the negative.
+\end{abstract}
+
+\maketitle
+
+% The two lists give the sizes of successive antichains, bottom to top.
+% Consecutive blocks in each column are completely joined.
+% For c in crossings, also join all of A_c to all of B_{c+1}.
+\def\A{1,1,1,1,1,1,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2}
+\def\B{10,10,10,10,10,10,11,12,1,1,1,12,1,1,1,19,1,1,1,12,1,1}
+\def\crossings{6,7,8}
+
+{\centering
+\begin{tikzpicture}[x=1cm,y=.632cm,
+    cover/.style={line width=.16pt,black!65},
+    bridge/.style={line width=.28pt,NavyBlue!65!black}]
+    \foreach \side/\centre in {A/-4.04,B/.97}{
+        \edef\blocks{\csname\side\endcsname}
+        \foreach \size [count=\level] in \blocks {
+            \expandafter\xdef\csname size\side\level\endcsname{\size}
+            \foreach \i in {1,...,\size}
+                \coordinate (\side-\level-\i) at
+                    ({\centre+(\i-(\size+1)/2)*(\size==2?.77:.40)},\level);
+        }
+    }
+
+    \newcommand{\joinblocks}[4]{
+        \pgfmathtruncatemacro{\nextlevel}{#3+1}
+        \edef\lastlower{\csname size#1#3\endcsname}
+        \edef\lastupper{\csname size#2\nextlevel\endcsname}
+        \foreach \i in {1,...,\lastlower}
+            \foreach \j in {1,...,\lastupper}
+                \draw[#4] (#1-#3-\i) -- (#2-\nextlevel-\j);
+    }
+    \foreach \level in {1,...,21}{
+        \joinblocks{A}{A}{\level}{cover}
+        \joinblocks{B}{B}{\level}{cover}
+    }
+    \foreach \level in \crossings {\joinblocks{A}{B}{\level}{bridge}}
+
+    \foreach \side in {A,B}{
+        \edef\blocks{\csname\side\endcsname}
+        \foreach \size [count=\level] in \blocks {
+            \foreach \i in {1,...,\size}
+                \fill (\side-\level-\i) circle[radius=1.55pt];
+        }
+    }
+    \foreach \size [count=\level] in \B {
+        \ifnum\size>2
+            \node[anchor=west,inner sep=0pt,font=\scriptsize,black!84]
+                at ([xshift=6pt]B-\level-\size) {$\size$};
+        \fi
+    }
+\end{tikzpicture}
+\par}
+\smallskip
+\noindent
+By Laguerre's inequality, $h(t)\coloneqq h^*(\mathcal O(P);t)$ cannot be real-rooted, since
+\[
+    h'(-4600)^2 < h(-4600)\,h''(-4600).
+\]
+
+\end{document}
