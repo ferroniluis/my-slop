@@ -12,7 +12,7 @@ A personal note: I am very sad regarding the state of affairs in current mathema
 
 If you post any of these manuscripts (or a modified version of them) to the arXiv without acknowledging very heavy AI-use, be ready to receive an email from me. If you claim that you carried out human work on one of these problems, feel free to contact me and I'll be extremely happy to update (or even remove) the slop below and put a link to your work whenever it is released.
 
-It may happen that some results here have also appeared on the arXiv recently, but there is no citation in the draft here. The reason is simple: I obtained the same result via AI and at the time your work was not available (in some cases it suffices to check the date the commit to the repository was done). I *will not* update the slop in here to give "proper credit" to your AI-slop that was generated independently (if someone else is obsessed with posting on the arXiv as soon as they get a result with AI is not my problem). If you worked as a human on a problem, I will of course assess things differently.
+It may happen that some results here have also appeared on the arXiv recently, but there is no citation in the draft here. The reason is simple: I obtained the same result via AI before the other group (in some cases it suffices to check the date the commit to the repository was done). I *will not* update the slop in here to give "proper credit" to your AI-slop that was generated independently. If someone else is obsessed with posting on the arXiv as soon as they get a result with AI it is not my problem. If you worked as a human on a problem, I will of course assess things differently. 
 
 Please, do not slopify the arXiv nor the mathematical journals. Thank you. :)
 
