@@ -25,7 +25,7 @@ Please, do not slopify the arXiv nor the mathematical journals. Thank you. :)
 I plan to write-up (some of) the results on these manuscripts in a curated and readable way. Only then, and if I can fully back up the mathematical claims made in the paper I will circulate them openly. If you are interested in joining me in these efforts, feel free to reach out. It is better that we all collaborate to put out the best possible output instead of racing and look dumb to the outside.
 
 - **[Ehrhart positivity for polypositroids](featured%20papers/ehrhart-positivity-for-polypositroids/)** · Released **November 19, 2026** on [Hexagon](https://hexagonmath.org/2611.00653v1)  
-  [PDF](featured%20papers/ehrhart-positivity-for-polypositroids/ehr_polypositroids.pdf) · [LaTeX](featured%20papers/ehrhart-positivity-for-polypositroids/ehr_polypositroids.tex) · [Priority note](featured%20papers/ehrhart-positivity-for-polypositroids/README.md#priority)
+  [PDF](featured%20papers/ehrhart-positivity-for-polypositroids/ehr_polypositroids.pdf) · [LaTeX](featured%20papers/ehrhart-positivity-for-polypositroids/ehr_polypositroids.tex) · [Personal note](featured%20papers/ehrhart-positivity-for-polypositroids/README.md#priority)
 - **Uniform matroids maximize Kazhdan–Lusztig polynomials coefficientwise**  
   [PDF](featured%20papers/uniform-maximality-matroid-kazhdan-lusztig/uniform_maximality.pdf) · [LaTeX](featured%20papers/uniform-maximality-matroid-kazhdan-lusztig/uniform_maximality.tex) · [Paper 11, Conjecture 3.29](papers/11-hilbert-poincare-series-of-matroid-chow-rings-and-intersection-cohomology/)
 - **Three inequalities on Kazhdan–Lusztig polynomials of matroids**  
